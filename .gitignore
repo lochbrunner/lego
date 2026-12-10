@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Large generated / downloaded datasets
+data/rebrickable/*.csv
+data/rebrickable/*.csv.gz
+data/rebrickable/*.sqlite
+data/rebrickable/*.sqlite.*
+data/downloads/
+
+# Blender backups & large binary outputs (models/*.ldr and *.mpd stay tracked)
+*.blend1
+*.blend2
+renders/*.png
+renders/*.jpg
+renders/*.mp4
+sim/*.blend

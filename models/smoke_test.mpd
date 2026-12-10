@@ -1,0 +1,68 @@
+0 FILE smoke_test.ldr
+0 Fendt-colored Technic 16T Gear Pair Smoke Test
+0 Name: smoke_test.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 base.ldr
+0 STEP
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 technic_frame.ldr
+0 STEP
+1 16 -20 -38 -10 1 0 0 0 1 0 0 0 1 gear_axle_left.ldr
+1 16 20 -38 -10 1 0 0 0 1 0 0 0 1 gear_axle_right.ldr
+0 NOFILE
+
+0 FILE base.ldr
+0 Base Platform
+0 Name: base.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // Base plate 6x8
+1 72 0 0 0 1 0 0 0 1 0 0 0 1 3036.dat
+0 // Green 2x2 accent
+1 2 -60 -24 -40 1 0 0 0 1 0 0 0 1 3003.dat
+0 // Dark Green 2x2 accent
+1 288 60 -24 -40 1 0 0 0 1 0 0 0 1 3003.dat
+0 // Dark Green 2x2 front-left
+1 288 -60 -24 40 1 0 0 0 1 0 0 0 1 3003.dat
+0 // Green 2x2 front-right
+1 2 60 -24 40 1 0 0 0 1 0 0 0 1 3003.dat
+0 NOFILE
+
+0 FILE technic_frame.ldr
+0 Technic Frame
+0 Name: technic_frame.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // Lower 1x4 Technic brick
+1 0 0 -24 -10 1 0 0 0 1 0 0 0 1 3701.dat
+0 // Upper 1x4 Technic brick
+1 72 0 -48 -10 1 0 0 0 1 0 0 0 1 3701.dat
+0 // Dark Green 1x4 tile cap
+1 288 0 -56 -10 1 0 0 0 1 0 0 0 1 2431.dat
+0 NOFILE
+
+0 FILE gear_axle_left.ldr
+0 Left 16T Gear Assembly
+0 Name: gear_axle_left.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // 4L axle along Z
+1 0 0 0 0 0 0 1 0 1 0 -1 0 0 3705.dat
+0 // 16T gear front
+1 71 0 0 20 1 0 0 0 1 0 0 0 1 94925.dat
+0 // Red bush rear
+1 4 0 0 -20 1 0 0 0 1 0 0 0 1 3713.dat
+0 NOFILE
+
+0 FILE gear_axle_right.ldr
+0 Right 16T Gear Assembly (phased 11.25 deg)
+0 Name: gear_axle_right.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // 4L axle along Z
+1 0 0 0 0 0 0 1 0 1 0 -1 0 0 3705.dat
+0 // 16T gear meshed
+1 71 0 0 20 0.9808 -0.1951 0 0.1951 0.9808 0 0 0 1 94925.dat
+0 // Red bush rear
+1 4 0 0 -20 1 0 0 0 1 0 0 0 1 3713.dat
+0 NOFILE
