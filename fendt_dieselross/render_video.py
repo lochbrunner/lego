@@ -52,10 +52,15 @@ def main() -> None:
     def key_ctrl(frame: int, *, steer: float, drive: float, mower: float, hitch: float, hood: float) -> None:
         ctrl["steer_deg"] = float(steer)
         ctrl["drive_deg"] = float(drive)
+        if "mower_clutch" in ctrl:
+            ctrl["mower_clutch"] = 1.0 if mower <= 10.0 else 0.0
         ctrl["mower_fold_deg"] = float(mower)
         ctrl["hitch_deg"] = float(hitch)
         ctrl["hood_open_deg"] = float(hood)
-        for prop in ("steer_deg", "drive_deg", "mower_fold_deg", "hitch_deg", "hood_open_deg"):
+        props = ["steer_deg", "drive_deg", "mower_fold_deg", "hitch_deg", "hood_open_deg"]
+        if "mower_clutch" in ctrl:
+            props.append("mower_clutch")
+        for prop in props:
             ctrl.keyframe_insert(data_path=f'["{prop}"]', frame=frame)
 
     # 0.0s .. 2.2s (1..54): Lock-to-lock front Option B steering & exposed left-side drag-link!

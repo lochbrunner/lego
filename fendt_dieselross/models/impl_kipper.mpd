@@ -7,13 +7,13 @@
 0 // Einachs-Kipper Green chassis
 1 16 0 0 0 1 0 0 0 1 0 0 0 1 impl_kipper_chassis.ldr
 0 // Einachs-Kipper hydraulic tipping ram
-1 16 0 -114 390 1 0 0 0 1 0 0 0 1 impl_kipper_ram.ldr
+1 16 0 -116 380 1 0 0 0 1 0 0 0 1 impl_kipper_ram.ldr
 0 // Einachs-Kipper matching Red wheels
-1 16 0 -70 450 1 0 0 0 1 0 0 0 1 impl_kipper_wheels.ldr
+1 16 0 -74 440 1 0 0 0 1 0 0 0 1 impl_kipper_wheels.ldr
 0 // Einachs-Kipper wooden tipping bed & cargo
-1 16 0 -134 560 1 0 0 0 1 0 0 0 1 impl_kipper_bed.ldr
+1 16 0 -154 560 1 0 0 0 1 0 0 0 1 impl_kipper_bed.ldr
 0 // Einachs-Kipper swinging rear tailgate
-1 16 0 -232 550 1 0 0 0 1 0 0 0 1 impl_kipper_tailgate.ldr
+1 16 0 -252 582 1 0 0 0 1 0 0 0 1 impl_kipper_tailgate.ldr
 0 NOFILE
 
 0 FILE impl_kipper_chassis.ldr
@@ -32,55 +32,71 @@
 0 // Ackerschiene coupler pin
 1 0 40 -114 210 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Trailer front Red hitch ring
-1 4 0 -114 240 1 0 0 0 0 -1 0 1 0 32013.dat
-0 // Ackerschiene drawbar coupling pin
+1 4 0 -114 260 1 0 0 0 1 0 0 0 1 32013.dat
+0 // Ackerschiene drawbar coupling axle
 1 0 0 -114 230 0 0 1 0 1 0 -1 0 0 32062.dat
-0 // Drawbar center tongue 5L
-1 2 0 -114 280 0 -1 0 1 0 0 0 0 1 32316.dat
+0 // Drawbar center tongue 3L
+1 2 0 -114 300 0 -1 0 1 0 0 0 0 1 32523.dat
+0 // Drawbar front splice strap 3L
+1 2 -20 -114 260 0 -1 0 1 0 0 0 0 1 32523.dat
+0 // Drawbar splice-ring-jack 3L pin
+1 0 0 -114 260 1 0 0 0 1 0 0 0 1 6558.dat
 0 // Trailer Green main rail 15L
 1 2 -40 -114 420 0 -1 0 1 0 0 0 0 1 32278.dat
 0 // Rear tipping hinge ear 3L
-1 2 -60 -114 560 0 -1 0 0 0 -1 1 0 0 32523.dat
+1 2 -60 -134 560 0 -1 0 0 0 -1 1 0 0 32523.dat
 0 // Tipping hinge ear lock pin
 1 0 -50 -114 560 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Trailer axle hanger 3L
-1 2 -60 -92 450 0 -1 0 0 0 -1 1 0 0 32523.dat
-0 // Axle hanger lock pin
-1 0 -50 -114 450 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Trailer axle primary hanger 3L
+1 2 -60 -94 440 0 -1 0 0 0 -1 1 0 0 32523.dat
+0 // Axle primary hanger upper pin
+1 0 -50 -114 440 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Trailer axle brace hanger 3L
+1 2 -60 -94 460 0 -1 0 0 0 -1 1 0 0 32523.dat
+0 // Axle brace hanger upper pin
+1 0 -50 -114 460 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Trailer axle inboard bearing tie 3L
+1 2 -40 -74 440 0 -1 0 1 0 0 0 0 1 32523.dat
+0 // Axle brace lower lock pin
+1 0 -50 -74 460 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Trailer Green main rail 15L
 1 2 40 -114 420 0 -1 0 1 0 0 0 0 1 32278.dat
 0 // Rear tipping hinge ear 3L
-1 2 60 -114 560 0 -1 0 0 0 -1 1 0 0 32523.dat
+1 2 60 -134 560 0 -1 0 0 0 -1 1 0 0 32523.dat
 0 // Tipping hinge ear lock pin
 1 0 50 -114 560 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Trailer axle hanger 3L
-1 2 60 -92 450 0 -1 0 0 0 -1 1 0 0 32523.dat
-0 // Axle hanger lock pin
-1 0 50 -114 450 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Trailer axle primary hanger 3L
+1 2 60 -94 440 0 -1 0 0 0 -1 1 0 0 32523.dat
+0 // Axle primary hanger upper pin
+1 0 50 -114 440 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Trailer axle brace hanger 3L
+1 2 60 -94 460 0 -1 0 0 0 -1 1 0 0 32523.dat
+0 // Axle brace hanger upper pin
+1 0 50 -114 460 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Trailer axle inboard bearing tie 3L
+1 2 40 -74 440 0 -1 0 1 0 0 0 0 1 32523.dat
+0 // Axle brace lower lock pin
+1 0 50 -74 460 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Drawbar lower spreader tie 5L
 1 2 0 -94 300 0 0 1 0 1 0 -1 0 0 32316.dat
-0 // Drawbar spreader perp connector
-1 0 -40 -94 280 0 -1 0 1 0 0 0 0 1 15100.dat
-0 // Drawbar spreader pin
-1 0 -40 -104 280 0 -1 0 1 0 0 0 0 1 2780.dat
-0 // Drawbar spreader perp connector
-1 0 0 -94 280 0 -1 0 1 0 0 0 0 1 15100.dat
-0 // Drawbar spreader pin
-1 0 0 -104 280 0 -1 0 1 0 0 0 0 1 2780.dat
-0 // Drawbar spreader perp connector
-1 0 40 -94 280 0 -1 0 1 0 0 0 0 1 15100.dat
-0 // Drawbar spreader pin
-1 0 40 -104 280 0 -1 0 1 0 0 0 0 1 2780.dat
+0 // Drawbar-to-rails 5L lock cross-axle
+1 71 0 -114 280 1 0 0 0 1 0 0 0 1 32073.dat
+0 // Drawbar-to-rails 5L lock cross-axle
+1 71 0 -114 300 1 0 0 0 1 0 0 0 1 32073.dat
+0 // Drawbar spreader vertical pin coupler
+1 0 -20 -114 300 0 -1 0 1 0 0 0 0 1 15100.dat
+0 // Drawbar spreader vertical pin coupler
+1 0 20 -114 300 0 -1 0 1 0 0 0 0 1 15100.dat
 0 // Trailer front crossbeam 3L
 1 2 0 -114 340 0 0 1 1 0 0 0 1 0 32523.dat
 0 // Trailer front crossbeam 3L perp connector
-1 0 -20 -114 360 -1 0 0 0 0 -1 0 -1 0 15100.dat
+1 0 -20 -114 320 -1 0 0 0 0 -1 0 -1 0 15100.dat
 0 // Trailer front crossbeam 3L lock pin
-1 0 -20 -114 350 0 0 1 0 1 0 -1 0 0 2780.dat
+1 0 -20 -114 330 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Trailer front crossbeam 3L perp connector
-1 0 20 -114 360 1 0 0 0 0 -1 0 1 0 15100.dat
+1 0 20 -114 320 1 0 0 0 0 -1 0 1 0 15100.dat
 0 // Trailer front crossbeam 3L lock pin
-1 0 20 -114 350 0 0 1 0 1 0 -1 0 0 2780.dat
+1 0 20 -114 330 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Trailer ram crossbeam 3L
 1 2 0 -114 420 0 0 1 1 0 0 0 1 0 32523.dat
 0 // Trailer ram crossbeam 3L perp connector
@@ -103,36 +119,50 @@
 1 0 20 -114 530 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Retracted parking jack leg
 1 72 20 -104 260 0 -1 0 0 0 -1 1 0 0 32523.dat
-0 // Parking jack tongue pin
-1 0 10 -114 260 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Jack crank stem axle
+1 0 20 -134 260 0 -1 0 1 0 0 0 0 1 32062.dat
 0 // Jack crank Red handle
-1 4 20 -134 260 1 0 0 0 0 -1 0 1 0 3713.dat
-0 // Hydraulic cylinder mount brick
-1 72 0 -104 400 1 0 0 0 1 0 0 0 1 3700.dat
-0 // Hydraulic mount crossbeam pin
-1 0 0 -114 410 0 0 1 0 1 0 -1 0 0 2780.dat
-0 // Hydraulic cylinder base pad 2x2
-1 72 0 -112 390 1 0 0 0 1 0 0 0 1 3022.dat
+1 4 20 -144 260 1 0 0 0 0 -1 0 1 0 3713.dat
+0 // Hydraulic cradle side hanger 3L
+1 72 -60 -94 380 0 -1 0 0 0 -1 1 0 0 32523.dat
+0 // Hydraulic cradle rail pin
+1 0 -50 -114 380 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Hydraulic cradle base coupler
+1 0 -40 -94 380 0 -1 0 1 0 0 0 0 1 15100.dat
+0 // Hydraulic cradle coupler pin
+1 0 -50 -94 380 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Hydraulic cradle side hanger 3L
+1 72 60 -94 380 0 -1 0 0 0 -1 1 0 0 32523.dat
+0 // Hydraulic cradle rail pin
+1 0 50 -114 380 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Hydraulic cradle base coupler
+1 0 40 -94 380 0 -1 0 1 0 0 0 0 1 15100.dat
+0 // Hydraulic cradle coupler pin
+1 0 50 -94 380 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Hydraulic ram lower guide bridge 5L
+1 72 0 -74 380 0 0 1 0 1 0 -1 0 0 32316.dat
+0 // Hydraulic cylinder base collar 2x2 round
+1 72 0 -92 380 1 0 0 0 1 0 0 0 1 4032.dat
 0 // Tipping hydraulic cylinder barrel
-1 72 0 -136 390 1 0 0 0 1 0 0 0 1 3941.dat
+1 72 0 -116 380 1 0 0 0 1 0 0 0 1 3941.dat
 0 // Rear tipping hinge 7L axle
-1 71 0 -134 560 1 0 0 0 1 0 0 0 1 44294.dat
+1 71 0 -154 560 1 0 0 0 1 0 0 0 1 44294.dat
 0 // Trailer rear taillight Technic mount
-1 0 -40 -124 580 1 0 0 0 1 0 0 0 1 3700.dat
-0 // Taillight mount rail pin
-1 0 -40 -114 570 0 0 1 0 1 0 -1 0 0 2780.dat
+1 0 -60 -144 580 1 0 0 0 1 0 0 0 1 3700.dat
+0 // Taillight mount ear pin
+1 0 -60 -134 570 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Trailer red brake light
-1 36 -50 -114 594 1 0 0 0 0 1 0 -1 0 6141.dat
+1 36 -70 -134 594 1 0 0 0 0 1 0 -1 0 6141.dat
 0 // Trailer amber turn signal
-1 57 -30 -114 594 1 0 0 0 0 1 0 -1 0 6141.dat
+1 57 -50 -134 594 1 0 0 0 0 1 0 -1 0 6141.dat
 0 // Trailer rear taillight Technic mount
-1 0 40 -124 580 1 0 0 0 1 0 0 0 1 3700.dat
-0 // Taillight mount rail pin
-1 0 40 -114 570 0 0 1 0 1 0 -1 0 0 2780.dat
+1 0 60 -144 580 1 0 0 0 1 0 0 0 1 3700.dat
+0 // Taillight mount ear pin
+1 0 60 -134 570 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Trailer red brake light
-1 36 50 -114 594 1 0 0 0 0 1 0 -1 0 6141.dat
+1 36 70 -134 594 1 0 0 0 0 1 0 -1 0 6141.dat
 0 // Trailer amber turn signal
-1 57 30 -114 594 1 0 0 0 0 1 0 -1 0 6141.dat
+1 57 50 -134 594 1 0 0 0 0 1 0 -1 0 6141.dat
 0 NOFILE
 
 0 FILE impl_kipper_wheels.ldr
@@ -147,13 +177,13 @@
 0 // 56x26 trailer tractor tire
 1 256 -118 0 0 0 0 -1 0 1 0 1 0 0 70695.dat
 0 // Trailer Red hub cap
-1 4 -134 0 0 0 0 -1 0 1 0 1 0 0 3713.dat
+1 4 -140 0 0 0 0 -1 0 1 0 1 0 0 3713.dat
 0 // Bright Red 30.4x20 trailer rim
 1 4 118 0 0 0 0 1 0 1 0 -1 0 0 56145.dat
 0 // 56x26 trailer tractor tire
 1 256 118 0 0 0 0 1 0 1 0 -1 0 0 70695.dat
 0 // Trailer Red hub cap
-1 4 134 0 0 0 0 1 0 1 0 -1 0 0 3713.dat
+1 4 140 0 0 0 0 1 0 1 0 -1 0 0 3713.dat
 0 NOFILE
 
 0 FILE impl_kipper_bed.ldr
@@ -210,7 +240,7 @@
 0 // Sideboard top cap front 1x8
 1 70 -110 -98 -240 0 0 1 0 1 0 -1 0 0 4162.dat
 0 // Swinging tailgate hinge bar plate
-1 0 -110 -98 -10 0 0 -1 0 1 0 1 0 0 2540.dat
+1 0 -110 -98 -10 -1 0 0 0 1 0 0 0 -1 2540.dat
 0 // Iron sideboard vertical stake strap 1x3
 1 0 -128 -56 -50 0 1 0 -1 0 0 0 0 1 3623.dat
 0 // Iron sideboard vertical stake strap 1x3
@@ -246,7 +276,7 @@
 0 // Sideboard top cap front 1x8
 1 70 110 -98 -240 0 0 1 0 1 0 -1 0 0 4162.dat
 0 // Swinging tailgate hinge bar plate
-1 0 110 -98 -10 0 0 1 0 1 0 -1 0 0 2540.dat
+1 0 110 -98 -10 -1 0 0 0 1 0 0 0 -1 2540.dat
 0 // Iron sideboard vertical stake strap 1x3
 1 0 128 -56 -50 0 -1 0 1 0 0 0 0 1 3623.dat
 0 // Iron sideboard vertical stake strap 1x3
@@ -417,9 +447,9 @@
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
 0 // Tailgate hinge clip
-1 0 -90 0 0 0 0 1 0 1 0 -1 0 0 61252.dat
+1 0 -110 0 0 1 0 0 0 1 0 0 0 1 61252.dat
 0 // Tailgate hinge clip
-1 0 90 0 0 0 0 -1 0 1 0 1 0 0 61252.dat
+1 0 110 0 0 1 0 0 0 1 0 0 0 1 61252.dat
 0 // Tailgate top cap 1x8
 1 70 0 0 0 1 0 0 0 1 0 0 0 1 4162.dat
 0 // Tailgate row 3 left 1x6
@@ -442,7 +472,7 @@
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
 0 // Tipping hydraulic ram top cap
-1 71 0 -24 0 1 0 0 0 1 0 0 0 1 3062b.dat
-0 // Telescoping chrome hydraulic piston rod
-1 71 0 -4 0 1 0 0 0 1 0 0 0 1 30374.dat
+1 71 0 -28 0 1 0 0 0 1 0 0 0 1 3062b.dat
+0 // Telescoping LBG hydraulic piston rod 5L
+1 71 0 22 0 0 -1 0 1 0 0 0 0 1 32073.dat
 0 NOFILE

@@ -76,14 +76,18 @@ def build_bodywork_submodels(
                 hood.add("3024", Color.GREEN, pos=(x, 48, -270), comment="Nose corner green filler 1")
                 hood.add("3710", Color.GREEN, pos=(x, 56, -220), rot=rot_y(90), comment="Nose cheek green filler 2")
                 hood.add("3024", Color.GREEN, pos=(x, 56, -270), comment="Nose corner green filler 2")
+            elif y_row == 88:
+                # Classic Fendt stepped lower radiator chin (1x2 brick at local Z=-240 -> world Z=-400..-360 -> 20 LDU clear ahead of Z=-340 cradle!)
+                hood.add("3004", Color.GREEN, pos=(x, y_row, -240), rot=rot_y(90), comment="Stepped lower radiator cheek 1x2")
+                hood.add("3005", Color.GREEN, pos=(x, y_row, -270), comment="Deep radiator front corner 1x1")
             else:
                 hood.add("3010", Color.GREEN, pos=(x, y_row, -220), rot=rot_y(90), comment="Deep radiator cheek 1x4")
                 hood.add("3005", Color.GREEN, pos=(x, y_row, -270), comment="Deep radiator front corner 1x1")
-        # Lower cheek plates (Y=+112, +120) + Yellow chin outline (Y=+128, bottom at +136 -> global -144 -> 100% clear of nose spine -143!)
+        # Lower stepped chin plates (local Z=-240 -> world Z=-400..-360 -> 20 LDU clear ahead of Z=-340 engine cradle!)
         for y_low in (112, 120):
-            hood.add("3710", Color.GREEN, pos=(x, y_low, -220), rot=rot_y(90), comment="Deep radiator lower cheek plate")
+            hood.add("3023", Color.GREEN, pos=(x, y_low, -240), rot=rot_y(90), comment="Deep radiator lower cheek plate 1x2")
             hood.add("3024", Color.GREEN, pos=(x, y_low, -270), comment="Deep radiator lower corner plate")
-        hood.add("3710", Color.YELLOW, pos=(x, 128, -220), rot=rot_y(90), comment="Yellow lower radiator chin outline")
+        hood.add("3023", Color.YELLOW, pos=(x, 128, -240), rot=rot_y(90), comment="Yellow lower radiator chin outline 1x2")
         hood.add("3024", Color.YELLOW, pos=(x, 128, -270), comment="Yellow chin corner")
 
     # C) Structural Top Bridge Plates tying bonnet walls together solidly (local Y = +8)
@@ -98,13 +102,13 @@ def build_bodywork_submodels(
         hood.add("15068", Color.GREEN, pos=(40, 8, z_sl), rot=rot_y(-90), comment="Right rounded hood shoulder 2x2")
 
     # E) Smooth Green Bonnet Top Crown Spine (flush with 15068 crests at local Y = -8)
-    hood.add("3034", Color.GREEN, pos=(0, 0, -80), rot=rot_y(90), comment="Bonnet spine riser rear 2x8")
-    hood.add("3020", Color.GREEN, pos=(0, 0, -200), rot=rot_y(90), comment="Bonnet spine riser front 2x4")
+    hood.add("3034", Color.GREEN, pos=(0, -8, -80), rot=rot_y(90), comment="Bonnet spine riser rear 2x8")
+    hood.add("3020", Color.GREEN, pos=(0, -8, -200), rot=rot_y(90), comment="Bonnet spine riser front 2x4")
     for zt in (-20, -60, -100, -140, -180):
-        hood.add("3068b", Color.GREEN, pos=(0, -8, zt), comment="Bonnet crown smooth tile 2x2")
-    hood.add("3022", Color.GREEN, pos=(0, -8, -220), comment="Radiator cap pad 2x2")
-    hood.add("3069b", Color.GREEN, pos=(0, -16, -210), comment="Trim behind radiator cap")
-    hood.add("6141", Color.LIGHT_BLUISH_GRAY, pos=(0, -16, -230), comment="Chrome radiator filler cap")
+        hood.add("3068b", Color.GREEN, pos=(0, -16, zt), comment="Bonnet crown smooth tile 2x2")
+    hood.add("3022", Color.GREEN, pos=(0, -16, -220), comment="Radiator cap pad 2x2")
+    hood.add("3069b", Color.GREEN, pos=(0, -24, -210), comment="Trim behind radiator cap")
+    hood.add("6141", Color.LIGHT_BLUISH_GRAY, pos=(0, -24, -230), comment="Chrome radiator filler cap")
 
     # F) FLUSH Rounded Radiator Forehead + EXACT 20-LDU SNOT White Vertical Grille!
     hood.add("15068", Color.GREEN, pos=(-20, 8, -260), rot=IDENTITY, comment="Flush rounded nose forehead L 2x2")
@@ -112,14 +116,6 @@ def build_bodywork_submodels(
     hood.add("11477", Color.GREEN, pos=(-50, 8, -260), rot=IDENTITY, comment="Flush rounded nose corner L 2x1")
     hood.add("11477", Color.GREEN, pos=(50, 8, -260), rot=IDENTITY, comment="Flush rounded nose corner R 2x1")
 
-    # Exact 20-LDU SNOT backing column at Z = -270 (1 brick + 2 plates = EXACT 40 LDU = 2 studs!):
-    #   Y=16..40:  87087 x4 -> side studs at Y = 26 (Yellow FENDT badge 2431!)
-    #   Y=40..56:  3710 Black x2 plates (16 LDU spacer!)
-    #   Y=56..80:  87087 x4 -> side studs at Y = 66 (upper White 2412b grille!)
-    #   Y=80..96:  3710 Black x2 plates (16 LDU spacer!)
-    #   Y=96..120: 87087 x4 -> side studs at Y = 106 (lower White 2412b grille!)
-    #   Y=120..128: 3710 Green 1x4 chin trim
-    #   Y=128..136: 3710 Yellow 1x4 lower chin bar (global bottom -144 -> 100% clear of X=±20 nose spine!)
     for y_snot in (16, 56, 96):
         for xs in (-30, -10, 10, 30):
             hood.add("87087", Color.BLACK, pos=(xs, y_snot, -270), rot=IDENTITY, comment="Radiator grille SNOT brick (exact 40-LDU pitch)")
@@ -142,7 +138,7 @@ def build_bodywork_submodels(
     body = proj.submodel("body_static", "Exhaust, Headlights, Cowl, Sprung Seat & Hinged Arched Rear Fenders")
     subs["body_static"] = body
 
-    # --- A) Twin Classic Round Bug-Eye Headlights (Pinned directly to X=±40 engine cradle at Z=-260, clear of Z=-300 tie post!) ---
+    # --- A) Twin Classic Round Bug-Eye Headlights (Pinned directly to X=±40 engine cradle at Z=-260!) ---
     for sx in (-1, 1):
         body.add("3700", Color.BLACK, pos=(sx * 60, -184, -260), rot=rot_y(90), comment="Headlight chassis Technic mount")
         body.add("2780", Color.BLACK, pos=(sx * 50, -174, -260), rot=AXLE_X, comment="Headlight mount lock pin")
@@ -159,37 +155,42 @@ def build_bodywork_submodels(
     body.add("3941", Color.BLACK, pos=(-80, -240, -220), comment="Black cylindrical muffler upper")
     for ye in (-264, -288, -312, -336, -360):
         body.add("3062b", Color.BLACK, pos=(-80, ye, -220), comment="Tall Black vertical exhaust pipe")
-    body.add("4599b", Color.BLACK, pos=(-80, -384, -220), rot=rot_y(-90), comment="Exhaust curved top spout")
+    body.add("4599b", Color.BLACK, pos=(-80, -388, -220), rot=rot_y(-90), comment="Exhaust curved top spout")
 
-    # --- C) Solidly Anchored Open Green Instrument Cowl & Real Bonnet Hinge Bases (Z = -130, 0 overlap!) ---
-    # 3700 Green Technic bricks pinned INBOARD at X=±20 into X=±40 upper rails at Z=-120 -> 0 overlap with steering bearings!
+    # --- C) Solidly Anchored Open Green Instrument Cowl & Real Bonnet Hinge Bases (Z = -130, 100% clear of Pitman & bevels!) ---
+    # 6541 Green 1x1 Technic bricks pinned OUTBOARD at X=±60, Z=-100 (40 LDU clear behind Pitman arm at -26° lock!)
     for sx in (-1, 1):
-        body.add("3700", Color.GREEN, pos=(sx * 20, -164, -120), rot=rot_y(90), comment="Cowl base Technic brick")
-        body.add("2780", Color.BLACK, pos=(sx * 30, -154, -120), rot=AXLE_X, comment="Cowl base rail pin")
-        for yd in (-188, -212, -236, -260):
-            body.add("3004", Color.GREEN, pos=(sx * 40, yd, -130), comment="Slim open dashboard cowl")
+        body.add("6541", Color.GREEN, pos=(sx * 60, -164, -100), rot=rot_y(90), comment="Cowl base Technic brick 1x1")
+        body.add("2780", Color.BLACK, pos=(sx * 50, -154, -100), rot=AXLE_X, comment="Cowl base rail pin")
+        body.add("3020", Color.GREEN, pos=(sx * 50, -172, -120), rot=rot_y(90), comment="Cowl base bridge 2x4")
+        for yd in (-196, -220, -244, -260):
+            if yd == -260:
+                body.add("3023", Color.GREEN, pos=(sx * 40, -252, -130), comment="Cowl top plate riser 1x2")
+                body.add("3023", Color.GREEN, pos=(sx * 40, -260, -130), comment="Cowl top plate cap 1x2")
+            else:
+                body.add("3004", Color.GREEN, pos=(sx * 40, yd, -130), comment="Slim open dashboard cowl")
         # Real LEGO Hinge Brick Base (3937 Green, IDENTITY -> pivot around X!) resting directly on top of cowl (Y=-260)!
         body.add("3937", Color.GREEN, pos=(sx * 40, -284, -130), rot=IDENTITY, comment="Real bonnet hinge base brick")
     body.add("3023", Color.DARK_BLUISH_GRAY, pos=(0, -268, -130), comment="Slim instrument bridge")
     body.add("6141", Color.WHITE, pos=(-10, -276, -130), comment="Vintage dial gauge")
     body.add("6141", Color.RED, pos=(10, -276, -130), comment="Ignition warning lamp")
-    # Classic slender gear shifter & hand throttle mounted directly on real Technic-pinned plates (0 overlap!)
-    body.add("3700", Color.BLACK, pos=(20, -164, -40), rot=rot_y(90), comment="Gear lever Technic mount")
-    body.add("2780", Color.BLACK, pos=(30, -154, -40), rot=AXLE_X, comment="Gear lever rail pin")
-    body.add("3957b", Color.BLACK, pos=(20, -172, -40), rot=IDENTITY, comment="Classic tractor gear shifter")
-    body.add("3957b", Color.LIGHT_BLUISH_GRAY, pos=(40, -268, -130), rot=IDENTITY, comment="Hand throttle lever")
+    # Classic slender hand throttle mounted cleanly BEHIND cowl at Z=-100 (base sits FLUSH on top of -180 plate!)
+    body.add("3023", Color.DARK_BLUISH_GRAY, pos=(-60, -180, -100), comment="Throttle quadrant bracket 1x2")
+    body.add("3957b", Color.LIGHT_BLUISH_GRAY, pos=(-70, -188, -100), rot=IDENTITY, comment="Hand throttle lever")
 
-    # --- D) Rock-Solid High-Perched Sprung Bucket Pan Seat (100% Legal Stud-Grid Stalk -> ZERO Overlap!) ---
-    # 3700 Black Technic bricks pinned INBOARD at X=±20 into X=±40 upper rails (Z=0, Y=-154 -> 0 overlap!)
+    # --- D) Rock-Solid High-Perched Sprung Bucket Pan Seat (Anchored OUTBOARD at X=±60, Z=-40 -> 100% clear of 64179 & diff!) ---
     for sx in (-1, 1):
-        body.add("3700", Color.BLACK, pos=(sx * 20, -164, 0), rot=rot_y(90), comment="Seat crossbeam Technic mount")
-        body.add("2780", Color.BLACK, pos=(sx * 30, -154, 0), rot=AXLE_X, comment="Seat mount rail pin")
-    body.add("3795", Color.BLACK, pos=(0, -172, 0), comment="Seat bridge plate 2x6 across rails")
-    # Legal 100%-stud-locked stepped Black curved leaf-spring stalk rising from (0, -172, 0) up to (0, -276, +20)!
-    body.add("3004", Color.BLACK, pos=(0, -196, 0), comment="Seat spring stalk base 1x2")
-    body.add("3003", Color.BLACK, pos=(0, -220, 10), comment="Seat spring stalk step 2x2")
-    body.add("3004", Color.BLACK, pos=(0, -244, 20), comment="Seat spring stalk mid 1x2")
-    body.add("3004", Color.BLACK, pos=(0, -268, 20), comment="Seat spring stalk upper 1x2")
+        body.add("6541", Color.BLACK, pos=(sx * 60, -164, -40), rot=rot_y(90), comment="Seat crossbeam Technic mount 1x1")
+        body.add("2780", Color.BLACK, pos=(sx * 50, -154, -40), rot=AXLE_X, comment="Seat mount rail pin")
+        body.add("3023", Color.BLACK, pos=(sx * 50, -172, -40), comment="Seat anchor riser plate 1x2")
+    body.add("3460", Color.BLACK, pos=(0, -180, -40), comment="Seat deck cross-bridge 1x8")
+    body.add("3957b", Color.BLACK, pos=(30, -188, -40), rot=IDENTITY, comment="Classic tractor gear shifter")
+    body.add("3020", Color.BLACK, pos=(0, -188, -10), rot=rot_y(90), comment="Seat deck longitudinal bridge 2x4")
+    # Legal 100%-stud-locked stepped Black curved leaf-spring stalk rising cleanly from -188 up to -276!
+    body.add("3004", Color.BLACK, pos=(0, -212, 0), comment="Seat spring stalk base 1x2")
+    body.add("3003", Color.BLACK, pos=(0, -236, 10), comment="Seat spring stalk step 2x2")
+    body.add("3004", Color.BLACK, pos=(0, -260, 20), comment="Seat spring stalk mid 1x2")
+    body.add("3022", Color.BLACK, pos=(0, -268, 20), comment="Seat spring stalk upper 2x2")
     body.add("3022", Color.BLACK, pos=(0, -276, 20), comment="Seat mount plate 2x2")
     # High, sculpted Medium Nougat vintage bucket pan seat (exact 20-LDU stud grid, 0.0 LDU overlap!)
     body.add("3020", Color.MEDIUM_NOUGAT, pos=(0, -284, 20), comment="Pan seat cushion base 2x4")
@@ -203,83 +204,75 @@ def build_bodywork_submodels(
 
     # --- E) AIRY, SLIM HINGED ARCHED GREEN REAR FENDERS + REAL BAR-HOLDER TUBULAR HANDRAILS! ---
     for sx in (-1, 1):
-        # 1) Single slim vertical Green 7L fender stay at X = ±80, Z = 0 (starts at Y = -154 -> ZERO overlap with Y=-134 outer trumpet!)
-        # Pinned directly to X=±60, Y=-154 rear axle trumpet cap with TWO 2780 Black friction pins!
-        body.add("32524", Color.GREEN, pos=(sx * 80, -214, 0), rot=BEAM_Y_HOLES_X, comment="Slim Green fender support stay 7L")
+        # 1) Slim vertical Green 9L fender stay at X = ±80, Z = 0 (holes Y=-154..-314 -> 12+ LDU clear above R=133.9 rear tire!)
+        body.add("40490", Color.GREEN, pos=(sx * 80, -234, 0), rot=BEAM_Y_HOLES_X, comment="Slim Green fender support stay 9L")
         body.add("2780", Color.BLACK, pos=(sx * 70, -154, 0), rot=AXLE_X, comment="Fender stay trumpet pin")
-        # Top Green 3700 Technic brick pinned to top hole of 32524 (Y = -274 -> brick top at Y = -284 -> studs click directly into 3032 fender crown!)
-        body.add("3700", Color.GREEN, pos=(sx * 100, -284, 0), rot=rot_y(90), comment="Fender crown Technic mount brick")
-        body.add("2780", Color.BLACK, pos=(sx * 90, -274, 0), rot=AXLE_X, comment="Fender crown stay lock pin")
+        # Top Green 3700 Technic brick pinned at Y = -294 -> brick bottom at -280 (12 LDU above tire!), top studs at -304!
+        body.add("3700", Color.GREEN, pos=(sx * 100, -304, 0), rot=rot_y(90), comment="Fender crown Technic mount brick")
+        body.add("2780", Color.BLACK, pos=(sx * 90, -294, 0), rot=AXLE_X, comment="Fender crown stay lock pin")
 
-        # 2) Gracefully Arched 3-Segment Slim Green Clamshell Fender (6 studs wide X = ±80..±200, centered at X = ±140!)
-        y_crown = -292.0  # Bottom of 3032 crown sits at Y = -284 -> snaps DIRECTLY onto top studs of 3700 mount brick!
-        body.add("3032", Color.GREEN, pos=(sx * 140, y_crown, 0), comment="Slim arched fender crown 4x6")
-        # Smooth Green tiled top crown (leaving open studs for 85861 tubular handrail posts!)
-        body.add("2431", Color.GREEN, pos=(sx * 90, y_crown - 8, 0), rot=rot_y(90), comment="Fender crown inner tile 1x4")
-        body.add("2431", Color.GREEN, pos=(sx * 110, y_crown - 8, 0), rot=rot_y(90), comment="Fender crown mid tile 1x4")
-        body.add("2431", Color.GREEN, pos=(sx * 130, y_crown - 8, 0), rot=rot_y(90), comment="Fender crown mid-outer tile 1x4")
-        body.add("2431", Color.GREEN, pos=(sx * 150, y_crown - 8, 0), rot=rot_y(90), comment="Fender crown outer-mid tile 1x4")
-        body.add("3069b", Color.GREEN, pos=(sx * 170, y_crown - 8, 0), rot=rot_y(90), comment="Fender crown inner-rail tile")
-        body.add("3069b", Color.GREEN, pos=(sx * 190, y_crown - 8, 0), rot=rot_y(90), comment="Fender crown outer edge tile")
+        # 2) Gracefully Arched 3-Segment Slim Green Clamshell Fender (6 studs wide X = ±90..±210, centered at X = ±150!)
+        y_crown = -312.0  # Bottom of 3032 crown sits at Y = -304 -> snaps DIRECTLY onto top studs of 3700 mount brick!
+        body.add("3032", Color.GREEN, pos=(sx * 150, y_crown, 0), comment="Slim arched fender crown 4x6")
+        body.add("2431", Color.GREEN, pos=(sx * 100, y_crown - 8, 0), rot=rot_y(90), comment="Fender crown inner tile 1x4")
+        body.add("2431", Color.GREEN, pos=(sx * 120, y_crown - 8, 0), rot=rot_y(90), comment="Fender crown mid tile 1x4")
+        body.add("2431", Color.GREEN, pos=(sx * 140, y_crown - 8, 0), rot=rot_y(90), comment="Fender crown mid-outer tile 1x4")
+        body.add("2431", Color.GREEN, pos=(sx * 160, y_crown - 8, 0), rot=rot_y(90), comment="Fender crown outer-mid tile 1x4")
+        body.add("3069b", Color.GREEN, pos=(sx * 180, y_crown - 8, 0), rot=rot_y(90), comment="Fender crown inner-rail tile")
+        body.add("3069b", Color.GREEN, pos=(sx * 200, y_crown - 8, 0), rot=rot_y(90), comment="Fender crown outer edge tile")
 
         # Real LEGO Bar-Plate (2540 Green) + Clip (61252 Green) Hinges connecting BOTH Front & Rear curved wings at Z = ±40!
         for dir_z, ang_deg, label in ((-1, 34.0, "Front"), (1, -34.0, "Rear")):
-            # Bar plate (2540 Green) snapped under front/rear edge of crown (Z = dir_z * 30, bar jutting to Z = dir_z * 46!)
             bar_rot = IDENTITY if dir_z < 0 else rot_y(180)
-            body.add("2540", Color.GREEN, pos=(sx * 140, y_crown + 8, dir_z * 30), rot=bar_rot, comment=f"{label} fender hinge bar plate")
-            # Wing pivoted cleanly right around the bar hinge at (Z_h = dir_z * 46, Y_h = y_crown + 8)!
-            z_h = dir_z * 46.0
-            y_h = y_crown + 4.0
+            body.add("2540", Color.GREEN, pos=(sx * 150, y_crown + 8, dir_z * 30), rot=bar_rot, comment=f"{label} fender hinge bar plate")
+            z_h = dir_z * 48.0
+            y_h = y_crown + 6.0
             ar = math.radians(ang_deg)
-            # Wing 4x6 plate center lies 46 LDU along the rotated tangent from the hinge!
-            s_c = dir_z * 46.0
+            s_c = dir_z * 50.0
             cy = y_h - s_c * math.sin(ar)
             cz = z_h + s_c * math.cos(ar)
             ny = -math.cos(ar)
             nz = -math.sin(ar)
-            # Twin 61252 Green hinge clips attached to inner edge of angled wing clipping onto the 2540 bar!
-            for xc in (130, 150):
-                s_cl = dir_z * 16.0
+            for xc in (140, 160):
+                s_cl = dir_z * 18.0
                 body.add(
                     "61252",
                     Color.GREEN,
-                    pos=(sx * xc, y_h - s_cl * math.sin(ar) - 8.0 * ny, z_h + s_cl * math.cos(ar) - 8.0 * nz),
+                    pos=(sx * xc, y_h - s_cl * math.sin(ar) - 10.0 * ny, z_h + s_cl * math.cos(ar) - 10.0 * nz),
                     rot=rot_x(ang_deg) if dir_z > 0 else rot_x(ang_deg + 180),
                     comment=f"{label} fender hinge clip",
                 )
-            body.add("3032", Color.GREEN, pos=(sx * 140, cy, cz), rot=rot_x(ang_deg), comment=f"{label} slim arched fender wing 4x6")
-            for tx in (100, 140, 180):
+            body.add("3032", Color.GREEN, pos=(sx * 150, cy, cz), rot=rot_x(ang_deg), comment=f"{label} slim arched fender wing 4x6")
+            for tx in (110, 150, 190):
                 for s_off in (-20.0, 20.0):
                     py = cy - s_off * math.sin(ar) + 8.0 * ny
                     pz = cz + s_off * math.cos(ar) + 8.0 * nz
                     body.add("3068b", Color.GREEN, pos=(sx * tx, py, pz), rot=rot_x(ang_deg), comment=f"{label} fender smooth tile")
 
-        # 3) AIRY SEE-THROUGH TUBULAR GREEN HANDRAILS ("Kotflügel-Bügel") joined with REAL 11090 Bar-Holders!
+        # 3) AIRY SEE-THROUGH TUBULAR BLACK STEEL HANDRAILS ("Kotflügel-Bügel") — 100% real-world LEGO Black 87994!
+        # 87994 (3L bar, Y[0..60]) seated cleanly in 85861 open studs from y_crown-68 down to y_crown-8 (0 clash with 3032/2431!)
         for zp in (-30, 30):
-            body.add("85861", Color.GREEN, pos=(sx * 180, y_crown - 8, zp), comment="Handrail post base open stud")
-            body.add("30374", Color.GREEN, pos=(sx * 180, y_crown - 56, zp), comment="Tubular Green handrail vertical post")
-            body.add("11090", Color.BLACK, pos=(sx * 180, y_crown - 56, zp), rot=rot_y(90 if sx > 0 else -90), comment="Handrail bar-holder corner clip")
-        body.add("30374", Color.GREEN, pos=(sx * 180, y_crown - 52, -40), rot=rot_x(90), comment="Tubular Green top handrail bar 4L")
-        # Rear inner vertical handrail post + real 11090 bar-holder clip for rear backrest rail!
-        body.add("85861", Color.GREEN, pos=(sx * 120, y_crown - 8, 30), comment="Handrail rear-inner post base")
-        body.add("30374", Color.GREEN, pos=(sx * 120, y_crown - 56, 30), comment="Handrail rear-inner vertical post")
-        body.add("11090", Color.BLACK, pos=(sx * 120, y_crown - 56, 30), rot=IDENTITY, comment="Handrail inner corner clip")
-        body.add("30374", Color.GREEN, pos=(sx * 110, y_crown - 52, 30), rot=rot_z(-90 if sx > 0 else 90), comment="Tubular Green rear backrest rail")
+            body.add("85861", Color.GREEN, pos=(sx * 190, y_crown - 8, zp), comment="Handrail post base open stud")
+            body.add("87994", Color.BLACK, pos=(sx * 190, y_crown - 68, zp), comment="Tubular steel handrail vertical post 3L")
+            body.add("11090", Color.BLACK, pos=(sx * 190, y_crown - 60, zp), rot=rot_y(90 if sx > 0 else -90), comment="Handrail bar-holder corner clip")
+        body.add("87994", Color.BLACK, pos=(sx * 190, y_crown - 74, -30), rot=rot_x(90), comment="Tubular steel top handrail bar 3L")
+        body.add("85861", Color.GREEN, pos=(sx * 130, y_crown - 8, 30), comment="Handrail rear-inner post base")
+        body.add("87994", Color.BLACK, pos=(sx * 130, y_crown - 68, 30), comment="Handrail rear-inner vertical post 3L")
+        body.add("11090", Color.BLACK, pos=(sx * 130, y_crown - 60, 30), rot=IDENTITY, comment="Handrail inner corner clip")
+        body.add("87994", Color.BLACK, pos=(sx * 130, y_crown - 74, 38), rot=rot_z(-90 if sx > 0 else 90), comment="Tubular steel rear backrest rail 3L")
 
         # 4) Physically Attached Vintage Fender Edge Lights (snapped cleanly onto angled wing underside studs!)
-        # Front amber indicator lamp attached directly onto front wing outer tile position
         ar_f = math.radians(34.0)
         fy_h, fz_h = y_crown + 4.0, -46.0
         s_fl = -76.0
-        body.add("3023", Color.BLACK, pos=(sx * 180, fy_h - s_fl * math.sin(ar_f) - 10, fz_h + s_fl * math.cos(ar_f) - 6), rot=rot_x(34.0), comment="Front amber lamp bracket")
-        body.add("6141", Color.TRANS_ORANGE, pos=(sx * 190, fy_h - s_fl * math.sin(ar_f) - 14, fz_h + s_fl * math.cos(ar_f) - 12), rot=rot_x(34.0), comment="Front amber fender turn signal")
-        # Rear compact taillight bar attached directly onto rear wing outer edge studs!
+        body.add("3023", Color.BLACK, pos=(sx * 190, fy_h - s_fl * math.sin(ar_f) - 10, fz_h + s_fl * math.cos(ar_f) - 6), rot=rot_x(34.0), comment="Front amber lamp bracket")
+        body.add("6141", Color.TRANS_ORANGE, pos=(sx * 200, fy_h - s_fl * math.sin(ar_f) - 14, fz_h + s_fl * math.cos(ar_f) - 12), rot=rot_x(34.0), comment="Front amber fender turn signal")
         ar_r = math.radians(-34.0)
         ry_h, rz_h = y_crown + 4.0, 46.0
         s_rl = 76.0
-        body.add("3023", Color.BLACK, pos=(sx * 170, ry_h - s_rl * math.sin(ar_r) - 10, rz_h + s_rl * math.cos(ar_r) + 6), rot=rot_x(-34.0), comment="Rear taillight bracket")
-        body.add("6141", Color.TRANS_RED, pos=(sx * 180, ry_h - s_rl * math.sin(ar_r) - 14, rz_h + s_rl * math.cos(ar_r) + 12), rot=rot_x(-34.0), comment="Rear red taillight")
-        body.add("6141", Color.TRANS_ORANGE, pos=(sx * 160, ry_h - s_rl * math.sin(ar_r) - 14, rz_h + s_rl * math.cos(ar_r) + 12), rot=rot_x(-34.0), comment="Rear amber turn signal")
+        body.add("3023", Color.BLACK, pos=(sx * 180, ry_h - s_rl * math.sin(ar_r) - 10, rz_h + s_rl * math.cos(ar_r) + 6), rot=rot_x(-34.0), comment="Rear taillight bracket")
+        body.add("6141", Color.TRANS_RED, pos=(sx * 190, ry_h - s_rl * math.sin(ar_r) - 14, rz_h + s_rl * math.cos(ar_r) + 12), rot=rot_x(-34.0), comment="Rear red taillight")
+        body.add("6141", Color.TRANS_ORANGE, pos=(sx * 170, ry_h - s_rl * math.sin(ar_r) - 14, rz_h + s_rl * math.cos(ar_r) + 12), rot=rot_x(-34.0), comment="Rear amber turn signal")
 
     # =========================================================================
     # ASSEMBLE BODYWORK SUBMODELS INTO MAIN PROJECT

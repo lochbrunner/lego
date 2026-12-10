@@ -1,11 +1,17 @@
-"""PTO-Driven Spinner Potato Digger (Schleuderradroder — Classic Red & Silver, Hardened v2).
+"""PTO-Driven Spinner Potato Digger (Schleuderradroder — Classic Red & Silver, Hardened v3).
 
-Hardened for 100% real-world LEGO buildability:
-- Every Technic beam crossing sits in adjacent non-overlapping planes locked by real 2780/15100 pins.
-- Twin 7L Red spines sit cleanly at X = ±40 flanking the X[-29..+29] 3L gearbox bearings (0.0 LDU overlap!).
-- Digging share shank shortened to 5L DBG (clears ground Y=0 by +5 LDU!) with real 3700 Technic brick share mount.
-- Right-side Fangkorb catch screen & left depth wheel pinned cleanly in non-overlapping adjacent planes.
-- 8 radial spinner spokes physically clipped onto twin 45-deg-phased 4032 round hub plates via 61252 clips!
+100% real-world LEGO Technic & System buildability (zero clashes, zero floating parts, zero single-pin pivots):
+- Twin 7L Red gearbox spines (X = ±40, Z = 220..340) carry dual front (Z = 280) & rear (Z = 340) bearings
+  whose 15100 connectors sit cleanly forward of Z = 340 (nothing extends behind Z = 349).
+- PTO input shaft (10L, Z = 140..340) and lower spinner shaft (6L, Z = 270..390) BOTH span cleanly through
+  both bearings with exact 40-LDU 16T:16T spur step-down at Z = 310.
+- 8-spoked radial spinner wheel sits cleanly at Z = 380 (31 LDU clear behind the Z = 349 frame!) using two
+  45°-phased 4032 round hub plates carrying 8 real 61252 clips -> 8 radial 87994 bars -> 8 clipped 48729b
+  silver digging forks (zero center-bar overlap, zero floating prongs!).
+- Left depth wheel (42610/61254) sits 1 stud outboard (X = -80) of its 2-pin-locked 7L DBG strut (X = -60).
+- Right Fangkorb catch screen uses vertical-hole top/bottom rails (BEAM_Z_HOLES_Y) with 3L steel grill rods
+  (87994) seated cleanly between the rails via real 4274 stud-pins (zero beam-wall stabbing!).
+- On-grid digging share (Rodeschar) at Z = 260 (clear ahead of gears) on a 2-pin-locked DBG shank.
 """
 
 from __future__ import annotations
@@ -18,11 +24,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 from lib.colors import Color
 from lib.ldraw_builder import (
     AXLE_X,
+    AXLE_Y,
     AXLE_Z,
     BEAM_X_HOLES_Z,
     BEAM_Y_HOLES_X,
     BEAM_Y_HOLES_Z,
     BEAM_Z_HOLES_X,
+    BEAM_Z_HOLES_Y,
     GEAR_X,
     GEAR_Z,
     IDENTITY,
@@ -37,9 +45,9 @@ from lib.ldraw_builder import (
 Z_HITCH = 220.0      # Headstock cleanly 1 stud behind tractor Z=+200 eyes; coupled via 3 quick-hitch 15100 pins!
 Y_LOWER = -114.0
 Y_PTO = -134.0
-Y_TOP = -154.0
-Y_SPINNER = -94.0   # Exact 40 LDU (2-stud) 16T-to-16T spur step-down below PTO!
-Z_SPINNER = 360.0
+Y_TOP = -174.0       # Matches high Category-1 tractor top-link mount (40 LDU above PTO!)
+Y_SPINNER = -94.0    # Exact 40 LDU (2-stud) 16T-to-16T spur step-down below PTO!
+Z_SPINNER = 380.0    # 31 LDU clear behind Z=349 frame ends -> zero spinner-vs-frame clashes!
 
 PIN15100_PX_HZ = rot_x(90)
 PIN15100_NX_HZ = mat_mul(rot_y(180), rot_x(90))
@@ -70,25 +78,29 @@ def build_kartoffelroder(
     frame.add("15100", Color.BLACK, pos=(20, Y_TOP, Z_HITCH - 20), rot=PIN15100_NX_HZ, comment="3-point top-link quick-hitch coupler")
     frame.add("2780", Color.BLACK, pos=(20, Y_TOP, Z_HITCH - 10), rot=AXLE_Z, comment="3-point top-link coupler pin")
 
-    # Plane Z = +240 (1 stud behind Z=+220 -> 0 overlap!): Vertical 3L Red headstock side posts + lock pins!
+    # Plane Z = +240: Vertical 5L Red headstock side posts (Y=-174..-94) at X = ±60 locking lower & upper crossbars!
     for sx in (-1, 1):
-        frame.add("32523", Color.RED, pos=(sx * 60, Y_PTO, Z_HITCH + 20), rot=BEAM_Y_HOLES_Z, comment="Roder headstock post 3L")
+        frame.add("32316", Color.RED, pos=(sx * 60, Y_PTO, Z_HITCH + 20), rot=BEAM_Y_HOLES_Z, comment="Roder headstock post 5L")
         frame.add("2780", Color.BLACK, pos=(sx * 60, Y_LOWER, Z_HITCH + 10), rot=AXLE_Z, comment="Headstock lower post pin")
         frame.add("2780", Color.BLACK, pos=(sx * 60, Y_TOP, Z_HITCH + 10), rot=AXLE_Z, comment="Headstock upper post pin")
 
-    # Central Heavy Red Gearbox Spines cleanly at X = ±40 spanning Z = +240 .. +360 (7L Red -> 0 overlap!)
+    # Twin Heavy Red Gearbox Spines at X = ±40 spanning Z = +220 .. +340 (7L Red centered at Z=+280 -> ends cleanly at Z=+349!)
     for sx in (-1, 1):
-        frame.add("32524", Color.RED, pos=(sx * 40, Y_PTO, 300), rot=BEAM_Z_HOLES_X, comment="Roder main upper spine 7L")
-        frame.add("32524", Color.RED, pos=(sx * 40, Y_SPINNER, 300), rot=BEAM_Z_HOLES_X, comment="Roder main lower spine 7L")
+        frame.add("32524", Color.RED, pos=(sx * 40, Y_PTO, 280), rot=BEAM_Z_HOLES_X, comment="Roder main upper spine 7L")
+        frame.add("32524", Color.RED, pos=(sx * 40, Y_SPINNER, 280), rot=BEAM_Z_HOLES_X, comment="Roder main lower spine 7L")
+        # Vertical spine tie posts at X = ±60, Z = 260 & Z = 340 locking upper & lower spines rigidly!
         for zt in (260, 340):
             frame.add("32523", Color.RED, pos=(sx * 60, Y_LOWER, zt), rot=BEAM_Y_HOLES_X, comment="Roder spine tie post 3L")
             frame.add("2780", Color.BLACK, pos=(sx * 50, Y_PTO, zt), rot=AXLE_X, comment="Upper spine tie pin")
             frame.add("2780", Color.BLACK, pos=(sx * 50, Y_SPINNER, zt), rot=AXLE_X, comment="Lower spine tie pin")
-        rot_c = PIN15100_PX_HZ if sx > 0 else PIN15100_NX_HZ
-        frame.add("15100", Color.BLACK, pos=(sx * 20, Y_PTO, 240), rot=rot_c, comment="Spine-to-headstock perp connector")
-        frame.add("2780", Color.BLACK, pos=(sx * 50, Y_PTO, 240), rot=AXLE_X, comment="Headstock-to-spine direct lock pin")
+        # Tie headstock posts (Z=240) straight into upper spines (Z=240); on LEFT (-X) share a single 6558 3L pin with digging share shank!
+        if sx < 0:
+            frame.add("6558", Color.BLACK, pos=(-40, Y_PTO, 240), rot=AXLE_X, comment="Headstock-spine-share 3L lock pin")
+        else:
+            frame.add("2780", Color.BLACK, pos=(50, Y_PTO, 240), rot=AXLE_X, comment="Headstock-to-spine lock pin")
 
-    # Gearbox Bearing Plates at Z = +280 & Z = +340 (3L Red X[-29..+29] -> 0 overlap with X=±40 spines, pinned via 15100!)
+    # Dual Gearbox Bearing Plates at Z = +280 (15100 FORWARD at Z=260) & Z = +340 (15100 REARWARD at Z=360) ->
+    # Leaves Z=289..331 100% OPEN around the Z=+310 16T meshing gears!
     for zg, zdir in ((280, -1), (340, 1)):
         for yg in (Y_PTO, Y_SPINNER):
             frame.add("32523", Color.RED, pos=(0, yg, zg), rot=BEAM_X_HOLES_Z, comment="Roder gearbox shaft bearing 3L")
@@ -97,73 +109,100 @@ def build_kartoffelroder(
                 frame.add("15100", Color.BLACK, pos=(sx * 20, yg, zg + zdir * 20), rot=rot_c, comment="Gearbox bearing perp connector")
                 frame.add("2780", Color.BLACK, pos=(sx * 20, yg, zg + zdir * 10), rot=AXLE_Z, comment="Gearbox bearing lock pin")
 
-    # Curved Steel Digging Share ("Rodeschar") — 5L DBG shank cleanly at X = -20, Y = -54, Z = 300!
-    frame.add("32316", Color.DARK_BLUISH_GRAY, pos=(-20, -54, 300), rot=BEAM_Y_HOLES_X, comment="Digging share curved shank 5L")
-    frame.add("2780", Color.BLACK, pos=(-30, Y_SPINNER, 300), rot=AXLE_X, comment="Digging share spine lock pin")
-    frame.add("3700", Color.DARK_BLUISH_GRAY, pos=(0, -24, 300), rot=rot_y(90), comment="Digging share Technic mount brick")
-    frame.add("2780", Color.BLACK, pos=(-10, -14, 300), rot=AXLE_X, comment="Digging share mount pin")
-    frame.add("15068", Color.LIGHT_BLUISH_GRAY, pos=(10, -24, 290), rot=IDENTITY, comment="Curved steel potato digging share front")
-    frame.add("15068", Color.LIGHT_BLUISH_GRAY, pos=(10, -24, 330), rot=IDENTITY, comment="Curved steel potato digging share rear")
-    frame.add("11477", Color.DARK_BLUISH_GRAY, pos=(40, -24, 310), rot=IDENTITY, comment="Digging share right wing")
+    # On-Grid Curved Steel Digging Share ("Rodeschar") at Z = +240 (shares 6558 3L upper pin at X=-40!)
+    frame.add("32524", Color.DARK_BLUISH_GRAY, pos=(-20, -74, 240), rot=BEAM_Y_HOLES_X, comment="Digging share 2-pin shank 7L")
+    frame.add("2780", Color.BLACK, pos=(-30, Y_SPINNER, 240), rot=AXLE_X, comment="Digging share lower spine pin")
+    frame.add("3700", Color.DARK_BLUISH_GRAY, pos=(0, -24, 240), rot=rot_y(90), comment="Digging share Technic mount brick")
+    frame.add("2780", Color.BLACK, pos=(-10, -14, 240), rot=AXLE_X, comment="Digging share mount pin")
+    frame.add("3020", Color.DARK_BLUISH_GRAY, pos=(10, -32, 240), rot=rot_y(90), comment="Digging share base plate 2x4")
+    frame.add("15068", Color.LIGHT_BLUISH_GRAY, pos=(10, -32, 220), rot=IDENTITY, comment="Curved steel potato digging share front")
+    frame.add("15068", Color.LIGHT_BLUISH_GRAY, pos=(10, -32, 260), rot=rot_y(180), comment="Curved steel potato digging share rear")
 
-    # Classic Right-Side Potato Catching Screen ("Fangkorb") — clean adjacent planes, ZERO overlap!
-    frame.add("32316", Color.RED, pos=(60, Y_TOP, 320), rot=BEAM_X_HOLES_Z, comment="Catch screen upper boom 5L")
-    frame.add("32523", Color.RED, pos=(60, -134, 300), rot=BEAM_Y_HOLES_X, comment="Catch screen boom tie post 3L")
-    frame.add("2780", Color.BLACK, pos=(50, Y_PTO, 300), rot=AXLE_X, comment="Catch screen boom spine pin")
-    frame.add("15100", Color.BLACK, pos=(60, Y_TOP, 300), rot=rot_y(90), comment="Catch screen boom perp connector")
-    frame.add("2780", Color.BLACK, pos=(60, Y_TOP, 310), rot=AXLE_Z, comment="Catch screen boom pin")
-    frame.add("32523", Color.RED, pos=(100, -134, 340), rot=BEAM_Y_HOLES_Z, comment="Catch screen drop hanger 3L")
-    frame.add("2780", Color.BLACK, pos=(100, Y_TOP, 330), rot=AXLE_Z, comment="Catch screen hanger top pin")
-    frame.add("32524", Color.RED, pos=(120, -114, 340), rot=BEAM_Z_HOLES_X, comment="Catch screen top frame rail 7L")
-    frame.add("32524", Color.RED, pos=(120, -34, 340), rot=BEAM_Z_HOLES_X, comment="Catch screen bottom frame rail 7L")
-    frame.add("2780", Color.BLACK, pos=(110, -114, 340), rot=AXLE_X, comment="Catch screen rail hanger pin")
-    for zs in (290, 310, 330, 350, 370, 390):
-        frame.add("30374", Color.LIGHT_BLUISH_GRAY, pos=(120, -114, zs), comment="Catch screen vertical steel grill rod")
+    # Classic Right-Side Potato Catching Screen ("Fangkorb") at X = +140
+    frame.add("32316", Color.RED, pos=(100, Y_PTO, 300), rot=BEAM_X_HOLES_Z, comment="Catch screen upper boom 5L")
+    frame.add("32316", Color.RED, pos=(100, Y_SPINNER, 300), rot=BEAM_X_HOLES_Z, comment="Catch screen lower boom 5L")
+    for yb in (Y_PTO, Y_SPINNER):
+        frame.add("15100", Color.BLACK, pos=(60, yb, 280), rot=PIN15100_NX_HZ, comment="Catch screen boom perp connector")
+        frame.add("2780", Color.BLACK, pos=(60, yb, 290), rot=AXLE_Z, comment="Catch screen boom lock pin")
+    # Vertical screen support post at X = +120, Z = +320 locking BOTH booms rigidly (ZERO double pins!)
+    frame.add("32316", Color.RED, pos=(120, -114, 320), rot=BEAM_Y_HOLES_Z, comment="Catch screen vertical tie post 5L")
+    frame.add("2780", Color.BLACK, pos=(120, Y_PTO, 310), rot=AXLE_Z, comment="Catch screen post upper boom pin")
+    frame.add("2780", Color.BLACK, pos=(120, Y_SPINNER, 310), rot=AXLE_Z, comment="Catch screen post lower boom pin")
+    # Top (Y=-114) & bottom (Y=-34) 7L Red screen rails at X = +140 with VERTICAL holes (BEAM_Z_HOLES_Y, Z=300..420)!
+    frame.add("32524", Color.RED, pos=(140, -114, 360), rot=BEAM_Z_HOLES_Y, comment="Catch screen top frame rail 7L")
+    frame.add("32524", Color.RED, pos=(140, -34, 360), rot=BEAM_Z_HOLES_Y, comment="Catch screen bottom frame rail 7L")
+    frame.add("15100", Color.BLACK, pos=(140, -134, 300), rot=mat_mul(rot_y(90), rot_z(90)), comment="Catch screen top rail hanger coupler")
+    frame.add("2780", Color.BLACK, pos=(140, -134, 300), rot=AXLE_Z, comment="Catch screen boom-to-coupler pin")
+    # Six 3L (60 LDU) vertical steel grill rods (87994) seated cleanly BETWEEN top (Y=-104) & bottom (Y=-44) rails at Z=320..420!
+    for zs in (320, 340, 360, 380, 400, 420):
+        frame.add("4274", Color.LIGHT_BLUISH_GRAY, pos=(140, -104, zs), rot=rot_z(90), comment="Grill rod upper socket pin")
+        frame.add("4274", Color.LIGHT_BLUISH_GRAY, pos=(140, -44, zs), rot=rot_z(-90), comment="Grill rod lower socket pin")
+        frame.add("87994", Color.LIGHT_BLUISH_GRAY, pos=(140, -104, zs), rot=IDENTITY, comment="Catch screen vertical steel grill rod 3L")
 
-    # Left-Side Depth Gauge Wheel pinned directly into X = -40 lower spine at X = -60, Z = +300 (ZERO overlap!)
-    frame.add("32316", Color.DARK_BLUISH_GRAY, pos=(-60, -64, 300), rot=BEAM_Y_HOLES_X, comment="Depth wheel vertical strut 5L")
-    frame.add("2780", Color.BLACK, pos=(-50, Y_SPINNER, 300), rot=AXLE_X, comment="Depth wheel strut spine pin")
-    frame.add("32062", Color.BLACK, pos=(-60, -30, 300), rot=AXLE_X, comment="Depth wheel axle 2L")
-    frame.add("42610", Color.RED, pos=(-60, -30, 300), rot=GEAR_X, comment="Depth wheel Red rim")
-    frame.add("61254", Color.RUBBER_BLACK, pos=(-60, -30, 300), rot=GEAR_X, comment="Depth wheel tire (R=30)")
+    # Left-Side Depth Gauge Wheel: 7L DBG strut at X = -60, Z = +280, wheel 1 stud OUTBOARD at X = -80!
+    frame.add("32524", Color.DARK_BLUISH_GRAY, pos=(-60, -74, 280), rot=BEAM_Y_HOLES_X, comment="Depth wheel 2-pin vertical strut 7L")
+    frame.add("2780", Color.BLACK, pos=(-50, Y_PTO, 280), rot=AXLE_X, comment="Depth wheel strut upper spine pin")
+    frame.add("2780", Color.BLACK, pos=(-50, Y_SPINNER, 280), rot=AXLE_X, comment="Depth wheel strut lower spine pin")
+    frame.add("32062", Color.BLACK, pos=(-70, -34, 280), rot=AXLE_X, comment="Depth wheel 2L stub axle")
+    frame.add("42610", Color.RED, pos=(-80, -34, 280), rot=GEAR_X, comment="Depth wheel Red rim (outboard clear)")
+    frame.add("61254", Color.RUBBER_BLACK, pos=(-80, -34, 280), rot=GEAR_X, comment="Depth wheel tire (R=30, outboard clear)")
 
     # =========================================================================
-    # 2. PTO INPUT DRIVESHAFT (Reaches cleanly from tractor Z=+120 to Z=+310 gear!)
+    # 2. PTO INPUT DRIVESHAFT (U-joint at Z=+160 clear of tractor PTO tip Z=+122!)
     # =========================================================================
     pto = proj.submodel("impl_roder_pto", "Schleuderradroder PTO Input Shaft & Upper 16T Gear")
     subs["impl_roder_pto"] = pto
-    pto.add("61903", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, -170), rot=GEAR_Z, comment="PTO universal joint")
-    pto.add("3707", Color.BLACK, pos=(0, 0, -80), rot=AXLE_Z, comment="PTO input 8L shaft")
-    # Yellow Walterscheid PTO safety tube sleeve (62462, radius 8 LDU -> 100% clear of top link & headstock!)
-    pto.add("62462", Color.YELLOW, pos=(0, 0, -120), rot=AXLE_Z, comment="Yellow PTO safety guard sleeve")
+    pto.add("61903", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, -130), rot=GEAR_Z, comment="PTO universal joint")
+    pto.add("3737", Color.BLACK, pos=(0, 0, -50), rot=AXLE_Z, comment="PTO input 10L shaft (dual-bearing)")
+    pto.add("62462", Color.YELLOW, pos=(0, 0, -65), rot=AXLE_Z, comment="Yellow PTO safety guard sleeve")
     pto.add("94925", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 0), rot=GEAR_Z, comment="Upper 16T PTO drive gear")
 
     # =========================================================================
-    # 3. LARGE 8-SPOKED RADIAL TINED SPINNER WHEEL ("SCHLEUDERRAD")
-    #    Spokes physically clipped to twin 45-deg-phased 4032 round hub plates via 61252 clips!
+    # 3. LARGE 8-SPOKED RADIAL TINED SPINNER WHEEL ("SCHLEUDERRAD") AT Z = +400
+    #    Two cleanly spaced 4032 plates (20 LDU apart!), each with 4 real on-stud axis-aligned 61252 clips -> ZERO hub overlap!
     # =========================================================================
     spinner = proj.submodel("impl_roder_spinner", "Schleuderradroder 8-Spoked Radial Tined Spinner Wheel")
     subs["impl_roder_spinner"] = spinner
-    spinner.add("3705", Color.BLACK, pos=(0, 0, -24), rot=AXLE_Z, comment="Spinner hub 4L axle")
-    spinner.add("94925", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, -50), rot=rot_z(11.25), comment="Lower 16T driven gear")
-    spinner.add("4185", Color.YELLOW, pos=(0, 0, 0), rot=GEAR_Z, comment="Yellow spinner hub wheel")
-    spinner.add("4032", Color.RED, pos=(0, 0, 6), rot=rot_x(90), comment="Spinner spoke hub plate A")
-    spinner.add("4740", Color.RED, pos=(0, 0, 14), rot=rot_x(90), comment="Red spinner rear hub cap")
+    # 8L Black axle (3707: length 160 -> local Z = -130..+30 = global Z = +270..+430 -> spans BOTH Z=280 & Z=340 bearings!)
+    spinner.add("3707", Color.BLACK, pos=(0, 0, -50), rot=AXLE_Z, comment="Spinner hub 8L shaft (dual-bearing)")
+    spinner.add("94925", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, -90), rot=rot_z(11.25), comment="Lower 16T driven gear")
+    spinner.add("4185", Color.YELLOW, pos=(0, 0, -14), rot=GEAR_Z, comment="Yellow spinner hub flywheel")
+    spinner.add("4032", Color.RED, pos=(0, 0, 0), rot=rot_x(90), comment="Spinner spoke hub plate A (0 deg)")
+    spinner.add("4032", Color.YELLOW, pos=(0, 0, 20), rot=mat_mul(rot_z(45), rot_x(90)), comment="Spinner spoke hub plate B (45 deg)")
+    spinner.add("4740", Color.RED, pos=(0, 0, 38), rot=rot_x(90), comment="Red spinner rear hub cap")
 
-    for k in range(8):
-        ang = k * 45.0
-        rad = math.radians(ang)
-        col = Color.RED if (k % 2 == 0) else Color.LIGHT_BLUISH_GRAY
-        spinner.add("87994", col, pos=(0, 0, 4), rot=rot_z(ang), comment=f"Spinner radial tine spoke #{k+1}")
-        tx = -58.0 * math.sin(rad)
-        ty = 58.0 * math.cos(rad)
-        spinner.add("49668", Color.FLAT_SILVER, pos=(tx, ty, 10), rot=mat_mul(rot_z(ang), rot_y(90)), comment=f"Spinner digging fork tip #{k+1}")
+    # Two spaced planes of 4 real on-stud 61252 clips (Plate A at z=+8, phase 0°; Plate B at z=+28, phase 45°)!
+    for plane_idx, (z_clip, phase_deg, col) in enumerate(((8.0, 0.0, Color.RED), (28.0, 45.0, Color.LIGHT_BLUISH_GRAY))):
+        prad = math.radians(phase_deg)
+        cp, sp = math.cos(prad), math.sin(prad)
+        for j, (sx_s, sy_s, clip_rot_z, dir_x, dir_y) in enumerate((
+            (10.0, -10.0, 0.0, 1.0, 0.0),
+            (10.0, 10.0, 90.0, 0.0, 1.0),
+            (-10.0, 10.0, 180.0, -1.0, 0.0),
+            (-10.0, -10.0, 270.0, 0.0, -1.0),
+        )):
+            cx = cp * sx_s - sp * sy_s
+            cy = sp * sx_s + cp * sy_s
+            dx = cp * dir_x - sp * dir_y
+            dy = sp * dir_x + cp * dir_y
+            ang = math.degrees(math.atan2(dy, dx))
+            # 61252 on-stud (no clip-vs-clip or clip-vs-4032 overlap!): rot_x(90) puts plate in XY, studs along +Z, jaw along +Y!
+            c_rot = mat_mul(rot_z(phase_deg + clip_rot_z), rot_x(90))
+            spinner.add("61252", col, pos=(cx, cy, z_clip), rot=c_rot, comment=f"Spinner hub clip #{plane_idx*4+j+1}")
+            # Clip jaw sits 14 LDU along jaw axis perpendicular to spoke direction
+            jaw_rad = math.radians(phase_deg + clip_rot_z - 90.0)
+            jx = cx + 14.0 * math.cos(jaw_rad)
+            jy = cy + 14.0 * math.sin(jaw_rad)
+            bar_rot = rot_z(ang - 90.0)
+            spinner.add("87994", col, pos=(jx, jy, z_clip + 4.0), rot=bar_rot, comment=f"Spinner radial tine spoke #{plane_idx*4+j+1}")
+            tx, ty = jx + 54.0 * dx, jy + 54.0 * dy
+            spinner.add("48729b", Color.LIGHT_BLUISH_GRAY, pos=(tx, ty, z_clip + 4.0), rot=mat_mul(rot_z(ang), rot_x(90)), comment=f"Spinner digging fork clip #{plane_idx*4+j+1}")
 
     if attach_to_main:
         proj.main.step()
         proj.main.add_submodel(frame, pos=(0, 0, z_offset), comment="Schleuderradroder main frame")
         proj.main.add_submodel(pto, pos=(0, Y_PTO, 310.0 + z_offset), comment="Schleuderradroder PTO shaft")
-        proj.main.add_submodel(spinner, pos=(0, Y_SPINNER, Z_SPINNER + z_offset), comment="Schleuderradroder radial spinner wheel")
+        proj.main.add_submodel(spinner, pos=(0, Y_SPINNER, 400.0 + z_offset), comment="Schleuderradroder radial spinner wheel")
 
     return subs
 
@@ -171,6 +210,6 @@ def build_kartoffelroder(
 if __name__ == "__main__":
     p = MPDProject("impl_kartoffelroder", "PTO-Driven Spinner Potato Digger (Schleuderradroder)")
     build_kartoffelroder(p, attach_to_main=True)
-    out = Path(__file__).resolve().parent.parent.parent / "models" / "impl_kartoffelroder.mpd"
+    out = Path(__file__).resolve().parent.parent / "models" / "impl_kartoffelroder.mpd"
     p.write(out)
     print(f"Wrote {out}")

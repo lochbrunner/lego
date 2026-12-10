@@ -69,6 +69,29 @@ def add_driver(
     drv.expression = expr
 
 
+def add_multi_driver(
+    obj: bpy.types.Object,
+    data_path: str,
+    index: int,
+    ctrl: bpy.types.Object,
+    prop_map: dict[str, str],
+    expr: str,
+) -> None:
+    """Bind a Blender scripted driver reading multiple custom properties from `ctrl`."""
+    fcurve = obj.driver_add(data_path, index)
+    drv = fcurve.driver
+    drv.type = "SCRIPTED"
+    for var_name, prop_name in prop_map.items():
+        var = drv.variables.new()
+        var.name = var_name
+        var.type = "SINGLE_PROP"
+        tgt = var.targets[0]
+        tgt.id_type = "OBJECT"
+        tgt.id = ctrl
+        tgt.data_path = f'["{prop_name}"]'
+    drv.expression = expr
+
+
 def compute_scene_lego_bounds(exclude_prefixes: tuple[str, ...] = ("Studio",)) -> tuple[Vector, Vector]:
     """Compute world-space (min_v, max_v) across all non-studio MESH objects in the current scene."""
     meshes = [
@@ -138,12 +161,17 @@ def configure_cycles_mp4(
     fps: int = 24,
     crf: str = "HIGH",
 ) -> None:
-    """Configure Cycles CPU + OpenImageDenoise direct H.264 MP4 rendering in Blender 5.3."""
+    """Configure Cycles (GPU OptiX/CUDA auto-detect with CPU fallback) + denoised H.264 MP4 rendering."""
+    from lib.render_scene import configure_cycles_device
+
     scene.render.engine = "CYCLES"
-    scene.cycles.device = "CPU"
+    backend = configure_cycles_device(scene)
     scene.cycles.samples = samples
     scene.cycles.use_denoising = True
-    scene.cycles.denoiser = "OPENIMAGEDENOISE"
+    try:
+        scene.cycles.denoiser = "OPTIX" if backend == "OPTIX" else "OPENIMAGEDENOISE"
+    except (AttributeError, TypeError):
+        scene.cycles.denoiser = "OPENIMAGEDENOISE"
     scene.cycles.use_adaptive_sampling = True
     scene.cycles.max_bounces = 6
     scene.cycles.diffuse_bounces = 3

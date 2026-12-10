@@ -119,9 +119,9 @@ def rig_implement(impl: str, ctrl: bpy.types.Object) -> None:
         # Trailer 56x26 wheels roll in exact ground-speed sync with tractor 107x44 rear wheels (ratio 133.9/69.8)
         add_driver(wheels, "rotation_euler", 0, ctrl, "drive_deg", "-pi/2 - radians(v) * 1.9183")
 
-        # Telescoping chrome hydraulic ram extends upward smoothly to lift the tipping wooden bed!
+        # Telescoping hydraulic ram extends upward smoothly while keeping 5L piston axle engaged in 3941 barrel!
         ram_z0 = ram.location.z
-        add_driver(ram, "location", 2, ctrl, "trailer_tip_deg", f"{ram_z0:.6f} + 0.058 * sin(radians(v))")
+        add_driver(ram, "location", 2, ctrl, "trailer_tip_deg", f"{ram_z0:.6f} + 0.038 * sin(radians(v))")
 
         # Parent swinging rear wooden tailgate under tipping bed (preserving exact hinge offset, zero double-shift!)
         dw = gate.location - bed.location
@@ -151,7 +151,7 @@ def keyframe_implement_demo(impl: str, ctrl: bpy.types.Object) -> None:
     elif impl == "kipper":
         extra_props.append("trailer_tip_deg")
 
-    all_props = ["steer_deg", "drive_deg", "mower_fold_deg", "hitch_deg", "hood_open_deg", *extra_props]
+    all_props = ["steer_deg", "drive_deg", "mower_clutch", "mower_fold_deg", "hitch_deg", "hood_open_deg", *extra_props]
 
     def key(
         frame: int,
@@ -165,6 +165,7 @@ def keyframe_implement_demo(impl: str, ctrl: bpy.types.Object) -> None:
     ) -> None:
         ctrl["steer_deg"] = float(steer)
         ctrl["drive_deg"] = float(drive)
+        ctrl["mower_clutch"] = 1.0 if mower <= 10.0 else 0.0
         ctrl["mower_fold_deg"] = float(mower)
         ctrl["hitch_deg"] = float(hitch)
         ctrl["hood_open_deg"] = float(hood)

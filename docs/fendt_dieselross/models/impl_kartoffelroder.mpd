@@ -9,7 +9,7 @@
 0 // Schleuderradroder PTO shaft
 1 16 0 -134 310 1 0 0 0 1 0 0 0 1 impl_roder_pto.ldr
 0 // Schleuderradroder radial spinner wheel
-1 16 0 -94 360 1 0 0 0 1 0 0 0 1 impl_roder_spinner.ldr
+1 16 0 -94 400 1 0 0 0 1 0 0 0 1 impl_roder_spinner.ldr
 0 NOFILE
 
 0 FILE impl_roder_frame.ldr
@@ -20,7 +20,7 @@
 0 // Roder 3-point lower crossbar 7L
 1 4 0 -114 220 0 0 1 1 0 0 0 1 0 32524.dat
 0 // Roder 3-point upper crossbar 7L
-1 4 0 -154 220 0 0 1 1 0 0 0 1 0 32524.dat
+1 4 0 -174 220 0 0 1 1 0 0 0 1 0 32524.dat
 0 // 3-point lower quick-hitch coupler
 1 0 -40 -114 200 -1 0 0 0 0 -1 0 -1 0 15100.dat
 0 // 3-point lower coupler pin
@@ -30,25 +30,25 @@
 0 // 3-point lower coupler pin
 1 0 40 -114 210 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // 3-point top-link quick-hitch coupler
-1 0 20 -154 200 -1 0 0 0 0 -1 0 -1 0 15100.dat
+1 0 20 -174 200 -1 0 0 0 0 -1 0 -1 0 15100.dat
 0 // 3-point top-link coupler pin
-1 0 20 -154 210 0 0 1 0 1 0 -1 0 0 2780.dat
-0 // Roder headstock post 3L
-1 4 -60 -134 240 1 0 0 0 0 -1 0 1 0 32523.dat
+1 0 20 -174 210 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Roder headstock post 5L
+1 4 -60 -134 240 1 0 0 0 0 -1 0 1 0 32316.dat
 0 // Headstock lower post pin
 1 0 -60 -114 230 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Headstock upper post pin
-1 0 -60 -154 230 0 0 1 0 1 0 -1 0 0 2780.dat
-0 // Roder headstock post 3L
-1 4 60 -134 240 1 0 0 0 0 -1 0 1 0 32523.dat
+1 0 -60 -174 230 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Roder headstock post 5L
+1 4 60 -134 240 1 0 0 0 0 -1 0 1 0 32316.dat
 0 // Headstock lower post pin
 1 0 60 -114 230 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Headstock upper post pin
-1 0 60 -154 230 0 0 1 0 1 0 -1 0 0 2780.dat
+1 0 60 -174 230 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Roder main upper spine 7L
-1 4 -40 -134 300 0 -1 0 1 0 0 0 0 1 32524.dat
+1 4 -40 -134 280 0 -1 0 1 0 0 0 0 1 32524.dat
 0 // Roder main lower spine 7L
-1 4 -40 -94 300 0 -1 0 1 0 0 0 0 1 32524.dat
+1 4 -40 -94 280 0 -1 0 1 0 0 0 0 1 32524.dat
 0 // Roder spine tie post 3L
 1 4 -60 -114 260 0 -1 0 0 0 -1 1 0 0 32523.dat
 0 // Upper spine tie pin
@@ -61,14 +61,12 @@
 1 0 -50 -134 340 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Lower spine tie pin
 1 0 -50 -94 340 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Spine-to-headstock perp connector
-1 0 -20 -134 240 -1 0 0 0 0 -1 0 -1 0 15100.dat
-0 // Headstock-to-spine direct lock pin
-1 0 -50 -134 240 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Headstock-spine-share 3L lock pin
+1 0 -40 -134 240 1 0 0 0 1 0 0 0 1 6558.dat
 0 // Roder main upper spine 7L
-1 4 40 -134 300 0 -1 0 1 0 0 0 0 1 32524.dat
+1 4 40 -134 280 0 -1 0 1 0 0 0 0 1 32524.dat
 0 // Roder main lower spine 7L
-1 4 40 -94 300 0 -1 0 1 0 0 0 0 1 32524.dat
+1 4 40 -94 280 0 -1 0 1 0 0 0 0 1 32524.dat
 0 // Roder spine tie post 3L
 1 4 60 -114 260 0 -1 0 0 0 -1 1 0 0 32523.dat
 0 // Upper spine tie pin
@@ -81,9 +79,7 @@
 1 0 50 -134 340 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Lower spine tie pin
 1 0 50 -94 340 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Spine-to-headstock perp connector
-1 0 20 -134 240 1 0 0 0 0 -1 0 1 0 15100.dat
-0 // Headstock-to-spine direct lock pin
+0 // Headstock-to-spine lock pin
 1 0 50 -134 240 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Roder gearbox shaft bearing 3L
 1 4 0 -134 280 0 0 1 1 0 0 0 1 0 32523.dat
@@ -125,62 +121,94 @@
 1 0 20 -94 360 1 0 0 0 0 -1 0 1 0 15100.dat
 0 // Gearbox bearing lock pin
 1 0 20 -94 350 0 0 1 0 1 0 -1 0 0 2780.dat
-0 // Digging share curved shank 5L
-1 72 -20 -54 300 0 -1 0 0 0 -1 1 0 0 32316.dat
-0 // Digging share spine lock pin
-1 0 -30 -94 300 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Digging share 2-pin shank 7L
+1 72 -20 -74 240 0 -1 0 0 0 -1 1 0 0 32524.dat
+0 // Digging share lower spine pin
+1 0 -30 -94 240 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Digging share Technic mount brick
-1 72 0 -24 300 0 0 1 0 1 0 -1 0 0 3700.dat
+1 72 0 -24 240 0 0 1 0 1 0 -1 0 0 3700.dat
 0 // Digging share mount pin
-1 0 -10 -14 300 1 0 0 0 1 0 0 0 1 2780.dat
+1 0 -10 -14 240 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Digging share base plate 2x4
+1 72 10 -32 240 0 0 1 0 1 0 -1 0 0 3020.dat
 0 // Curved steel potato digging share front
-1 71 10 -24 290 1 0 0 0 1 0 0 0 1 15068.dat
+1 71 10 -32 220 1 0 0 0 1 0 0 0 1 15068.dat
 0 // Curved steel potato digging share rear
-1 71 10 -24 330 1 0 0 0 1 0 0 0 1 15068.dat
-0 // Digging share right wing
-1 72 40 -24 310 1 0 0 0 1 0 0 0 1 11477.dat
+1 71 10 -32 260 -1 0 0 0 1 0 0 0 -1 15068.dat
 0 // Catch screen upper boom 5L
-1 4 60 -154 320 0 0 1 1 0 0 0 1 0 32316.dat
-0 // Catch screen boom tie post 3L
-1 4 60 -134 300 0 -1 0 0 0 -1 1 0 0 32523.dat
-0 // Catch screen boom spine pin
-1 0 50 -134 300 1 0 0 0 1 0 0 0 1 2780.dat
+1 4 100 -134 300 0 0 1 1 0 0 0 1 0 32316.dat
+0 // Catch screen lower boom 5L
+1 4 100 -94 300 0 0 1 1 0 0 0 1 0 32316.dat
 0 // Catch screen boom perp connector
-1 0 60 -154 300 0 0 1 0 1 0 -1 0 0 15100.dat
-0 // Catch screen boom pin
-1 0 60 -154 310 0 0 1 0 1 0 -1 0 0 2780.dat
-0 // Catch screen drop hanger 3L
-1 4 100 -134 340 1 0 0 0 0 -1 0 1 0 32523.dat
-0 // Catch screen hanger top pin
-1 0 100 -154 330 0 0 1 0 1 0 -1 0 0 2780.dat
+1 0 60 -134 280 -1 0 0 0 0 -1 0 -1 0 15100.dat
+0 // Catch screen boom lock pin
+1 0 60 -134 290 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Catch screen boom perp connector
+1 0 60 -94 280 -1 0 0 0 0 -1 0 -1 0 15100.dat
+0 // Catch screen boom lock pin
+1 0 60 -94 290 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Catch screen vertical tie post 5L
+1 4 120 -114 320 1 0 0 0 0 -1 0 1 0 32316.dat
+0 // Catch screen post upper boom pin
+1 0 120 -134 310 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Catch screen post lower boom pin
+1 0 120 -94 310 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Catch screen top frame rail 7L
-1 4 120 -114 340 0 -1 0 1 0 0 0 0 1 32524.dat
+1 4 140 -114 360 1 0 0 0 1 0 0 0 1 32524.dat
 0 // Catch screen bottom frame rail 7L
-1 4 120 -34 340 0 -1 0 1 0 0 0 0 1 32524.dat
-0 // Catch screen rail hanger pin
-1 0 110 -114 340 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Catch screen vertical steel grill rod
-1 71 120 -114 290 1 0 0 0 1 0 0 0 1 30374.dat
-0 // Catch screen vertical steel grill rod
-1 71 120 -114 310 1 0 0 0 1 0 0 0 1 30374.dat
-0 // Catch screen vertical steel grill rod
-1 71 120 -114 330 1 0 0 0 1 0 0 0 1 30374.dat
-0 // Catch screen vertical steel grill rod
-1 71 120 -114 350 1 0 0 0 1 0 0 0 1 30374.dat
-0 // Catch screen vertical steel grill rod
-1 71 120 -114 370 1 0 0 0 1 0 0 0 1 30374.dat
-0 // Catch screen vertical steel grill rod
-1 71 120 -114 390 1 0 0 0 1 0 0 0 1 30374.dat
-0 // Depth wheel vertical strut 5L
-1 72 -60 -64 300 0 -1 0 0 0 -1 1 0 0 32316.dat
-0 // Depth wheel strut spine pin
-1 0 -50 -94 300 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Depth wheel axle 2L
-1 0 -60 -30 300 1 0 0 0 1 0 0 0 1 32062.dat
-0 // Depth wheel Red rim
-1 4 -60 -30 300 0 0 1 0 1 0 -1 0 0 42610.dat
-0 // Depth wheel tire (R=30)
-1 256 -60 -30 300 0 0 1 0 1 0 -1 0 0 61254.dat
+1 4 140 -34 360 1 0 0 0 1 0 0 0 1 32524.dat
+0 // Catch screen top rail hanger coupler
+1 0 140 -134 300 0 0 1 1 0 0 0 1 0 15100.dat
+0 // Catch screen boom-to-coupler pin
+1 0 140 -134 300 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Grill rod upper socket pin
+1 71 140 -104 320 0 -1 0 1 0 0 0 0 1 4274.dat
+0 // Grill rod lower socket pin
+1 71 140 -44 320 0 1 0 -1 0 0 0 0 1 4274.dat
+0 // Catch screen vertical steel grill rod 3L
+1 71 140 -104 320 1 0 0 0 1 0 0 0 1 87994.dat
+0 // Grill rod upper socket pin
+1 71 140 -104 340 0 -1 0 1 0 0 0 0 1 4274.dat
+0 // Grill rod lower socket pin
+1 71 140 -44 340 0 1 0 -1 0 0 0 0 1 4274.dat
+0 // Catch screen vertical steel grill rod 3L
+1 71 140 -104 340 1 0 0 0 1 0 0 0 1 87994.dat
+0 // Grill rod upper socket pin
+1 71 140 -104 360 0 -1 0 1 0 0 0 0 1 4274.dat
+0 // Grill rod lower socket pin
+1 71 140 -44 360 0 1 0 -1 0 0 0 0 1 4274.dat
+0 // Catch screen vertical steel grill rod 3L
+1 71 140 -104 360 1 0 0 0 1 0 0 0 1 87994.dat
+0 // Grill rod upper socket pin
+1 71 140 -104 380 0 -1 0 1 0 0 0 0 1 4274.dat
+0 // Grill rod lower socket pin
+1 71 140 -44 380 0 1 0 -1 0 0 0 0 1 4274.dat
+0 // Catch screen vertical steel grill rod 3L
+1 71 140 -104 380 1 0 0 0 1 0 0 0 1 87994.dat
+0 // Grill rod upper socket pin
+1 71 140 -104 400 0 -1 0 1 0 0 0 0 1 4274.dat
+0 // Grill rod lower socket pin
+1 71 140 -44 400 0 1 0 -1 0 0 0 0 1 4274.dat
+0 // Catch screen vertical steel grill rod 3L
+1 71 140 -104 400 1 0 0 0 1 0 0 0 1 87994.dat
+0 // Grill rod upper socket pin
+1 71 140 -104 420 0 -1 0 1 0 0 0 0 1 4274.dat
+0 // Grill rod lower socket pin
+1 71 140 -44 420 0 1 0 -1 0 0 0 0 1 4274.dat
+0 // Catch screen vertical steel grill rod 3L
+1 71 140 -104 420 1 0 0 0 1 0 0 0 1 87994.dat
+0 // Depth wheel 2-pin vertical strut 7L
+1 72 -60 -74 280 0 -1 0 0 0 -1 1 0 0 32524.dat
+0 // Depth wheel strut upper spine pin
+1 0 -50 -134 280 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Depth wheel strut lower spine pin
+1 0 -50 -94 280 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Depth wheel 2L stub axle
+1 0 -70 -34 280 1 0 0 0 1 0 0 0 1 32062.dat
+0 // Depth wheel Red rim (outboard clear)
+1 4 -80 -34 280 0 0 1 0 1 0 -1 0 0 42610.dat
+0 // Depth wheel tire (R=30, outboard clear)
+1 256 -80 -34 280 0 0 1 0 1 0 -1 0 0 61254.dat
 0 NOFILE
 
 0 FILE impl_roder_pto.ldr
@@ -189,11 +217,11 @@
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
 0 // PTO universal joint
-1 71 0 0 -170 1 0 0 0 1 0 0 0 1 61903.dat
-0 // PTO input 8L shaft
-1 0 0 0 -80 0 0 1 0 1 0 -1 0 0 3707.dat
+1 71 0 0 -130 1 0 0 0 1 0 0 0 1 61903.dat
+0 // PTO input 10L shaft (dual-bearing)
+1 0 0 0 -50 0 0 1 0 1 0 -1 0 0 3737.dat
 0 // Yellow PTO safety guard sleeve
-1 14 0 0 -120 0 0 1 0 1 0 -1 0 0 62462.dat
+1 14 0 0 -65 0 0 1 0 1 0 -1 0 0 62462.dat
 0 // Upper 16T PTO drive gear
 1 71 0 0 0 1 0 0 0 1 0 0 0 1 94925.dat
 0 NOFILE
@@ -203,46 +231,64 @@
 0 Name: impl_roder_spinner.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
-0 // Spinner hub 4L axle
-1 0 0 0 -24 0 0 1 0 1 0 -1 0 0 3705.dat
+0 // Spinner hub 8L shaft (dual-bearing)
+1 0 0 0 -50 0 0 1 0 1 0 -1 0 0 3707.dat
 0 // Lower 16T driven gear
-1 71 0 0 -50 0.9808 -0.1951 0 0.1951 0.9808 0 0 0 1 94925.dat
-0 // Yellow spinner hub wheel
-1 14 0 0 0 1 0 0 0 1 0 0 0 1 4185.dat
-0 // Spinner spoke hub plate A
-1 4 0 0 6 1 0 0 0 0 -1 0 1 0 4032.dat
+1 71 0 0 -90 0.9808 -0.1951 0 0.1951 0.9808 0 0 0 1 94925.dat
+0 // Yellow spinner hub flywheel
+1 14 0 0 -14 1 0 0 0 1 0 0 0 1 4185.dat
+0 // Spinner spoke hub plate A (0 deg)
+1 4 0 0 0 1 0 0 0 0 -1 0 1 0 4032.dat
+0 // Spinner spoke hub plate B (45 deg)
+1 14 0 0 20 0.7071 0 0.7071 0.7071 0 -0.7071 0 1 0 4032.dat
 0 // Red spinner rear hub cap
-1 4 0 0 14 1 0 0 0 0 -1 0 1 0 4740.dat
+1 4 0 0 38 1 0 0 0 0 -1 0 1 0 4740.dat
+0 // Spinner hub clip #1
+1 4 10 -10 8 1 0 0 0 0 -1 0 1 0 61252.dat
 0 // Spinner radial tine spoke #1
-1 4 0 0 4 1 0 0 0 1 0 0 0 1 87994.dat
-0 // Spinner digging fork tip #1
-1 179 0 58 10 0 0 1 0 1 0 -1 0 0 49668.dat
+1 4 10 -24 12 0 1 0 -1 0 0 0 0 1 87994.dat
+0 // Spinner digging fork clip #1
+1 71 64 -24 12 1 0 0 0 0 -1 0 1 0 48729b.dat
+0 // Spinner hub clip #2
+1 4 10 10 8 0 0 1 1 0 0 0 1 0 61252.dat
 0 // Spinner radial tine spoke #2
-1 71 0 0 4 0.7071 -0.7071 0 0.7071 0.7071 0 0 0 1 87994.dat
-0 // Spinner digging fork tip #2
-1 179 -41.0122 41.0122 10 0 -0.7071 0.7071 0 0.7071 0.7071 -1 0 0 49668.dat
+1 4 24 10 12 1 0 0 0 1 0 0 0 1 87994.dat
+0 // Spinner digging fork clip #2
+1 71 24 64 12 0 0 1 1 0 0 0 1 0 48729b.dat
+0 // Spinner hub clip #3
+1 4 -10 10 8 -1 0 0 0 0 1 0 1 0 61252.dat
 0 // Spinner radial tine spoke #3
-1 4 0 0 4 0 -1 0 1 0 0 0 0 1 87994.dat
-0 // Spinner digging fork tip #3
-1 179 -58 0 10 0 -1 0 0 0 1 -1 0 0 49668.dat
+1 4 -10 24 12 0 -1 0 1 0 0 0 0 1 87994.dat
+0 // Spinner digging fork clip #3
+1 71 -64 24 12 -1 0 0 0 0 1 0 1 0 48729b.dat
+0 // Spinner hub clip #4
+1 4 -10 -10 8 0 0 -1 -1 0 0 0 1 0 61252.dat
 0 // Spinner radial tine spoke #4
-1 71 0 0 4 -0.7071 -0.7071 0 0.7071 -0.7071 0 0 0 1 87994.dat
-0 // Spinner digging fork tip #4
-1 179 -41.0122 -41.0122 10 0 -0.7071 -0.7071 0 -0.7071 0.7071 -1 0 0 49668.dat
+1 4 -24 -10 12 -1 0 0 0 -1 0 0 0 1 87994.dat
+0 // Spinner digging fork clip #4
+1 71 -24 -64 12 0 0 -1 -1 0 0 0 1 0 48729b.dat
+0 // Spinner hub clip #5
+1 71 14.1421 0 28 0.7071 0 0.7071 0.7071 0 -0.7071 0 1 0 61252.dat
 0 // Spinner radial tine spoke #5
-1 4 0 0 4 -1 0 0 0 -1 0 0 0 1 87994.dat
-0 // Spinner digging fork tip #5
-1 179 0 -58 10 0 0 -1 0 -1 0 -1 0 0 49668.dat
+1 71 24.0416 -9.8995 32 0.7071 0.7071 0 -0.7071 0.7071 0 0 0 1 87994.dat
+0 // Spinner digging fork clip #5
+1 71 62.2254 28.2843 32 0.7071 0 0.7071 0.7071 0 -0.7071 0 1 0 48729b.dat
+0 // Spinner hub clip #6
+1 71 0 14.1421 28 -0.7071 0 0.7071 0.7071 0 0.7071 0 1 0 61252.dat
 0 // Spinner radial tine spoke #6
-1 71 0 0 4 -0.7071 0.7071 0 -0.7071 -0.7071 0 0 0 1 87994.dat
-0 // Spinner digging fork tip #6
-1 179 41.0122 -41.0122 10 0 0.7071 -0.7071 0 -0.7071 -0.7071 -1 0 0 49668.dat
+1 71 9.8995 24.0416 32 0.7071 -0.7071 0 0.7071 0.7071 0 0 0 1 87994.dat
+0 // Spinner digging fork clip #6
+1 71 -28.2843 62.2254 32 -0.7071 0 0.7071 0.7071 0 0.7071 0 1 0 48729b.dat
+0 // Spinner hub clip #7
+1 71 -14.1421 0 28 -0.7071 0 -0.7071 -0.7071 0 0.7071 0 1 0 61252.dat
 0 // Spinner radial tine spoke #7
-1 4 0 0 4 0 1 0 -1 0 0 0 0 1 87994.dat
-0 // Spinner digging fork tip #7
-1 179 58 0 10 0 1 0 0 0 -1 -1 0 0 49668.dat
+1 71 -24.0416 9.8995 32 -0.7071 -0.7071 0 0.7071 -0.7071 0 0 0 1 87994.dat
+0 // Spinner digging fork clip #7
+1 71 -62.2254 -28.2843 32 -0.7071 0 -0.7071 -0.7071 0 0.7071 0 1 0 48729b.dat
+0 // Spinner hub clip #8
+1 71 0 -14.1421 28 0.7071 0 -0.7071 -0.7071 0 -0.7071 0 1 0 61252.dat
 0 // Spinner radial tine spoke #8
-1 71 0 0 4 0.7071 0.7071 0 -0.7071 0.7071 0 0 0 1 87994.dat
-0 // Spinner digging fork tip #8
-1 179 41.0122 41.0122 10 0 0.7071 0.7071 0 0.7071 -0.7071 -1 0 0 49668.dat
+1 71 -9.8995 -24.0416 32 -0.7071 0.7071 0 -0.7071 -0.7071 0 0 0 1 87994.dat
+0 // Spinner digging fork clip #8
+1 71 28.2843 -62.2254 32 0.7071 0 -0.7071 -0.7071 0 -0.7071 0 1 0 48729b.dat
 0 NOFILE

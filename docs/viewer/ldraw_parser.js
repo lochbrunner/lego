@@ -181,9 +181,23 @@ export function parseLDrawMPD(text) {
 
 /**
  * Evaluate a declarative rig channel term (CSP-safe, no eval):
- * Supports linear scale, sin/cos of degrees, and constant offset.
+ * Supports linear scale, sin/cos/one_minus_cos of degrees, constant offset,
+ * and optional conditional gate predicates (e.g. clutch engaged AND mower lowered).
  */
 function evalTerm(term, sliderValues) {
+  if (Array.isArray(term.gate) && term.gate.length > 0) {
+    let active = true;
+    for (const g of term.gate) {
+      const gv = sliderValues[g.slider] ?? 0;
+      if (g.min !== undefined && gv < g.min) active = false;
+      if (g.max !== undefined && gv > g.max) active = false;
+    }
+    if (term.invertGate) active = !active;
+    if (!active) return 0;
+  }
+  if (term.op === "const") {
+    return (term.amp ?? 1) + (term.offset ?? 0);
+  }
   const v = sliderValues[term.slider] ?? 0;
   const rad = ((v * (term.freq ?? 1) + (term.phase ?? 0)) * Math.PI) / 180;
   switch (term.op || "scale") {

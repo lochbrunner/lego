@@ -55,7 +55,7 @@ FENDT_SITE = ModelSiteConfig(
     pdf_cover_subtitle_html="+ Side <em>Mähbalken</em> &amp; Four Classic 1950s Rear Implements",
     parts_footer_html=(
         "Note: Option B front rim <code>86652</code> in Red (Element ID <code>6613799</code>, Qty 2) is a "
-        "new-for-2026 LEGO element; all other 184 lots are widely stocked common parts."
+        "new-for-2026 LEGO element; all other 205 lots are widely stocked common parts."
     ),
     site_footer_text="Fendt Dieselross F24 LEGO MOC · Programmatic LDraw + Blender 5.3 Pipeline · Ready for GitHub Pages",
     build_docs_cmd="python3 fendt_dieselross/build_docs.py",
@@ -77,8 +77,8 @@ FENDT_SITE = ModelSiteConfig(
         ("img/hero/impl_kipper_tipping.png", "Einachs-Kipper — 40° Hydraulic Tipping Action with Telescoping Ram & Swinging Tailgate"),
     ),
     hub_summary=(
-        "Open-frame 1950s Fendt Dieselross F24 with exposed side drag-link steering, 2-cylinder piston engine, "
-        "spinning rear PTO, worm-gear 3-point hitch, folding 12-stud Mähbalken, and four classic interchangeable "
+        "Open-frame 1950s Fendt Dieselross F24 with exposed towball drag-link steering, 2-cylinder piston engine, "
+        "spinning rear PTO, worm-gear 3-point hitch, clutched & folding 12-stud Mähbalken, and four classic interchangeable "
         "rear farm implements (Kreiselheuer, Kartoffelroder, Volldrehpflug, Einachs-Kipper)."
     ),
 )
@@ -86,12 +86,18 @@ FENDT_SITE = ModelSiteConfig(
 
 def _tractor_base_rig(default_mower: float = 0.0) -> dict:
     """Declarative WebGPU kinematic rig matching fendt_dieselross/rig_tractor.py."""
+    default_clutch = 1 if default_mower <= 10.0 else 0
+    mower_engaged_gate = [
+        {"slider": "mower_clutch", "min": 0.5},
+        {"slider": "mower_fold_deg", "max": 10.0},
+    ]
     return {
         "reparent": [{"child": "mower_knife_blade", "parent": "mower_bar_hinged"}],
         "sliders": [
             {"id": "steer_deg", "label": "Front Steering & Drag-Link", "min": -26, "max": 26, "default": 0, "unit": "°"},
             {"id": "drive_deg", "label": "Drive / PTO / Engine / Knife", "min": 0, "max": 720, "default": 0, "unit": "°"},
-            {"id": "mower_fold_deg", "label": "Mähbalken Fold", "min": 0, "max": 85, "default": default_mower, "unit": "°"},
+            {"id": "mower_clutch", "label": "Mähbalken PTO Clutch (0=OFF, 1=ON)", "min": 0, "max": 1, "step": 1, "default": default_clutch, "unit": ""},
+            {"id": "mower_fold_deg", "label": "Mähbalken Fold (auto-OFF >10°)", "min": 0, "max": 85, "default": default_mower, "unit": "°"},
             {"id": "hitch_deg", "label": "3-Point Rear Hitch Lift", "min": -12, "max": 32, "default": 0, "unit": "°"},
             {"id": "hood_open_deg", "label": "Stepped Bonnet Open", "min": 0, "max": 52, "default": 0, "unit": "°"},
         ],
@@ -104,30 +110,71 @@ def _tractor_base_rig(default_mower: float = 0.0) -> dict:
             {"submodel": "engine_crank", "terms": [{"slider": "drive_deg", "axis": "rz", "op": "scale", "k": -1.4}]},
             {"submodel": "front_knuckle_left", "terms": [{"slider": "steer_deg", "axis": "ry", "op": "scale", "k": 1}]},
             {"submodel": "front_knuckle_right", "terms": [{"slider": "steer_deg", "axis": "ry", "op": "scale", "k": 1}]},
-            {"submodel": "steering_tierod", "space": "parent", "terms": [{"slider": "steer_deg", "axis": "tx", "op": "sin", "amp": 40}]},
-            {"submodel": "steering_pitman", "terms": [{"slider": "steer_deg", "axis": "rx", "op": "scale", "k": 1}]},
+            {
+                "submodel": "steering_tierod",
+                "space": "parent",
+                "terms": [
+                    {"slider": "steer_deg", "axis": "tx", "op": "sin", "amp": 40},
+                    {"slider": "steer_deg", "axis": "tz", "op": "one_minus_cos", "amp": -40},
+                ],
+            },
+            {"submodel": "steering_pitman", "terms": [{"slider": "steer_deg", "axis": "rx", "op": "scale", "k": -1}]},
             {
                 "submodel": "steering_draglink",
                 "space": "parent",
                 "terms": [
                     {"slider": "steer_deg", "axis": "tz", "op": "sin", "amp": -40},
                     {"slider": "steer_deg", "axis": "ty", "op": "one_minus_cos", "amp": -40},
+                    {"slider": "steer_deg", "axis": "rx", "op": "one_minus_cos", "amp": 8.81},
+                    {"slider": "steer_deg", "axis": "ry", "op": "one_minus_cos", "amp": 8.81},
                 ],
             },
+            {"submodel": "steering_box_input", "terms": [{"slider": "steer_deg", "axis": "ry", "op": "scale", "k": 4}]},
             {"submodel": "steering_column", "terms": [{"slider": "steer_deg", "axis": "ry", "op": "scale", "k": 4}]},
-            {"submodel": "mower_eccentric", "terms": [{"slider": "drive_deg", "axis": "rz", "op": "scale", "k": 2}]},
-            {"submodel": "mower_pitman_rod", "space": "parent", "terms": [{"slider": "drive_deg", "axis": "tx", "op": "sin", "freq": 2, "amp": 10}]},
+            # Mähbalken driving-ring clutch & automatic fold-up shutoff interlock:
+            {"submodel": "mower_clutch_gear", "terms": [{"slider": "drive_deg", "axis": "rz", "op": "scale", "k": -1.4}]},
+            {
+                "submodel": "mower_clutch_ring",
+                "space": "parent",
+                "terms": [{"op": "const", "axis": "tz", "amp": 10, "gate": mower_engaged_gate, "invertGate": True}],
+            },
+            {
+                "submodel": "mower_clutch_lever",
+                "terms": [{"op": "const", "axis": "ry", "amp": 14, "gate": mower_engaged_gate, "invertGate": True}],
+            },
+            {
+                "submodel": "mower_eccentric",
+                "terms": [{"slider": "drive_deg", "axis": "rz", "op": "scale", "k": 1.4, "gate": mower_engaged_gate}],
+            },
+            {
+                "submodel": "mower_pitman_rod",
+                "space": "parent",
+                "terms": [{"slider": "drive_deg", "axis": "tx", "op": "sin", "freq": 1.4, "amp": 10, "gate": mower_engaged_gate}],
+            },
             {"submodel": "mower_bar_hinged", "terms": [{"slider": "mower_fold_deg", "axis": "rz", "op": "scale", "k": -1}]},
-            {"submodel": "mower_knife_blade", "space": "parent", "terms": [{"slider": "drive_deg", "axis": "tx", "op": "sin", "freq": 2, "amp": 10}]},
+            {
+                "submodel": "mower_knife_blade",
+                "space": "parent",
+                "terms": [{"slider": "drive_deg", "axis": "tx", "op": "sin", "freq": 1.4, "amp": 10, "gate": mower_engaged_gate}],
+            },
             {"submodel": "hitch_worm_lever", "terms": [{"slider": "hitch_deg", "axis": "rz", "op": "scale", "k": 24}]},
             {"submodel": "hitch_rockshaft", "terms": [{"slider": "hitch_deg", "axis": "rx", "op": "scale", "k": 1}]},
             {"submodel": "hitch_lower_arms", "terms": [{"slider": "hitch_deg", "axis": "rx", "op": "scale", "k": 1}]},
-            {"submodel": "hitch_top_link", "terms": [{"slider": "hitch_deg", "axis": "rx", "op": "scale", "k": 1}]},
+            {
+                "submodel": "hitch_lift_rods",
+                "space": "parent",
+                "terms": [
+                    {"slider": "hitch_deg", "axis": "ty", "op": "sin", "amp": -40},
+                    {"slider": "hitch_deg", "axis": "tz", "op": "one_minus_cos", "amp": -40},
+                ],
+            },
+            {"submodel": "hitch_top_link", "terms": [{"slider": "hitch_deg", "axis": "rx", "op": "scale", "k": 1.5}]},
             {"submodel": "hood_hinged", "terms": [{"slider": "hood_open_deg", "axis": "rx", "op": "scale", "k": -1}]},
         ],
         "demo": {
             "steer_deg": [[0, 0], [1.2, 25], [2.6, -25], [4.0, 18], [6.5, 22], [8.5, 0], [9.5, 0]],
             "drive_deg": [[0, 0], [2.5, 0], [6.0, 720], [9.5, 720]],
+            "mower_clutch": [[0, default_clutch], [3.7, default_clutch], [3.9, 0], [8.8, 0], [9.0, default_clutch], [9.5, default_clutch]],
             "mower_fold_deg": [[0, default_mower], [3.8, default_mower], [5.2, 84], [7.6, 84], [9.0, default_mower], [9.5, default_mower]],
             "hitch_deg": [[0, 0], [5.0, 0], [6.4, 32], [7.8, 32], [9.0, 0], [9.5, 0]],
             "hood_open_deg": [[0, 0], [5.2, 0], [6.5, 52], [7.8, 52], [9.0, 0], [9.5, 0]],
@@ -192,7 +239,7 @@ def write_fendt_webgpu_rigs(data_dir: Path) -> None:
     r_kip["sliders"].append({"id": "trailer_tip_deg", "label": "Hydraulic Trailer Tip", "min": 0, "max": 42, "default": 0, "unit": "°"})
     r_kip["bindings"].extend([
         {"submodel": "impl_kipper_wheels", "terms": [{"slider": "drive_deg", "axis": "rx", "op": "scale", "k": -1.9183}]},
-        {"submodel": "impl_kipper_ram", "space": "parent", "terms": [{"slider": "trailer_tip_deg", "axis": "ty", "op": "sin", "amp": -145}]},
+        {"submodel": "impl_kipper_ram", "space": "parent", "terms": [{"slider": "trailer_tip_deg", "axis": "ty", "op": "sin", "amp": -95}]},
         {"submodel": "impl_kipper_bed", "terms": [{"slider": "trailer_tip_deg", "axis": "rx", "op": "scale", "k": -1}]},
         {"submodel": "impl_kipper_tailgate", "terms": [{"slider": "trailer_tip_deg", "axis": "rx", "op": "scale", "k": 1}]},
     ])
@@ -217,15 +264,15 @@ def main() -> None:
         slug=FENDT_SITE.slug,
         collection_title="Fendt Dieselross F24 Collection",
         models=(
-            WebGPUModelEntry("fendt_dieselross", "Fendt Dieselross F24 + Mähbalken", "558 pcs · Working Steering, Engine, PTO, Hitch & Mower", models_dir / "fendt_dieselross.mpd", "data/rig_tractor.json", (-38.0, 20.0)),
-            WebGPUModelEntry("fendt_with_kreiselheuer", "Fendt + Kreiselheuer (Hay Tedder)", "691 pcs · Coupled PTO Twin-Rotor Tedder", models_dir / "fendt_with_kreiselheuer.mpd", "data/rig_kreiselheuer.json", (218.0, 22.0)),
-            WebGPUModelEntry("fendt_with_kartoffelroder", "Fendt + Kartoffelroder (Potato Digger)", "665 pcs · Coupled PTO 8-Spoked Spinner Digger", models_dir / "fendt_with_kartoffelroder.mpd", "data/rig_kartoffelroder.json", (215.0, 22.0)),
-            WebGPUModelEntry("fendt_with_drehpflug", "Fendt + Zweischar-Volldrehpflug", "623 pcs · Coupled 180° Reversible Moldboard Plow", models_dir / "fendt_with_drehpflug.mpd", "data/rig_drehpflug.json", (218.0, 22.0)),
-            WebGPUModelEntry("fendt_with_kipper", "Fendt + Einachs-Kipper (Tipping Trailer)", "756 pcs · Coupled Hydraulic Tipping Wooden Trailer", models_dir / "fendt_with_kipper.mpd", "data/rig_kipper.json", (222.0, 24.0)),
-            WebGPUModelEntry("impl_kreiselheuer", "Standalone: Kreiselheuer", "133 pcs · Book 2 Implement", models_dir / "impl_kreiselheuer.mpd", "", (215.0, 24.0)),
-            WebGPUModelEntry("impl_kartoffelroder", "Standalone: Kartoffelroder", "107 pcs · Book 3 Implement", models_dir / "impl_kartoffelroder.mpd", "", (142.0, 24.0)),
-            WebGPUModelEntry("impl_drehpflug", "Standalone: Volldrehpflug", "65 pcs · Book 4 Implement", models_dir / "impl_drehpflug.mpd", "", (220.0, 24.0)),
-            WebGPUModelEntry("impl_kipper", "Standalone: Einachs-Kipper", "198 pcs · Book 5 Implement", models_dir / "impl_kipper.mpd", "", (220.0, 24.0)),
+            WebGPUModelEntry("fendt_dieselross", "Fendt Dieselross F24 + Mähbalken", "589 pcs · Working Steering, Engine, PTO, Hitch & Clutched Mower", models_dir / "fendt_dieselross.mpd", "data/rig_tractor.json", (-38.0, 20.0)),
+            WebGPUModelEntry("fendt_with_kreiselheuer", "Fendt + Kreiselheuer (Hay Tedder)", "735 pcs · Coupled PTO Twin-Rotor Tedder", models_dir / "fendt_with_kreiselheuer.mpd", "data/rig_kreiselheuer.json", (218.0, 22.0)),
+            WebGPUModelEntry("fendt_with_kartoffelroder", "Fendt + Kartoffelroder (Potato Digger)", "719 pcs · Coupled PTO 8-Spoked Spinner Digger", models_dir / "fendt_with_kartoffelroder.mpd", "data/rig_kartoffelroder.json", (215.0, 22.0)),
+            WebGPUModelEntry("fendt_with_drehpflug", "Fendt + Zweischar-Volldrehpflug", "671 pcs · Coupled 180° Reversible Moldboard Plow", models_dir / "fendt_with_drehpflug.mpd", "data/rig_drehpflug.json", (218.0, 22.0)),
+            WebGPUModelEntry("fendt_with_kipper", "Fendt + Einachs-Kipper (Tipping Trailer)", "802 pcs · Coupled Hydraulic Tipping Wooden Trailer", models_dir / "fendt_with_kipper.mpd", "data/rig_kipper.json", (222.0, 24.0)),
+            WebGPUModelEntry("impl_kreiselheuer", "Standalone: Kreiselheuer", "146 pcs · Book 2 Implement", models_dir / "impl_kreiselheuer.mpd", "", (215.0, 24.0)),
+            WebGPUModelEntry("impl_kartoffelroder", "Standalone: Kartoffelroder", "130 pcs · Book 3 Implement", models_dir / "impl_kartoffelroder.mpd", "", (142.0, 24.0)),
+            WebGPUModelEntry("impl_drehpflug", "Standalone: Volldrehpflug", "82 pcs · Book 4 Implement", models_dir / "impl_drehpflug.mpd", "", (220.0, 24.0)),
+            WebGPUModelEntry("impl_kipper", "Standalone: Einachs-Kipper", "213 pcs · Book 5 Implement", models_dir / "impl_kipper.mpd", "", (220.0, 24.0)),
         ),
         docs_root=docs_root,
         force_recompile_parts=args.force_parts,

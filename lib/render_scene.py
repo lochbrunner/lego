@@ -234,6 +234,45 @@ def setup_studio(min_v: Vector, max_v: Vector) -> bpy.types.Collection:
     return studio_col
 
 
+def configure_cycles_device(scene: bpy.types.Scene) -> str:
+    """Enable NVIDIA GPU rendering (OPTIX -> CUDA -> CPU fallback) for Cycles.
+
+    Respects optional CYCLES_DEVICE environment variable (AUTO, OPTIX, CUDA, CPU).
+    """
+    import os
+
+    req = os.environ.get("CYCLES_DEVICE", "AUTO").strip().upper()
+    if req == "CPU":
+        scene.cycles.device = "CPU"
+        print("Cycles compute device: CPU (forced via CYCLES_DEVICE=CPU)")
+        return "CPU"
+
+    order = (req,) if req in ("OPTIX", "CUDA") else ("OPTIX", "CUDA")
+    try:
+        prefs = bpy.context.preferences.addons["cycles"].preferences
+        for backend in order:
+            try:
+                prefs.compute_device_type = backend
+                prefs.get_devices()
+                gpu_devs = [d for d in prefs.devices if d.type == backend]
+                if not gpu_devs:
+                    continue
+                for d in prefs.devices:
+                    d.use = d.type == backend
+                scene.cycles.device = "GPU"
+                names = ", ".join(d.name for d in gpu_devs)
+                print(f"Cycles compute device: GPU ({backend}: {names})")
+                return backend
+            except Exception:
+                continue
+    except Exception:
+        pass
+
+    scene.cycles.device = "CPU"
+    print("Cycles compute device: CPU (no CUDA/OptiX GPU detected)")
+    return "CPU"
+
+
 def configure_render(args: argparse.Namespace) -> None:
     scene = bpy.context.scene
     w_str, h_str = args.res.lower().split("x")
@@ -253,14 +292,17 @@ def configure_render(args: argparse.Namespace) -> None:
 
     if args.engine == "cycles":
         scene.render.engine = "CYCLES"
-        scene.cycles.device = "CPU"
+        backend = configure_cycles_device(scene)
         scene.cycles.samples = args.samples
         scene.cycles.use_adaptive_sampling = True
         scene.cycles.use_denoising = True
         try:
-            scene.cycles.denoiser = "OPENIMAGEDENOISE"
+            scene.cycles.denoiser = "OPTIX" if backend == "OPTIX" else "OPENIMAGEDENOISE"
         except (AttributeError, TypeError):
-            pass
+            try:
+                scene.cycles.denoiser = "OPENIMAGEDENOISE"
+            except (AttributeError, TypeError):
+                pass
     else:
         for eng in ("BLENDER_EEVEE", "BLENDER_EEVEE_NEXT"):
             try:

@@ -22,40 +22,50 @@
 0 // Engine crankshaft & fan
 1 16 0 -174 0 1 0 0 0 1 0 0 0 1 engine_crank.ldr
 0 // Piston 1
-1 16 0 -174 -240 1 0 0 0 1 0 0 0 1 engine_piston_1.ldr
+1 16 0 -174 -250 1 0 0 0 1 0 0 0 1 engine_piston_1.ldr
 0 // Piston 2
-1 16 0 -174 -280 1 0 0 0 1 0 0 0 1 engine_piston_2.ldr
+1 16 0 -174 -290 1 0 0 0 1 0 0 0 1 engine_piston_2.ldr
 0 STEP
 0 // Slim Green front axle
 1 16 0 -78 -400 1 0 0 0 1 0 0 0 1 front_axle_beam.ldr
 0 // Front left steerable wheel & mini mudguard
-1 16 -100 -78 -400 1 0 0 0 1 0 0 0 1 front_knuckle_left.ldr
+1 16 -120 -78 -400 1 0 0 0 1 0 0 0 1 front_knuckle_left.ldr
 0 // Front right steerable wheel & mini mudguard
-1 16 100 -78 -400 1 0 0 0 1 0 0 0 1 front_knuckle_right.ldr
+1 16 120 -78 -400 1 0 0 0 1 0 0 0 1 front_knuckle_right.ldr
 0 // Rear tie-rod
 1 16 0 -78 -360 1 0 0 0 1 0 0 0 1 steering_tierod.ldr
-0 // Exposed left-side Green Pitman arm
-1 16 -60 -154 -140 1 0 0 0 1 0 0 0 1 steering_pitman.ldr
-0 // Exposed left-side 13L Green steering drag-link
-1 16 -80 -114 -140 1 0 0 0 0.9998 0.0175 0 -0.0175 0.9998 steering_draglink.ldr
+0 // Axle-locked exposed left-side Green Pitman arm
+1 16 -62 -154 -140 1 0 0 0 1 0 0 0 1 steering_pitman.ldr
+0 // Exposed left-side Green towball steering drag-link
+1 16 -79 -114 -140 1 0 0.0038 0 1 0 -0.0038 0 1 steering_draglink.ldr
+0 // Vertical steering gearbox input bevel
+1 16 0 -212 -140 1 0 0 0 1 0 0 0 1 steering_box_input.ldr
 0 // Tall vintage steering column & 3-spoke wheel
-1 16 0 -194 -140 1 0 0 0 0.8988 0.4384 0 -0.4384 0.8988 steering_column.ldr
+1 16 0 -212 -140 1 0 0 0 0.8988 0.4384 0 -0.4384 0.8988 steering_column.ldr
 0 STEP
-0 // Worm gear & lift lever
+0 // Worm gear & lift crank
 1 16 0 -234 80 1 0 0 0 1 0 0 0 1 hitch_worm_lever.ldr
 0 // Hitch rockshaft
 1 16 0 -194 80 1 0 0 0 1 0 0 0 1 hitch_rockshaft.ldr
 0 // Hitch lower draft arms
 1 16 0 -114 80 1 0 0 0 1 0 0 0 1 hitch_lower_arms.ldr
+0 // Hitch parallel vertical lift rods
+1 16 0 -114 80 1 0 0 0 1 0 0 0 1 hitch_lift_rods.ldr
 0 // Hitch top link
-1 16 0 -154 80 1 0 0 0 1 0 0 0 1 hitch_top_link.ldr
+1 16 0 -174 120 1 0 0 0 1 0 0 0 1 hitch_top_link.ldr
 0 STEP
-0 // Mähbalken under-chassis bracket
+0 // Mähbalken under-chassis bracket & clutch bearings
 1 16 0 0 0 1 0 0 0 1 0 0 0 1 mower_mount.ldr
+0 // Mähbalken 16T Red clutch gear
+1 16 0 -94 -180 1 0 0 0 1 0 0 0 1 mower_clutch_gear.ldr
+0 // Mähbalken 3L driving ring
+1 16 0 -94 -150 1 0 0 0 1 0 0 0 1 mower_clutch_ring.ldr
+0 // Mähbalken shutoff clutch lever
+1 16 40 -94 -140 0.9703 0 -0.2419 0 1 0 0.2419 0 0.9703 mower_clutch_lever.ldr
 0 // Mähbalken eccentric crank pulley
-1 16 0 -94 -240 1 0 0 0 1 0 0 0 1 mower_eccentric.ldr
+1 16 0 -94 -205 1 0 0 0 1 0 0 0 1 mower_eccentric.ldr
 0 // Mähbalken hardwood Technic pitman rod
-1 16 0 -94 -220 1 0 0 0 1 0 0 0 1 mower_pitman_rod.ldr
+1 16 0 -94 -224 1 0 0 0 1 0 0 0 1 mower_pitman_rod.ldr
 0 // Long Bright-Red hinged right-side Mähbalken cutter bar
 1 16 80 -34 -200 1 0 0 0 1 0 0 0 1 mower_bar_hinged.ldr
 0 // Reciprocating 12-stud Mähbalken serrated knife blade
@@ -70,13 +80,13 @@
 0 // Einachs-Kipper Green chassis
 1 16 0 0 0 1 0 0 0 1 0 0 0 1 impl_kipper_chassis.ldr
 0 // Einachs-Kipper hydraulic tipping ram
-1 16 0 -114 390 1 0 0 0 1 0 0 0 1 impl_kipper_ram.ldr
+1 16 0 -116 380 1 0 0 0 1 0 0 0 1 impl_kipper_ram.ldr
 0 // Einachs-Kipper matching Red wheels
-1 16 0 -70 450 1 0 0 0 1 0 0 0 1 impl_kipper_wheels.ldr
+1 16 0 -74 440 1 0 0 0 1 0 0 0 1 impl_kipper_wheels.ldr
 0 // Einachs-Kipper wooden tipping bed & cargo
-1 16 0 -134 560 1 0 0 0 1 0 0 0 1 impl_kipper_bed.ldr
+1 16 0 -154 560 1 0 0 0 1 0 0 0 1 impl_kipper_bed.ldr
 0 // Einachs-Kipper swinging rear tailgate
-1 16 0 -232 550 1 0 0 0 1 0 0 0 1 impl_kipper_tailgate.ldr
+1 16 0 -252 582 1 0 0 0 1 0 0 0 1 impl_kipper_tailgate.ldr
 0 NOFILE
 
 0 FILE chassis_frame.ldr
@@ -96,22 +106,12 @@
 1 2 -40 -154 40 0 -1 0 1 0 0 0 0 1 32523.dat
 0 // Green inner front nose spine 9L
 1 2 -20 -134 -360 0 -1 0 1 0 0 0 0 1 40490.dat
-0 // Nose spine to rail lock pin
-1 0 -30 -134 -300 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Nose spine to rail lock pin
-1 0 -30 -134 -280 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Green rail tie post 3L
 1 2 -60 -154 -300 0 -1 0 0 0 -1 1 0 0 32523.dat
-0 // Lower rail lock pin
-1 0 -50 -134 -300 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Nose-rail-post 3L lock pin
+1 0 -40 -134 -300 1 0 0 0 1 0 0 0 1 6558.dat
 0 // Upper rail lock pin
 1 0 -50 -154 -300 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Green rail tie post 3L
-1 2 -60 -154 -180 0 -1 0 0 0 -1 1 0 0 32523.dat
-0 // Lower rail lock pin
-1 0 -50 -134 -180 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Upper rail lock pin
-1 0 -50 -154 -180 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Green rail tie post 3L
 1 2 -60 -154 -60 0 -1 0 0 0 -1 1 0 0 32523.dat
 0 // Lower rail lock pin
@@ -119,13 +119,13 @@
 0 // Upper rail lock pin
 1 0 -50 -154 -60 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Green lower rail splice 3L
-1 2 -60 -134 -240 0 -1 0 1 0 0 0 0 1 32523.dat
-0 // Lower rail splice pin
-1 0 -50 -134 -260 1 0 0 0 1 0 0 0 1 2780.dat
+1 2 -60 -134 -260 0 -1 0 1 0 0 0 0 1 32523.dat
+0 // Nose-rail-splice 3L lock pin
+1 0 -40 -134 -280 1 0 0 0 1 0 0 0 1 6558.dat
+0 // Lower rail splice & mower hanger 3L pin
+1 0 -40 -134 -260 1 0 0 0 1 0 0 0 1 6558.dat
 0 // Lower rail splice pin
 1 0 -50 -134 -240 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Lower rail splice pin
-1 0 -50 -134 -220 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Green lower 9L engine rail
 1 2 40 -134 -160 0 -1 0 1 0 0 0 0 1 40490.dat
 0 // Green lower front 3L rail
@@ -136,14 +136,10 @@
 1 2 40 -154 40 0 -1 0 1 0 0 0 0 1 32523.dat
 0 // Green inner front nose spine 9L
 1 2 20 -134 -360 0 -1 0 1 0 0 0 0 1 40490.dat
-0 // Nose spine to rail lock pin
-1 0 30 -134 -300 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Nose spine to rail lock pin
-1 0 30 -134 -280 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Green rail tie post 3L
 1 2 60 -154 -300 0 -1 0 0 0 -1 1 0 0 32523.dat
-0 // Lower rail lock pin
-1 0 50 -134 -300 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Nose-rail-post 3L lock pin
+1 0 40 -134 -300 1 0 0 0 1 0 0 0 1 6558.dat
 0 // Upper rail lock pin
 1 0 50 -154 -300 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Green rail tie post 3L
@@ -153,91 +149,77 @@
 0 // Upper rail lock pin
 1 0 50 -154 -60 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Green lower rail splice 3L
-1 2 60 -134 -240 0 -1 0 1 0 0 0 0 1 32523.dat
-0 // Lower rail splice pin
-1 0 50 -134 -260 1 0 0 0 1 0 0 0 1 2780.dat
+1 2 60 -134 -260 0 -1 0 1 0 0 0 0 1 32523.dat
+0 // Nose-rail-splice 3L lock pin
+1 0 40 -134 -280 1 0 0 0 1 0 0 0 1 6558.dat
+0 // Lower rail splice & mower hanger 3L pin
+1 0 40 -134 -260 1 0 0 0 1 0 0 0 1 6558.dat
 0 // Lower rail splice pin
 1 0 50 -134 -240 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Lower rail splice pin
-1 0 50 -134 -220 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Driveshaft rear bearing 3L
-1 2 0 -134 -120 0 0 1 1 0 0 0 1 0 32523.dat
+1 2 0 -134 -100 0 0 1 1 0 0 0 1 0 32523.dat
 0 // Driveshaft rear bearing 3L perp connector
-1 0 -20 -134 -140 -1 0 0 0 0 -1 0 -1 0 15100.dat
+1 0 -20 -134 -120 -1 0 0 0 0 -1 0 -1 0 15100.dat
 0 // Driveshaft rear bearing 3L lock pin
-1 0 -20 -134 -130 0 0 1 0 1 0 -1 0 0 2780.dat
+1 0 -20 -134 -110 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Driveshaft rear bearing 3L perp connector
-1 0 20 -134 -140 1 0 0 0 0 -1 0 1 0 15100.dat
+1 0 20 -134 -120 1 0 0 0 0 -1 0 1 0 15100.dat
 0 // Driveshaft rear bearing 3L lock pin
-1 0 20 -134 -130 0 0 1 0 1 0 -1 0 0 2780.dat
+1 0 20 -134 -110 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Green engine crank bearing 3L
 1 2 0 -174 -200 0 0 1 1 0 0 0 1 0 32523.dat
+0 // Crank bearing perp connector
+1 0 -20 -174 -220 -1 0 0 0 0 -1 0 -1 0 15100.dat
+0 // Crank bearing lock pin
+1 0 -20 -174 -210 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Crank bearing perp connector
+1 0 20 -174 -220 1 0 0 0 0 -1 0 1 0 15100.dat
+0 // Crank bearing lock pin
+1 0 20 -174 -210 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Green engine crank bearing 3L
-1 2 0 -174 -300 0 0 1 1 0 0 0 1 0 32523.dat
-0 // Green engine cradle rail 7L
-1 2 -40 -174 -240 0 -1 0 1 0 0 0 0 1 32524.dat
+1 2 0 -174 -320 0 0 1 1 0 0 0 1 0 32523.dat
+0 // Crank bearing perp connector
+1 0 -20 -174 -340 -1 0 0 0 0 -1 0 -1 0 15100.dat
+0 // Crank bearing lock pin
+1 0 -20 -174 -330 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Crank bearing perp connector
+1 0 20 -174 -340 1 0 0 0 0 -1 0 1 0 15100.dat
+0 // Crank bearing lock pin
+1 0 20 -174 -330 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Green engine cradle rail 9L
+1 2 -40 -174 -260 0 -1 0 1 0 0 0 0 1 40490.dat
 0 // Engine cradle lock pin
 1 0 -50 -174 -300 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Engine cradle lock pin
 1 0 -50 -174 -180 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Green engine cradle rail 7L
-1 2 40 -174 -240 0 -1 0 1 0 0 0 0 1 32524.dat
+0 // Green engine cradle rail 9L
+1 2 40 -174 -260 0 -1 0 1 0 0 0 0 1 40490.dat
 0 // Engine cradle lock pin
 1 0 50 -174 -300 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Engine cradle lock pin
 1 0 50 -174 -180 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Crank bearing perp connector
-1 0 -20 -174 -180 -1 0 0 0 0 -1 0 -1 0 15100.dat
-0 // Crank bearing lock pin
-1 0 -20 -174 -190 0 0 1 0 1 0 -1 0 0 2780.dat
-0 // Crank bearing perp connector
-1 0 20 -174 -180 1 0 0 0 0 -1 0 1 0 15100.dat
-0 // Crank bearing lock pin
-1 0 20 -174 -190 0 0 1 0 1 0 -1 0 0 2780.dat
-0 // Crank bearing perp connector
-1 0 -20 -174 -280 -1 0 0 0 0 -1 0 -1 0 15100.dat
-0 // Crank bearing lock pin
-1 0 -20 -174 -290 0 0 1 0 1 0 -1 0 0 2780.dat
-0 // Crank bearing perp connector
-1 0 20 -174 -280 1 0 0 0 0 -1 0 1 0 15100.dat
-0 // Crank bearing lock pin
-1 0 20 -174 -290 0 0 1 0 1 0 -1 0 0 2780.dat
-0 // Steering box rear bearing 3L
+0 // Steering box rear cross-tie 3L
 1 2 0 -154 -80 0 0 1 1 0 0 0 1 0 32523.dat
-0 // Steering box rear bearing 3L perp connector
-1 0 -20 -154 -60 -1 0 0 0 0 -1 0 -1 0 15100.dat
-0 // Steering box rear bearing 3L lock pin
-1 0 -20 -154 -70 0 0 1 0 1 0 -1 0 0 2780.dat
-0 // Steering box rear bearing 3L perp connector
-1 0 20 -154 -60 1 0 0 0 0 -1 0 1 0 15100.dat
-0 // Steering box rear bearing 3L lock pin
-1 0 20 -154 -70 0 0 1 0 1 0 -1 0 0 2780.dat
-0 // Steering box front bearing 3L
-1 2 0 -154 -160 0 0 1 1 0 0 0 1 0 32523.dat
-0 // Steering box front bearing 3L perp connector
-1 0 -20 -154 -180 -1 0 0 0 0 -1 0 -1 0 15100.dat
-0 // Steering box front bearing 3L lock pin
-1 0 -20 -154 -170 0 0 1 0 1 0 -1 0 0 2780.dat
-0 // Steering box front bearing 3L perp connector
-1 0 20 -154 -180 1 0 0 0 0 -1 0 1 0 15100.dat
-0 // Steering box front bearing 3L lock pin
-1 0 20 -154 -170 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Steering box rear cross-tie 3L perp connector
+1 0 -20 -154 -100 -1 0 0 0 0 -1 0 -1 0 15100.dat
+0 // Steering box rear cross-tie 3L lock pin
+1 0 -20 -154 -90 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Steering box rear cross-tie 3L perp connector
+1 0 20 -154 -100 1 0 0 0 0 -1 0 1 0 15100.dat
+0 // Steering box rear cross-tie 3L lock pin
+1 0 20 -154 -90 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Green rear axle trumpet inner 3L
 1 2 -60 -134 0 0 -1 0 1 0 0 0 0 1 32523.dat
 0 // Green rear axle trumpet outer 3L
 1 2 -80 -134 0 0 -1 0 1 0 0 0 0 1 32523.dat
 0 // Green rear axle trumpet cap 3L
 1 2 -60 -154 0 0 -1 0 1 0 0 0 0 1 32523.dat
-0 // Trumpet inner lock pin
-1 0 -50 -134 -20 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Trumpet outer lock pin
-1 0 -70 -134 -20 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Trumpet 3-layer 3L lock pin
+1 0 -60 -134 -20 1 0 0 0 1 0 0 0 1 6558.dat
 0 // Trumpet cap lock pin
 1 0 -50 -154 -20 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Trumpet inner lock pin
-1 0 -50 -134 20 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Trumpet outer lock pin
-1 0 -70 -134 20 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Trumpet 3-layer 3L lock pin
+1 0 -60 -134 20 1 0 0 0 1 0 0 0 1 6558.dat
 0 // Trumpet cap lock pin
 1 0 -50 -154 20 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Green rear axle trumpet inner 3L
@@ -246,34 +228,30 @@
 1 2 80 -134 0 0 -1 0 1 0 0 0 0 1 32523.dat
 0 // Green rear axle trumpet cap 3L
 1 2 60 -154 0 0 -1 0 1 0 0 0 0 1 32523.dat
-0 // Trumpet inner lock pin
-1 0 50 -134 -20 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Trumpet outer lock pin
-1 0 70 -134 -20 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Trumpet 3-layer 3L lock pin
+1 0 60 -134 -20 1 0 0 0 1 0 0 0 1 6558.dat
 0 // Trumpet cap lock pin
 1 0 50 -154 -20 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Trumpet inner lock pin
-1 0 50 -134 20 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Trumpet outer lock pin
-1 0 70 -134 20 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Trumpet 3-layer 3L lock pin
+1 0 60 -134 20 1 0 0 0 1 0 0 0 1 6558.dat
 0 // Trumpet cap lock pin
 1 0 50 -154 20 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Footrest Technic mount brick
-1 2 -60 -144 -100 0 0 1 0 1 0 -1 0 0 3700.dat
-0 // Footrest rail lock pin
-1 0 -50 -134 -100 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Footrest Technic mount brick 1x1
+1 2 -60 -144 -80 0 0 1 0 1 0 -1 0 0 6541.dat
+0 // Footrest & mower rear hanger 3L lock pin
+1 0 -40 -134 -80 1 0 0 0 1 0 0 0 1 6558.dat
 0 // Driver footplate 1x2
-1 2 -60 -152 -100 0 0 1 0 1 0 -1 0 0 3023.dat
+1 2 -70 -152 -80 1 0 0 0 1 0 0 0 1 3023.dat
 0 // Footplate perforated grip
-1 72 -60 -160 -100 0 0 1 0 1 0 -1 0 0 2412b.dat
-0 // Footrest Technic mount brick
-1 2 60 -144 -100 0 0 1 0 1 0 -1 0 0 3700.dat
-0 // Footrest rail lock pin
-1 0 50 -134 -100 1 0 0 0 1 0 0 0 1 2780.dat
+1 72 -70 -160 -80 1 0 0 0 1 0 0 0 1 2412b.dat
+0 // Footrest Technic mount brick 1x1
+1 2 60 -144 -80 0 0 1 0 1 0 -1 0 0 6541.dat
+0 // Footrest & mower rear hanger 3L lock pin
+1 0 40 -134 -80 1 0 0 0 1 0 0 0 1 6558.dat
 0 // Driver footplate 1x2
-1 2 60 -152 -100 0 0 1 0 1 0 -1 0 0 3023.dat
+1 2 70 -152 -80 1 0 0 0 1 0 0 0 1 3023.dat
 0 // Footplate perforated grip
-1 72 60 -160 -100 0 0 1 0 1 0 -1 0 0 2412b.dat
+1 72 70 -160 -80 1 0 0 0 1 0 0 0 1 2412b.dat
 0 // Green bolster top Technic brick
 1 2 0 -144 -440 0 0 1 0 1 0 -1 0 0 3700.dat
 0 // Bolster-to-spine 3L lock axle
@@ -285,49 +263,65 @@
 0 // Green front axle pivot bolster (hole at Y=-78.0)
 1 2 0 -88 -440 1 0 0 0 1 0 0 0 1 3700.dat
 0 // Green front tow clevis
-1 2 0 -78 -470 1 0 0 0 0 -1 0 1 0 32013.dat
+1 2 0 -78 -480 0 1 0 1 0 0 0 0 -1 32013.dat
 0 // Front tow pin
-1 0 0 -78 -470 0 -1 0 1 0 0 0 0 1 32062.dat
+1 0 0 -78 -480 0 -1 0 1 0 0 0 0 1 32062.dat
 0 // Green rear hitch tower 7L
 1 2 -40 -174 80 0 -1 0 0 0 -1 1 0 0 32524.dat
 0 // Hitch tower upper brace 3L
 1 2 -60 -154 60 0 -1 0 1 0 0 0 0 1 32523.dat
-0 // Hitch rear frame vertical tie 3L
-1 2 -20 -154 40 0 -1 0 0 0 -1 1 0 0 32523.dat
+0 // Hitch upper brace pin
+1 0 -50 -154 40 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Hitch upper brace pin
 1 0 -50 -154 60 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Hitch upper brace pin
 1 0 -50 -154 80 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Hitch vertical tie lower pin
-1 0 -30 -134 40 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Hitch vertical tie upper pin
-1 0 -30 -154 40 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Hitch top-link rear ear 3L
+1 2 -20 -174 100 0 -1 0 1 0 0 0 0 1 32523.dat
+0 // Hitch top-link ear tower pin
+1 0 -30 -174 80 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Green rear hitch tower 7L
 1 2 40 -174 80 0 -1 0 0 0 -1 1 0 0 32524.dat
 0 // Hitch tower upper brace 3L
 1 2 60 -154 60 0 -1 0 1 0 0 0 0 1 32523.dat
-0 // Hitch rear frame vertical tie 3L
-1 2 20 -154 40 0 -1 0 0 0 -1 1 0 0 32523.dat
+0 // Hitch upper brace pin
+1 0 50 -154 40 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Hitch upper brace pin
 1 0 50 -154 60 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Hitch upper brace pin
 1 0 50 -154 80 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Hitch vertical tie lower pin
-1 0 30 -134 40 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Hitch vertical tie upper pin
-1 0 30 -154 40 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Worm gear front bearing 3L
-1 2 0 -234 60 0 0 1 1 0 0 0 1 0 32523.dat
-0 // Worm gear rear bearing 3L
-1 2 0 -234 100 0 0 1 1 0 0 0 1 0 32523.dat
+0 // Hitch top-link rear ear 3L
+1 2 20 -174 100 0 -1 0 1 0 0 0 0 1 32523.dat
+0 // Hitch top-link ear tower pin
+1 0 30 -174 80 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Worm gear front bearing 5L
+1 2 0 -234 60 0 0 1 1 0 0 0 1 0 32316.dat
+0 // Worm gear rear bearing 5L
+1 2 0 -234 100 0 0 1 1 0 0 0 1 0 32316.dat
+0 // Worm box outboard side tie 5L
+1 2 -60 -234 80 0 -1 0 1 0 0 0 0 1 32316.dat
+0 // Worm box tower lock pin
+1 0 -50 -234 80 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Worm box perp connector
-1 0 -20 -234 80 -1 0 0 0 0 -1 0 -1 0 15100.dat
-0 // Worm box 3L tie axle
-1 71 -20 -234 80 0 0 1 0 1 0 -1 0 0 4519.dat
+1 0 -40 -234 40 -1 0 0 0 0 -1 0 -1 0 15100.dat
+0 // Worm box bearing lock pin
+1 0 -40 -234 50 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Worm box perp connector
-1 0 20 -234 80 1 0 0 0 0 -1 0 1 0 15100.dat
-0 // Worm box 3L tie axle
-1 71 20 -234 80 0 0 1 0 1 0 -1 0 0 4519.dat
+1 0 -40 -234 120 -1 0 0 0 0 -1 0 -1 0 15100.dat
+0 // Worm box bearing lock pin
+1 0 -40 -234 110 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Worm box outboard side tie 5L
+1 2 60 -234 80 0 -1 0 1 0 0 0 0 1 32316.dat
+0 // Worm box tower lock pin
+1 0 50 -234 80 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Worm box perp connector
+1 0 40 -234 40 1 0 0 0 0 -1 0 1 0 15100.dat
+0 // Worm box bearing lock pin
+1 0 40 -234 50 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Worm box perp connector
+1 0 40 -234 120 1 0 0 0 0 -1 0 1 0 15100.dat
+0 // Worm box bearing lock pin
+1 0 40 -234 110 0 0 1 0 1 0 -1 0 0 2780.dat
 0 NOFILE
 
 0 FILE rear_diff.ldr
@@ -351,11 +345,11 @@
 0 // Diff output bevel
 1 19 -16 0 0 0 0 1 0 1 0 -1 0 0 6589.dat
 0 // Bright Red 56x34 tractor rim
-1 4 -140 0 0 0 0 -1 0 1 0 1 0 0 15038.dat
+1 4 -152 0 0 0 0 -1 0 1 0 1 0 0 15038.dat
 0 // 107x44 chevron tractor tire
-1 256 -140 0 0 0 0 -1 0 1 0 1 0 0 23798.dat
+1 256 -152 0 0 0 0 -1 0 1 0 1 0 0 23798.dat
 0 // Outer red hub cap
-1 4 -155 0 0 0 0 -1 0 1 0 1 0 0 3713.dat
+1 4 -170 0 0 0 0 -1 0 1 0 1 0 0 3713.dat
 0 NOFILE
 
 0 FILE rear_wheel_right.ldr
@@ -368,11 +362,11 @@
 0 // Diff output bevel
 1 19 16 0 0 0 0 -1 0 1 0 1 0 0 6589.dat
 0 // Bright Red 56x34 tractor rim
-1 4 140 0 0 0 0 1 0 1 0 -1 0 0 15038.dat
+1 4 152 0 0 0 0 1 0 1 0 -1 0 0 15038.dat
 0 // 107x44 chevron tractor tire
-1 256 140 0 0 0 0 1 0 1 0 -1 0 0 23798.dat
+1 256 152 0 0 0 0 1 0 1 0 -1 0 0 23798.dat
 0 // Outer red hub cap
-1 4 155 0 0 0 0 1 0 1 0 -1 0 0 3713.dat
+1 4 170 0 0 0 0 1 0 1 0 -1 0 0 3713.dat
 0 NOFILE
 
 0 FILE driveshaft_pto.ldr
@@ -381,9 +375,9 @@
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
 0 // Rear PTO 5L shaft
-1 71 0 0 80 0 0 1 0 1 0 -1 0 0 32073.dat
+1 71 0 0 75 0 0 1 0 1 0 -1 0 0 32073.dat
 0 // Rear PTO 20T bevel pinion
-1 0 0 0 40 1 0 0 0 1 0 0 0 1 32269.dat
+1 0 0 0 36 1 0 0 0 1 0 0 0 1 32269.dat
 0 // Spinning rear PTO spline sleeve
 1 71 0 0 90 1 0 0 0 1 0 0 0 1 59443.dat
 0 // PTO spline tip indicator
@@ -398,7 +392,7 @@
 0 // Engine driveshaft 8L
 1 0 0 0 -110 0 0 1 0 1 0 -1 0 0 3707.dat
 0 // Forward diff 20T bevel pinion
-1 0 0 0 -40 1 0 0 0 1 0 0 0 1 32269.dat
+1 0 0 0 -36 1 0 0 0 1 0 0 0 1 32269.dat
 0 // Lower 16T engine drive gear
 1 71 0 0 -180 1 0 0 0 1 0 0 0 1 94925.dat
 0 NOFILE
@@ -409,15 +403,15 @@
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
 0 // Cylinder 1
-1 71 0 -240 -240 1 0 0 0 1 0 0 0 1 2850b.dat
+1 71 0 -240 -250 1 0 0 0 1 0 0 0 1 2850b.dat
 0 // Cylinder 2
-1 71 0 -240 -280 1 0 0 0 1 0 0 0 1 2850b.dat
+1 71 0 -240 -290 1 0 0 0 1 0 0 0 1 2850b.dat
 0 // Green valve cover 2x4
-1 2 0 -248 -260 0 0 1 0 1 0 -1 0 0 3020.dat
+1 2 0 -248 -270 0 0 1 0 1 0 -1 0 0 3020.dat
 0 // Valve cover cooling fins L
-1 72 -10 -256 -260 0 0 1 0 1 0 -1 0 0 2412b.dat
+1 72 -10 -256 -270 0 0 1 0 1 0 -1 0 0 2412b.dat
 0 // Valve cover cooling fins R
-1 72 10 -256 -260 0 0 1 0 1 0 -1 0 0 2412b.dat
+1 72 10 -256 -270 0 0 1 0 1 0 -1 0 0 2412b.dat
 0 NOFILE
 
 0 FILE engine_crank.ldr
@@ -425,20 +419,20 @@
 0 Name: engine_crank.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
-0 // Crank rear shaft 3L
-1 71 0 0 -200 0 0 1 0 1 0 -1 0 0 4519.dat
+0 // Crank rear shaft 4L
+1 0 0 0 -205 0 0 1 0 1 0 -1 0 0 3705.dat
 0 // Upper 16T crank gear
 1 71 0 0 -180 0.9808 -0.1951 0 0.1951 0.9808 0 0 0 1 94925.dat
 0 // Crank throw cyl 1
-1 71 0 0 -240 0 -1 0 1 0 0 0 0 1 2853a.dat
+1 71 0 0 -250 0 -1 0 1 0 0 0 0 1 2853a.dat
 0 // Crank throw cyl 2
-1 71 0 0 -280 0 1 0 -1 0 0 0 0 1 2853a.dat
+1 71 0 0 -290 0 1 0 -1 0 0 0 0 1 2853a.dat
 0 // Fan drive shaft 4L
 1 0 0 0 -340 0 0 1 0 1 0 -1 0 0 3705.dat
 0 // Front flywheel pulley
 1 72 0 0 -355 1 0 0 0 1 0 0 0 1 4185.dat
-0 // 3-blade radiator cooling fan
-1 0 0 0 -372 1 0 0 0 1 0 0 0 1 6041.dat
+0 // 4-blade radiator cooling fan
+1 0 0 0 -372 1 0 0 0 1 0 0 0 1 32072.dat
 0 NOFILE
 
 0 FILE engine_piston_1.ldr
@@ -464,34 +458,48 @@
 0 NOFILE
 
 0 FILE front_axle_beam.ldr
-0 Slim Green Cast-Iron Front Axle Beam (Pinned Monolith)
+0 Slim Green Cast-Iron Pendular Front Axle Beam
 0 Name: front_axle_beam.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
-0 // Green front axle center 9L girder
-1 2 0 0 0 0 0 1 0 1 0 -1 0 0 40490.dat
-0 // Green kingpin clevis ear 3L
-1 2 -80 -20 0 0 0 1 0 1 0 -1 0 0 32523.dat
-0 // Green kingpin clevis ear 3L
-1 2 -80 20 0 0 0 1 0 1 0 -1 0 0 32523.dat
-0 // Front axle clevis 3L lock pin
-1 0 -60 0 0 0 -1 0 1 0 0 0 0 1 32054.dat
-0 // Front axle clevis 3L lock pin
-1 0 -80 0 0 0 -1 0 1 0 0 0 0 1 32054.dat
-0 // Green kingpin clevis ear 3L
-1 2 80 -20 0 0 0 1 0 1 0 -1 0 0 32523.dat
-0 // Green kingpin clevis ear 3L
-1 2 80 20 0 0 0 1 0 1 0 -1 0 0 32523.dat
-0 // Front axle clevis 3L lock pin
-1 0 60 0 0 0 -1 0 1 0 0 0 0 1 32054.dat
-0 // Front axle clevis 3L lock pin
-1 0 80 0 0 0 -1 0 1 0 0 0 0 1 32054.dat
-0 // Front axle bolster pivot connector
-1 2 0 0 -20 1 0 0 0 0 1 0 -1 0 6536.dat
-0 // Front axle pivot 3L axle
+0 // Green front axle main 9L girder
+1 2 0 0 -20 0 0 1 1 0 0 0 1 0 40490.dat
+0 // Front axle pendular 3L pivot axle
 1 71 0 0 -30 0 0 1 0 1 0 -1 0 0 4519.dat
 0 // Pivot axle rear retainer bush
-1 71 0 0 -10 1 0 0 0 1 0 0 0 1 3713.dat
+1 71 0 0 0 1 0 0 0 1 0 0 0 1 3713.dat
+0 // DBG upper kingpin clevis ear 5L thin
+1 72 -80 -18 0 0 0 1 0 1 0 -1 0 0 32017.dat
+0 // Green lower kingpin clevis ear 5L
+1 2 -80 20 0 0 0 1 0 1 0 -1 0 0 32316.dat
+0 // Upper clevis ear perp coupler
+1 0 -40 0 0 0 0 1 -1 0 0 0 -1 0 15100.dat
+0 // Upper clevis ear lock pin
+1 0 -40 0 -10 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Lower clevis ear perp coupler
+1 0 -60 0 0 0 0 1 1 0 0 0 1 0 15100.dat
+0 // Lower clevis ear lock pin
+1 0 -60 0 -10 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Outer clevis 3L vertical lock pin
+1 0 -100 4 0 0 -1 0 1 0 0 0 0 1 6558.dat
+0 // Outer clevis spacer bush
+1 0 -100 0 0 1 0 0 0 0 -1 0 1 0 3713.dat
+0 // DBG upper kingpin clevis ear 5L thin
+1 72 80 -18 0 0 0 1 0 1 0 -1 0 0 32017.dat
+0 // Green lower kingpin clevis ear 5L
+1 2 80 20 0 0 0 1 0 1 0 -1 0 0 32316.dat
+0 // Upper clevis ear perp coupler
+1 0 40 0 0 0 0 1 -1 0 0 0 -1 0 15100.dat
+0 // Upper clevis ear lock pin
+1 0 40 0 -10 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Lower clevis ear perp coupler
+1 0 60 0 0 0 0 1 1 0 0 0 1 0 15100.dat
+0 // Lower clevis ear lock pin
+1 0 60 0 -10 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Outer clevis 3L vertical lock pin
+1 0 100 4 0 0 -1 0 1 0 0 0 0 1 6558.dat
+0 // Outer clevis spacer bush
+1 0 100 0 0 1 0 0 0 0 -1 0 1 0 3713.dat
 0 NOFILE
 
 0 FILE front_knuckle_left.ldr
@@ -501,36 +509,36 @@
 0 !LDRAW_ORG Model
 0 // Kingpin vertical 8L axle
 1 0 0 -20 0 0 -1 0 1 0 0 0 0 1 3707.dat
-0 // Steering knuckle 32039
-1 72 0 0 0 0 0 1 0 1 0 -1 0 0 32039.dat
-0 // Green tie-rod steering arm 3L
-1 2 0 40 20 1 0 0 0 1 0 0 0 1 32523.dat
-0 // Left drag-link compact steering horn
-1 2 0 -40 20 0 0 1 1 0 0 0 1 0 6536.dat
-0 // Front drag-link frictionless pivot pin
-1 71 10 -40 20 1 0 0 0 1 0 0 0 1 3673.dat
-0 // Front wheel stub axle 3L
-1 71 -30 0 0 1 0 0 0 1 0 0 0 1 4519.dat
+0 // Offset steering knuckle hub 32039
+1 72 -20 0 0 0 0 -1 1 0 0 0 -1 0 32039.dat
+0 // Axle-locked Green tie-rod steering arm 3L
+1 2 0 36 0 1 0 0 0 1 0 0 0 1 6632.dat
+0 // Left knuckle lateral inward steering horn 3L
+1 2 0 -54 0 0 0 1 0 1 0 -1 0 0 6632.dat
+0 // Front steering horn vertical towball
+1 71 40 -48 0 0 1 0 -1 0 0 0 0 1 2736.dat
+0 // Front wheel outboard 3L stub axle
+1 71 -40 0 0 1 0 0 0 1 0 0 0 1 4519.dat
 0 // Bright Red 43.2x18 6-lug vintage front rim
-1 4 -48 0 0 0 0 -1 0 1 0 1 0 0 86652.dat
+1 4 -50 0 0 0 0 -1 0 1 0 1 0 0 86652.dat
 0 // Slim tall 62.4x20 vintage front rubber tire
-1 256 -48 0 0 0 0 -1 0 1 0 1 0 0 32019.dat
+1 256 -50 0 0 0 0 -1 0 1 0 1 0 0 32019.dat
 0 // Front red hub cap
-1 4 -58 0 0 0 0 -1 0 1 0 1 0 0 3713.dat
+1 4 -72 0 0 0 0 -1 0 1 0 1 0 0 3713.dat
 0 // Front mudguard kingpin arm 3L
-1 2 -20 -84 0 0 0 1 0 1 0 -1 0 0 32523.dat
+1 2 -20 -90 0 0 0 1 0 1 0 -1 0 0 32523.dat
 0 // Mudguard mounting stud pin
-1 71 -40 -94 0 0 1 0 -1 0 0 0 0 1 4274.dat
+1 71 -40 -100 0 0 1 0 -1 0 0 0 0 1 4274.dat
 0 // Front mudguard top bridge 1x2
-1 2 -40 -102 10 0 0 1 0 1 0 -1 0 0 3023.dat
+1 2 -50 -108 10 0 0 1 0 1 0 -1 0 0 3023.dat
 0 // Slim curved Green front mudguard crown
-1 2 -40 -102 0 1 0 0 0 1 0 0 0 1 15068.dat
+1 2 -50 -108 0 1 0 0 0 1 0 0 0 1 15068.dat
 0 // Front mudguard rear hinge bar
-1 2 -40 -102 30 -1 0 0 0 1 0 0 0 -1 2540.dat
+1 2 -50 -108 30 -1 0 0 0 1 0 0 0 -1 2540.dat
 0 // Front mudguard rear hinge clip
-1 2 -40 -86 54 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 61252.dat
+1 2 -50 -96 48 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 61252.dat
 0 // Slim curved Green front mudguard rear lip
-1 2 -40 -74 62 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 15068.dat
+1 2 -50 -78 66 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 15068.dat
 0 NOFILE
 
 0 FILE front_knuckle_right.ldr
@@ -540,69 +548,100 @@
 0 !LDRAW_ORG Model
 0 // Kingpin vertical 8L axle
 1 0 0 -20 0 0 -1 0 1 0 0 0 0 1 3707.dat
-0 // Steering knuckle 32039
-1 72 0 0 0 0 0 -1 0 1 0 1 0 0 32039.dat
-0 // Green tie-rod steering arm 3L
-1 2 0 40 20 1 0 0 0 1 0 0 0 1 32523.dat
-0 // Front wheel stub axle 3L
-1 71 30 0 0 1 0 0 0 1 0 0 0 1 4519.dat
+0 // Offset steering knuckle hub 32039
+1 72 20 0 0 0 0 1 1 0 0 0 1 0 32039.dat
+0 // Axle-locked Green tie-rod steering arm 3L
+1 2 0 36 0 1 0 0 0 1 0 0 0 1 6632.dat
+0 // Front wheel outboard 3L stub axle
+1 71 40 0 0 1 0 0 0 1 0 0 0 1 4519.dat
 0 // Bright Red 43.2x18 6-lug vintage front rim
-1 4 48 0 0 0 0 1 0 1 0 -1 0 0 86652.dat
+1 4 50 0 0 0 0 1 0 1 0 -1 0 0 86652.dat
 0 // Slim tall 62.4x20 vintage front rubber tire
-1 256 48 0 0 0 0 1 0 1 0 -1 0 0 32019.dat
+1 256 50 0 0 0 0 1 0 1 0 -1 0 0 32019.dat
 0 // Front red hub cap
-1 4 58 0 0 0 0 1 0 1 0 -1 0 0 3713.dat
+1 4 72 0 0 0 0 1 0 1 0 -1 0 0 3713.dat
 0 // Front mudguard kingpin arm 3L
-1 2 20 -84 0 0 0 1 0 1 0 -1 0 0 32523.dat
+1 2 20 -90 0 0 0 1 0 1 0 -1 0 0 32523.dat
 0 // Mudguard mounting stud pin
-1 71 40 -94 0 0 1 0 -1 0 0 0 0 1 4274.dat
+1 71 40 -100 0 0 1 0 -1 0 0 0 0 1 4274.dat
 0 // Front mudguard top bridge 1x2
-1 2 40 -102 10 0 0 1 0 1 0 -1 0 0 3023.dat
+1 2 50 -108 10 0 0 1 0 1 0 -1 0 0 3023.dat
 0 // Slim curved Green front mudguard crown
-1 2 40 -102 0 1 0 0 0 1 0 0 0 1 15068.dat
+1 2 50 -108 0 1 0 0 0 1 0 0 0 1 15068.dat
 0 // Front mudguard rear hinge bar
-1 2 40 -102 30 -1 0 0 0 1 0 0 0 -1 2540.dat
+1 2 50 -108 30 -1 0 0 0 1 0 0 0 -1 2540.dat
 0 // Front mudguard rear hinge clip
-1 2 40 -86 54 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 61252.dat
+1 2 50 -96 48 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 61252.dat
 0 // Slim curved Green front mudguard rear lip
-1 2 40 -74 62 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 15068.dat
+1 2 50 -78 66 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 15068.dat
 0 NOFILE
 
 0 FILE steering_tierod.ldr
-0 Rigid 11L Rear Steering Tie-Rod (Spurstange)
+0 Rigid 13L Rear Steering Tie-Rod (Spurstange)
 0 Name: steering_tierod.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
-0 // Rigid 11L steering tie-rod
-1 72 0 20 0 0 0 1 0 1 0 -1 0 0 32525.dat
-0 // Tie-rod frictionless pivot pin
-1 71 -100 30 0 0 -1 0 1 0 0 0 0 1 3673.dat
-0 // Tie-rod frictionless pivot pin
-1 71 100 30 0 0 -1 0 1 0 0 0 0 1 3673.dat
+0 // Rigid 13L steering tie-rod
+1 72 0 52 0 0 0 1 0 1 0 -1 0 0 41239.dat
+0 // Tie-rod kingpin pivot axle 2L
+1 0 -120 44 0 0 -1 0 1 0 0 0 0 1 32062.dat
+0 // Tie-rod kingpin pivot axle 2L
+1 0 120 44 0 0 -1 0 1 0 0 0 0 1 32062.dat
 0 NOFILE
 
 0 FILE steering_pitman.ldr
-0 Left-Side Steering Pitman Arm (Lenkhebel)
+0 Axle-Locked Left-Side Steering Pitman Arm (Lenkhebel)
 0 Name: steering_pitman.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
-0 // Steering box output 4L axle
-1 0 30 0 0 1 0 0 0 1 0 0 0 1 3705.dat
+0 // Steering box output 5L axle
+1 71 32 0 0 1 0 0 0 1 0 0 0 1 32073.dat
 0 // Steering box output 12T bevel
 1 0 46 0 0 0 0 1 0 1 0 -1 0 0 32270.dat
-0 // Exposed Green Pitman arm 3L
-1 2 0 20 0 0 -1 0 0 0 -1 1 0 0 32523.dat
-0 // Pitman lower frictionless pivot pin
-1 71 -10 40 0 1 0 0 0 1 0 0 0 1 3673.dat
+0 // Axle-locked Green Pitman arm 3L
+1 2 0 0 0 0 -1 0 0 0 1 -1 0 0 6632.dat
+0 // Pitman lower towball joint
+1 71 -5 40 0 1 0 0 0 1 0 0 0 1 2736.dat
 0 NOFILE
 
 0 FILE steering_draglink.ldr
-0 Exposed Left-Side Green Steering Drag-Link (Lenkstange)
+0 Exposed Left-Side Green Towball Steering Drag-Link (Lenkstange)
 0 Name: steering_draglink.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
-0 // Exposed 13L Green side steering drag-link
-1 2 0 0 -120 0 -1 0 1 0 0 0 0 1 41239.dat
+0 // Rear drag-link towball socket arm 5L
+1 71 0 0 -80 -1 0 0 0 1 0 0 0 -1 31794.dat
+0 // Front drag-link towball socket arm 5L
+1 71 0 0 -180 1 0 0 0 1 0 0 0 1 31794.dat
+0 // Exposed Green drag-link structural 9L beam
+1 2 20 0 -120 0 -1 0 1 0 0 0 0 1 40490.dat
+0 // Exposed Green drag-link outer 3L bridge
+1 2 0 0 -120 0 -1 0 1 0 0 0 0 1 32523.dat
+0 // Drag-link socket-to-beam lock pin
+1 0 10 0 -60 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Drag-link socket-to-beam lock pin
+1 0 10 0 -80 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Drag-link socket-to-beam lock pin
+1 0 10 0 -100 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Drag-link socket-to-beam lock pin
+1 0 10 0 -120 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Drag-link socket-to-beam lock pin
+1 0 10 0 -140 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Drag-link socket-to-beam lock pin
+1 0 10 0 -180 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Drag-link socket-to-beam lock pin
+1 0 10 0 -200 1 0 0 0 1 0 0 0 1 2780.dat
+0 NOFILE
+
+0 FILE steering_box_input.ldr
+0 Vertical Steering Gearbox Input Bevel
+0 Name: steering_box_input.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // Steering bevel vertical 2L axle
+1 0 0 32 0 0 -1 0 1 0 0 0 0 1 32062.dat
+0 // Steering box vertical 12T input bevel
+1 0 0 42 0 1 0 0 0 0 -1 0 1 0 32270.dat
 0 NOFILE
 
 0 FILE steering_column.ldr
@@ -610,37 +649,33 @@
 0 Name: steering_column.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
-0 // Steering column bottom 12T bevel
-1 0 0 24 0 1 0 0 0 0 -1 0 1 0 32270.dat
 0 // Steering U-joint 3L
-1 71 0 -24 0 1 0 0 0 0 -1 0 1 0 61903.dat
+1 71 0 0 0 1 0 0 0 0 -1 0 1 0 61903.dat
 0 // Tall steering column 8L axle
-1 0 0 -100 0 0 -1 0 1 0 0 0 0 1 3707.dat
+1 0 0 -90 0 0 -1 0 1 0 0 0 0 1 3707.dat
 0 // Steering column tube lower
-1 0 0 -76 0 0 -1 0 1 0 0 0 0 1 62462.dat
-0 // Steering column tube mid
-1 0 0 -116 0 0 -1 0 1 0 0 0 0 1 62462.dat
+1 0 0 -82 0 0 -1 0 1 0 0 0 0 1 62462.dat
 0 // Steering column tube upper
-1 0 0 -150 0 0 -1 0 1 0 0 0 0 1 62462.dat
+1 0 0 -122 0 0 -1 0 1 0 0 0 0 1 62462.dat
 0 // Classic 3-spoke steering wheel
-1 0 0 -178 0 1 0 0 0 1 0 0 0 1 2819.dat
+1 0 0 -172 0 1 0 0 0 1 0 0 0 1 2819.dat
 0 NOFILE
 
 0 FILE hitch_worm_lever.ldr
-0 Self-Locking Worm Gear & Hitch Lift Lever
+0 Self-Locking Worm Gear & Rear Hitch Lift Crank
 0 Name: hitch_worm_lever.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
 0 // Worm gear 4L shaft
-1 0 0 0 0 0 0 1 0 1 0 -1 0 0 3705.dat
+1 0 0 0 10 0 0 1 0 1 0 -1 0 0 3705.dat
 0 // 1L self-locking worm gear
 1 72 0 0 0 1 0 0 0 1 0 0 0 1 27938.dat
-0 // Hitch lift crank arm 3L
-1 2 30 0 -40 0 0 1 1 0 0 0 1 0 32523.dat
+0 // Hitch lift crank arm 2L
+1 2 0 0 39 0 1 0 0 0 -1 -1 0 0 60483.dat
 0 // Hitch handle stub axle
-1 0 50 0 -50 0 0 1 0 1 0 -1 0 0 32062.dat
+1 0 20 0 44 0 0 1 0 1 0 -1 0 0 32062.dat
 0 // Red hitch control handle
-1 4 50 0 -60 1 0 0 0 1 0 0 0 1 3713.dat
+1 4 20 0 49 1 0 0 0 1 0 0 0 1 3713.dat
 0 NOFILE
 
 0 FILE hitch_rockshaft.ldr
@@ -663,7 +698,7 @@
 0 NOFILE
 
 0 FILE hitch_lower_arms.ldr
-0 3-Point Hitch Lower Draft Arms & Lift Rods
+0 3-Point Hitch Lower Draft Arms
 0 Name: hitch_lower_arms.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
@@ -671,16 +706,23 @@
 1 71 0 0 0 1 0 0 0 1 0 0 0 1 44294.dat
 0 // Lower 3-point draft arm 7L
 1 72 -60 0 60 0 -1 0 1 0 0 0 0 1 32524.dat
-0 // Vertical lift rod 5L
-1 71 -78 -40 40 0 -1 0 0 0 -1 1 0 0 32316.dat
 0 // Lower lift rod pivot pin
 1 71 -70 0 40 1 0 0 0 1 0 0 0 1 3673.dat
 0 // Lower 3-point draft arm 7L
 1 72 60 0 60 0 -1 0 1 0 0 0 0 1 32524.dat
-0 // Vertical lift rod 5L
-1 71 78 -40 40 0 -1 0 0 0 -1 1 0 0 32316.dat
 0 // Lower lift rod pivot pin
 1 71 70 0 40 1 0 0 0 1 0 0 0 1 3673.dat
+0 NOFILE
+
+0 FILE hitch_lift_rods.ldr
+0 3-Point Hitch Parallel Vertical Lift Rods
+0 Name: hitch_lift_rods.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // Vertical parallel lift rod 5L
+1 71 -80 -40 40 0 -1 0 0 0 -1 1 0 0 32316.dat
+0 // Vertical parallel lift rod 5L
+1 71 80 -40 40 0 -1 0 0 0 -1 1 0 0 32316.dat
 0 NOFILE
 
 0 FILE hitch_top_link.ldr
@@ -688,60 +730,115 @@
 0 Name: hitch_top_link.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
-0 // 3-point hitch top link 7L
-1 71 0 0 60 0 -1 0 1 0 0 0 0 1 32524.dat
-0 // Top link chassis pivot pin
-1 71 0 0 0 1 0 0 0 1 0 0 0 1 3673.dat
+0 // 3-point hitch top link 5L
+1 71 0 0 40 0 -1 0 1 0 0 0 0 1 32316.dat
+0 // Top link rear ear 3L pivot axle
+1 71 0 0 0 1 0 0 0 1 0 0 0 1 4519.dat
 0 NOFILE
 
 0 FILE mower_mount.ldr
-0 Mähbalken Under-Chassis Bracket & Lift Linkage
+0 Mähbalken Under-Chassis Bracket, Dual Bearings & Clutch Frame
 0 Name: mower_mount.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
 0 // Mower vertical drop bracket 7L
-1 2 60 -94 -180 0 -1 0 0 0 -1 1 0 0 32524.dat
+1 2 60 -94 -160 0 -1 0 0 0 -1 1 0 0 32524.dat
 0 // Mower mount lower rail pin
-1 0 50 -134 -180 1 0 0 0 1 0 0 0 1 2780.dat
+1 0 50 -134 -160 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Mower mount upper rail pin
-1 0 50 -154 -180 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Red mower lower hinge perp connector
-1 4 80 -34 -180 1 0 0 0 0 -1 0 1 0 6536.dat
-0 // Mower hinge clevis lock pin
-1 0 70 -34 -180 1 0 0 0 1 0 0 0 1 2780.dat
+1 0 50 -154 -160 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Red mower lower hinge arm 3L
+1 4 80 -34 -160 0 -1 0 1 0 0 0 0 1 32523.dat
+0 // Mower hinge arm lock pin
+1 0 70 -34 -160 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Mower hinge clevis coupler
+1 0 80 -34 -180 1 0 0 0 0 -1 0 1 0 15100.dat
 0 // Mower fold hinge 3L axle
 1 71 80 -34 -190 0 0 1 0 1 0 -1 0 0 4519.dat
-0 // Mower drive bearing 3L
-1 72 0 -94 -260 0 0 1 1 0 0 0 1 0 32523.dat
-0 // Eccentric bearing hanger 3L
-1 72 -20 -114 -240 0 -1 0 0 0 -1 1 0 0 32523.dat
-0 // Eccentric hanger rail pin
-1 0 -30 -134 -240 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Eccentric bearing perp connector
-1 0 -20 -94 -240 -1 0 0 0 0 -1 0 -1 0 15100.dat
-0 // Eccentric bearing lock pin
-1 0 -20 -94 -250 0 0 1 0 1 0 -1 0 0 2780.dat
-0 // Eccentric bearing hanger 3L
-1 72 20 -114 -240 0 -1 0 0 0 -1 1 0 0 32523.dat
-0 // Eccentric hanger rail pin
-1 0 30 -134 -240 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Eccentric bearing perp connector
-1 0 20 -94 -240 1 0 0 0 0 -1 0 1 0 15100.dat
-0 // Eccentric bearing lock pin
-1 0 20 -94 -250 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Mower drive shaft bearing 3L
+1 72 0 -94 -100 0 0 1 1 0 0 0 1 0 32523.dat
+0 // Mower bearing hanger 3L
+1 72 -20 -114 -80 0 -1 0 0 0 -1 1 0 0 32523.dat
+0 // Mower bearing perp connector
+1 0 -20 -94 -80 -1 0 0 0 0 -1 0 -1 0 15100.dat
+0 // Mower bearing lock pin
+1 0 -20 -94 -90 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Mower bearing hanger 3L
+1 72 20 -114 -80 0 -1 0 0 0 -1 1 0 0 32523.dat
+0 // Mower bearing perp connector
+1 0 20 -94 -80 1 0 0 0 0 -1 0 1 0 15100.dat
+0 // Mower bearing lock pin
+1 0 20 -94 -90 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Mower drive shaft bearing 3L
+1 72 0 -94 -280 0 0 1 1 0 0 0 1 0 32523.dat
+0 // Mower bearing hanger 3L
+1 72 -20 -114 -260 0 -1 0 0 0 -1 1 0 0 32523.dat
+0 // Mower bearing perp connector
+1 0 -20 -94 -260 -1 0 0 0 0 -1 0 -1 0 15100.dat
+0 // Mower bearing lock pin
+1 0 -20 -94 -270 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Mower bearing hanger 3L
+1 72 20 -114 -260 0 -1 0 0 0 -1 1 0 0 32523.dat
+0 // Mower bearing perp connector
+1 0 20 -94 -260 1 0 0 0 0 -1 0 1 0 15100.dat
+0 // Mower bearing lock pin
+1 0 20 -94 -270 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Clutch changeover vertical pivot bearing
+1 72 40 -74 -140 0 0 -1 1 0 0 0 -1 0 6536.dat
+0 // Clutch pivot bearing drop-arm pin
+1 0 50 -74 -160 1 0 0 0 1 0 0 0 1 2780.dat
+0 NOFILE
+
+0 FILE mower_clutch_gear.ldr
+0 Mähbalken 16T Red Clutch Gear (Freewheels when Disengaged)
+0 Name: mower_clutch_gear.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // Red 16T mower drive clutch gear
+1 4 0 0 0 1 0 0 0 1 0 0 0 1 18946.dat
+0 NOFILE
+
+0 FILE mower_clutch_ring.ldr
+0 Mähbalken 3L Driving Ring (Slides Z=-150 Engaged / Z=-140 Neutral)
+0 Name: mower_clutch_ring.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // 3L transmission driving ring
+1 72 0 0 0 1 0 0 0 1 0 0 0 1 18947.dat
+0 NOFILE
+
+0 FILE mower_clutch_lever.ldr
+0 Mähbalken Changeover Catch & Driver-Side Shutoff Lever
+0 Name: mower_clutch_lever.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // Red transmission changeover catch
+1 4 20 0 0 0 0 1 1 0 0 0 1 0 6641.dat
+0 // Clutch selector vertical 2L pivot axle
+1 0 0 10 0 0 -1 0 1 0 0 0 0 1 32062.dat
+0 // Outboard clutch handle stub axle
+1 0 26 0 0 1 0 0 0 1 0 0 0 1 32062.dat
+0 // Outboard Red clutch handle elbow
+1 4 36 -20 0 1 0 0 0 0 -1 0 1 0 32039.dat
+0 // Outboard clutch handle vertical 6L axle
+1 0 36 -70 0 0 -1 0 1 0 0 0 0 1 3706.dat
+0 // Red driver-side mower shutoff knob
+1 4 36 -120 0 1 0 0 0 0 -1 0 1 0 3713.dat
 0 NOFILE
 
 0 FILE mower_eccentric.ldr
-0 Mähbalken Eccentric Crank Pulley
+0 Mähbalken Eccentric Shaft, Driving Ring Hub & Crank Pulley
 0 Name: mower_eccentric.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
+0 // Mower eccentric 10L drive axle
+1 0 0 0 20 0 0 1 0 1 0 -1 0 0 3737.dat
+0 // White 3L driving ring connector hub
+1 15 0 0 65 1 0 0 0 1 0 0 0 1 18948.dat
 0 // Mower eccentric flywheel pulley
 1 72 0 0 0 1 0 0 0 1 0 0 0 1 4185.dat
-0 // Eccentric hub 4L axle
-1 0 0 0 -10 0 0 1 0 1 0 -1 0 0 3705.dat
 0 // Eccentric crank drive pin
-1 71 20 0 10 0 0 1 0 1 0 -1 0 0 3673.dat
+1 71 20 0 -12 0 0 1 0 1 0 -1 0 0 3673.dat
 0 NOFILE
 
 0 FILE mower_pitman_rod.ldr
@@ -749,10 +846,8 @@
 0 Name: mower_pitman_rod.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
-0 // Hardwood Technic pitman rod 7L
-1 70 56 30 0 -0.4695 0 0.8829 0.8829 0 0.4695 0 1 0 32524.dat
-0 // Pitman-to-knife pivot pin
-1 71 90 56 10 0 0 1 0 1 0 -1 0 0 3673.dat
+0 // Hardwood Technic pitman rod 5L
+1 70 50 15 0 -0.4478 0 0.8942 0.8942 0 0.4478 0 1 0 32316.dat
 0 NOFILE
 
 0 FILE mower_bar_hinged.ldr
@@ -761,13 +856,13 @@
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
 0 // Red inner shoe hinge beam 3L
-1 4 10 0 0 0 0 1 1 0 0 0 1 0 32523.dat
+1 4 0 0 0 0 0 1 1 0 0 0 1 0 32523.dat
 0 // Red Technic-to-System cutter bridge 1x2
 1 4 40 -10 20 1 0 0 0 1 0 0 0 1 3700.dat
 0 // Inner shoe bridge lock pin
-1 0 30 0 10 0 0 1 0 1 0 -1 0 0 2780.dat
-0 // Red inner curved grass skid shoe
-1 4 40 30 20 1 0 0 0 1 0 0 0 1 11477.dat
+1 0 20 0 10 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Red inner curved grass skid shoe (inverted)
+1 4 50 14 20 1 0 0 0 1 0 0 0 1 24201.dat
 0 // Red shoe-to-bar lock plate 2x2
 1 4 40 -18 10 1 0 0 0 1 0 0 0 1 3022.dat
 0 // Mähbalken steel cutter spine inner 1x8
@@ -783,29 +878,29 @@
 0 // Bright Red smooth top tile outer 1x4
 1 4 260 -18 0 1 0 0 0 1 0 0 0 1 2431.dat
 0 // Mower metallic finger guard #1
-1 179 50 6 0 1 0 0 0 1 0 0 0 1 49668.dat
+1 179 50 8 0 1 0 0 0 1 0 0 0 1 49668.dat
 0 // Mower metallic finger guard #2
-1 179 70 6 0 1 0 0 0 1 0 0 0 1 49668.dat
+1 179 70 8 0 1 0 0 0 1 0 0 0 1 49668.dat
 0 // Mower metallic finger guard #3
-1 179 90 6 0 1 0 0 0 1 0 0 0 1 49668.dat
+1 179 90 8 0 1 0 0 0 1 0 0 0 1 49668.dat
 0 // Mower metallic finger guard #4
-1 179 110 6 0 1 0 0 0 1 0 0 0 1 49668.dat
+1 179 110 8 0 1 0 0 0 1 0 0 0 1 49668.dat
 0 // Mower metallic finger guard #5
-1 179 130 6 0 1 0 0 0 1 0 0 0 1 49668.dat
+1 179 130 8 0 1 0 0 0 1 0 0 0 1 49668.dat
 0 // Mower metallic finger guard #6
-1 179 150 6 0 1 0 0 0 1 0 0 0 1 49668.dat
+1 179 150 8 0 1 0 0 0 1 0 0 0 1 49668.dat
 0 // Mower metallic finger guard #7
-1 179 170 6 0 1 0 0 0 1 0 0 0 1 49668.dat
+1 179 170 8 0 1 0 0 0 1 0 0 0 1 49668.dat
 0 // Mower metallic finger guard #8
-1 179 190 6 0 1 0 0 0 1 0 0 0 1 49668.dat
+1 179 190 8 0 1 0 0 0 1 0 0 0 1 49668.dat
 0 // Mower metallic finger guard #9
-1 179 210 6 0 1 0 0 0 1 0 0 0 1 49668.dat
+1 179 210 8 0 1 0 0 0 1 0 0 0 1 49668.dat
 0 // Mower metallic finger guard #10
-1 179 230 6 0 1 0 0 0 1 0 0 0 1 49668.dat
+1 179 230 8 0 1 0 0 0 1 0 0 0 1 49668.dat
 0 // Mower metallic finger guard #11
-1 179 250 6 0 1 0 0 0 1 0 0 0 1 49668.dat
+1 179 250 8 0 1 0 0 0 1 0 0 0 1 49668.dat
 0 // Mower metallic finger guard #12
-1 179 270 6 0 1 0 0 0 1 0 0 0 1 49668.dat
+1 179 270 8 0 1 0 0 0 1 0 0 0 1 49668.dat
 0 // Red outer shoe base 2x4
 1 4 300 -2 10 0 0 1 0 1 0 -1 0 0 3020.dat
 0 // Red outer crop divider nose
@@ -813,46 +908,46 @@
 0 // Outer shoe swath hinge bar
 1 4 300 -10 40 -1 0 0 0 1 0 0 0 -1 2540.dat
 0 // Swath board hinge clip
-1 4 300 -10 62 1 0 0 0 1 0 0 0 1 61252.dat
+1 4 300 -10 68 1 0 0 0 1 0 0 0 1 61252.dat
 0 // Classic Red swath board (Schwadbrett)
-1 4 300 -18 70 0 0 1 0 1 0 -1 0 0 2431.dat
+1 4 300 -18 86 0 0 1 0 1 0 -1 0 0 2431.dat
 0 // Swath guide stick bar holder
-1 4 300 -14 52 1 0 0 0 -0.7071 -0.7071 0 0.7071 -0.7071 11090.dat
+1 4 300 -24 52 1 0 0 0 -0.7071 -0.7071 0 0.7071 -0.7071 11090.dat
 0 // Red swath guide rod sweeping up-back
-1 4 300 -14 52 1 0 0 0 -0.7071 -0.7071 0 0.7071 -0.7071 30374.dat
+1 4 300 -26 52 1 0 0 0 -0.7071 -0.7071 0 0.7071 -0.7071 30374.dat
 0 NOFILE
 
 0 FILE mower_knife_blade.ldr
-0 Reciprocating 12-Stud Serrated Mähbalken Knife Blade
+0 Reciprocating Serrated Mähbalken Knife Blade
 0 Name: mower_knife_blade.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
+0 // Reciprocating knife head pad 1x1
+1 71 50 -10 -20 1 0 0 0 1 0 0 0 1 3024.dat
 0 // Sliding steel knife bar inner 1x8
 1 71 120 -2 -20 1 0 0 0 1 0 0 0 1 3460.dat
-0 // Sliding steel knife bar outer 1x4
-1 71 240 -2 -20 1 0 0 0 1 0 0 0 1 3710.dat
+0 // Sliding steel knife bar outer 1x3
+1 71 230 -2 -20 1 0 0 0 1 0 0 0 1 3623.dat
 0 // Reciprocating knife tooth #1
-1 71 60 -10 -20 -1 0 0 0 1 0 0 0 -1 54200.dat
+1 71 70 -10 -20 -1 0 0 0 1 0 0 0 -1 54200.dat
 0 // Reciprocating knife tooth #2
-1 71 80 -10 -20 -1 0 0 0 1 0 0 0 -1 54200.dat
+1 71 90 -10 -20 -1 0 0 0 1 0 0 0 -1 54200.dat
 0 // Reciprocating knife tooth #3
-1 71 100 -10 -20 -1 0 0 0 1 0 0 0 -1 54200.dat
+1 71 110 -10 -20 -1 0 0 0 1 0 0 0 -1 54200.dat
 0 // Reciprocating knife tooth #4
-1 71 120 -10 -20 -1 0 0 0 1 0 0 0 -1 54200.dat
+1 71 130 -10 -20 -1 0 0 0 1 0 0 0 -1 54200.dat
 0 // Reciprocating knife tooth #5
-1 71 140 -10 -20 -1 0 0 0 1 0 0 0 -1 54200.dat
+1 71 150 -10 -20 -1 0 0 0 1 0 0 0 -1 54200.dat
 0 // Reciprocating knife tooth #6
-1 71 160 -10 -20 -1 0 0 0 1 0 0 0 -1 54200.dat
+1 71 170 -10 -20 -1 0 0 0 1 0 0 0 -1 54200.dat
 0 // Reciprocating knife tooth #7
-1 71 180 -10 -20 -1 0 0 0 1 0 0 0 -1 54200.dat
+1 71 190 -10 -20 -1 0 0 0 1 0 0 0 -1 54200.dat
 0 // Reciprocating knife tooth #8
-1 71 200 -10 -20 -1 0 0 0 1 0 0 0 -1 54200.dat
+1 71 210 -10 -20 -1 0 0 0 1 0 0 0 -1 54200.dat
 0 // Reciprocating knife tooth #9
-1 71 220 -10 -20 -1 0 0 0 1 0 0 0 -1 54200.dat
+1 71 230 -10 -20 -1 0 0 0 1 0 0 0 -1 54200.dat
 0 // Reciprocating knife tooth #10
-1 71 240 -10 -20 -1 0 0 0 1 0 0 0 -1 54200.dat
-0 // Reciprocating knife tooth #11
-1 71 260 -10 -20 -1 0 0 0 1 0 0 0 -1 54200.dat
+1 71 250 -10 -20 -1 0 0 0 1 0 0 0 -1 54200.dat
 0 NOFILE
 
 0 FILE hood_hinged.ldr
@@ -904,20 +999,20 @@
 1 2 -50 64 -220 0 0 1 0 1 0 -1 0 0 3010.dat
 0 // Deep radiator front corner 1x1
 1 2 -50 64 -270 1 0 0 0 1 0 0 0 1 3005.dat
-0 // Deep radiator cheek 1x4
-1 2 -50 88 -220 0 0 1 0 1 0 -1 0 0 3010.dat
+0 // Stepped lower radiator cheek 1x2
+1 2 -50 88 -240 0 0 1 0 1 0 -1 0 0 3004.dat
 0 // Deep radiator front corner 1x1
 1 2 -50 88 -270 1 0 0 0 1 0 0 0 1 3005.dat
-0 // Deep radiator lower cheek plate
-1 2 -50 112 -220 0 0 1 0 1 0 -1 0 0 3710.dat
+0 // Deep radiator lower cheek plate 1x2
+1 2 -50 112 -240 0 0 1 0 1 0 -1 0 0 3023.dat
 0 // Deep radiator lower corner plate
 1 2 -50 112 -270 1 0 0 0 1 0 0 0 1 3024.dat
-0 // Deep radiator lower cheek plate
-1 2 -50 120 -220 0 0 1 0 1 0 -1 0 0 3710.dat
+0 // Deep radiator lower cheek plate 1x2
+1 2 -50 120 -240 0 0 1 0 1 0 -1 0 0 3023.dat
 0 // Deep radiator lower corner plate
 1 2 -50 120 -270 1 0 0 0 1 0 0 0 1 3024.dat
-0 // Yellow lower radiator chin outline
-1 14 -50 128 -220 0 0 1 0 1 0 -1 0 0 3710.dat
+0 // Yellow lower radiator chin outline 1x2
+1 14 -50 128 -240 0 0 1 0 1 0 -1 0 0 3023.dat
 0 // Yellow chin corner
 1 14 -50 128 -270 1 0 0 0 1 0 0 0 1 3024.dat
 0 // Deep radiator cheek 1x4
@@ -940,20 +1035,20 @@
 1 2 50 64 -220 0 0 1 0 1 0 -1 0 0 3010.dat
 0 // Deep radiator front corner 1x1
 1 2 50 64 -270 1 0 0 0 1 0 0 0 1 3005.dat
-0 // Deep radiator cheek 1x4
-1 2 50 88 -220 0 0 1 0 1 0 -1 0 0 3010.dat
+0 // Stepped lower radiator cheek 1x2
+1 2 50 88 -240 0 0 1 0 1 0 -1 0 0 3004.dat
 0 // Deep radiator front corner 1x1
 1 2 50 88 -270 1 0 0 0 1 0 0 0 1 3005.dat
-0 // Deep radiator lower cheek plate
-1 2 50 112 -220 0 0 1 0 1 0 -1 0 0 3710.dat
+0 // Deep radiator lower cheek plate 1x2
+1 2 50 112 -240 0 0 1 0 1 0 -1 0 0 3023.dat
 0 // Deep radiator lower corner plate
 1 2 50 112 -270 1 0 0 0 1 0 0 0 1 3024.dat
-0 // Deep radiator lower cheek plate
-1 2 50 120 -220 0 0 1 0 1 0 -1 0 0 3710.dat
+0 // Deep radiator lower cheek plate 1x2
+1 2 50 120 -240 0 0 1 0 1 0 -1 0 0 3023.dat
 0 // Deep radiator lower corner plate
 1 2 50 120 -270 1 0 0 0 1 0 0 0 1 3024.dat
-0 // Yellow lower radiator chin outline
-1 14 50 128 -220 0 0 1 0 1 0 -1 0 0 3710.dat
+0 // Yellow lower radiator chin outline 1x2
+1 14 50 128 -240 0 0 1 0 1 0 -1 0 0 3023.dat
 0 // Yellow chin corner
 1 14 50 128 -270 1 0 0 0 1 0 0 0 1 3024.dat
 0 // Bonnet top bridge 4x6 rear
@@ -989,25 +1084,25 @@
 0 // Right rounded hood shoulder 2x2
 1 2 40 8 -220 0 0 -1 0 1 0 1 0 0 15068.dat
 0 // Bonnet spine riser rear 2x8
-1 2 0 0 -80 0 0 1 0 1 0 -1 0 0 3034.dat
+1 2 0 -8 -80 0 0 1 0 1 0 -1 0 0 3034.dat
 0 // Bonnet spine riser front 2x4
-1 2 0 0 -200 0 0 1 0 1 0 -1 0 0 3020.dat
+1 2 0 -8 -200 0 0 1 0 1 0 -1 0 0 3020.dat
 0 // Bonnet crown smooth tile 2x2
-1 2 0 -8 -20 1 0 0 0 1 0 0 0 1 3068b.dat
+1 2 0 -16 -20 1 0 0 0 1 0 0 0 1 3068b.dat
 0 // Bonnet crown smooth tile 2x2
-1 2 0 -8 -60 1 0 0 0 1 0 0 0 1 3068b.dat
+1 2 0 -16 -60 1 0 0 0 1 0 0 0 1 3068b.dat
 0 // Bonnet crown smooth tile 2x2
-1 2 0 -8 -100 1 0 0 0 1 0 0 0 1 3068b.dat
+1 2 0 -16 -100 1 0 0 0 1 0 0 0 1 3068b.dat
 0 // Bonnet crown smooth tile 2x2
-1 2 0 -8 -140 1 0 0 0 1 0 0 0 1 3068b.dat
+1 2 0 -16 -140 1 0 0 0 1 0 0 0 1 3068b.dat
 0 // Bonnet crown smooth tile 2x2
-1 2 0 -8 -180 1 0 0 0 1 0 0 0 1 3068b.dat
+1 2 0 -16 -180 1 0 0 0 1 0 0 0 1 3068b.dat
 0 // Radiator cap pad 2x2
-1 2 0 -8 -220 1 0 0 0 1 0 0 0 1 3022.dat
+1 2 0 -16 -220 1 0 0 0 1 0 0 0 1 3022.dat
 0 // Trim behind radiator cap
-1 2 0 -16 -210 1 0 0 0 1 0 0 0 1 3069b.dat
+1 2 0 -24 -210 1 0 0 0 1 0 0 0 1 3069b.dat
 0 // Chrome radiator filler cap
-1 71 0 -16 -230 1 0 0 0 1 0 0 0 1 6141.dat
+1 71 0 -24 -230 1 0 0 0 1 0 0 0 1 6141.dat
 0 // Flush rounded nose forehead L 2x2
 1 2 -20 8 -260 1 0 0 0 1 0 0 0 1 15068.dat
 0 // Flush rounded nose forehead R 2x2
@@ -1122,33 +1217,41 @@
 0 // Tall Black vertical exhaust pipe
 1 0 -80 -360 -220 1 0 0 0 1 0 0 0 1 3062b.dat
 0 // Exhaust curved top spout
-1 0 -80 -384 -220 0 0 -1 0 1 0 1 0 0 4599b.dat
-0 // Cowl base Technic brick
-1 2 -20 -164 -120 0 0 1 0 1 0 -1 0 0 3700.dat
+1 0 -80 -388 -220 0 0 -1 0 1 0 1 0 0 4599b.dat
+0 // Cowl base Technic brick 1x1
+1 2 -60 -164 -100 0 0 1 0 1 0 -1 0 0 6541.dat
 0 // Cowl base rail pin
-1 0 -30 -154 -120 1 0 0 0 1 0 0 0 1 2780.dat
+1 0 -50 -154 -100 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Cowl base bridge 2x4
+1 2 -50 -172 -120 0 0 1 0 1 0 -1 0 0 3020.dat
 0 // Slim open dashboard cowl
-1 2 -40 -188 -130 1 0 0 0 1 0 0 0 1 3004.dat
+1 2 -40 -196 -130 1 0 0 0 1 0 0 0 1 3004.dat
 0 // Slim open dashboard cowl
-1 2 -40 -212 -130 1 0 0 0 1 0 0 0 1 3004.dat
+1 2 -40 -220 -130 1 0 0 0 1 0 0 0 1 3004.dat
 0 // Slim open dashboard cowl
-1 2 -40 -236 -130 1 0 0 0 1 0 0 0 1 3004.dat
-0 // Slim open dashboard cowl
-1 2 -40 -260 -130 1 0 0 0 1 0 0 0 1 3004.dat
+1 2 -40 -244 -130 1 0 0 0 1 0 0 0 1 3004.dat
+0 // Cowl top plate riser 1x2
+1 2 -40 -252 -130 1 0 0 0 1 0 0 0 1 3023.dat
+0 // Cowl top plate cap 1x2
+1 2 -40 -260 -130 1 0 0 0 1 0 0 0 1 3023.dat
 0 // Real bonnet hinge base brick
 1 2 -40 -284 -130 1 0 0 0 1 0 0 0 1 3937.dat
-0 // Cowl base Technic brick
-1 2 20 -164 -120 0 0 1 0 1 0 -1 0 0 3700.dat
+0 // Cowl base Technic brick 1x1
+1 2 60 -164 -100 0 0 1 0 1 0 -1 0 0 6541.dat
 0 // Cowl base rail pin
-1 0 30 -154 -120 1 0 0 0 1 0 0 0 1 2780.dat
+1 0 50 -154 -100 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Cowl base bridge 2x4
+1 2 50 -172 -120 0 0 1 0 1 0 -1 0 0 3020.dat
 0 // Slim open dashboard cowl
-1 2 40 -188 -130 1 0 0 0 1 0 0 0 1 3004.dat
+1 2 40 -196 -130 1 0 0 0 1 0 0 0 1 3004.dat
 0 // Slim open dashboard cowl
-1 2 40 -212 -130 1 0 0 0 1 0 0 0 1 3004.dat
+1 2 40 -220 -130 1 0 0 0 1 0 0 0 1 3004.dat
 0 // Slim open dashboard cowl
-1 2 40 -236 -130 1 0 0 0 1 0 0 0 1 3004.dat
-0 // Slim open dashboard cowl
-1 2 40 -260 -130 1 0 0 0 1 0 0 0 1 3004.dat
+1 2 40 -244 -130 1 0 0 0 1 0 0 0 1 3004.dat
+0 // Cowl top plate riser 1x2
+1 2 40 -252 -130 1 0 0 0 1 0 0 0 1 3023.dat
+0 // Cowl top plate cap 1x2
+1 2 40 -260 -130 1 0 0 0 1 0 0 0 1 3023.dat
 0 // Real bonnet hinge base brick
 1 2 40 -284 -130 1 0 0 0 1 0 0 0 1 3937.dat
 0 // Slim instrument bridge
@@ -1157,32 +1260,36 @@
 1 15 -10 -276 -130 1 0 0 0 1 0 0 0 1 6141.dat
 0 // Ignition warning lamp
 1 4 10 -276 -130 1 0 0 0 1 0 0 0 1 6141.dat
-0 // Gear lever Technic mount
-1 0 20 -164 -40 0 0 1 0 1 0 -1 0 0 3700.dat
-0 // Gear lever rail pin
-1 0 30 -154 -40 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Classic tractor gear shifter
-1 0 20 -172 -40 1 0 0 0 1 0 0 0 1 3957b.dat
+0 // Throttle quadrant bracket 1x2
+1 72 -60 -180 -100 1 0 0 0 1 0 0 0 1 3023.dat
 0 // Hand throttle lever
-1 71 40 -268 -130 1 0 0 0 1 0 0 0 1 3957b.dat
-0 // Seat crossbeam Technic mount
-1 0 -20 -164 0 0 0 1 0 1 0 -1 0 0 3700.dat
+1 71 -70 -188 -100 1 0 0 0 1 0 0 0 1 3957b.dat
+0 // Seat crossbeam Technic mount 1x1
+1 0 -60 -164 -40 0 0 1 0 1 0 -1 0 0 6541.dat
 0 // Seat mount rail pin
-1 0 -30 -154 0 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Seat crossbeam Technic mount
-1 0 20 -164 0 0 0 1 0 1 0 -1 0 0 3700.dat
+1 0 -50 -154 -40 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Seat anchor riser plate 1x2
+1 0 -50 -172 -40 1 0 0 0 1 0 0 0 1 3023.dat
+0 // Seat crossbeam Technic mount 1x1
+1 0 60 -164 -40 0 0 1 0 1 0 -1 0 0 6541.dat
 0 // Seat mount rail pin
-1 0 30 -154 0 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Seat bridge plate 2x6 across rails
-1 0 0 -172 0 1 0 0 0 1 0 0 0 1 3795.dat
+1 0 50 -154 -40 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Seat anchor riser plate 1x2
+1 0 50 -172 -40 1 0 0 0 1 0 0 0 1 3023.dat
+0 // Seat deck cross-bridge 1x8
+1 0 0 -180 -40 1 0 0 0 1 0 0 0 1 3460.dat
+0 // Classic tractor gear shifter
+1 0 30 -188 -40 1 0 0 0 1 0 0 0 1 3957b.dat
+0 // Seat deck longitudinal bridge 2x4
+1 0 0 -188 -10 0 0 1 0 1 0 -1 0 0 3020.dat
 0 // Seat spring stalk base 1x2
-1 0 0 -196 0 1 0 0 0 1 0 0 0 1 3004.dat
+1 0 0 -212 0 1 0 0 0 1 0 0 0 1 3004.dat
 0 // Seat spring stalk step 2x2
-1 0 0 -220 10 1 0 0 0 1 0 0 0 1 3003.dat
+1 0 0 -236 10 1 0 0 0 1 0 0 0 1 3003.dat
 0 // Seat spring stalk mid 1x2
-1 0 0 -244 20 1 0 0 0 1 0 0 0 1 3004.dat
-0 // Seat spring stalk upper 1x2
-1 0 0 -268 20 1 0 0 0 1 0 0 0 1 3004.dat
+1 0 0 -260 20 1 0 0 0 1 0 0 0 1 3004.dat
+0 // Seat spring stalk upper 2x2
+1 0 0 -268 20 1 0 0 0 1 0 0 0 1 3022.dat
 0 // Seat mount plate 2x2
 1 0 0 -276 20 1 0 0 0 1 0 0 0 1 3022.dat
 0 // Pan seat cushion base 2x4
@@ -1201,194 +1308,194 @@
 1 84 20 -308 50 -1 0 0 0 1 0 0 0 -1 15068.dat
 0 // Black seat top edge trim
 1 0 0 -332 50 1 0 0 0 1 0 0 0 1 2431.dat
-0 // Slim Green fender support stay 7L
-1 2 -80 -214 0 0 -1 0 0 0 -1 1 0 0 32524.dat
+0 // Slim Green fender support stay 9L
+1 2 -80 -234 0 0 -1 0 0 0 -1 1 0 0 40490.dat
 0 // Fender stay trumpet pin
 1 0 -70 -154 0 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Fender crown Technic mount brick
-1 2 -100 -284 0 0 0 1 0 1 0 -1 0 0 3700.dat
+1 2 -100 -304 0 0 0 1 0 1 0 -1 0 0 3700.dat
 0 // Fender crown stay lock pin
-1 0 -90 -274 0 1 0 0 0 1 0 0 0 1 2780.dat
+1 0 -90 -294 0 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Slim arched fender crown 4x6
-1 2 -140 -292 0 1 0 0 0 1 0 0 0 1 3032.dat
+1 2 -150 -312 0 1 0 0 0 1 0 0 0 1 3032.dat
 0 // Fender crown inner tile 1x4
-1 2 -90 -300 0 0 0 1 0 1 0 -1 0 0 2431.dat
+1 2 -100 -320 0 0 0 1 0 1 0 -1 0 0 2431.dat
 0 // Fender crown mid tile 1x4
-1 2 -110 -300 0 0 0 1 0 1 0 -1 0 0 2431.dat
+1 2 -120 -320 0 0 0 1 0 1 0 -1 0 0 2431.dat
 0 // Fender crown mid-outer tile 1x4
-1 2 -130 -300 0 0 0 1 0 1 0 -1 0 0 2431.dat
+1 2 -140 -320 0 0 0 1 0 1 0 -1 0 0 2431.dat
 0 // Fender crown outer-mid tile 1x4
-1 2 -150 -300 0 0 0 1 0 1 0 -1 0 0 2431.dat
+1 2 -160 -320 0 0 0 1 0 1 0 -1 0 0 2431.dat
 0 // Fender crown inner-rail tile
-1 2 -170 -300 0 0 0 1 0 1 0 -1 0 0 3069b.dat
+1 2 -180 -320 0 0 0 1 0 1 0 -1 0 0 3069b.dat
 0 // Fender crown outer edge tile
-1 2 -190 -300 0 0 0 1 0 1 0 -1 0 0 3069b.dat
+1 2 -200 -320 0 0 0 1 0 1 0 -1 0 0 3069b.dat
 0 // Front fender hinge bar plate
-1 2 -140 -284 -30 1 0 0 0 1 0 0 0 1 2540.dat
+1 2 -150 -304 -30 1 0 0 0 1 0 0 0 1 2540.dat
 0 // Front fender hinge clip
-1 2 -130 -272.4206 -54.7911 1 0 0 0 -0.829 0.5592 0 -0.5592 -0.829 61252.dat
+1 2 -140 -287.6442 -57.3307 1 0 0 0 -0.829 0.5592 0 -0.5592 -0.829 61252.dat
 0 // Front fender hinge clip
-1 2 -150 -272.4206 -54.7911 1 0 0 0 -0.829 0.5592 0 -0.5592 -0.829 61252.dat
+1 2 -160 -287.6442 -57.3307 1 0 0 0 -0.829 0.5592 0 -0.5592 -0.829 61252.dat
 0 // Front slim arched fender wing 4x6
-1 2 -140 -262.2771 -84.1357 1 0 0 0 0.829 -0.5592 0 0.5592 0.829 3032.dat
+1 2 -150 -278.0404 -89.4519 1 0 0 0 0.829 -0.5592 0 0.5592 0.829 3032.dat
 0 // Front fender smooth tile
-1 2 -100 -257.7256 -105.19 1 0 0 0 0.829 -0.5592 0 0.5592 0.829 3068b.dat
+1 2 -110 -273.4888 -110.5062 1 0 0 0 0.829 -0.5592 0 0.5592 0.829 3068b.dat
 0 // Front fender smooth tile
-1 2 -100 -280.0933 -72.0285 1 0 0 0 0.829 -0.5592 0 0.5592 0.829 3068b.dat
+1 2 -110 -295.8565 -77.3447 1 0 0 0 0.829 -0.5592 0 0.5592 0.829 3068b.dat
 0 // Front fender smooth tile
-1 2 -140 -257.7256 -105.19 1 0 0 0 0.829 -0.5592 0 0.5592 0.829 3068b.dat
+1 2 -150 -273.4888 -110.5062 1 0 0 0 0.829 -0.5592 0 0.5592 0.829 3068b.dat
 0 // Front fender smooth tile
-1 2 -140 -280.0933 -72.0285 1 0 0 0 0.829 -0.5592 0 0.5592 0.829 3068b.dat
+1 2 -150 -295.8565 -77.3447 1 0 0 0 0.829 -0.5592 0 0.5592 0.829 3068b.dat
 0 // Front fender smooth tile
-1 2 -180 -257.7256 -105.19 1 0 0 0 0.829 -0.5592 0 0.5592 0.829 3068b.dat
+1 2 -190 -273.4888 -110.5062 1 0 0 0 0.829 -0.5592 0 0.5592 0.829 3068b.dat
 0 // Front fender smooth tile
-1 2 -180 -280.0933 -72.0285 1 0 0 0 0.829 -0.5592 0 0.5592 0.829 3068b.dat
+1 2 -190 -295.8565 -77.3447 1 0 0 0 0.829 -0.5592 0 0.5592 0.829 3068b.dat
 0 // Rear fender hinge bar plate
-1 2 -140 -284 30 -1 0 0 0 1 0 0 0 -1 2540.dat
+1 2 -150 -304 30 -1 0 0 0 1 0 0 0 -1 2540.dat
 0 // Rear fender hinge clip
-1 2 -130 -272.4206 54.7911 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 61252.dat
+1 2 -140 -287.6442 57.3307 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 61252.dat
 0 // Rear fender hinge clip
-1 2 -150 -272.4206 54.7911 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 61252.dat
+1 2 -160 -287.6442 57.3307 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 61252.dat
 0 // Rear slim arched fender wing 4x6
-1 2 -140 -262.2771 84.1357 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 3032.dat
+1 2 -150 -278.0404 89.4519 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 3032.dat
 0 // Rear fender smooth tile
-1 2 -100 -280.0933 72.0285 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 3068b.dat
+1 2 -110 -295.8565 77.3447 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 3068b.dat
 0 // Rear fender smooth tile
-1 2 -100 -257.7256 105.19 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 3068b.dat
+1 2 -110 -273.4888 110.5062 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 3068b.dat
 0 // Rear fender smooth tile
-1 2 -140 -280.0933 72.0285 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 3068b.dat
+1 2 -150 -295.8565 77.3447 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 3068b.dat
 0 // Rear fender smooth tile
-1 2 -140 -257.7256 105.19 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 3068b.dat
+1 2 -150 -273.4888 110.5062 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 3068b.dat
 0 // Rear fender smooth tile
-1 2 -180 -280.0933 72.0285 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 3068b.dat
+1 2 -190 -295.8565 77.3447 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 3068b.dat
 0 // Rear fender smooth tile
-1 2 -180 -257.7256 105.19 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 3068b.dat
+1 2 -190 -273.4888 110.5062 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 3068b.dat
 0 // Handrail post base open stud
-1 2 -180 -300 -30 1 0 0 0 1 0 0 0 1 85861.dat
-0 // Tubular Green handrail vertical post
-1 2 -180 -348 -30 1 0 0 0 1 0 0 0 1 30374.dat
+1 2 -190 -320 -30 1 0 0 0 1 0 0 0 1 85861.dat
+0 // Tubular steel handrail vertical post 3L
+1 0 -190 -380 -30 1 0 0 0 1 0 0 0 1 87994.dat
 0 // Handrail bar-holder corner clip
-1 0 -180 -348 -30 0 0 -1 0 1 0 1 0 0 11090.dat
+1 0 -190 -372 -30 0 0 -1 0 1 0 1 0 0 11090.dat
 0 // Handrail post base open stud
-1 2 -180 -300 30 1 0 0 0 1 0 0 0 1 85861.dat
-0 // Tubular Green handrail vertical post
-1 2 -180 -348 30 1 0 0 0 1 0 0 0 1 30374.dat
+1 2 -190 -320 30 1 0 0 0 1 0 0 0 1 85861.dat
+0 // Tubular steel handrail vertical post 3L
+1 0 -190 -380 30 1 0 0 0 1 0 0 0 1 87994.dat
 0 // Handrail bar-holder corner clip
-1 0 -180 -348 30 0 0 -1 0 1 0 1 0 0 11090.dat
-0 // Tubular Green top handrail bar 4L
-1 2 -180 -344 -40 1 0 0 0 0 -1 0 1 0 30374.dat
+1 0 -190 -372 30 0 0 -1 0 1 0 1 0 0 11090.dat
+0 // Tubular steel top handrail bar 3L
+1 0 -190 -386 -30 1 0 0 0 0 -1 0 1 0 87994.dat
 0 // Handrail rear-inner post base
-1 2 -120 -300 30 1 0 0 0 1 0 0 0 1 85861.dat
-0 // Handrail rear-inner vertical post
-1 2 -120 -348 30 1 0 0 0 1 0 0 0 1 30374.dat
+1 2 -130 -320 30 1 0 0 0 1 0 0 0 1 85861.dat
+0 // Handrail rear-inner vertical post 3L
+1 0 -130 -380 30 1 0 0 0 1 0 0 0 1 87994.dat
 0 // Handrail inner corner clip
-1 0 -120 -348 30 1 0 0 0 1 0 0 0 1 11090.dat
-0 // Tubular Green rear backrest rail
-1 2 -110 -344 30 0 -1 0 1 0 0 0 0 1 30374.dat
+1 0 -130 -372 30 1 0 0 0 1 0 0 0 1 11090.dat
+0 // Tubular steel rear backrest rail 3L
+1 0 -130 -386 38 0 -1 0 1 0 0 0 0 1 87994.dat
 0 // Front amber lamp bracket
-1 0 -180 -255.5013 -115.0069 1 0 0 0 0.829 -0.5592 0 0.5592 0.829 3023.dat
+1 0 -190 -275.5013 -115.0069 1 0 0 0 0.829 -0.5592 0 0.5592 0.829 3023.dat
 0 // Front amber fender turn signal
-1 57 -190 -259.5013 -121.0069 1 0 0 0 0.829 -0.5592 0 0.5592 0.829 6141.dat
+1 57 -200 -279.5013 -121.0069 1 0 0 0 0.829 -0.5592 0 0.5592 0.829 6141.dat
 0 // Rear taillight bracket
-1 0 -170 -255.5013 115.0069 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 3023.dat
+1 0 -180 -275.5013 115.0069 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 3023.dat
 0 // Rear red taillight
-1 36 -180 -259.5013 121.0069 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 6141.dat
+1 36 -190 -279.5013 121.0069 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 6141.dat
 0 // Rear amber turn signal
-1 57 -160 -259.5013 121.0069 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 6141.dat
-0 // Slim Green fender support stay 7L
-1 2 80 -214 0 0 -1 0 0 0 -1 1 0 0 32524.dat
+1 57 -170 -279.5013 121.0069 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 6141.dat
+0 // Slim Green fender support stay 9L
+1 2 80 -234 0 0 -1 0 0 0 -1 1 0 0 40490.dat
 0 // Fender stay trumpet pin
 1 0 70 -154 0 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Fender crown Technic mount brick
-1 2 100 -284 0 0 0 1 0 1 0 -1 0 0 3700.dat
+1 2 100 -304 0 0 0 1 0 1 0 -1 0 0 3700.dat
 0 // Fender crown stay lock pin
-1 0 90 -274 0 1 0 0 0 1 0 0 0 1 2780.dat
+1 0 90 -294 0 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Slim arched fender crown 4x6
-1 2 140 -292 0 1 0 0 0 1 0 0 0 1 3032.dat
+1 2 150 -312 0 1 0 0 0 1 0 0 0 1 3032.dat
 0 // Fender crown inner tile 1x4
-1 2 90 -300 0 0 0 1 0 1 0 -1 0 0 2431.dat
+1 2 100 -320 0 0 0 1 0 1 0 -1 0 0 2431.dat
 0 // Fender crown mid tile 1x4
-1 2 110 -300 0 0 0 1 0 1 0 -1 0 0 2431.dat
+1 2 120 -320 0 0 0 1 0 1 0 -1 0 0 2431.dat
 0 // Fender crown mid-outer tile 1x4
-1 2 130 -300 0 0 0 1 0 1 0 -1 0 0 2431.dat
+1 2 140 -320 0 0 0 1 0 1 0 -1 0 0 2431.dat
 0 // Fender crown outer-mid tile 1x4
-1 2 150 -300 0 0 0 1 0 1 0 -1 0 0 2431.dat
+1 2 160 -320 0 0 0 1 0 1 0 -1 0 0 2431.dat
 0 // Fender crown inner-rail tile
-1 2 170 -300 0 0 0 1 0 1 0 -1 0 0 3069b.dat
+1 2 180 -320 0 0 0 1 0 1 0 -1 0 0 3069b.dat
 0 // Fender crown outer edge tile
-1 2 190 -300 0 0 0 1 0 1 0 -1 0 0 3069b.dat
+1 2 200 -320 0 0 0 1 0 1 0 -1 0 0 3069b.dat
 0 // Front fender hinge bar plate
-1 2 140 -284 -30 1 0 0 0 1 0 0 0 1 2540.dat
+1 2 150 -304 -30 1 0 0 0 1 0 0 0 1 2540.dat
 0 // Front fender hinge clip
-1 2 130 -272.4206 -54.7911 1 0 0 0 -0.829 0.5592 0 -0.5592 -0.829 61252.dat
+1 2 140 -287.6442 -57.3307 1 0 0 0 -0.829 0.5592 0 -0.5592 -0.829 61252.dat
 0 // Front fender hinge clip
-1 2 150 -272.4206 -54.7911 1 0 0 0 -0.829 0.5592 0 -0.5592 -0.829 61252.dat
+1 2 160 -287.6442 -57.3307 1 0 0 0 -0.829 0.5592 0 -0.5592 -0.829 61252.dat
 0 // Front slim arched fender wing 4x6
-1 2 140 -262.2771 -84.1357 1 0 0 0 0.829 -0.5592 0 0.5592 0.829 3032.dat
+1 2 150 -278.0404 -89.4519 1 0 0 0 0.829 -0.5592 0 0.5592 0.829 3032.dat
 0 // Front fender smooth tile
-1 2 100 -257.7256 -105.19 1 0 0 0 0.829 -0.5592 0 0.5592 0.829 3068b.dat
+1 2 110 -273.4888 -110.5062 1 0 0 0 0.829 -0.5592 0 0.5592 0.829 3068b.dat
 0 // Front fender smooth tile
-1 2 100 -280.0933 -72.0285 1 0 0 0 0.829 -0.5592 0 0.5592 0.829 3068b.dat
+1 2 110 -295.8565 -77.3447 1 0 0 0 0.829 -0.5592 0 0.5592 0.829 3068b.dat
 0 // Front fender smooth tile
-1 2 140 -257.7256 -105.19 1 0 0 0 0.829 -0.5592 0 0.5592 0.829 3068b.dat
+1 2 150 -273.4888 -110.5062 1 0 0 0 0.829 -0.5592 0 0.5592 0.829 3068b.dat
 0 // Front fender smooth tile
-1 2 140 -280.0933 -72.0285 1 0 0 0 0.829 -0.5592 0 0.5592 0.829 3068b.dat
+1 2 150 -295.8565 -77.3447 1 0 0 0 0.829 -0.5592 0 0.5592 0.829 3068b.dat
 0 // Front fender smooth tile
-1 2 180 -257.7256 -105.19 1 0 0 0 0.829 -0.5592 0 0.5592 0.829 3068b.dat
+1 2 190 -273.4888 -110.5062 1 0 0 0 0.829 -0.5592 0 0.5592 0.829 3068b.dat
 0 // Front fender smooth tile
-1 2 180 -280.0933 -72.0285 1 0 0 0 0.829 -0.5592 0 0.5592 0.829 3068b.dat
+1 2 190 -295.8565 -77.3447 1 0 0 0 0.829 -0.5592 0 0.5592 0.829 3068b.dat
 0 // Rear fender hinge bar plate
-1 2 140 -284 30 -1 0 0 0 1 0 0 0 -1 2540.dat
+1 2 150 -304 30 -1 0 0 0 1 0 0 0 -1 2540.dat
 0 // Rear fender hinge clip
-1 2 130 -272.4206 54.7911 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 61252.dat
+1 2 140 -287.6442 57.3307 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 61252.dat
 0 // Rear fender hinge clip
-1 2 150 -272.4206 54.7911 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 61252.dat
+1 2 160 -287.6442 57.3307 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 61252.dat
 0 // Rear slim arched fender wing 4x6
-1 2 140 -262.2771 84.1357 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 3032.dat
+1 2 150 -278.0404 89.4519 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 3032.dat
 0 // Rear fender smooth tile
-1 2 100 -280.0933 72.0285 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 3068b.dat
+1 2 110 -295.8565 77.3447 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 3068b.dat
 0 // Rear fender smooth tile
-1 2 100 -257.7256 105.19 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 3068b.dat
+1 2 110 -273.4888 110.5062 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 3068b.dat
 0 // Rear fender smooth tile
-1 2 140 -280.0933 72.0285 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 3068b.dat
+1 2 150 -295.8565 77.3447 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 3068b.dat
 0 // Rear fender smooth tile
-1 2 140 -257.7256 105.19 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 3068b.dat
+1 2 150 -273.4888 110.5062 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 3068b.dat
 0 // Rear fender smooth tile
-1 2 180 -280.0933 72.0285 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 3068b.dat
+1 2 190 -295.8565 77.3447 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 3068b.dat
 0 // Rear fender smooth tile
-1 2 180 -257.7256 105.19 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 3068b.dat
+1 2 190 -273.4888 110.5062 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 3068b.dat
 0 // Handrail post base open stud
-1 2 180 -300 -30 1 0 0 0 1 0 0 0 1 85861.dat
-0 // Tubular Green handrail vertical post
-1 2 180 -348 -30 1 0 0 0 1 0 0 0 1 30374.dat
+1 2 190 -320 -30 1 0 0 0 1 0 0 0 1 85861.dat
+0 // Tubular steel handrail vertical post 3L
+1 0 190 -380 -30 1 0 0 0 1 0 0 0 1 87994.dat
 0 // Handrail bar-holder corner clip
-1 0 180 -348 -30 0 0 1 0 1 0 -1 0 0 11090.dat
+1 0 190 -372 -30 0 0 1 0 1 0 -1 0 0 11090.dat
 0 // Handrail post base open stud
-1 2 180 -300 30 1 0 0 0 1 0 0 0 1 85861.dat
-0 // Tubular Green handrail vertical post
-1 2 180 -348 30 1 0 0 0 1 0 0 0 1 30374.dat
+1 2 190 -320 30 1 0 0 0 1 0 0 0 1 85861.dat
+0 // Tubular steel handrail vertical post 3L
+1 0 190 -380 30 1 0 0 0 1 0 0 0 1 87994.dat
 0 // Handrail bar-holder corner clip
-1 0 180 -348 30 0 0 1 0 1 0 -1 0 0 11090.dat
-0 // Tubular Green top handrail bar 4L
-1 2 180 -344 -40 1 0 0 0 0 -1 0 1 0 30374.dat
+1 0 190 -372 30 0 0 1 0 1 0 -1 0 0 11090.dat
+0 // Tubular steel top handrail bar 3L
+1 0 190 -386 -30 1 0 0 0 0 -1 0 1 0 87994.dat
 0 // Handrail rear-inner post base
-1 2 120 -300 30 1 0 0 0 1 0 0 0 1 85861.dat
-0 // Handrail rear-inner vertical post
-1 2 120 -348 30 1 0 0 0 1 0 0 0 1 30374.dat
+1 2 130 -320 30 1 0 0 0 1 0 0 0 1 85861.dat
+0 // Handrail rear-inner vertical post 3L
+1 0 130 -380 30 1 0 0 0 1 0 0 0 1 87994.dat
 0 // Handrail inner corner clip
-1 0 120 -348 30 1 0 0 0 1 0 0 0 1 11090.dat
-0 // Tubular Green rear backrest rail
-1 2 110 -344 30 0 1 0 -1 0 0 0 0 1 30374.dat
+1 0 130 -372 30 1 0 0 0 1 0 0 0 1 11090.dat
+0 // Tubular steel rear backrest rail 3L
+1 0 130 -386 38 0 1 0 -1 0 0 0 0 1 87994.dat
 0 // Front amber lamp bracket
-1 0 180 -255.5013 -115.0069 1 0 0 0 0.829 -0.5592 0 0.5592 0.829 3023.dat
+1 0 190 -275.5013 -115.0069 1 0 0 0 0.829 -0.5592 0 0.5592 0.829 3023.dat
 0 // Front amber fender turn signal
-1 57 190 -259.5013 -121.0069 1 0 0 0 0.829 -0.5592 0 0.5592 0.829 6141.dat
+1 57 200 -279.5013 -121.0069 1 0 0 0 0.829 -0.5592 0 0.5592 0.829 6141.dat
 0 // Rear taillight bracket
-1 0 170 -255.5013 115.0069 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 3023.dat
+1 0 180 -275.5013 115.0069 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 3023.dat
 0 // Rear red taillight
-1 36 180 -259.5013 121.0069 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 6141.dat
+1 36 190 -279.5013 121.0069 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 6141.dat
 0 // Rear amber turn signal
-1 57 160 -259.5013 121.0069 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 6141.dat
+1 57 170 -279.5013 121.0069 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 6141.dat
 0 NOFILE
 
 0 FILE impl_kipper_chassis.ldr
@@ -1407,55 +1514,71 @@
 0 // Ackerschiene coupler pin
 1 0 40 -114 210 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Trailer front Red hitch ring
-1 4 0 -114 240 1 0 0 0 0 -1 0 1 0 32013.dat
-0 // Ackerschiene drawbar coupling pin
+1 4 0 -114 260 1 0 0 0 1 0 0 0 1 32013.dat
+0 // Ackerschiene drawbar coupling axle
 1 0 0 -114 230 0 0 1 0 1 0 -1 0 0 32062.dat
-0 // Drawbar center tongue 5L
-1 2 0 -114 280 0 -1 0 1 0 0 0 0 1 32316.dat
+0 // Drawbar center tongue 3L
+1 2 0 -114 300 0 -1 0 1 0 0 0 0 1 32523.dat
+0 // Drawbar front splice strap 3L
+1 2 -20 -114 260 0 -1 0 1 0 0 0 0 1 32523.dat
+0 // Drawbar splice-ring-jack 3L pin
+1 0 0 -114 260 1 0 0 0 1 0 0 0 1 6558.dat
 0 // Trailer Green main rail 15L
 1 2 -40 -114 420 0 -1 0 1 0 0 0 0 1 32278.dat
 0 // Rear tipping hinge ear 3L
-1 2 -60 -114 560 0 -1 0 0 0 -1 1 0 0 32523.dat
+1 2 -60 -134 560 0 -1 0 0 0 -1 1 0 0 32523.dat
 0 // Tipping hinge ear lock pin
 1 0 -50 -114 560 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Trailer axle hanger 3L
-1 2 -60 -92 450 0 -1 0 0 0 -1 1 0 0 32523.dat
-0 // Axle hanger lock pin
-1 0 -50 -114 450 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Trailer axle primary hanger 3L
+1 2 -60 -94 440 0 -1 0 0 0 -1 1 0 0 32523.dat
+0 // Axle primary hanger upper pin
+1 0 -50 -114 440 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Trailer axle brace hanger 3L
+1 2 -60 -94 460 0 -1 0 0 0 -1 1 0 0 32523.dat
+0 // Axle brace hanger upper pin
+1 0 -50 -114 460 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Trailer axle inboard bearing tie 3L
+1 2 -40 -74 440 0 -1 0 1 0 0 0 0 1 32523.dat
+0 // Axle brace lower lock pin
+1 0 -50 -74 460 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Trailer Green main rail 15L
 1 2 40 -114 420 0 -1 0 1 0 0 0 0 1 32278.dat
 0 // Rear tipping hinge ear 3L
-1 2 60 -114 560 0 -1 0 0 0 -1 1 0 0 32523.dat
+1 2 60 -134 560 0 -1 0 0 0 -1 1 0 0 32523.dat
 0 // Tipping hinge ear lock pin
 1 0 50 -114 560 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Trailer axle hanger 3L
-1 2 60 -92 450 0 -1 0 0 0 -1 1 0 0 32523.dat
-0 // Axle hanger lock pin
-1 0 50 -114 450 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Trailer axle primary hanger 3L
+1 2 60 -94 440 0 -1 0 0 0 -1 1 0 0 32523.dat
+0 // Axle primary hanger upper pin
+1 0 50 -114 440 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Trailer axle brace hanger 3L
+1 2 60 -94 460 0 -1 0 0 0 -1 1 0 0 32523.dat
+0 // Axle brace hanger upper pin
+1 0 50 -114 460 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Trailer axle inboard bearing tie 3L
+1 2 40 -74 440 0 -1 0 1 0 0 0 0 1 32523.dat
+0 // Axle brace lower lock pin
+1 0 50 -74 460 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Drawbar lower spreader tie 5L
 1 2 0 -94 300 0 0 1 0 1 0 -1 0 0 32316.dat
-0 // Drawbar spreader perp connector
-1 0 -40 -94 280 0 -1 0 1 0 0 0 0 1 15100.dat
-0 // Drawbar spreader pin
-1 0 -40 -104 280 0 -1 0 1 0 0 0 0 1 2780.dat
-0 // Drawbar spreader perp connector
-1 0 0 -94 280 0 -1 0 1 0 0 0 0 1 15100.dat
-0 // Drawbar spreader pin
-1 0 0 -104 280 0 -1 0 1 0 0 0 0 1 2780.dat
-0 // Drawbar spreader perp connector
-1 0 40 -94 280 0 -1 0 1 0 0 0 0 1 15100.dat
-0 // Drawbar spreader pin
-1 0 40 -104 280 0 -1 0 1 0 0 0 0 1 2780.dat
+0 // Drawbar-to-rails 5L lock cross-axle
+1 71 0 -114 280 1 0 0 0 1 0 0 0 1 32073.dat
+0 // Drawbar-to-rails 5L lock cross-axle
+1 71 0 -114 300 1 0 0 0 1 0 0 0 1 32073.dat
+0 // Drawbar spreader vertical pin coupler
+1 0 -20 -114 300 0 -1 0 1 0 0 0 0 1 15100.dat
+0 // Drawbar spreader vertical pin coupler
+1 0 20 -114 300 0 -1 0 1 0 0 0 0 1 15100.dat
 0 // Trailer front crossbeam 3L
 1 2 0 -114 340 0 0 1 1 0 0 0 1 0 32523.dat
 0 // Trailer front crossbeam 3L perp connector
-1 0 -20 -114 360 -1 0 0 0 0 -1 0 -1 0 15100.dat
+1 0 -20 -114 320 -1 0 0 0 0 -1 0 -1 0 15100.dat
 0 // Trailer front crossbeam 3L lock pin
-1 0 -20 -114 350 0 0 1 0 1 0 -1 0 0 2780.dat
+1 0 -20 -114 330 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Trailer front crossbeam 3L perp connector
-1 0 20 -114 360 1 0 0 0 0 -1 0 1 0 15100.dat
+1 0 20 -114 320 1 0 0 0 0 -1 0 1 0 15100.dat
 0 // Trailer front crossbeam 3L lock pin
-1 0 20 -114 350 0 0 1 0 1 0 -1 0 0 2780.dat
+1 0 20 -114 330 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Trailer ram crossbeam 3L
 1 2 0 -114 420 0 0 1 1 0 0 0 1 0 32523.dat
 0 // Trailer ram crossbeam 3L perp connector
@@ -1478,36 +1601,50 @@
 1 0 20 -114 530 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Retracted parking jack leg
 1 72 20 -104 260 0 -1 0 0 0 -1 1 0 0 32523.dat
-0 // Parking jack tongue pin
-1 0 10 -114 260 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Jack crank stem axle
+1 0 20 -134 260 0 -1 0 1 0 0 0 0 1 32062.dat
 0 // Jack crank Red handle
-1 4 20 -134 260 1 0 0 0 0 -1 0 1 0 3713.dat
-0 // Hydraulic cylinder mount brick
-1 72 0 -104 400 1 0 0 0 1 0 0 0 1 3700.dat
-0 // Hydraulic mount crossbeam pin
-1 0 0 -114 410 0 0 1 0 1 0 -1 0 0 2780.dat
-0 // Hydraulic cylinder base pad 2x2
-1 72 0 -112 390 1 0 0 0 1 0 0 0 1 3022.dat
+1 4 20 -144 260 1 0 0 0 0 -1 0 1 0 3713.dat
+0 // Hydraulic cradle side hanger 3L
+1 72 -60 -94 380 0 -1 0 0 0 -1 1 0 0 32523.dat
+0 // Hydraulic cradle rail pin
+1 0 -50 -114 380 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Hydraulic cradle base coupler
+1 0 -40 -94 380 0 -1 0 1 0 0 0 0 1 15100.dat
+0 // Hydraulic cradle coupler pin
+1 0 -50 -94 380 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Hydraulic cradle side hanger 3L
+1 72 60 -94 380 0 -1 0 0 0 -1 1 0 0 32523.dat
+0 // Hydraulic cradle rail pin
+1 0 50 -114 380 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Hydraulic cradle base coupler
+1 0 40 -94 380 0 -1 0 1 0 0 0 0 1 15100.dat
+0 // Hydraulic cradle coupler pin
+1 0 50 -94 380 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Hydraulic ram lower guide bridge 5L
+1 72 0 -74 380 0 0 1 0 1 0 -1 0 0 32316.dat
+0 // Hydraulic cylinder base collar 2x2 round
+1 72 0 -92 380 1 0 0 0 1 0 0 0 1 4032.dat
 0 // Tipping hydraulic cylinder barrel
-1 72 0 -136 390 1 0 0 0 1 0 0 0 1 3941.dat
+1 72 0 -116 380 1 0 0 0 1 0 0 0 1 3941.dat
 0 // Rear tipping hinge 7L axle
-1 71 0 -134 560 1 0 0 0 1 0 0 0 1 44294.dat
+1 71 0 -154 560 1 0 0 0 1 0 0 0 1 44294.dat
 0 // Trailer rear taillight Technic mount
-1 0 -40 -124 580 1 0 0 0 1 0 0 0 1 3700.dat
-0 // Taillight mount rail pin
-1 0 -40 -114 570 0 0 1 0 1 0 -1 0 0 2780.dat
+1 0 -60 -144 580 1 0 0 0 1 0 0 0 1 3700.dat
+0 // Taillight mount ear pin
+1 0 -60 -134 570 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Trailer red brake light
-1 36 -50 -114 594 1 0 0 0 0 1 0 -1 0 6141.dat
+1 36 -70 -134 594 1 0 0 0 0 1 0 -1 0 6141.dat
 0 // Trailer amber turn signal
-1 57 -30 -114 594 1 0 0 0 0 1 0 -1 0 6141.dat
+1 57 -50 -134 594 1 0 0 0 0 1 0 -1 0 6141.dat
 0 // Trailer rear taillight Technic mount
-1 0 40 -124 580 1 0 0 0 1 0 0 0 1 3700.dat
-0 // Taillight mount rail pin
-1 0 40 -114 570 0 0 1 0 1 0 -1 0 0 2780.dat
+1 0 60 -144 580 1 0 0 0 1 0 0 0 1 3700.dat
+0 // Taillight mount ear pin
+1 0 60 -134 570 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Trailer red brake light
-1 36 50 -114 594 1 0 0 0 0 1 0 -1 0 6141.dat
+1 36 70 -134 594 1 0 0 0 0 1 0 -1 0 6141.dat
 0 // Trailer amber turn signal
-1 57 30 -114 594 1 0 0 0 0 1 0 -1 0 6141.dat
+1 57 50 -134 594 1 0 0 0 0 1 0 -1 0 6141.dat
 0 NOFILE
 
 0 FILE impl_kipper_wheels.ldr
@@ -1522,13 +1659,13 @@
 0 // 56x26 trailer tractor tire
 1 256 -118 0 0 0 0 -1 0 1 0 1 0 0 70695.dat
 0 // Trailer Red hub cap
-1 4 -134 0 0 0 0 -1 0 1 0 1 0 0 3713.dat
+1 4 -140 0 0 0 0 -1 0 1 0 1 0 0 3713.dat
 0 // Bright Red 30.4x20 trailer rim
 1 4 118 0 0 0 0 1 0 1 0 -1 0 0 56145.dat
 0 // 56x26 trailer tractor tire
 1 256 118 0 0 0 0 1 0 1 0 -1 0 0 70695.dat
 0 // Trailer Red hub cap
-1 4 134 0 0 0 0 1 0 1 0 -1 0 0 3713.dat
+1 4 140 0 0 0 0 1 0 1 0 -1 0 0 3713.dat
 0 NOFILE
 
 0 FILE impl_kipper_bed.ldr
@@ -1585,7 +1722,7 @@
 0 // Sideboard top cap front 1x8
 1 70 -110 -98 -240 0 0 1 0 1 0 -1 0 0 4162.dat
 0 // Swinging tailgate hinge bar plate
-1 0 -110 -98 -10 0 0 -1 0 1 0 1 0 0 2540.dat
+1 0 -110 -98 -10 -1 0 0 0 1 0 0 0 -1 2540.dat
 0 // Iron sideboard vertical stake strap 1x3
 1 0 -128 -56 -50 0 1 0 -1 0 0 0 0 1 3623.dat
 0 // Iron sideboard vertical stake strap 1x3
@@ -1621,7 +1758,7 @@
 0 // Sideboard top cap front 1x8
 1 70 110 -98 -240 0 0 1 0 1 0 -1 0 0 4162.dat
 0 // Swinging tailgate hinge bar plate
-1 0 110 -98 -10 0 0 1 0 1 0 -1 0 0 2540.dat
+1 0 110 -98 -10 -1 0 0 0 1 0 0 0 -1 2540.dat
 0 // Iron sideboard vertical stake strap 1x3
 1 0 128 -56 -50 0 -1 0 1 0 0 0 0 1 3623.dat
 0 // Iron sideboard vertical stake strap 1x3
@@ -1792,9 +1929,9 @@
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
 0 // Tailgate hinge clip
-1 0 -90 0 0 0 0 1 0 1 0 -1 0 0 61252.dat
+1 0 -110 0 0 1 0 0 0 1 0 0 0 1 61252.dat
 0 // Tailgate hinge clip
-1 0 90 0 0 0 0 -1 0 1 0 1 0 0 61252.dat
+1 0 110 0 0 1 0 0 0 1 0 0 0 1 61252.dat
 0 // Tailgate top cap 1x8
 1 70 0 0 0 1 0 0 0 1 0 0 0 1 4162.dat
 0 // Tailgate row 3 left 1x6
@@ -1817,7 +1954,7 @@
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
 0 // Tipping hydraulic ram top cap
-1 71 0 -24 0 1 0 0 0 1 0 0 0 1 3062b.dat
-0 // Telescoping chrome hydraulic piston rod
-1 71 0 -4 0 1 0 0 0 1 0 0 0 1 30374.dat
+1 71 0 -28 0 1 0 0 0 1 0 0 0 1 3062b.dat
+0 // Telescoping LBG hydraulic piston rod 5L
+1 71 0 22 0 0 -1 0 1 0 0 0 0 1 32073.dat
 0 NOFILE

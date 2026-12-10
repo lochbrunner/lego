@@ -23,8 +23,10 @@ Multi-model repository for designing realistic, functional LEGO Technic & System
   - `style.css` — Shared responsive stylesheet
   - `viewer/` — Reusable pure native **WebGPU** 3D LDraw visualizer (4× MSAA PBR GGX, 2048×2048 PCF shadows, live kinematic rig sliders, assembly scrubber, exploded view, drag-and-drop `.mpd`/`.ldr`)
   - `<model_slug>/` — Per-model landing page, interactive step viewer, parts checklist, `.mpd` models, downloadable BOMs, and printable PDF
+- **`scripts/`** — Automation scripts:
+  - `render_on_g2.sh` — Turnkey GCP Spot `g2-standard-4` (1× NVIDIA L4) Blender Cycles OptiX render runner with 3-layer guaranteed immediate VM deletion
 - **Model Folders (one dedicated root folder per machine):**
-  - **`fendt_dieselross/`** — Classic 1950s Fendt Dieselross F24 + *Mähbalken* & 4 interchangeable rear implements (1,061 pcs, 5 books, 28 steps)
+  - **`fendt_dieselross/`** — Classic 1950s Fendt Dieselross F24 + clutched *Mähbalken* & 4 interchangeable rear implements (1,184 pcs, 5 books, 28 steps)
     - `fendt/`, `implements/` — Tractor & implement Python LDraw generators
     - `models/` — Tracked LDraw `.mpd` source models
     - `bom/` — Tracked validated BOMs (individual + unified collection)
@@ -64,7 +66,13 @@ python3 fendt_dieselross/build_docs.py
 # Embed a YouTube showcase video ID into the Fendt GitHub Pages landing page
 python3 fendt_dieselross/build_docs.py --youtube-id <YOUTUBE_ID> --skip-pdf
 
-# Rig in Blender 5.3 / render progressive step instructions / render 720p HD showcase video
+# Render everything on a Spot GCP g2-standard-4 (1x NVIDIA L4 OptiX GPU) with guaranteed auto-deletion
+./scripts/render_on_g2.sh --project <YOUR_GCP_PROJECT> --rebuild-docs
+# Or run specific jobs / clean up any stale VMs:
+./scripts/render_on_g2.sh --project <YOUR_GCP_PROJECT> --jobs tractor,implements,instructions
+./scripts/render_on_g2.sh --project <YOUR_GCP_PROJECT> --cleanup-stale
+
+# Rig & render locally in Blender (automatically uses OptiX/CUDA GPU if present, CPU fallback)
 blender --background --python fendt_dieselross/rig_tractor.py
 blender --background --python fendt_dieselross/rig_implements.py -- all --samples 64
 blender --background --python fendt_dieselross/render_instructions.py

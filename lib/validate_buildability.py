@@ -36,16 +36,19 @@ if str(ROOT) not in sys.path:
 from lib.ldraw_builder import BBox, IDENTITY, ldraw_part_bbox, mat_mul
 
 # Classify common LEGO part families for buildability heuristics
-TECHNIC_BEAMS = {"32523", "32316", "32524", "40490", "32525", "41239", "32278", "64179", "32063", "32056", "32017"}
+TECHNIC_BEAMS = {
+    "32523", "32316", "32524", "40490", "32525", "41239", "32278", "64179",
+    "32063", "32056", "32017", "6632", "60483", "32140", "32526", "31794",
+}
 TECHNIC_PINS_AXLES = {
     "2780", "3673", "4274", "43093", "6558", "32054", "32062", "4519", "3705", "32073",
     "3706", "44294", "3707", "3737", "3708", "3713", "4265c", "32039", "32013", "32014",
     "32015", "32016", "32034", "6536", "6538c", "59443", "61903", "32184", "55615", "15100",
-    "11214", "18651", "89678", "22961", "48989", "32291", "6628",
+    "11214", "18651", "89678", "22961", "48989", "32291", "6628", "2736", "18947", "18948", "6641",
 }
 TIRES = {"23798", "70695", "61254", "32019", "15413"}
 RIMS = {"15038", "56145", "42610", "86652", "32020"}
-GEARS = {"62821", "6589", "32270", "32269", "18575", "94925", "3648b", "3648", "27938", "4716", "10928", "4185"}
+GEARS = {"62821", "6589", "32270", "32269", "18575", "94925", "18946", "3648b", "3648", "27938", "4716", "10928", "4185"}
 BARS_CLIPS = {"30374", "87994", "48729b", "61252", "11090", "4085d", "3957b", "85861", "3062b", "4599b", "2540"}
 HINGES = {"3937", "3938", "44301", "44302", "2429c01", "2430", "3830", "3831", "6134", "4275", "4276"}
 
@@ -230,10 +233,16 @@ def audit_model(mpd_path: Path) -> None:
     else:
         print("  [OK]   Ground plane clean (no parts dip below Y = 0)")
 
-    # 2. Spatial connectivity graph (touching within 2.5 LDU)
+    # 2. Spatial connectivity graph (touching within 2.5 LDU) & Universal OBB SAT Collision Audit
     adj: dict[int, list[int]] = defaultdict(list)
     beam_pairs: list[tuple[PlacedPart, PlacedPart, tuple[float, float, float]]] = []
+    gear_clashes: list[tuple[PlacedPart, PlacedPart, float]] = []
+    wheel_clashes: list[tuple[PlacedPart, PlacedPart, float]] = []
     deep_overlaps: list[tuple[PlacedPart, PlacedPart, tuple[float, float, float]]] = []
+
+    STRUCTURAL_SOLIDS = (TECHNIC_BEAMS - {"64179"}) | {"3700", "3701", "3895"}
+    EXEMPT_ALL = TECHNIC_PINS_AXLES | {"64179", "2850b", "2851", "2852", "2853a"}
+    WHEELS = TIRES | RIMS
 
     for i in range(len(parts)):
         pi = parts[i]
@@ -245,20 +254,41 @@ def audit_model(mpd_path: Path) -> None:
                 adj[j].append(i)
             ox, oy, oz = bbox_overlap_dims(pi.bbox, pj.bbox)
             if ox > 0 and oy > 0 and oz > 0:
-                min_ov = min(ox, oy, oz)
-                # Beam-to-beam solid clash check via exact 3D OBB SAT (no diagonal AABB false positives!)
+                # A. Beam-to-beam solid clash check via exact 3D OBB SAT
                 if pi.part in TECHNIC_BEAMS and pj.part in TECHNIC_BEAMS and "64179" not in (pi.part, pj.part):
                     pen = _obb_min_overlap(pi, pj)
                     if pen > 3.0:
                         beam_pairs.append((pi, pj, (pen, pen, pen)))
-                # General deep overlap heuristic (ignore pins/axles/tires/rims/gears/frames/bars/mating hinges)
-                skip = TECHNIC_PINS_AXLES | TIRES | RIMS | GEARS | BARS_CLIPS | {"64179", "2850b", "2851", "2852", "2853a"}
+                    continue
+
+                # B. Gear-vs-beam/brick clash check (catches jammed bevel/spur gears!)
+                if (pi.part in GEARS and pj.part in STRUCTURAL_SOLIDS) or (pj.part in GEARS and pi.part in STRUCTURAL_SOLIDS):
+                    pen = _obb_min_overlap(pi, pj)
+                    if pen > 2.5:
+                        gear_clashes.append((pi, pj, pen))
+                    continue
+
+                # C. Tire/rim-vs-beam/brick clash check (catches wheels clipping through forks/struts!)
+                if (pi.part in WHEELS and pj.part in STRUCTURAL_SOLIDS) or (pj.part in WHEELS and pi.part in STRUCTURAL_SOLIDS):
+                    pen = _obb_min_overlap(pi, pj)
+                    if pen > 3.0:
+                        wheel_clashes.append((pi, pj, pen))
+                    continue
+
+                # D. General solid brick/slope/bar/dish OBB clash check (including NON-orthogonal tilted parts!)
+                skip = EXEMPT_ALL | WHEELS | GEARS | {"2540", "61252", "11090", "85861", "48729b"}
                 if {pi.part, pj.part} == {"3937", "3938"}:
                     continue
+                if pi.part in {"30374", "87994"} and pj.part in {"30374", "87994"}:
+                    pen = _obb_min_overlap(pi, pj)
+                    if pen > 3.5:
+                        deep_overlaps.append((pi, pj, (pen, pen, pen)))
+                    continue
                 if pi.part not in skip and pj.part not in skip:
-                    # Stud height is 4 LDU; anything overlapping > 6 LDU in ALL 3 axes is a genuine brick-in-brick clash!
-                    if min_ov > 6.0 and is_orthogonal_90(pi.rot) and is_orthogonal_90(pj.rot):
-                        deep_overlaps.append((pi, pj, (ox, oy, oz)))
+                    pen = _obb_min_overlap(pi, pj)
+                    # Stud height is 4 LDU; anything with exact 3D OBB penetration > 5.5 LDU is a genuine hard clash!
+                    if pen > 5.5:
+                        deep_overlaps.append((pi, pj, (pen, pen, pen)))
 
     visited: set[int] = set()
     components: list[list[PlacedPart]] = []
@@ -292,15 +322,31 @@ def audit_model(mpd_path: Path) -> None:
     else:
         print(f"  [FAIL] Technic beam-to-beam overlaps ({len(beam_pairs)} pairs with >3 LDU overlap):")
         for a, b, ov in beam_pairs[:20]:
-            print(f"    - {a.submodel}:{a.part}({a.comment}) <-> {b.submodel}:{b.part}({b.comment}) ov=({ov[0]:.1f},{ov[1]:.1f},{ov[2]:.1f})")
+            print(f"    - {a.submodel}:{a.part}({a.comment}) <-> {b.submodel}:{b.part}({b.comment}) pen={ov[0]:.1f}")
 
-    # 4. Orthogonal solid brick-in-brick overlaps (>6 LDU on all 3 axes)
-    if not deep_overlaps:
-        print("  [OK]   Solid brick/plate deep clashes: 0")
+    # 3b. Gear-vs-structure hard overlaps
+    if not gear_clashes:
+        print("  [OK]   Gear-vs-structure clearances: 0 clashes")
     else:
-        print(f"  [FAIL] Solid brick/plate deep clashes ({len(deep_overlaps)} pairs >6 LDU in X,Y,Z):")
+        print(f"  [FAIL] Gear-vs-structure clashes ({len(gear_clashes)} pairs >2.5 LDU):")
+        for a, b, pen in gear_clashes[:20]:
+            print(f"    - {a.submodel}:{a.part}({a.comment}) <-> {b.submodel}:{b.part}({b.comment}) pen={pen:.1f}")
+
+    # 3c. Wheel/tire-vs-structure hard overlaps
+    if not wheel_clashes:
+        print("  [OK]   Wheel/tire-vs-structure clearances: 0 clashes")
+    else:
+        print(f"  [FAIL] Wheel/tire-vs-structure clashes ({len(wheel_clashes)} pairs >3.0 LDU):")
+        for a, b, pen in wheel_clashes[:20]:
+            print(f"    - {a.submodel}:{a.part}({a.comment}) <-> {b.submodel}:{b.part}({b.comment}) pen={pen:.1f}")
+
+    # 4. General 3D OBB solid brick/slope/bar deep overlaps (>5.5 LDU)
+    if not deep_overlaps:
+        print("  [OK]   Solid brick/slope/bar 3D OBB clashes: 0")
+    else:
+        print(f"  [FAIL] Solid brick/slope/bar 3D OBB clashes ({len(deep_overlaps)} pairs >5.5 LDU):")
         for a, b, ov in deep_overlaps[:20]:
-            print(f"    - {a.submodel}:{a.part}({a.comment}) <-> {b.submodel}:{b.part}({b.comment}) ov=({ov[0]:.1f},{ov[1]:.1f},{ov[2]:.1f})")
+            print(f"    - {a.submodel}:{a.part}({a.comment}) <-> {b.submodel}:{b.part}({b.comment}) pen={ov[0]:.1f}")
 
     # 5. Off-axis (non-90-deg) parts check — verify each has a legitimate hinge/axle/bar/clip!
     off_axis = [p for p in parts if not is_orthogonal_90(p.rot) and p.part not in GEARS and p.part not in {"2852", "2853a"}]
