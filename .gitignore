@@ -10,12 +10,13 @@ data/rebrickable/*.sqlite
 data/rebrickable/*.sqlite.*
 data/downloads/
 
-# Blender backups & large binary outputs (models/*.ldr and *.mpd stay tracked)
+# Blender backups & large binary outputs inside any model folder
+# (LDraw models/*.mpd, BOMs, and GitHub Pages docs/ stay tracked)
 *.blend1
 *.blend2
-renders/*.png
-renders/*.jpg
+**/sim/*.blend
+**/renders/*.png
+**/renders/*.jpg
 *.mp4
 *.mov
 *.webm
-sim/*.blend

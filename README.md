@@ -1,42 +1,82 @@
-# LEGO Mechanical Design & Simulation Pipeline
+# Functional LEGO Mechanical Machines — LDraw & Blender 5.3 Pipeline
 
-Code-driven LDraw (`.mpd`/`.ldr`) + Blender 5.3 pipeline for designing realistic, functional LEGO machines, validating real-world part/color availability, checking geometry collisions, simulating mechanisms, and exporting store-ready parts lists.
+Multi-model repository for designing realistic, functional LEGO Technic & System machines programmatically in LDraw (`.mpd`/`.ldr`), validating real-world Rebrickable part/color availability, verifying physical zero-clash buildability, simulating working mechanisms in Blender 5.3, and publishing illustrated GitHub Pages manuals + A4 PDF instructions + store-ready ordering BOMs.
 
-## Directory Layout
+## Repository Layout
 
-- `models/` — LDraw source models (`.mpd` / `.ldr`), tracked in Git
-- `scripts/` — CAD generators, part lookup, BOM validator, and Blender render/sim scripts
-- `sim/` — Generated Blender 5.3 scenes (`.blend`) for inspection and kinematic/physics simulation
-- `renders/` — Studio renders (`.png`) for visual design review
-- `bom/` — Validated Bill of Materials reports (`.md`), Rebrickable CSV, BrickLink Wanted List XML, and LEGO Pick a Brick CSV
-- `data/rebrickable/` — Local Rebrickable CSV dump & SQLite catalog index (`catalog.sqlite`)
+- **`lib/`** — Common reusable pipeline shared across all models:
+  - `colors.py` — LDraw ↔ Rebrickable ↔ BrickLink color table (including matte rubber `RUBBER_BLACK = 256`)
+  - `ldraw_builder.py` — Programmatic `.mpd`/`.ldr` CAD builder, orientation matrices, and vertex-exact LDraw bounding boxes
+  - `part_lookup.py` — CLI to search parts, inspect LDraw dimensions, and check real available colors
+  - `build_catalog_db.py` — Builds `data/rebrickable/catalog.sqlite` from Rebrickable CSV dumps
+  - `bom_validator.py` — Single-model BOM validator & exporter (BrickLink XML, Pick a Brick CSV, Rebrickable CSV, Markdown)
+  - `unified_bom.py` — Multi-model unified BOM merger & interactive checklist JSON generator
+  - `validate_buildability.py` — Physical buildability auditor (3D OBB SAT beam clash, connectivity, ground clearance, solid overlap)
+  - `render_scene.py` — Blender 5.3 studio lighting, ImportLDraw loader, camera framing, and BVH collision check
+  - `blender_rig_utils.py` — Shared Blender ZYX kinematic driver, control slider, orbiting camera, and H.264 MP4 helpers
+  - `instruction_renderer.py` — Progressive step-by-step Blender 5.3 Cycles instruction renderer
+  - `webgpu_exporter.py` — Reusable LDraw-to-WebGPU binary mesh compiler (`LMSH` v1), PBR color table & model catalog publisher
+  - `docs_site_builder.py` — Shared GitHub Pages static site, A4-landscape PDF manual, and multi-model hub builder
+- **`data/rebrickable/`** — Shared local Rebrickable CSV dump & SQLite catalog index (`catalog.sqlite`, gitignored)
+- **`docs/`** — GitHub Pages root (deploy from `master` / `/docs`):
+  - `index.html` — Auto-generated multi-model Collection Hub
+  - `style.css` — Shared responsive stylesheet
+  - `viewer/` — Reusable pure native **WebGPU** 3D LDraw visualizer (4× MSAA PBR GGX, 2048×2048 PCF shadows, live kinematic rig sliders, assembly scrubber, exploded view, drag-and-drop `.mpd`/`.ldr`)
+  - `<model_slug>/` — Per-model landing page, interactive step viewer, parts checklist, `.mpd` models, downloadable BOMs, and printable PDF
+- **Model Folders (one dedicated root folder per machine):**
+  - **`fendt_dieselross/`** — Classic 1950s Fendt Dieselross F24 + *Mähbalken* & 4 interchangeable rear implements (1,061 pcs, 5 books, 28 steps)
+    - `fendt/`, `implements/` — Tractor & implement Python LDraw generators
+    - `models/` — Tracked LDraw `.mpd` source models
+    - `bom/` — Tracked validated BOMs (individual + unified collection)
+    - `sim/` — Local rigged Blender 5.3 `.blend` scenes (gitignored)
+    - `renders/` — Local studio renders & 1280×720 HD YouTube showcase `.mp4` (gitignored)
+
+## Adding a New Model (e.g., Cranes or Construction Equipment)
+
+1. Create a dedicated folder at repo root (e.g., `tower_crane/` with `models/`, `bom/`, `sim/`, `renders/`).
+2. Import shared primitives from `lib/` (`lib.ldraw_builder`, `lib.colors`, `lib.unified_bom`, `lib.instruction_renderer`, `lib.docs_site_builder`, `lib.blender_rig_utils`).
+3. Run your model's `build_docs.py` — `lib.docs_site_builder` automatically publishes `docs/<model_slug>/` and adds the model card to `docs/index.html`.
 
 ## Coordinate Convention
 
 - LDraw coordinates (in LDU, `1 LDU = 0.4 mm`, `1 stud = 20 LDU`, `1 plate = 8 LDU`, `1 brick = 24 LDU`):
   - `+X`: right
   - `-Y`: up (`+Y` is down)
-  - `-Z`: front (maps to Blender `-Y`, framed by `front_3q` camera)
+  - `-Z`: front (maps to Blender `-Y`)
 
 ## Quick Commands
 
 ```bash
 # Search parts & inspect exact LDraw bounding boxes + real available colors
-python3 scripts/part_lookup.py search "tractor"
-python3 scripts/part_lookup.py info 70695
+python3 lib/part_lookup.py search "crane"
+python3 lib/part_lookup.py info 70695
 
-# Validate BOM and export BrickLink XML / Rebrickable CSV / Pick a Brick CSV
-python3 scripts/bom_validator.py models/smoke_test.mpd --out-dir bom --strict
+# Rebuild all 9 Fendt Dieselross + Implement LDraw .mpd models
+python3 fendt_dieselross/build.py --all
 
-# Import to Blender 5.3, run collision check, save .blend, and render studio views
-blender --background --python scripts/render_scene.py -- \
-  models/smoke_test.mpd \
-  --blend sim/smoke_test.blend \
-  --out renders/smoke_test \
-  --views front_3q,rear_3q,side,top_3q \
-  --samples 64 \
-  --check-collisions
+# Audit physical buildability (zero-clash, connectivity, ground clearance)
+python3 lib/validate_buildability.py fendt_dieselross/models/*.mpd
 
-# Rebuild Rebrickable SQLite index after refreshing CSVs
-python3 scripts/build_catalog_db.py
+# Rebuild unified ordering BOM + GitHub Pages site + A4-landscape PDF manual
+python3 fendt_dieselross/build_bom.py
+python3 fendt_dieselross/build_docs.py
+
+# Embed a YouTube showcase video ID into the Fendt GitHub Pages landing page
+python3 fendt_dieselross/build_docs.py --youtube-id <YOUTUBE_ID> --skip-pdf
+
+# Rig in Blender 5.3 / render progressive step instructions / render 720p HD showcase video
+blender --background --python fendt_dieselross/rig_tractor.py
+blender --background --python fendt_dieselross/rig_implements.py -- all --samples 64
+blender --background --python fendt_dieselross/render_instructions.py
+blender --background fendt_dieselross/sim/fendt_dieselross_rigged.blend --python fendt_dieselross/render_video.py
+
+# Preview the GitHub Pages site + live WebGPU 3D viewer locally
+python3 -m http.server 8000 --directory docs
+# Open http://localhost:8000/ or http://localhost:8000/viewer/index.html?model=fendt_dieselross
+
+# Export any new model's .mpd files for the reusable WebGPU viewer
+python3 lib/webgpu_exporter.py --slug <model_slug> <model_slug>/models/*.mpd
+
+# Rebuild shared Rebrickable SQLite catalog after updating CSVs
+python3 lib/build_catalog_db.py
 ```

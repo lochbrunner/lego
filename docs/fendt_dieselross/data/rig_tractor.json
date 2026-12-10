@@ -1,0 +1,423 @@
+{
+  "reparent": [
+    {
+      "child": "mower_knife_blade",
+      "parent": "mower_bar_hinged"
+    }
+  ],
+  "sliders": [
+    {
+      "id": "steer_deg",
+      "label": "Front Steering & Drag-Link",
+      "min": -26,
+      "max": 26,
+      "default": 0,
+      "unit": "\u00b0"
+    },
+    {
+      "id": "drive_deg",
+      "label": "Drive / PTO / Engine / Knife",
+      "min": 0,
+      "max": 720,
+      "default": 0,
+      "unit": "\u00b0"
+    },
+    {
+      "id": "mower_fold_deg",
+      "label": "M\u00e4hbalken Fold",
+      "min": 0,
+      "max": 85,
+      "default": 0.0,
+      "unit": "\u00b0"
+    },
+    {
+      "id": "hitch_deg",
+      "label": "3-Point Rear Hitch Lift",
+      "min": -12,
+      "max": 32,
+      "default": 0,
+      "unit": "\u00b0"
+    },
+    {
+      "id": "hood_open_deg",
+      "label": "Stepped Bonnet Open",
+      "min": 0,
+      "max": 52,
+      "default": 0,
+      "unit": "\u00b0"
+    }
+  ],
+  "bindings": [
+    {
+      "submodel": "rear_wheel_left",
+      "terms": [
+        {
+          "slider": "drive_deg",
+          "axis": "rx",
+          "op": "scale",
+          "k": -1
+        }
+      ]
+    },
+    {
+      "submodel": "rear_wheel_right",
+      "terms": [
+        {
+          "slider": "drive_deg",
+          "axis": "rx",
+          "op": "scale",
+          "k": -1
+        }
+      ]
+    },
+    {
+      "submodel": "rear_diff",
+      "terms": [
+        {
+          "slider": "drive_deg",
+          "axis": "rx",
+          "op": "scale",
+          "k": -1
+        }
+      ]
+    },
+    {
+      "submodel": "driveshaft_pto",
+      "terms": [
+        {
+          "slider": "drive_deg",
+          "axis": "rz",
+          "op": "scale",
+          "k": 1.4
+        }
+      ]
+    },
+    {
+      "submodel": "driveshaft_engine",
+      "terms": [
+        {
+          "slider": "drive_deg",
+          "axis": "rz",
+          "op": "scale",
+          "k": 1.4
+        }
+      ]
+    },
+    {
+      "submodel": "engine_crank",
+      "terms": [
+        {
+          "slider": "drive_deg",
+          "axis": "rz",
+          "op": "scale",
+          "k": -1.4
+        }
+      ]
+    },
+    {
+      "submodel": "front_knuckle_left",
+      "terms": [
+        {
+          "slider": "steer_deg",
+          "axis": "ry",
+          "op": "scale",
+          "k": 1
+        }
+      ]
+    },
+    {
+      "submodel": "front_knuckle_right",
+      "terms": [
+        {
+          "slider": "steer_deg",
+          "axis": "ry",
+          "op": "scale",
+          "k": 1
+        }
+      ]
+    },
+    {
+      "submodel": "steering_tierod",
+      "space": "parent",
+      "terms": [
+        {
+          "slider": "steer_deg",
+          "axis": "tx",
+          "op": "sin",
+          "amp": 40
+        }
+      ]
+    },
+    {
+      "submodel": "steering_pitman",
+      "terms": [
+        {
+          "slider": "steer_deg",
+          "axis": "rx",
+          "op": "scale",
+          "k": 1
+        }
+      ]
+    },
+    {
+      "submodel": "steering_draglink",
+      "space": "parent",
+      "terms": [
+        {
+          "slider": "steer_deg",
+          "axis": "tz",
+          "op": "sin",
+          "amp": -40
+        },
+        {
+          "slider": "steer_deg",
+          "axis": "ty",
+          "op": "one_minus_cos",
+          "amp": -40
+        }
+      ]
+    },
+    {
+      "submodel": "steering_column",
+      "terms": [
+        {
+          "slider": "steer_deg",
+          "axis": "ry",
+          "op": "scale",
+          "k": 4
+        }
+      ]
+    },
+    {
+      "submodel": "mower_eccentric",
+      "terms": [
+        {
+          "slider": "drive_deg",
+          "axis": "rz",
+          "op": "scale",
+          "k": 2
+        }
+      ]
+    },
+    {
+      "submodel": "mower_pitman_rod",
+      "space": "parent",
+      "terms": [
+        {
+          "slider": "drive_deg",
+          "axis": "tx",
+          "op": "sin",
+          "freq": 2,
+          "amp": 10
+        }
+      ]
+    },
+    {
+      "submodel": "mower_bar_hinged",
+      "terms": [
+        {
+          "slider": "mower_fold_deg",
+          "axis": "rz",
+          "op": "scale",
+          "k": -1
+        }
+      ]
+    },
+    {
+      "submodel": "mower_knife_blade",
+      "space": "parent",
+      "terms": [
+        {
+          "slider": "drive_deg",
+          "axis": "tx",
+          "op": "sin",
+          "freq": 2,
+          "amp": 10
+        }
+      ]
+    },
+    {
+      "submodel": "hitch_worm_lever",
+      "terms": [
+        {
+          "slider": "hitch_deg",
+          "axis": "rz",
+          "op": "scale",
+          "k": 24
+        }
+      ]
+    },
+    {
+      "submodel": "hitch_rockshaft",
+      "terms": [
+        {
+          "slider": "hitch_deg",
+          "axis": "rx",
+          "op": "scale",
+          "k": 1
+        }
+      ]
+    },
+    {
+      "submodel": "hitch_lower_arms",
+      "terms": [
+        {
+          "slider": "hitch_deg",
+          "axis": "rx",
+          "op": "scale",
+          "k": 1
+        }
+      ]
+    },
+    {
+      "submodel": "hitch_top_link",
+      "terms": [
+        {
+          "slider": "hitch_deg",
+          "axis": "rx",
+          "op": "scale",
+          "k": 1
+        }
+      ]
+    },
+    {
+      "submodel": "hood_hinged",
+      "terms": [
+        {
+          "slider": "hood_open_deg",
+          "axis": "rx",
+          "op": "scale",
+          "k": -1
+        }
+      ]
+    }
+  ],
+  "demo": {
+    "steer_deg": [
+      [
+        0,
+        0
+      ],
+      [
+        1.2,
+        25
+      ],
+      [
+        2.6,
+        -25
+      ],
+      [
+        4.0,
+        18
+      ],
+      [
+        6.5,
+        22
+      ],
+      [
+        8.5,
+        0
+      ],
+      [
+        9.5,
+        0
+      ]
+    ],
+    "drive_deg": [
+      [
+        0,
+        0
+      ],
+      [
+        2.5,
+        0
+      ],
+      [
+        6.0,
+        720
+      ],
+      [
+        9.5,
+        720
+      ]
+    ],
+    "mower_fold_deg": [
+      [
+        0,
+        0.0
+      ],
+      [
+        3.8,
+        0.0
+      ],
+      [
+        5.2,
+        84
+      ],
+      [
+        7.6,
+        84
+      ],
+      [
+        9.0,
+        0.0
+      ],
+      [
+        9.5,
+        0.0
+      ]
+    ],
+    "hitch_deg": [
+      [
+        0,
+        0
+      ],
+      [
+        5.0,
+        0
+      ],
+      [
+        6.4,
+        32
+      ],
+      [
+        7.8,
+        32
+      ],
+      [
+        9.0,
+        0
+      ],
+      [
+        9.5,
+        0
+      ]
+    ],
+    "hood_open_deg": [
+      [
+        0,
+        0
+      ],
+      [
+        5.2,
+        0
+      ],
+      [
+        6.5,
+        52
+      ],
+      [
+        7.8,
+        52
+      ],
+      [
+        9.0,
+        0
+      ],
+      [
+        9.5,
+        0
+      ]
+    ]
+  }
+}

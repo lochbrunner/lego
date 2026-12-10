@@ -1,0 +1,139 @@
+:root {
+  --green: #1e6b3a;
+  --green-dark: #134726;
+  --yellow: #f2cd37;
+  --panel-bg: rgba(18, 25, 21, 0.88);
+  --panel-border: rgba(255, 255, 255, 0.12);
+  --text: #eef3ef;
+  --muted: #a6b6ac;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background: #dfe4e3; color: var(--text);
+}
+
+#app { display: flex; flex-direction: column; width: 100%; height: 100%; }
+
+/* Top Bar */
+.v-topbar {
+  height: 54px; flex: 0 0 54px; z-index: 20;
+  background: var(--green-dark); border-bottom: 3px solid var(--yellow);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 14px; gap: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.22);
+}
+.v-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.v-back {
+  color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.82rem; font-weight: 700;
+  padding: 5px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.24); white-space: nowrap;
+}
+.v-back:hover { background: rgba(255,255,255,0.14); color: #fff; }
+.v-badge {
+  background: var(--yellow); color: var(--green-dark); font-weight: 900; font-size: 0.72rem;
+  letter-spacing: 0.06em; padding: 3px 8px; border-radius: 5px; white-space: nowrap;
+}
+#modelSelect {
+  background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.26);
+  border-radius: 8px; padding: 6px 10px; font-size: 0.88rem; font-weight: 700;
+  max-width: 340px; cursor: pointer;
+}
+#modelSelect option, #modelSelect optgroup { background: #18231c; color: #eef3ef; }
+
+.v-right { display: flex; align-items: center; gap: 8px; }
+.hud-pill {
+  background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.16);
+  padding: 4px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
+  color: rgba(255,255,255,0.92); white-space: nowrap;
+}
+.hud-pill.ok { border-color: rgba(114, 232, 148, 0.5); color: #a7f3be; }
+.v-btn {
+  background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 7px; padding: 5px 10px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+}
+.v-btn:hover { background: rgba(255,255,255,0.24); }
+.v-btn.primary { background: var(--yellow); color: var(--green-dark); border-color: transparent; }
+.v-btn.primary:hover { background: #ffe05c; }
+
+/* Main Viewport */
+.v-stage { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+#gpuCanvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+#gpuCanvas:active { cursor: grabbing; }
+
+/* Bottom Left Floating Controls Hint + Stats */
+.v-hud-bottom {
+  position: absolute; left: 14px; bottom: 14px; z-index: 10;
+  background: rgba(18, 25, 21, 0.78); backdrop-filter: blur(8px);
+  border: 1px solid var(--panel-border); border-radius: 10px;
+  padding: 8px 12px; font-size: 0.75rem; color: var(--muted);
+  display: flex; flex-direction: column; gap: 3px; pointer-events: none;
+}
+.v-hud-bottom strong { color: #fff; }
+
+/* Right Collapsible Inspector Drawer */
+.v-panel {
+  position: absolute; top: 12px; right: 12px; bottom: 12px; width: 310px; z-index: 15;
+  background: var(--panel-bg); backdrop-filter: blur(12px);
+  border: 1px solid var(--panel-border); border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.28);
+  display: flex; flex-direction: column; overflow: hidden;
+  transition: transform 0.2s ease;
+}
+.v-panel.collapsed { transform: translateX(calc(100% + 20px)); }
+.v-panel-scroll { flex: 1; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 14px; }
+
+.v-sec { border-bottom: 1px solid rgba(255,255,255,0.09); padding-bottom: 12px; }
+.v-sec:last-child { border-bottom: none; padding-bottom: 0; }
+.v-sec-title {
+  font-size: 0.72rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--yellow); margin: 0 0 8px; display: flex; justify-content: space-between; align-items: center;
+}
+
+.preset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.preset-btn {
+  background: rgba(255,255,255,0.08); color: var(--text); border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 7px; padding: 6px 4px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+}
+.preset-btn:hover { background: rgba(255,255,255,0.18); border-color: var(--yellow); }
+.preset-btn.active { background: var(--green); border-color: var(--yellow); color: #fff; }
+
+.slider-row { display: flex; flex-direction: column; gap: 3px; margin-bottom: 8px; }
+.slider-row:last-child { margin-bottom: 0; }
+.slider-head { display: flex; justify-content: space-between; font-size: 0.79rem; font-weight: 600; }
+.slider-val { color: var(--yellow); font-variant-numeric: tabular-nums; font-weight: 800; }
+input[type="range"] { width: 100%; accent-color: var(--yellow); cursor: pointer; margin: 0; }
+
+.toggle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.toggle-item {
+  display: flex; align-items: center; gap: 6px; font-size: 0.79rem; font-weight: 600;
+  background: rgba(255,255,255,0.06); padding: 6px 8px; border-radius: 7px; cursor: pointer;
+}
+.toggle-item input { accent-color: var(--yellow); margin: 0; cursor: pointer; }
+
+.btn-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.btn-row .v-btn { flex: 1; text-align: center; }
+
+/* Drop overlay & Loading / Error overlay */
+.v-overlay {
+  position: absolute; inset: 0; z-index: 30;
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+  background: rgba(19, 32, 24, 0.76); backdrop-filter: blur(6px);
+}
+.v-overlay.hidden { display: none; }
+.v-card {
+  background: #17231b; border: 1px solid rgba(255,255,255,0.18); border-radius: 16px;
+  padding: 24px 28px; max-width: 520px; text-align: center; box-shadow: 0 18px 48px rgba(0,0,0,0.4);
+}
+.v-card h2 { margin: 0 0 8px; color: var(--yellow); font-size: 1.3rem; }
+.v-card p { margin: 0 0 12px; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+.v-card code { background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px; color: #fff; }
+.v-dropzone {
+  border: 1.5px dashed rgba(255,255,255,0.26); border-radius: 9px; padding: 10px;
+  text-align: center; font-size: 0.78rem; color: var(--muted); cursor: pointer;
+}
+.v-dropzone:hover { border-color: var(--yellow); color: #fff; }
+
+@media (max-width: 760px) {
+  .v-panel { width: calc(100% - 24px); max-height: 46%; top: auto; }
+  .hud-pill.hide-sm { display: none; }
+}

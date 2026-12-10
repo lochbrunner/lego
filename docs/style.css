@@ -36,6 +36,12 @@ a:hover { text-decoration: underline; }
   max-width: 1280px; margin: 0 auto; padding: 0.75rem 1.25rem;
   display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
 }
+.brand-group { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.hub-back {
+  color: rgba(255,255,255,0.78); font-size: 0.82rem; font-weight: 700;
+  padding: 0.25rem 0.6rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22);
+}
+.hub-back:hover { background: rgba(255,255,255,0.14); color: #fff; text-decoration: none; }
 .brand {
   display: flex; align-items: center; gap: 0.65rem;
   color: #fff; font-weight: 800; font-size: 1.15rem; letter-spacing: 0.01em;
@@ -107,11 +113,17 @@ a:hover { text-decoration: underline; }
 .card-body h3 { margin: 0; font-size: 1.12rem; color: var(--fendt-dark); }
 .card-body p { margin: 0; font-size: 0.92rem; color: var(--muted); }
 .card-meta { font-size: 0.82rem; font-weight: 700; color: var(--fendt-green); margin-top: auto; padding-top: 0.5rem; }
+.card-dashed {
+  background: var(--surface-alt); border: 2px dashed #bfd0c3; border-radius: var(--radius);
+  padding: 2rem 1.5rem; display: flex; flex-direction: column; justify-content: center;
+  align-items: flex-start; gap: 0.6rem; color: var(--muted);
+}
+.card-dashed h3 { margin: 0; color: var(--fendt-dark); }
 
 /* Video section */
 .video-box {
   background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-  padding: 1.25rem; box-shadow: var(--shadow);
+  padding: 1.25rem; box-shadow: var(--shadow); overflow: hidden;
 }
 .video-box video {
   width: 100%; max-height: 540px; border-radius: 12px; display: block; background: #cfd3d6;
@@ -131,9 +143,7 @@ a:hover { text-decoration: underline; }
 .dl-card a { margin-top: 0.45rem; font-weight: 700; font-size: 0.9rem; }
 
 /* Instructions Layout */
-.book-tabs {
-  display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.4rem;
-}
+.book-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.4rem; }
 .book-tab {
   background: var(--surface); border: 1.5px solid var(--border); color: var(--ink);
   padding: 0.55rem 1rem; border-radius: 10px; font-weight: 700; font-size: 0.9rem;
@@ -167,9 +177,7 @@ a:hover { text-decoration: underline; }
   display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.86rem; font-weight: 700;
   color: var(--muted); cursor: pointer; user-select: none;
 }
-.step-body {
-  display: grid; grid-template-columns: 340px 1fr; gap: 0;
-}
+.step-body { display: grid; grid-template-columns: 340px 1fr; gap: 0; }
 .step-callout {
   background: #f2f6f2; border-right: 1px solid var(--border); padding: 1rem;
   display: flex; flex-direction: column; gap: 0.55rem;
@@ -178,9 +186,7 @@ a:hover { text-decoration: underline; }
   font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
   color: var(--fendt-dark); display: flex; justify-content: space-between;
 }
-.callout-list {
-  display: flex; flex-direction: column; gap: 0.32rem; max-height: 440px; overflow-y: auto;
-}
+.callout-list { display: flex; flex-direction: column; gap: 0.32rem; max-height: 440px; overflow-y: auto; }
 .part-chip {
   background: #fff; border: 1px solid #d9e2da; border-radius: 8px;
   padding: 0.35rem 0.55rem; display: grid; grid-template-columns: 16px 34px 1fr;

@@ -1,0 +1,127 @@
+{
+  "collections": [
+    {
+      "slug": "fendt_dieselross",
+      "title": "Fendt Dieselross F24 Collection",
+      "models": [
+        {
+          "id": "fendt_dieselross",
+          "slug": "fendt_dieselross",
+          "title": "Fendt Dieselross F24 + M\u00e4hbalken",
+          "subtitle": "558 pcs \u00b7 Working Steering, Engine, PTO, Hitch & Mower",
+          "pieces": 558,
+          "mpd": "../fendt_dieselross/models/fendt_dieselross.mpd",
+          "rig": "../fendt_dieselross/data/rig_tractor.json",
+          "default_cam": [
+            -38.0,
+            20.0
+          ]
+        },
+        {
+          "id": "fendt_with_kreiselheuer",
+          "slug": "fendt_dieselross",
+          "title": "Fendt + Kreiselheuer (Hay Tedder)",
+          "subtitle": "691 pcs \u00b7 Coupled PTO Twin-Rotor Tedder",
+          "pieces": 691,
+          "mpd": "../fendt_dieselross/models/fendt_with_kreiselheuer.mpd",
+          "rig": "../fendt_dieselross/data/rig_kreiselheuer.json",
+          "default_cam": [
+            218.0,
+            22.0
+          ]
+        },
+        {
+          "id": "fendt_with_kartoffelroder",
+          "slug": "fendt_dieselross",
+          "title": "Fendt + Kartoffelroder (Potato Digger)",
+          "subtitle": "665 pcs \u00b7 Coupled PTO 8-Spoked Spinner Digger",
+          "pieces": 665,
+          "mpd": "../fendt_dieselross/models/fendt_with_kartoffelroder.mpd",
+          "rig": "../fendt_dieselross/data/rig_kartoffelroder.json",
+          "default_cam": [
+            215.0,
+            22.0
+          ]
+        },
+        {
+          "id": "fendt_with_drehpflug",
+          "slug": "fendt_dieselross",
+          "title": "Fendt + Zweischar-Volldrehpflug",
+          "subtitle": "623 pcs \u00b7 Coupled 180\u00b0 Reversible Moldboard Plow",
+          "pieces": 623,
+          "mpd": "../fendt_dieselross/models/fendt_with_drehpflug.mpd",
+          "rig": "../fendt_dieselross/data/rig_drehpflug.json",
+          "default_cam": [
+            218.0,
+            22.0
+          ]
+        },
+        {
+          "id": "fendt_with_kipper",
+          "slug": "fendt_dieselross",
+          "title": "Fendt + Einachs-Kipper (Tipping Trailer)",
+          "subtitle": "756 pcs \u00b7 Coupled Hydraulic Tipping Wooden Trailer",
+          "pieces": 756,
+          "mpd": "../fendt_dieselross/models/fendt_with_kipper.mpd",
+          "rig": "../fendt_dieselross/data/rig_kipper.json",
+          "default_cam": [
+            222.0,
+            24.0
+          ]
+        },
+        {
+          "id": "impl_kreiselheuer",
+          "slug": "fendt_dieselross",
+          "title": "Standalone: Kreiselheuer",
+          "subtitle": "133 pcs \u00b7 Book 2 Implement",
+          "pieces": 133,
+          "mpd": "../fendt_dieselross/models/impl_kreiselheuer.mpd",
+          "rig": "",
+          "default_cam": [
+            215.0,
+            24.0
+          ]
+        },
+        {
+          "id": "impl_kartoffelroder",
+          "slug": "fendt_dieselross",
+          "title": "Standalone: Kartoffelroder",
+          "subtitle": "107 pcs \u00b7 Book 3 Implement",
+          "pieces": 107,
+          "mpd": "../fendt_dieselross/models/impl_kartoffelroder.mpd",
+          "rig": "",
+          "default_cam": [
+            142.0,
+            24.0
+          ]
+        },
+        {
+          "id": "impl_drehpflug",
+          "slug": "fendt_dieselross",
+          "title": "Standalone: Volldrehpflug",
+          "subtitle": "65 pcs \u00b7 Book 4 Implement",
+          "pieces": 65,
+          "mpd": "../fendt_dieselross/models/impl_drehpflug.mpd",
+          "rig": "",
+          "default_cam": [
+            220.0,
+            24.0
+          ]
+        },
+        {
+          "id": "impl_kipper",
+          "slug": "fendt_dieselross",
+          "title": "Standalone: Einachs-Kipper",
+          "subtitle": "198 pcs \u00b7 Book 5 Implement",
+          "pieces": 198,
+          "mpd": "../fendt_dieselross/models/impl_kipper.mpd",
+          "rig": "",
+          "default_cam": [
+            220.0,
+            24.0
+          ]
+        }
+      ]
+    }
+  ]
+}

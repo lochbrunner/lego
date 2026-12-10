@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebGPU 3D LEGO Model Viewer — Functional LEGO Machines</title>
+  <link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+<div id="app">
+  <header class="v-topbar">
+    <div class="v-left">
+      <a id="backLink" class="v-back" href="../index.html">← All Models</a>
+      <span class="v-badge">WEBGPU 3D</span>
+      <select id="modelSelect" title="Switch LDraw .mpd Model"></select>
+    </div>
+    <div class="v-right">
+      <span id="gpuBadge" class="hud-pill hide-sm">Initializing WebGPU…</span>
+      <span id="fpsBadge" class="hud-pill">-- FPS</span>
+      <button id="screenshotBtn" class="v-btn" title="Save PNG Snapshot">Snapshot</button>
+      <button id="panelToggleBtn" class="v-btn primary">Inspector</button>
+    </div>
+  </header>
+
+  <main class="v-stage" id="dropTarget">
+    <canvas id="gpuCanvas"></canvas>
+
+    <div class="v-hud-bottom" id="statsHud">
+      <div><strong id="hudTitle">Loading model…</strong></div>
+      <div id="hudStats">0 pieces · 0 triangles · WebGPU</div>
+      <div>Drag: Orbit · Shift+Drag / Right-Drag: Pan · Scroll: Zoom · Drop any <code>.mpd</code>/<code>.ldr</code></div>
+    </div>
+
+    <aside class="v-panel" id="inspectorPanel">
+      <div class="v-panel-scroll">
+        <section class="v-sec">
+          <h3 class="v-sec-title"><span>Camera Views</span><button id="autoSpinBtn" class="preset-btn" style="padding:2px 8px">Turntable</button></h3>
+          <div class="preset-grid">
+            <button class="preset-btn" data-cam="-38,20">Front-Left</button>
+            <button class="preset-btn" data-cam="42,22">Front-Right</button>
+            <button class="preset-btn" data-cam="214,20">Rear 3/4</button>
+            <button class="preset-btn" data-cam="-90,10">Left Side</button>
+            <button class="preset-btn" data-cam="90,10">Right Side</button>
+            <button class="preset-btn" data-cam="-35,58">Top 3/4</button>
+          </div>
+        </section>
+
+        <section class="v-sec" id="rigSection" style="display:none">
+          <h3 class="v-sec-title"><span>Live Mechanisms</span></h3>
+          <div id="rigSliders"></div>
+          <div class="btn-row">
+            <button id="demoAnimBtn" class="v-btn primary">Play Demo</button>
+            <button id="resetRigBtn" class="v-btn">Reset Pose</button>
+          </div>
+        </section>
+
+        <section class="v-sec">
+          <h3 class="v-sec-title"><span>Assembly Explorer</span></h3>
+          <div class="slider-row">
+            <div class="slider-head"><span>Visible Pieces</span><span class="slider-val" id="pieceSliderVal">0 / 0</span></div>
+            <input type="range" id="pieceSlider" min="1" max="1" value="1">
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Exploded View</span><span class="slider-val" id="explodeVal">0%</span></div>
+            <input type="range" id="explodeSlider" min="0" max="100" value="0">
+          </div>
+          <div class="btn-row">
+            <button id="playBuildBtn" class="v-btn">Animate Build</button>
+            <button id="resetAsmBtn" class="v-btn">Full Model</button>
+          </div>
+        </section>
+
+        <section class="v-sec">
+          <h3 class="v-sec-title"><span>WebGPU Studio Render</span></h3>
+          <div class="toggle-grid">
+            <label class="toggle-item"><input type="checkbox" id="optShadows" checked> PCF Shadows</label>
+            <label class="toggle-item"><input type="checkbox" id="optEdges" checked> LEGO Edges</label>
+            <label class="toggle-item"><input type="checkbox" id="optFloor" checked> Studio Floor</label>
+            <label class="toggle-item"><input type="checkbox" id="optXray"> X-Ray View</label>
+          </div>
+          <div class="slider-row" style="margin-top:8px">
+            <div class="slider-head"><span>Studio Exposure</span><span class="slider-val" id="expVal">1.08</span></div>
+            <input type="range" id="expSlider" min="70" max="155" value="108">
+          </div>
+        </section>
+
+        <section class="v-sec">
+          <h3 class="v-sec-title"><span>Open Local LDraw File</span></h3>
+          <label class="v-dropzone" for="localFileInput">
+            Click or drop any <code>.mpd</code> / <code>.ldr</code> file here to render in WebGPU
+          </label>
+          <input type="file" id="localFileInput" accept=".mpd,.ldr,.dat" style="display:none">
+        </section>
+      </div>
+    </aside>
+
+    <div class="v-overlay" id="statusOverlay">
+      <div class="v-card">
+        <h2 id="overlayTitle">Initializing WebGPU…</h2>
+        <p id="overlayMsg">Loading LDraw color table, model files, and binary part geometry.</p>
+        <div id="overlayActions"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
