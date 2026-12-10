@@ -1,0 +1,155 @@
+0 FILE impl_drehpflug.ldr
+0 2-Furrow Reversible Moldboard Plow (Zweischar-Volldrehpflug)
+0 Name: impl_drehpflug.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 STEP
+0 // Drehpflug headstock
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 impl_plow_headstock.ldr
+0 // Reversible 2-furrow plow assembly
+1 16 0 -114 300 1 0 0 0 1 0 0 0 1 impl_plow_body.ldr
+0 NOFILE
+
+0 FILE impl_plow_headstock.ldr
+0 Drehpflug Pinned Lemken Blue Headstock & Turnover Box
+0 Name: impl_plow_headstock.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // Plow lower 3-point crossbar 7L
+1 1 0 -114 220 0 0 1 1 0 0 0 1 0 32524.dat
+0 // Plow upper top-link clevis 5L
+1 1 0 -154 220 0 0 1 1 0 0 0 1 0 32316.dat
+0 // 3-point lower quick-hitch coupler
+1 0 -40 -114 200 -1 0 0 0 0 -1 0 -1 0 15100.dat
+0 // 3-point lower coupler pin
+1 0 -40 -114 210 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // 3-point lower quick-hitch coupler
+1 0 40 -114 200 1 0 0 0 0 -1 0 1 0 15100.dat
+0 // 3-point lower coupler pin
+1 0 40 -114 210 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // 3-point top-link quick-hitch coupler
+1 0 20 -154 200 -1 0 0 0 0 -1 0 -1 0 15100.dat
+0 // 3-point top-link coupler pin
+1 0 20 -154 210 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Plow headstock vertical strut 3L
+1 1 -40 -134 240 1 0 0 0 0 -1 0 1 0 32523.dat
+0 // Headstock strut lower pin
+1 0 -40 -114 230 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Headstock strut upper pin
+1 0 -40 -154 230 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Turnover housing side rail 3L
+1 1 -20 -114 260 0 -1 0 1 0 0 0 0 1 32523.dat
+0 // Turnover housing strut pin
+1 0 -30 -114 240 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Turnover rear bearing perp connector
+1 0 -40 -114 280 1 0 0 0 0 -1 0 1 0 15100.dat
+0 // Turnover rear bearing lock pin
+1 0 -40 -114 290 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Plow headstock vertical strut 3L
+1 1 40 -134 240 1 0 0 0 0 -1 0 1 0 32523.dat
+0 // Headstock strut lower pin
+1 0 40 -114 230 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Headstock strut upper pin
+1 0 40 -154 230 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Turnover housing side rail 3L
+1 1 20 -114 260 0 -1 0 1 0 0 0 0 1 32523.dat
+0 // Turnover housing strut pin
+1 0 30 -114 240 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Turnover rear bearing perp connector
+1 0 40 -114 280 -1 0 0 0 0 -1 0 -1 0 15100.dat
+0 // Turnover rear bearing lock pin
+1 0 40 -114 290 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Turnover axle rear bearing 5L
+1 72 0 -114 300 0 0 1 1 0 0 0 1 0 32316.dat
+0 // Red manual turnover latch lever
+1 4 -20 -206 232 0.9848 0.1736 0 -0.1736 0.9848 0 0 0 1 30374.dat
+0 NOFILE
+
+0 FILE impl_plow_body.ldr
+0 Reversible 2-Furrow Moldboard Plow Beam, 4 Blades & Coulter
+0 Name: impl_plow_body.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // Turnover pivot 4L axle
+1 0 0 0 -18 0 0 1 0 1 0 -1 0 0 3705.dat
+0 // Turnover axle front lock bush
+1 4 0 0 -52 1 0 0 0 1 0 0 0 1 3713.dat
+0 // Rigid 22.5-deg Lemken Blue angle connector #3
+1 1 0 0 20 0 -1 0 1 0 0 0 0 1 32016.dat
+0 // Lemken Blue 13L diagonal main beam
+1 1 45.922 0 130.8655 0 -0.9239 0.3827 1 0 0 0 0.3827 0.9239 41239.dat
+0 // Unbroken 9L Blue plow shank #1
+1 1 41.4386 0 67.7791 0.3827 -0.9239 0 0 0 -1 0.9239 0.3827 0 40490.dat
+0 // Shank #1 main beam lock pin
+1 0 32.1998 0 71.6059 0.9239 0 0.3827 0 1 0 -0.3827 0 0.9239 2780.dat
+0 // Plow landside sole #1 (lower)
+1 72 22.961 80 75.4328 0 -0.9239 0.3827 1 0 0 0 0.3827 0.9239 32523.dat
+0 // Landside sole #1 pin
+1 0 32.1998 80 71.6059 0.9239 0 0.3827 0 1 0 -0.3827 0 0.9239 2780.dat
+0 // Moldboard #1 mount pin
+1 0 50.6774 60 63.9523 0.9239 0 0.3827 0 1 0 -0.3827 0 0.9239 2780.dat
+0 // Curved steel moldboard #1 (lower)
+1 71 61.9162 65 92.1254 0.2712 0.8409 0.4683 -0.9374 0.3412 -0.0698 -0.2184 -0.4201 0.8808 41747.dat
+0 // Moldboard rear wing #1 (lower)
+1 71 71.9162 62 96.1254 0.809 0 0.5878 0 1 0 -0.5878 0 0.809 15068.dat
+0 // Hardened cutting share #1 (lower)
+1 72 30.961 86 57.4328 0.9272 0 0.3746 0 1 0 -0.3746 0 0.9272 11477.dat
+0 // Plow landside sole #1 (upper)
+1 72 22.961 -80 75.4328 0 -0.9239 0.3827 1 0 0 0 0.3827 0.9239 32523.dat
+0 // Landside sole #1 pin
+1 0 32.1998 -80 71.6059 0.9239 0 0.3827 0 1 0 -0.3827 0 0.9239 2780.dat
+0 // Moldboard #1 mount pin
+1 0 50.6774 -60 63.9523 0.9239 0 0.3827 0 1 0 -0.3827 0 0.9239 2780.dat
+0 // Curved steel moldboard #1 (upper)
+1 71 61.9162 -65 92.1254 -0.2712 0.8409 0.4683 -0.9374 -0.3412 0.0698 0.2184 -0.4201 0.8808 41748.dat
+0 // Moldboard rear wing #1 (upper)
+1 71 71.9162 -62 96.1254 -0.809 0 -0.5878 0 -1 0 -0.5878 0 0.809 15068.dat
+0 // Hardened cutting share #1 (upper)
+1 72 30.961 -86 57.4328 -0.9272 0 -0.3746 0 -1 0 -0.3746 0 0.9272 11477.dat
+0 // Unbroken 9L Blue plow shank #2
+1 1 79.7069 0 160.1671 0.3827 -0.9239 0 0 0 -1 0.9239 0.3827 0 40490.dat
+0 // Shank #2 main beam lock pin
+1 0 70.4681 0 163.9939 0.9239 0 0.3827 0 1 0 -0.3827 0 0.9239 2780.dat
+0 // Plow landside sole #2 (lower)
+1 72 61.2293 80 167.8207 0 -0.9239 0.3827 1 0 0 0 0.3827 0.9239 32523.dat
+0 // Landside sole #2 pin
+1 0 70.4681 80 163.9939 0.9239 0 0.3827 0 1 0 -0.3827 0 0.9239 2780.dat
+0 // Moldboard #2 mount pin
+1 0 88.9457 60 156.3402 0.9239 0 0.3827 0 1 0 -0.3827 0 0.9239 2780.dat
+0 // Curved steel moldboard #2 (lower)
+1 71 100.1845 65 184.5134 0.2712 0.8409 0.4683 -0.9374 0.3412 -0.0698 -0.2184 -0.4201 0.8808 41747.dat
+0 // Moldboard rear wing #2 (lower)
+1 71 110.1845 62 188.5134 0.809 0 0.5878 0 1 0 -0.5878 0 0.809 15068.dat
+0 // Hardened cutting share #2 (lower)
+1 72 69.2293 86 149.8207 0.9272 0 0.3746 0 1 0 -0.3746 0 0.9272 11477.dat
+0 // Plow landside sole #2 (upper)
+1 72 61.2293 -80 167.8207 0 -0.9239 0.3827 1 0 0 0 0.3827 0.9239 32523.dat
+0 // Landside sole #2 pin
+1 0 70.4681 -80 163.9939 0.9239 0 0.3827 0 1 0 -0.3827 0 0.9239 2780.dat
+0 // Moldboard #2 mount pin
+1 0 88.9457 -60 156.3402 0.9239 0 0.3827 0 1 0 -0.3827 0 0.9239 2780.dat
+0 // Curved steel moldboard #2 (upper)
+1 71 100.1845 -65 184.5134 -0.2712 0.8409 0.4683 -0.9374 -0.3412 0.0698 0.2184 -0.4201 0.8808 41748.dat
+0 // Moldboard rear wing #2 (upper)
+1 71 110.1845 -62 188.5134 -0.809 0 -0.5878 0 -1 0 -0.5878 0 0.809 15068.dat
+0 // Hardened cutting share #2 (upper)
+1 72 69.2293 -86 149.8207 -0.9272 0 -0.3746 0 -1 0 -0.3746 0 0.9272 11477.dat
+0 // Disc coulter shank 3L
+1 72 64.3996 20 123.2119 0.3827 -0.9239 0 0 0 -1 0.9239 0.3827 0 32523.dat
+0 // Coulter shank lock pin
+1 0 55.1608 0 127.0387 0.9239 0 0.3827 0 1 0 -0.3827 0 0.9239 2780.dat
+0 // Disc coulter hub axle
+1 0 73.6384 40 119.385 0.9239 0 0.3827 0 1 0 -0.3827 0 0.9239 32062.dat
+0 // Spinning steel disc coulter
+1 71 79.1817 40 117.0889 0 -0.9239 0.3827 1 0 0 0 0.3827 0.9239 4740.dat
+0 // Rear depth wheel fork 5L
+1 1 110.3216 40 234.0774 0.3827 -0.9239 0 0 0 -1 0.9239 0.3827 0 32316.dat
+0 // Depth wheel fork lock pin
+1 0 101.0828 0 237.9043 0.9239 0 0.3827 0 1 0 -0.3827 0 0.9239 2780.dat
+0 // Depth wheel axle
+1 0 110.3216 84 234.0774 0.9239 0 0.3827 0 1 0 -0.3827 0 0.9239 32062.dat
+0 // Depth wheel Red rim
+1 4 110.3216 84 234.0774 -0.3827 0 0.9239 0 1 0 -0.9239 0 -0.3827 42610.dat
+0 // Depth wheel tire (R=30)
+1 256 110.3216 84 234.0774 -0.3827 0 0.9239 0 1 0 -0.9239 0 -0.3827 61254.dat
+0 NOFILE

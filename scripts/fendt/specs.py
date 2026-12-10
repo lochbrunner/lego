@@ -17,11 +17,11 @@ Z_REAR_AXLE = 0.0
 Y_REAR_AXLE = -134.0
 X_REAR_WHEEL = 140.0   # Inner tire wall at ±85, outer wall at ±195 (156 mm track)
 
-# Front wheels: 70695 Tyre 56 x 26 Tractor (R = 69.8 LDU, W = 64 LDU) on bright Red 56145 Rim
+# Front wheels: Option B — slim tall 32019 Tyre 62.4 x 20 (R = 78.3 LDU, W = 50 LDU) on bright Red 86652 Rim
 Z_FRONT_AXLE = -400.0  # Wheelbase = 400 LDU = 20 studs = 160 mm
-Y_FRONT_AXLE = -70.0   # Exactly 64 LDU (8 plates) lower than rear axle -> dead-level stance!
+Y_FRONT_AXLE = -78.0   # Exact 1-plate (8 LDU) step up for R=78.3 LDU tire -> dead-level stance on Y = 0.0!
 X_KINGPIN = 100.0      # Left/Right steering kingpins at ±100 LDU
-X_FRONT_WHEEL = 144.0  # Inner tire wall at ±112 (clears kingpin & mini mudguards), outer wall at ±176
+X_FRONT_WHEEL = 148.0  # Rim origin (32019/86652 Z-center = -9.5 -> tire centered at ±138.5, inner ±113.5, outer ±163.5!)
 
 # --- Open Green Cast-Iron Chassis Frame ---
 X_FRAME_RAIL = 40.0    # Twin main Green rails at X = ±40 (3-stud inner channel [-30, +30])
@@ -48,18 +48,18 @@ STEER_COL_PITCH_DEG = 26.0  # More upright classic tractor column reaching high 
 
 X_PITMAN = -60.0
 Y_PITMAN = -154.0
-Z_PITMAN = -160.0
+Z_PITMAN = -140.0           # Aligned with steering gearbox at Z=-140 -> exact 12-stud (240 LDU) 13L drag-link to Z=-380!
 PITMAN_ARM_LEN = 40.0       # 2 studs (40 LDU) -> ±30 deg swing gives ±20 LDU drag-link stroke!
 
-X_DRAGLINK = -78.0          # Exposed clearly outside the Green engine block (X = -50), inside left tires!
-Y_DRAGLINK_REAR = -124.0    # Bottom of Pitman arm
-Y_DRAGLINK_FRONT = -96.0    # Left steering knuckle inward horn (gentle authentic downward slope!)
+X_DRAGLINK = -80.0          # Clean adjacent Technic plane (1 stud outboard of Pitman X=-60, 1 stud inboard of kingpin horn X=-100!)
+Y_DRAGLINK_REAR = -114.0    # Bottom hole of 3L Pitman arm (Y_PITMAN + 40 = -114!)
+Y_DRAGLINK_FRONT = -118.0   # Left knuckle rearward steering horn at Z=-380, X=-100 (nearly horizontal — clean real-pin geometry!)
 Z_STEER_TIEROD = -360.0     # Rear tie-rod 2 studs behind front axle
 
 # --- Right-Side Reciprocating Mähbalken (Sickle-Bar Mower) ---
-Z_MOWER = -200.0            # Mounted cleanly between front tire (-330) and rear tire (-134)!
-X_MOWER_HINGE = 76.0        # Fold hinge pivot right outside the right frame rail
-Y_MOWER_HINGE = -32.0       # Just skimming above ground (Y=0) in working position (0 deg); folds UP 85 deg!
+Z_MOWER = -200.0            # Mounted cleanly between front tire (-322) and rear tire (-134)!
+X_MOWER_HINGE = 80.0        # Clean stud grid (1 stud outboard of X=+60 drop arm -> pinned directly via 2780!)
+Y_MOWER_HINGE = -34.0       # Clean stud grid (5 studs = 100 LDU below Y_RAIL_LOW = -134 -> exact 7L drop arm hole!)
 
 # --- Open Rear 3-Point Hitch ("Kraftheber") ---
 Z_HITCH_TOWER = 80.0

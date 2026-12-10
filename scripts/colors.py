@@ -131,6 +131,7 @@ class Color:
     SAND_GREEN = 378
     SAND_BLUE = 379
     DARK_ORANGE = 484
+    RUBBER_BLACK = 256
 
 
 def ldraw_to_rebrickable_color(ldraw_id: int) -> int:
