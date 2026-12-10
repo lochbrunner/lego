@@ -122,10 +122,16 @@ export function parseLDrawMPD(text) {
     submodelNodes.push(node);
     if (parentNode) parentNode.children.push(node);
 
+    let pendingComment = "";
     for (const line of lines) {
+      if (line.startsWith("0 //")) {
+        pendingComment = line.slice(4).trim();
+        continue;
+      }
       const toks = line.split(/\s+/);
       if (toks[0] === "0" && toks[1] && toks[1].toUpperCase() === "STEP") {
         stepIndex++;
+        pendingComment = "";
         continue;
       }
       if (toks[0] !== "1" || toks.length < 15) continue;
@@ -139,6 +145,8 @@ export function parseLDrawMPD(text) {
       const refRaw = toks.slice(14).join(" ").trim();
       const refLower = refRaw.toLowerCase().replace(/\\/g, "/");
       const m = ldrawToMat4(x, y, z, a, b, cc, d, e, f, g, h, ii);
+      const cmt = pendingComment;
+      pendingComment = "";
 
       if (subfiles.has(refLower)) {
         buildNode(refLower, node, m, effColor, depth + 1);
@@ -150,6 +158,7 @@ export function parseLDrawMPD(text) {
           step: stepIndex,
           partId,
           colorId: effColor,
+          comment: cmt,
           node,
           localMat: m,
           worldMat: mat4Identity(),
@@ -507,5 +516,165 @@ export function makeFallbackBoxMesh() {
     vertices,
     indices,
     edges: new Float32Array(0),
+  };
+}
+
+/** Invert a general 4x4 column-major affine matrix (rotation/scale/reflection + translation). */
+export function mat4InvertAffine(m) {
+  const a00 = m[0], a01 = m[4], a02 = m[8],  tx = m[12];
+  const a10 = m[1], a11 = m[5], a12 = m[9],  ty = m[13];
+  const a20 = m[2], a21 = m[6], a22 = m[10], tz = m[14];
+
+  const c00 = a11 * a22 - a12 * a21;
+  const c01 = -(a10 * a22 - a12 * a20);
+  const c02 = a10 * a21 - a11 * a20;
+  const det = a00 * c00 + a01 * c01 + a02 * c02;
+  if (Math.abs(det) < 1e-18) return null;
+  const invDet = 1.0 / det;
+
+  const r00 = c00 * invDet;
+  const r01 = (a02 * a21 - a01 * a22) * invDet;
+  const r02 = (a01 * a12 - a02 * a11) * invDet;
+  const r10 = c01 * invDet;
+  const r11 = (a00 * a22 - a02 * a20) * invDet;
+  const r12 = (a02 * a10 - a00 * a12) * invDet;
+  const r20 = c02 * invDet;
+  const r21 = (a01 * a20 - a00 * a21) * invDet;
+  const r22 = (a00 * a11 - a01 * a10) * invDet;
+
+  return new Float32Array([
+    r00, r10, r20, 0,
+    r01, r11, r21, 0,
+    r02, r12, r22, 0,
+    -(r00 * tx + r01 * ty + r02 * tz),
+    -(r10 * tx + r11 * ty + r12 * tz),
+    -(r20 * tx + r21 * ty + r22 * tz),
+    1,
+  ]);
+}
+
+/**
+ * Compute world-space camera ray matching WebGPULegoEngine's exact 40° vertical FOV perspective + LookAt view.
+ * ndcX in [-1, 1] (left..right), ndcY in [-1, 1] (bottom..top).
+ */
+export function computeCameraRay(eye, target, ndcX, ndcY, aspect, fovYDeg = 40) {
+  let fx = target[0] - eye[0], fy = target[1] - eye[1], fz = target[2] - eye[2];
+  let flen = Math.hypot(fx, fy, fz) || 1;
+  fx /= flen; fy /= flen; fz /= flen;
+
+  // right = normalize(cross(forward, up=[0,1,0]))
+  let rx = -fz, ry = 0, rz = fx;
+  let rlen = Math.hypot(rx, ry, rz) || 1;
+  rx /= rlen; ry /= rlen; rz /= rlen;
+
+  // up = cross(right, forward)
+  const ux = ry * fz - rz * fy;
+  const uy = rz * fx - rx * fz;
+  const uz = rx * fy - ry * fx;
+
+  const tanHalf = Math.tan((fovYDeg * Math.PI) / 360);
+  const sx = ndcX * tanHalf * aspect;
+  const sy = ndcY * tanHalf;
+  let dx = fx + rx * sx + ux * sy;
+  let dy = fy + ry * sx + uy * sy;
+  let dz = fz + rz * sx + uz * sy;
+  const dlen = Math.hypot(dx, dy, dz) || 1;
+  return {
+    origin: [eye[0], eye[1], eye[2]],
+    dir: [dx / dlen, dy / dlen, dz / dlen],
+  };
+}
+
+function rayIntersectsAABB(ox, oy, oz, dx, dy, dz, bmin, bmax, maxT) {
+  let tmin = 0.0, tmax = maxT;
+  for (let axis = 0; axis < 3; axis++) {
+    const o = axis === 0 ? ox : axis === 1 ? oy : oz;
+    const d = axis === 0 ? dx : axis === 1 ? dy : dz;
+    const mn = bmin[axis], mx = bmax[axis];
+    if (Math.abs(d) < 1e-12) {
+      if (o < mn || o > mx) return false;
+    } else {
+      const invD = 1.0 / d;
+      let t1 = (mn - o) * invD;
+      let t2 = (mx - o) * invD;
+      if (t1 > t2) { const tmp = t1; t1 = t2; t2 = tmp; }
+      if (t1 > tmin) tmin = t1;
+      if (t2 < tmax) tmax = t2;
+      if (tmin > tmax) return false;
+    }
+  }
+  return tmax >= 0.0;
+}
+
+/**
+ * Exact ray-triangle picker across all currently visible leaf parts in world space.
+ * Returns { part, t, worldPoint } for the closest hit, or null if background was clicked.
+ */
+export function pickLeafPart(scene, partCache, visibleCount, rayOrigin, rayDir) {
+  if (!scene || !partCache) return null;
+  const limit = Math.min(visibleCount, scene.leafParts.length);
+  const [wox, woy, woz] = rayOrigin;
+  const [wdx, wdy, wdz] = rayDir;
+
+  let bestT = Infinity;
+  let bestPart = null;
+
+  for (let i = 0; i < limit; i++) {
+    const p = scene.leafParts[i];
+    const mesh = partCache.get(p.partId);
+    if (!mesh || !mesh.indexCount) continue;
+
+    const inv = mat4InvertAffine(p.worldMat);
+    if (!inv) continue;
+
+    // Transform ray into local part LDraw space (t parameter is preserved identically!)
+    const ox = inv[0] * wox + inv[4] * woy + inv[8] * woz + inv[12];
+    const oy = inv[1] * wox + inv[5] * woy + inv[9] * woz + inv[13];
+    const oz = inv[2] * wox + inv[6] * woy + inv[10] * woz + inv[14];
+    const dx = inv[0] * wdx + inv[4] * wdy + inv[8] * wdz;
+    const dy = inv[1] * wdx + inv[5] * wdy + inv[9] * wdz;
+    const dz = inv[2] * wdx + inv[6] * wdy + inv[10] * wdz;
+
+    if (!rayIntersectsAABB(ox, oy, oz, dx, dy, dz, mesh.bboxMin, mesh.bboxMax, bestT)) continue;
+
+    const verts = mesh.vertices;
+    const idx = mesh.indices;
+    const ic = mesh.indexCount;
+    for (let k = 0; k < ic; k += 3) {
+      const i0 = idx[k] * 6, i1 = idx[k + 1] * 6, i2 = idx[k + 2] * 6;
+      const v0x = verts[i0], v0y = verts[i0 + 1], v0z = verts[i0 + 2];
+      const e1x = verts[i1] - v0x, e1y = verts[i1 + 1] - v0y, e1z = verts[i1 + 2] - v0z;
+      const e2x = verts[i2] - v0x, e2y = verts[i2 + 1] - v0y, e2z = verts[i2 + 2] - v0z;
+
+      const px = dy * e2z - dz * e2y;
+      const py = dz * e2x - dx * e2z;
+      const pz = dx * e2y - dy * e2x;
+      const det = e1x * px + e1y * py + e1z * pz;
+      if (Math.abs(det) < 1e-10) continue;
+      const invDet = 1.0 / det;
+
+      const tx = ox - v0x, ty = oy - v0y, tz = oz - v0z;
+      const u = (tx * px + ty * py + tz * pz) * invDet;
+      if (u < 0.0 || u > 1.0) continue;
+
+      const qx = ty * e1z - tz * e1y;
+      const qy = tz * e1x - tx * e1z;
+      const qz = tx * e1y - ty * e1x;
+      const v = (dx * qx + dy * qy + dz * qz) * invDet;
+      if (v < 0.0 || u + v > 1.0) continue;
+
+      const t = (e2x * qx + e2y * qy + e2z * qz) * invDet;
+      if (t > 1e-5 && t < bestT) {
+        bestT = t;
+        bestPart = p;
+      }
+    }
+  }
+
+  if (!bestPart) return null;
+  return {
+    part: bestPart,
+    t: bestT,
+    worldPoint: [wox + wdx * bestT, woy + wdy * bestT, woz + wdz * bestT],
   };
 }

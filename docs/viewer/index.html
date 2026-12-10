@@ -25,10 +25,40 @@
   <main class="v-stage" id="dropTarget">
     <canvas id="gpuCanvas"></canvas>
 
+    <div class="part-card hidden" id="partCard" role="dialog" aria-label="Selected LEGO Part">
+      <div class="part-card-head">
+        <span class="part-card-tag">CATALOG PART</span>
+        <button class="part-card-close" id="partCardClose" title="Close (Esc)">×</button>
+      </div>
+      <div class="part-card-body">
+        <div class="part-img-box">
+          <img id="partImg" alt="LEGO part catalog image" referrerpolicy="no-referrer">
+          <canvas id="partCanvasFallback" width="240" height="240" class="hidden"></canvas>
+          <span class="part-img-src" id="partImgSrc">Catalog</span>
+        </div>
+        <div class="part-meta">
+          <div class="part-name" id="partName">—</div>
+          <div class="part-color-row">
+            <span class="part-swatch" id="partSwatch"></span>
+            <span id="partColorName">—</span>
+          </div>
+          <div class="part-ids" id="partIds"></div>
+          <div class="part-role" id="partRole"></div>
+        </div>
+      </div>
+      <div class="part-card-stats" id="partStats"></div>
+      <div class="part-card-actions">
+        <button id="partHighlightAllBtn" class="v-btn">Highlight All</button>
+        <button id="partFocusBtn" class="v-btn">Focus</button>
+        <a id="partRbLink" class="v-btn primary" href="#" target="_blank" rel="noopener">Rebrickable ↗</a>
+        <a id="partBlLink" class="v-btn" href="#" target="_blank" rel="noopener">BrickLink ↗</a>
+      </div>
+    </div>
+
     <div class="v-hud-bottom" id="statsHud">
       <div><strong id="hudTitle">Loading model…</strong></div>
       <div id="hudStats">0 pieces · 0 triangles · WebGPU</div>
-      <div>Drag: Orbit · Shift+Drag / Right-Drag: Pan · Scroll: Zoom · Drop any <code>.mpd</code>/<code>.ldr</code></div>
+      <div>Click part: Catalog Inspect · Drag: Orbit · Shift/Right-Drag: Pan · Scroll: Zoom · Drop <code>.mpd</code>/<code>.ldr</code></div>
     </div>
 
     <aside class="v-panel" id="inspectorPanel">

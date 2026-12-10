@@ -437,6 +437,58 @@ def rebuild_models_catalog(docs_root: Path) -> None:
     )
 
 
+def export_parts_catalog(docs_root: Path) -> None:
+    """Export official Rebrickable/BrickLink catalog metadata (name, element ID, color IDs, availability)
+    for every (ldraw_part, ldraw_color) pair across all published WebGPU models into docs/viewer/parts_catalog.json."""
+    import sqlite3
+    from collections import Counter
+    from lib.bom_validator import parse_ldraw_bom, validate_bom
+
+    db_path = ROOT / "data" / "rebrickable" / "catalog.sqlite"
+    viewer_dir = docs_root / "viewer"
+    viewer_dir.mkdir(parents=True, exist_ok=True)
+    out_json = viewer_dir / "parts_catalog.json"
+
+    counts: Counter[tuple[str, int]] = Counter()
+    for mpd in sorted(docs_root.glob("*/models/*.mpd")):
+        counts.update(parse_ldraw_bom(mpd))
+
+    by_key: dict[str, dict[str, object]] = {}
+    by_part: dict[str, dict[str, object]] = {}
+
+    if db_path.exists() and counts:
+        conn = sqlite3.connect(str(db_path))
+        conn.row_factory = sqlite3.Row
+        try:
+            lots = validate_bom(counts, conn)
+        finally:
+            conn.close()
+        for lot in lots:
+            key = f"{lot.ldraw_part}:{lot.ldraw_color}"
+            entry: dict[str, object] = {
+                "part": lot.rebrickable_part,
+                "ldraw": lot.ldraw_part,
+                "name": lot.part_name,
+                "color": lot.color_label,
+                "rb_color": lot.rb_color,
+                "bl_color": lot.bl_color,
+                "element_id": lot.element_id or "",
+                "set_count": lot.set_count,
+                "max_year": lot.max_year,
+            }
+            by_key[key] = entry
+            if lot.ldraw_part not in by_part:
+                by_part[lot.ldraw_part] = {
+                    "part": lot.rebrickable_part,
+                    "name": lot.part_name,
+                }
+
+    out_json.write_text(
+        json.dumps({"byKey": by_key, "byPart": by_part}, indent=None, separators=(",", ":")),
+        encoding="utf-8",
+    )
+
+
 def export_webgpu_collection(
     *,
     slug: str,
@@ -446,7 +498,7 @@ def export_webgpu_collection(
     force_recompile_parts: bool = False,
 ) -> dict[str, object]:
     """Copy .mpd files to docs/<slug>/models/, compile needed LDraw .dat parts to docs/viewer/parts/,
-    and update docs/viewer/colors.json + docs/viewer/models_catalog.json."""
+    and update docs/viewer/colors.json, parts_catalog.json, + docs/viewer/models_catalog.json."""
     viewer_dir = docs_root / "viewer"
     parts_dir = viewer_dir / "parts"
     parts_dir.mkdir(parents=True, exist_ok=True)
@@ -502,6 +554,7 @@ def export_webgpu_collection(
     }
     (data_dir / "webgpu_models.json").write_text(json.dumps(col_payload, indent=2), encoding="utf-8")
     rebuild_models_catalog(docs_root)
+    export_parts_catalog(docs_root)
 
     print(
         f"WebGPU Export [{slug}]: {len(models)} .mpd files copied | "

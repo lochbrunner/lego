@@ -10,10 +10,12 @@
 
 import {
   applyRigReparenting,
+  computeCameraRay,
   computeExplodeDirections,
   decodeLMSH,
   makeFallbackBoxMesh,
   parseLDrawMPD,
+  pickLeafPart,
   updateSceneTransforms,
 } from "./ldraw_parser.js";
 import { WebGPULegoEngine } from "./webgpu_engine.js";
@@ -37,9 +39,26 @@ const pieceSliderVal = document.getElementById("pieceSliderVal");
 const explodeSlider = document.getElementById("explodeSlider");
 const explodeVal = document.getElementById("explodeVal");
 
+const partCard = document.getElementById("partCard");
+const partCardClose = document.getElementById("partCardClose");
+const partImg = document.getElementById("partImg");
+const partCanvasFallback = document.getElementById("partCanvasFallback");
+const partImgSrc = document.getElementById("partImgSrc");
+const partNameEl = document.getElementById("partName");
+const partSwatchEl = document.getElementById("partSwatch");
+const partColorNameEl = document.getElementById("partColorName");
+const partIdsEl = document.getElementById("partIds");
+const partRoleEl = document.getElementById("partRole");
+const partStatsEl = document.getElementById("partStats");
+const partHighlightAllBtn = document.getElementById("partHighlightAllBtn");
+const partFocusBtn = document.getElementById("partFocusBtn");
+const partRbLink = document.getElementById("partRbLink");
+const partBlLink = document.getElementById("partBlLink");
+
 const state = {
   engine: null,
   colors: {},
+  partsCatalog: { byKey: {}, byPart: {} },
   catalog: { collections: [] },
   catalogFlat: new Map(),
   partCache: new Map(), // partId -> decoded LMSH
@@ -49,6 +68,10 @@ const state = {
   bounds: { min: [-1, 0, -1], max: [1, 1, 1], center: [0, 0.5, 0], radius: 1.2 },
   visiblePieces: 0,
   explode: 0,
+  selectedPart: null,
+  highlightAllSame: false,
+  selectedIndices: new Set(),
+  imgReqId: 0,
   autoSpin: false,
   demoAnim: false,
   demoT: 0,
@@ -174,7 +197,246 @@ function syncRigSlidersDOM() {
   }
 }
 
+function renderPartFallbackPreview(canvasEl, mesh, colorHex) {
+  const ctx = canvasEl.getContext("2d");
+  const W = canvasEl.width, H = canvasEl.height;
+  ctx.clearRect(0, 0, W, H);
+  if (!mesh || !mesh.indexCount) return;
+
+  const [minX, minY, minZ] = mesh.bboxMin;
+  const [maxX, maxY, maxZ] = mesh.bboxMax;
+  const cx = (minX + maxX) * 0.5, cy = (minY + maxY) * 0.5, cz = (minZ + maxZ) * 0.5;
+  const radius = Math.max(Math.hypot(maxX - minX, maxY - minY, maxZ - minZ) * 0.5, 1);
+
+  // Isometric studio orientation (LDraw +X right, -Y up, -Z front -> view from front-right-top)
+  const yaw = 0.68, pitch = 0.48;
+  const cyaw = Math.cos(yaw), syaw = Math.sin(yaw);
+  const cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const scale = (Math.min(W, H) * 0.42) / radius;
+
+  const hex = (colorHex || "#9BA19D").replace("#", "");
+  const n = parseInt(hex, 16);
+  const br = (n >> 16) & 255, bg = (n >> 8) & 255, bb = n & 255;
+
+  const verts = mesh.vertices;
+  const idx = mesh.indices;
+  const tris = [];
+  for (let k = 0; k < mesh.indexCount; k += 3) {
+    const i0 = idx[k] * 6, i1 = idx[k + 1] * 6, i2 = idx[k + 2] * 6;
+    let avgZ = 0;
+    const pts = new Array(6);
+    for (let j = 0; j < 3; j++) {
+      const vi = j === 0 ? i0 : j === 1 ? i1 : i2;
+      const vx = verts[vi] - cx;
+      const vy = -(verts[vi + 1] - cy);
+      const vz = -(verts[vi + 2] - cz);
+      const rx = vx * cyaw + vz * syaw;
+      const rz = -vx * syaw + vz * cyaw;
+      const ry = vy * cp - rz * sp;
+      const z2 = vy * sp + rz * cp;
+      pts[j * 2] = W * 0.5 + rx * scale;
+      pts[j * 2 + 1] = H * 0.5 - ry * scale;
+      avgZ += z2;
+    }
+    // Face normal in rotated space for crisp key + fill studio shading
+    const nx0 = (verts[i0 + 3] + verts[i1 + 3] + verts[i2 + 3]) / 3;
+    const ny0 = -(verts[i0 + 4] + verts[i1 + 4] + verts[i2 + 4]) / 3;
+    const nz0 = -(verts[i0 + 5] + verts[i1 + 5] + verts[i2 + 5]) / 3;
+    const nrx = nx0 * cyaw + nz0 * syaw;
+    const nrz = -nx0 * syaw + nz0 * cyaw;
+    const nry = ny0 * cp - nrz * sp;
+    const nz2 = ny0 * sp + nrz * cp;
+    const nl = Math.hypot(nrx, nry, nz2) || 1;
+    const ndl1 = Math.max(0, (nrx * 0.48 + nry * 0.72 + nz2 * 0.50) / nl);
+    const ndl2 = Math.max(0, (-nrx * 0.65 + nry * 0.35 + nz2 * 0.67) / nl);
+    const shade = Math.min(1.18, 0.36 + ndl1 * 0.68 + ndl2 * 0.24);
+    tris.push({ z: avgZ, pts, shade });
+  }
+
+  tris.sort((a, b) => a.z - b.z);
+  for (const t of tris) {
+    const r = Math.min(255, Math.round(br * t.shade));
+    const g = Math.min(255, Math.round(bg * t.shade));
+    const b = Math.min(255, Math.round(bb * t.shade));
+    ctx.fillStyle = `rgb(${r},${g},${b})`;
+    ctx.strokeStyle = `rgba(0,0,0,0.08)`;
+    ctx.lineWidth = 0.5;
+    ctx.beginPath();
+    ctx.moveTo(t.pts[0], t.pts[1]);
+    ctx.lineTo(t.pts[2], t.pts[3]);
+    ctx.lineTo(t.pts[4], t.pts[5]);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+  }
+}
+
+function loadPartCatalogImage(meta, partId, colorHex) {
+  const reqId = ++state.imgReqId;
+  const candidates = [];
+  if (meta.element_id) {
+    candidates.push({
+      url: `https://cdn.rebrickable.com/media/parts/elements/${encodeURIComponent(meta.element_id)}.jpg`,
+      src: "Rebrickable",
+    });
+  }
+  if (meta.part && meta.rb_color !== undefined && meta.rb_color !== null) {
+    candidates.push({
+      url: `https://cdn.rebrickable.com/media/parts/ldraw/${encodeURIComponent(meta.rb_color)}/${encodeURIComponent(meta.part)}.png`,
+      src: "Rebrickable",
+    });
+  }
+  if (meta.part && meta.bl_color !== undefined && meta.bl_color !== null) {
+    candidates.push({
+      url: `https://img.bricklink.com/ItemImage/PN/${encodeURIComponent(meta.bl_color)}/${encodeURIComponent(meta.part)}.png`,
+      src: "BrickLink",
+    });
+  }
+
+  // Always prepare local 3D mesh canvas preview immediately in case external CDN fails or is offline
+  renderPartFallbackPreview(partCanvasFallback, state.partCache.get(partId), colorHex);
+
+  let idx = 0;
+  const tryNext = () => {
+    if (reqId !== state.imgReqId) return;
+    if (idx >= candidates.length) {
+      partImg.classList.add("hidden");
+      partCanvasFallback.classList.remove("hidden");
+      partImgSrc.textContent = "3D Preview";
+      return;
+    }
+    const cand = candidates[idx++];
+    partImg.onload = () => {
+      if (reqId !== state.imgReqId) return;
+      partCanvasFallback.classList.add("hidden");
+      partImg.classList.remove("hidden");
+      partImgSrc.textContent = cand.src;
+    };
+    partImg.onerror = () => {
+      tryNext();
+    };
+    partImg.src = cand.url;
+  };
+
+  if (candidates.length > 0) {
+    partImg.classList.add("hidden");
+    partCanvasFallback.classList.remove("hidden");
+    partImgSrc.textContent = "Loading…";
+    tryNext();
+  } else {
+    partImg.classList.add("hidden");
+    partCanvasFallback.classList.remove("hidden");
+    partImgSrc.textContent = "3D Preview";
+  }
+}
+
+function rebuildSelectionSet() {
+  state.selectedIndices.clear();
+  if (state.selectedPart && state.scene) {
+    if (state.highlightAllSame) {
+      for (const p of state.scene.leafParts) {
+        if (p.partId === state.selectedPart.partId && p.colorId === state.selectedPart.colorId) {
+          state.selectedIndices.add(p.index);
+        }
+      }
+    } else {
+      state.selectedIndices.add(state.selectedPart.index);
+    }
+  }
+  state.dirtyInstances = true;
+}
+
+function clearSelection() {
+  if (!state.selectedPart && partCard.classList.contains("hidden")) return;
+  state.selectedPart = null;
+  state.highlightAllSame = false;
+  state.selectedIndices.clear();
+  partHighlightAllBtn.classList.remove("active");
+  partCard.classList.add("hidden");
+  state.dirtyInstances = true;
+}
+
+function selectPart(leafPart) {
+  if (!leafPart) {
+    clearSelection();
+    return;
+  }
+  state.selectedPart = leafPart;
+  state.highlightAllSame = false;
+  partHighlightAllBtn.classList.remove("active");
+  rebuildSelectionSet();
+
+  const key = `${leafPart.partId}:${leafPart.colorId}`;
+  const catExact = (state.partsCatalog.byKey && state.partsCatalog.byKey[key]) || null;
+  const catPart = (state.partsCatalog.byPart && state.partsCatalog.byPart[leafPart.partId]) || null;
+  const cinfo = state.colors[String(leafPart.colorId)] || state.colors["7"] || { name: `Color ${leafPart.colorId}`, hex: "#9BA19D" };
+
+  const meta = {
+    part: (catExact && catExact.part) || (catPart && catPart.part) || leafPart.partId,
+    ldraw: leafPart.partId,
+    name: (catExact && catExact.name) || (catPart && catPart.name) || `LEGO Part ${leafPart.partId}`,
+    color: (catExact && catExact.color) || cinfo.name || `LDraw ${leafPart.colorId}`,
+    rb_color: catExact ? catExact.rb_color : leafPart.colorId,
+    bl_color: catExact ? catExact.bl_color : null,
+    element_id: (catExact && catExact.element_id) || "",
+    set_count: catExact ? catExact.set_count : null,
+    max_year: catExact ? catExact.max_year : null,
+  };
+
+  let sameCount = 0;
+  for (const p of state.scene.leafParts) {
+    if (p.partId === leafPart.partId && p.colorId === leafPart.colorId) sameCount++;
+  }
+
+  partNameEl.textContent = meta.name;
+  partSwatchEl.style.background = cinfo.hex || "#9BA19D";
+  partColorNameEl.textContent = meta.color;
+
+  const pills = [`Part ${meta.part}`];
+  if (meta.ldraw !== meta.part) pills.push(`LDraw ${meta.ldraw}`);
+  if (meta.element_id) pills.push(`Elem ${meta.element_id}`);
+  partIdsEl.innerHTML = pills.map((t) => `<span class="part-pill">${t}</span>`).join("");
+
+  const subName = leafPart.node ? leafPart.node.name : "main";
+  partRoleEl.textContent = leafPart.comment ? `${leafPart.comment} · ${subName}` : `Submodel: ${subName}`;
+
+  const statsBits = [
+    `<span>In model: <strong>${sameCount}×</strong></span>`,
+    `<span>Piece: <strong>#${leafPart.index + 1} / ${state.scene.leafParts.length}</strong></span>`,
+  ];
+  if (meta.set_count !== null && meta.set_count !== undefined) {
+    statsBits.push(`<span>Catalog: <strong>${meta.set_count} sets${meta.max_year ? ` (${meta.max_year})` : ""}</strong></span>`);
+  }
+  partStatsEl.innerHTML = statsBits.join("");
+
+  partHighlightAllBtn.textContent = sameCount > 1 ? `Highlight All (${sameCount})` : "Highlight All";
+  partHighlightAllBtn.disabled = sameCount <= 1;
+
+  partRbLink.href = `https://rebrickable.com/parts/${encodeURIComponent(meta.part)}/`;
+  partBlLink.href = `https://www.bricklink.com/v2/catalog/catalogitem.page?P=${encodeURIComponent(meta.part)}`;
+
+  loadPartCatalogImage(meta, leafPart.partId, cinfo.hex);
+  partCard.classList.remove("hidden");
+}
+
+function pickAtClientPos(clientX, clientY) {
+  if (!state.scene) return;
+  const rect = canvas.getBoundingClientRect();
+  if (rect.width <= 0 || rect.height <= 0) return;
+  const ndcX = ((clientX - rect.left) / rect.width) * 2 - 1;
+  const ndcY = 1 - ((clientY - rect.top) / rect.height) * 2;
+  const aspect = rect.width / rect.height;
+  const ray = computeCameraRay(state.cam.eye, state.cam.target, ndcX, ndcY, aspect, 40);
+  const hit = pickLeafPart(state.scene, state.partCache, state.visiblePieces, ray.origin, ray.dir);
+  if (hit) {
+    selectPart(hit.part);
+  } else {
+    clearSelection();
+  }
+}
+
 async function loadMPDText(mpdText, title, rigDef = null, defaultCam = [-38, 20]) {
+  clearSelection();
   showOverlay(`Loading ${title}`, "Parsing LDraw .mpd hierarchy…");
   const parsed = parseLDrawMPD(mpdText);
   applyRigReparenting(parsed, rigDef);
@@ -198,7 +460,7 @@ async function loadMPDText(mpdText, title, rigDef = null, defaultCam = [-38, 20]
   explodeVal.textContent = "0%";
 
   state.bounds = updateSceneTransforms(state.scene, state.rigDef, state.sliders, 0, state.partCache);
-  state.engine.updateInstances(state.scene.leafParts, state.visiblePieces, state.colors);
+  state.engine.updateInstances(state.scene.leafParts, state.visiblePieces, state.colors, state.selectedIndices);
   state.dirtyTransforms = false;
   state.dirtyInstances = false;
 
@@ -232,6 +494,7 @@ async function loadCatalogModel(modelId) {
 function setupPointerControls() {
   let mode = null;
   let lastX = 0, lastY = 0;
+  let downX = 0, downY = 0, downButton = 0, movedDist = 0, wasMultiTouch = false;
   let pinchDist = 0;
   const activePointers = new Map();
 
@@ -242,11 +505,16 @@ function setupPointerControls() {
     activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (activePointers.size === 1) {
       mode = e.button === 2 || e.shiftKey ? "pan" : "orbit";
-      lastX = e.clientX; lastY = e.clientY;
+      lastX = downX = e.clientX;
+      lastY = downY = e.clientY;
+      downButton = e.button;
+      movedDist = 0;
+      wasMultiTouch = false;
     } else if (activePointers.size === 2) {
       const pts = Array.from(activePointers.values());
       pinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
       mode = "pinch";
+      wasMultiTouch = true;
     }
   });
 
@@ -268,6 +536,7 @@ function setupPointerControls() {
     const dx = e.clientX - lastX;
     const dy = e.clientY - lastY;
     lastX = e.clientX; lastY = e.clientY;
+    movedDist += Math.hypot(dx, dy);
 
     if (mode === "orbit") {
       state.autoSpin = false;
@@ -287,8 +556,16 @@ function setupPointerControls() {
   });
 
   const endPtr = (e) => {
+    const isClick =
+      e.type === "pointerup" &&
+      !wasMultiTouch &&
+      activePointers.size === 1 &&
+      downButton === 0 &&
+      movedDist < 6 &&
+      Math.hypot(e.clientX - downX, e.clientY - downY) < 6;
     activePointers.delete(e.pointerId);
     if (activePointers.size === 0) mode = null;
+    if (isClick) pickAtClientPos(e.clientX, e.clientY);
   };
   canvas.addEventListener("pointerup", endPtr);
   canvas.addEventListener("pointercancel", endPtr);
@@ -308,6 +585,35 @@ function setupUIHandlers() {
 
   document.getElementById("panelToggleBtn").addEventListener("click", () => {
     document.getElementById("inspectorPanel").classList.toggle("collapsed");
+  });
+
+  partCardClose.addEventListener("click", clearSelection);
+  partHighlightAllBtn.addEventListener("click", () => {
+    if (!state.selectedPart) return;
+    state.highlightAllSame = !state.highlightAllSame;
+    partHighlightAllBtn.classList.toggle("active", state.highlightAllSame);
+    rebuildSelectionSet();
+  });
+  partFocusBtn.addEventListener("click", () => {
+    if (!state.selectedPart) return;
+    const mesh = state.partCache.get(state.selectedPart.partId);
+    const m = state.selectedPart.worldMat;
+    let cx = 0, cy = 0, cz = 0;
+    if (mesh) {
+      cx = (mesh.bboxMin[0] + mesh.bboxMax[0]) * 0.5;
+      cy = (mesh.bboxMin[1] + mesh.bboxMax[1]) * 0.5;
+      cz = (mesh.bboxMin[2] + mesh.bboxMax[2]) * 0.5;
+    }
+    state.cam.target = [
+      m[0] * cx + m[4] * cy + m[8] * cz + m[12],
+      m[1] * cx + m[5] * cy + m[9] * cz + m[13],
+      m[2] * cx + m[6] * cy + m[10] * cz + m[14],
+    ];
+    state.cam.dist = Math.min(state.cam.dist, Math.max(0.65, state.bounds.radius * 0.85));
+    updateCameraEye();
+  });
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") clearSelection();
   });
 
   document.querySelectorAll(".preset-btn[data-cam]").forEach((btn) => {
@@ -475,7 +781,7 @@ function startRenderLoop() {
       state.dirtyInstances = true;
     }
     if (state.scene && state.dirtyInstances) {
-      state.engine.updateInstances(state.scene.leafParts, state.visiblePieces, state.colors);
+      state.engine.updateInstances(state.scene.leafParts, state.visiblePieces, state.colors, state.selectedIndices);
       hudStats.textContent = `${state.engine.stats.pieces.toLocaleString()} pieces · ${state.engine.stats.triangles.toLocaleString()} triangles · ${state.engine.stats.drawCalls} instanced batches`;
       state.dirtyInstances = false;
     }
@@ -525,9 +831,14 @@ async function boot() {
   setupUIHandlers();
 
   try {
-    const [colorsResp, catResp] = await Promise.all([fetch("colors.json"), fetch("models_catalog.json")]);
+    const [colorsResp, catResp, partsCatData] = await Promise.all([
+      fetch("colors.json"),
+      fetch("models_catalog.json"),
+      fetch("parts_catalog.json").then((r) => (r.ok ? r.json() : { byKey: {}, byPart: {} })).catch(() => ({ byKey: {}, byPart: {} })),
+    ]);
     state.colors = await colorsResp.json();
     state.catalog = await catResp.json();
+    state.partsCatalog = partsCatData;
 
     modelSelect.innerHTML = "";
     let firstId = null;

@@ -142,7 +142,7 @@ struct VOut {
   @location(0) worldPos : vec3<f32>,
   @location(1) worldNorm : vec3<f32>,
   @location(2) baseColor : vec4<f32>,
-  @location(3) roughMetal : vec2<f32>,
+  @location(3) roughMetalSel : vec3<f32>,
   @location(4) shadowCoord : vec3<f32>,
 };
 
@@ -163,7 +163,7 @@ fn vs_main(v : VIn) -> VOut {
   out.worldPos = wp.xyz;
   out.worldNorm = wn;
   out.baseColor = v.baseColor;
-  out.roughMetal = vec2<f32>(v.edgeRough.w, v.matProps.x);
+  out.roughMetalSel = vec3<f32>(v.edgeRough.w, v.matProps.x, v.matProps.y);
   out.shadowCoord = sc;
   return out;
 }
@@ -221,8 +221,9 @@ fn fs_main(in : VOut, @builtin(front_facing) isFront : bool) -> @location(0) vec
   let N = normalize(select(-in.worldNorm, in.worldNorm, isFront));
   let V = normalize(frame.camPos.xyz - in.worldPos);
   let albedo = in.baseColor.rgb;
-  let rough = clamp(in.roughMetal.x, 0.05, 0.96);
-  let metal = clamp(in.roughMetal.y, 0.0, 1.0);
+  let rough = clamp(in.roughMetalSel.x, 0.05, 0.96);
+  let metal = clamp(in.roughMetalSel.y, 0.0, 1.0);
+  let selected = in.roughMetalSel.z;
 
   // 3-point bright Cycles-inspired studio rig
   let Lkey = normalize(frame.keyLightDir.xyz);
@@ -246,6 +247,12 @@ fn fs_main(in : VOut, @builtin(front_facing) isFront : bool) -> @location(0) vec
   let fres = F0 + (vec3<f32>(1.0) - F0) * pow(1.0 - max(dot(N, V), 0.0), 5.0);
   color += albedo * (1.0 - metal) * envDiff * mix(0.76, 1.0, keyShadow);
   color += envSpecCol * fres * (1.0 - rough * 0.72) * 0.46;
+
+  if (selected > 0.5) {
+    let selRim = pow(1.0 - max(dot(N, V), 0.0), 2.0);
+    let selGlow = vec3<f32>(2.6, 1.95, 0.18);
+    color = mix(color, selGlow, 0.24 + 0.54 * selRim) + selGlow * 0.12;
+  }
 
   let exposed = acesToneMap(color * frame.camPos.w);
   let srgb = pow(exposed, vec3<f32>(1.0 / 2.2));
@@ -681,7 +688,7 @@ export class WebGPULegoEngine {
   /**
    * Build/update GPU instance buffers for all visible leaf parts (grouped by unique partId).
    */
-  updateInstances(leafParts, visibleCount, colorsMap) {
+  updateInstances(leafParts, visibleCount, colorsMap, selectedIndices = null) {
     const opaqueGroups = new Map();
     const transGroups = new Map();
 
@@ -724,6 +731,7 @@ export class WebGPULegoEngine {
         const cpu = rec.cpu;
         for (let k = 0; k < items.length; k++) {
           const { part, cinfo } = items[k];
+          const isSel = selectedIndices ? selectedIndices.has(part.index) : false;
           const base = k * INSTANCE_FLOATS;
           cpu.set(part.worldMat, base);
           const rgb = hexToLinearRGB(cinfo.hex);
@@ -732,14 +740,14 @@ export class WebGPULegoEngine {
           cpu[base + 18] = rgb[2];
           cpu[base + 19] = cinfo.alpha ?? 1.0;
 
-          const ergb = hexToLinearRGB(cinfo.edge || "#282828");
+          const ergb = hexToLinearRGB(isSel ? "#FFE44D" : (cinfo.edge || "#282828"));
           cpu[base + 20] = ergb[0];
           cpu[base + 21] = ergb[1];
           cpu[base + 22] = ergb[2];
           cpu[base + 23] = cinfo.roughness ?? 0.18;
 
           cpu[base + 24] = cinfo.metallic ?? 0.02;
-          cpu[base + 25] = 0;
+          cpu[base + 25] = isSel ? 1.0 : 0.0;
           cpu[base + 26] = 0;
           cpu[base + 27] = 0;
         }
