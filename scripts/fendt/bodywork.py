@@ -175,22 +175,24 @@ def build_bodywork_submodels(
     body.add("3957b", Color.BLACK, pos=(20, -180, -70), rot=rot_x(-14), comment="Classic tractor gear shifter")
     body.add("3957b", Color.LIGHT_BLUISH_GRAY, pos=(36, -224, -110), rot=rot_x(-30), comment="Hand throttle lever")
 
-    # --- D) High-Perched Vintage Sprung Bucket Pan Seat (Medium Nougat leather + slender curved Black spring!) ---
-    # Look at the photo: the pan seat floats HIGH & AIRY in open space above the transmission on a slender spring stalk!
-    # Slender Black spring column (1x2 bricks stepping cleanly up from Y = -164 to Y = -260 at Z = +10)
+    # --- D) High-Perched Vintage Sprung Bucket Pan Seat (raised +40 LDU to match reference photo!) ---
+    # Cushion now sits proudly level with the rear fender tops (Y = -284) and the high curved Medium Nougat
+    # backrest with Black top rim rises to Y = -332 right at steering-wheel & handrail height!
     body.add("3004", Color.BLACK, pos=(0, -188, 0), comment="Slender seat spring base")
-    body.add("3004", Color.BLACK, pos=(0, -212, 10), comment="Curved leaf-spring stalk mid")
-    body.add("3004", Color.BLACK, pos=(0, -236, 20), comment="Curved leaf-spring stalk top")
-    # High, sculpted Medium Nougat vintage bucket pan seat (at Y = -244..-292, Z = 0..+50 — proud & open like the photo!)
-    body.add("3020", Color.MEDIUM_NOUGAT, pos=(0, -244, 20), comment="Pan seat cushion base 2x4")
-    body.add("3068b", Color.MEDIUM_NOUGAT, pos=(0, -252, 20), comment="Pan seat center cushion")
-    body.add("11477", Color.MEDIUM_NOUGAT, pos=(-30, -244, 20), rot=rot_y(90), comment="Pan seat curved left rim")
-    body.add("11477", Color.MEDIUM_NOUGAT, pos=(30, -244, 20), rot=rot_y(-90), comment="Pan seat curved right rim")
-    # High curved backrest shell in Medium Nougat with crisp Black top rim (exact match to the photo's brown seat w/ black rim!)
-    body.add("3010", Color.MEDIUM_NOUGAT, pos=(0, -268, 46), comment="Pan seat high backrest wall")
-    body.add("15068", Color.MEDIUM_NOUGAT, pos=(-20, -268, 46), rot=rot_y(180), comment="Pan seat curved backrest L")
-    body.add("15068", Color.MEDIUM_NOUGAT, pos=(20, -268, 46), rot=rot_y(180), comment="Pan seat curved backrest R")
-    body.add("2431", Color.BLACK, pos=(0, -292, 46), comment="Black seat top edge trim")
+    body.add("3004", Color.BLACK, pos=(0, -212, 8), comment="Curved leaf-spring stalk lower")
+    body.add("3004", Color.BLACK, pos=(0, -236, 16), comment="Curved leaf-spring stalk mid")
+    body.add("3004", Color.BLACK, pos=(0, -260, 22), comment="Curved leaf-spring stalk upper")
+    body.add("3022", Color.BLACK, pos=(0, -276, 22), comment="Seat mount plate")
+    # High, sculpted Medium Nougat vintage bucket pan seat (Y = -284..-332, Z = 0..+56)
+    body.add("3020", Color.MEDIUM_NOUGAT, pos=(0, -284, 22), comment="Pan seat cushion base 2x4")
+    body.add("3068b", Color.MEDIUM_NOUGAT, pos=(0, -292, 22), comment="Pan seat center cushion")
+    body.add("11477", Color.MEDIUM_NOUGAT, pos=(-30, -284, 22), rot=rot_y(90), comment="Pan seat curved left rim")
+    body.add("11477", Color.MEDIUM_NOUGAT, pos=(30, -284, 22), rot=rot_y(-90), comment="Pan seat curved right rim")
+    # High curved backrest shell in Medium Nougat with crisp Black top rim (matching the reference photo!)
+    body.add("3010", Color.MEDIUM_NOUGAT, pos=(0, -308, 48), comment="Pan seat high backrest wall")
+    body.add("15068", Color.MEDIUM_NOUGAT, pos=(-20, -308, 48), rot=rot_y(180), comment="Pan seat curved backrest L")
+    body.add("15068", Color.MEDIUM_NOUGAT, pos=(20, -308, 48), rot=rot_y(180), comment="Pan seat curved backrest R")
+    body.add("2431", Color.BLACK, pos=(0, -332, 48), comment="Black seat top edge trim")
 
     # --- E) AIRY, SLIM CURVED GREEN REAR FENDERS + SEE-THROUGH TUBULAR GREEN HANDRAILS! ---
     # Look at the reference photo:

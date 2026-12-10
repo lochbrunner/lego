@@ -56,9 +56,9 @@
 1 16 0 -84 -200 1 0 0 0 1 0 0 0 1 mower_eccentric.ldr
 0 // Mähbalken wooden pitman rod
 1 16 0 -84 -210 1 0 0 0 1 0 0 0 1 mower_pitman_rod.ldr
-0 // Hinged right-side Mähbalken cutter bar
+0 // Long Bright-Red hinged right-side Mähbalken cutter bar
 1 16 76 -32 -200 1 0 0 0 1 0 0 0 1 mower_bar_hinged.ldr
-0 // Reciprocating Mähbalken serrated knife blade
+0 // Reciprocating 12-stud Mähbalken serrated knife blade
 1 16 76 -32 -200 1 0 0 0 1 0 0 0 1 mower_knife_blade.ldr
 0 STEP
 0 // Stepped-side hinged Green Fendt Dieselross bonnet
@@ -570,8 +570,8 @@
 1 2 60 -74 -180 0 -1 0 0 0 -1 1 0 0 32524.dat
 0 // Mower mount rail pin
 1 0 50 -134 -180 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Mower lower hinge clevis
-1 2 60 -32 -180 0 0 1 1 0 0 0 1 0 32523.dat
+0 // Red mower lower hinge clevis
+1 4 76 -32 -180 0 0 1 1 0 0 0 1 0 32523.dat
 0 // Mower fold hinge 3L axle
 1 71 76 -32 -190 0 0 1 0 1 0 -1 0 0 4519.dat
 0 // Mower drive bearing 3L
@@ -599,20 +599,26 @@
 0 NOFILE
 
 0 FILE mower_bar_hinged.ldr
-0 Hinged Mähbalken Cutter Bar, Finger Guards & Red Swath Board
+0 Long Bright-Red Hinged Mähbalken Cutter Bar & Swath Board
 0 Name: mower_bar_hinged.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
-0 // Inner shoe hinge beam 3L
-1 2 10 0 0 0 0 1 1 0 0 0 1 0 32523.dat
-0 // Inner curved grass skid shoe
-1 2 20 26 -10 1 0 0 0 1 0 0 0 1 11477.dat
-0 // Mähbalken steel cutter spine 1x8
+0 // Red inner shoe hinge beam 3L
+1 4 10 0 0 0 0 1 1 0 0 0 1 0 32523.dat
+0 // Red inner curved grass skid shoe
+1 4 20 26 -10 1 0 0 0 1 0 0 0 1 11477.dat
+0 // Mähbalken steel cutter spine inner 1x8
 1 72 120 8 0 1 0 0 0 1 0 0 0 1 3460.dat
-0 // Mähbalken Green top cover bar 1x8
-1 2 120 0 0 1 0 0 0 1 0 0 0 1 3460.dat
-0 // Mähbalken smooth Green top tile 1x8
-1 2 120 -8 0 1 0 0 0 1 0 0 0 1 4162.dat
+0 // Mähbalken steel cutter spine outer 1x4
+1 72 240 8 0 1 0 0 0 1 0 0 0 1 3710.dat
+0 // Bright Red Mähbalken bar cover inner 1x8
+1 4 120 0 0 1 0 0 0 1 0 0 0 1 3460.dat
+0 // Bright Red Mähbalken bar cover outer 1x4
+1 4 240 0 0 1 0 0 0 1 0 0 0 1 3710.dat
+0 // Bright Red smooth top tile inner 1x8
+1 4 120 -8 0 1 0 0 0 1 0 0 0 1 4162.dat
+0 // Bright Red smooth top tile outer 1x4
+1 4 240 -8 0 1 0 0 0 1 0 0 0 1 2431.dat
 0 // Mower metallic finger guard #1
 1 179 50 8 -10 1 0 0 0 1 0 0 0 1 49668.dat
 0 // Mower metallic finger guard #2
@@ -629,23 +635,35 @@
 1 179 170 8 -10 1 0 0 0 1 0 0 0 1 49668.dat
 0 // Mower metallic finger guard #8
 1 179 190 8 -10 1 0 0 0 1 0 0 0 1 49668.dat
+0 // Mower metallic finger guard #9
+1 179 210 8 -10 1 0 0 0 1 0 0 0 1 49668.dat
+0 // Mower metallic finger guard #10
+1 179 230 8 -10 1 0 0 0 1 0 0 0 1 49668.dat
+0 // Mower metallic finger guard #11
+1 179 250 8 -10 1 0 0 0 1 0 0 0 1 49668.dat
+0 // Mower metallic finger guard #12
+1 179 270 8 -10 1 0 0 0 1 0 0 0 1 49668.dat
 0 // Red outer crop divider nose
-1 4 210 16 -24 1 0 0 0 1 0 0 0 1 11477.dat
+1 4 290 16 -24 1 0 0 0 1 0 0 0 1 11477.dat
 0 // Red outer shoe base
-1 4 210 8 20 0 0 1 0 1 0 -1 0 0 3020.dat
+1 4 290 8 20 0 0 1 0 1 0 -1 0 0 3020.dat
 0 // Classic Red swath board (Schwadbrett)
-1 4 216 -12 52 0 -0.9511 -0.309 1 0 0 0 -0.309 0.9511 2431.dat
-0 // Swath guide rod sweeping up-back
-1 2 216 -4 24 1 0 0 0 -0.866 -0.5 0 0.5 -0.866 30374.dat
+1 4 296 -12 54 0 -0.9511 -0.309 1 0 0 0 -0.309 0.9511 2431.dat
+0 // Red swath board brace
+1 4 290 0 42 0.309 0 0.9511 0 1 0 -0.9511 0 0.309 3023.dat
+0 // Red swath guide rod sweeping up-back
+1 4 296 -4 24 1 0 0 0 -0.866 -0.5 0 0.5 -0.866 30374.dat
 0 NOFILE
 
 0 FILE mower_knife_blade.ldr
-0 Reciprocating Serrated Mähbalken Knife Blade
+0 Reciprocating 12-Stud Serrated Mähbalken Knife Blade
 0 Name: mower_knife_blade.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
-0 // Sliding steel knife bar 1x8
+0 // Sliding steel knife bar inner 1x8
 1 71 120 0 -16 1 0 0 0 1 0 0 0 1 3460.dat
+0 // Sliding steel knife bar outer 1x4
+1 71 240 0 -16 1 0 0 0 1 0 0 0 1 3710.dat
 0 // Reciprocating knife tooth #1
 1 71 60 0 -16 -1 0 0 0 1 0 0 0 -1 54200.dat
 0 // Reciprocating knife tooth #2
@@ -660,6 +678,14 @@
 1 71 160 0 -16 -1 0 0 0 1 0 0 0 -1 54200.dat
 0 // Reciprocating knife tooth #7
 1 71 180 0 -16 -1 0 0 0 1 0 0 0 -1 54200.dat
+0 // Reciprocating knife tooth #8
+1 71 200 0 -16 -1 0 0 0 1 0 0 0 -1 54200.dat
+0 // Reciprocating knife tooth #9
+1 71 220 0 -16 -1 0 0 0 1 0 0 0 -1 54200.dat
+0 // Reciprocating knife tooth #10
+1 71 240 0 -16 -1 0 0 0 1 0 0 0 -1 54200.dat
+0 // Reciprocating knife tooth #11
+1 71 260 0 -16 -1 0 0 0 1 0 0 0 -1 54200.dat
 0 NOFILE
 
 0 FILE hood_hinged.ldr
@@ -944,26 +970,30 @@
 1 71 36 -224 -110 1 0 0 0 0.866 0.5 0 -0.5 0.866 3957b.dat
 0 // Slender seat spring base
 1 0 0 -188 0 1 0 0 0 1 0 0 0 1 3004.dat
+0 // Curved leaf-spring stalk lower
+1 0 0 -212 8 1 0 0 0 1 0 0 0 1 3004.dat
 0 // Curved leaf-spring stalk mid
-1 0 0 -212 10 1 0 0 0 1 0 0 0 1 3004.dat
-0 // Curved leaf-spring stalk top
-1 0 0 -236 20 1 0 0 0 1 0 0 0 1 3004.dat
+1 0 0 -236 16 1 0 0 0 1 0 0 0 1 3004.dat
+0 // Curved leaf-spring stalk upper
+1 0 0 -260 22 1 0 0 0 1 0 0 0 1 3004.dat
+0 // Seat mount plate
+1 0 0 -276 22 1 0 0 0 1 0 0 0 1 3022.dat
 0 // Pan seat cushion base 2x4
-1 84 0 -244 20 1 0 0 0 1 0 0 0 1 3020.dat
+1 84 0 -284 22 1 0 0 0 1 0 0 0 1 3020.dat
 0 // Pan seat center cushion
-1 84 0 -252 20 1 0 0 0 1 0 0 0 1 3068b.dat
+1 84 0 -292 22 1 0 0 0 1 0 0 0 1 3068b.dat
 0 // Pan seat curved left rim
-1 84 -30 -244 20 0 0 1 0 1 0 -1 0 0 11477.dat
+1 84 -30 -284 22 0 0 1 0 1 0 -1 0 0 11477.dat
 0 // Pan seat curved right rim
-1 84 30 -244 20 0 0 -1 0 1 0 1 0 0 11477.dat
+1 84 30 -284 22 0 0 -1 0 1 0 1 0 0 11477.dat
 0 // Pan seat high backrest wall
-1 84 0 -268 46 1 0 0 0 1 0 0 0 1 3010.dat
+1 84 0 -308 48 1 0 0 0 1 0 0 0 1 3010.dat
 0 // Pan seat curved backrest L
-1 84 -20 -268 46 -1 0 0 0 1 0 0 0 -1 15068.dat
+1 84 -20 -308 48 -1 0 0 0 1 0 0 0 -1 15068.dat
 0 // Pan seat curved backrest R
-1 84 20 -268 46 -1 0 0 0 1 0 0 0 -1 15068.dat
+1 84 20 -308 48 -1 0 0 0 1 0 0 0 -1 15068.dat
 0 // Black seat top edge trim
-1 0 0 -292 46 1 0 0 0 1 0 0 0 1 2431.dat
+1 0 0 -332 48 1 0 0 0 1 0 0 0 1 2431.dat
 0 // Slim single Green fender support stay 7L
 1 2 -72 -214 0 0 -1 0 0 0 -1 1 0 0 32524.dat
 0 // Slim arched fender crown 4x6
