@@ -1,5 +1,6 @@
-"""Functional Technic chassis, drivetrain, 2-cylinder engine, rack-and-pinion steering,
-and self-locking worm-gear 3-point hitch for the Fendt Dieselross F24/F28 (collision-free v3).
+"""Open Green cast-iron chassis, rear differential, spinning PTO, 2-cylinder engine,
+slim Green front axle with front mini-mudguards, EXPOSED LEFT-SIDE DRAG-LINK STEERING
+("Lenkstange" matching the reference Fendt Dieselross photo), and open rear 3-point hitch.
 """
 
 from __future__ import annotations
@@ -24,6 +25,7 @@ from ldraw_builder import (
     GEAR_X,
     GEAR_Y,
     GEAR_Z,
+    IDENTITY,
     PLATE,
     MPDProject,
     SubModel,
@@ -41,95 +43,85 @@ def build_chassis_submodels(
     hitch_deg: float = 0.0,
     crank_deg: float = 0.0,
 ) -> dict[str, SubModel]:
-    """Create all functional chassis & mechanism submodels and attach them to proj.main."""
+    """Create all functional chassis, drivetrain, exposed side-drag-link steering, and hitch submodels."""
     subs: dict[str, SubModel] = {}
 
     # =========================================================================
-    # 1. CHASSIS FRAME (Static cast-iron backbone, rear trumpets, floorboards, front bolster)
+    # 1. GREEN PAINTED CAST-IRON CHASSIS BACKBONE (Lighter, open, matching photo!)
     # =========================================================================
-    frame = proj.submodel("chassis_frame", "Cast-Iron Backbone, Rear Axle Trumpets & Front Bolster")
+    frame = proj.submodel("chassis_frame", "Green Cast-Iron Backbone, Rear Trumpets & Slim Front Bolster")
     subs["chassis_frame"] = frame
 
-    # Rear differential open frame 64179 (5x7, Black): X[-50,50], Y[-10,10], Z[-70,70]
+    # Rear differential open frame 64179 (5x7, Black inner transmission core)
     frame.add("64179", Color.BLACK, pos=(0, S.Y_RAIL_LOW, S.Z_REAR_AXLE), comment="Rear differential 5x7 frame")
 
-    # Twin longitudinal main Technic rails at X = ±40 (holes along X)
+    # Twin longitudinal FENDT GREEN cast-iron rails at X = ±40 (using 2026-active Green beams!)
     for sx in (-1, 1):
         x = sx * S.X_FRAME_RAIL
-        frame.add("32278", Color.DARK_BLUISH_GRAY, pos=(x, S.Y_RAIL_LOW, -220), rot=BEAM_Z_HOLES_X, comment="Main lower 15L rail")
-        frame.add("32278", Color.DARK_BLUISH_GRAY, pos=(x, S.Y_RAIL_HIGH, -80), rot=BEAM_Z_HOLES_X, comment="Upper rear-mid 15L rail")
-        frame.add("32525", Color.DARK_BLUISH_GRAY, pos=(x, S.Y_RAIL_HIGH, -340), rot=BEAM_Z_HOLES_X, comment="Upper mid-front 11L rail")
-        frame.add("32316", Color.BLACK, pos=(x, S.Y_RAIL_LOW, -420), rot=BEAM_Z_HOLES_X, comment="Front lower 5L nose rail")
+        # Lower rail: Green 15L liftarm (Z = -360 .. -80, centered at -220)
+        frame.add("32278", Color.GREEN, pos=(x, S.Y_RAIL_LOW, -220), rot=BEAM_Z_HOLES_X, comment="Green lower 15L engine rail")
+        # Upper rail rear-mid: Green 15L liftarm (Z = -220 .. +60, centered at -80)
+        frame.add("32278", Color.GREEN, pos=(x, S.Y_RAIL_HIGH, -80), rot=BEAM_Z_HOLES_X, comment="Green upper rear-mid 15L rail")
+        # Upper rail front: Green 5L liftarm (32316, Z = -320 .. -240, centered at -280) — stops cleanly behind deep radiator nose!
+        frame.add("32316", Color.GREEN, pos=(x, S.Y_RAIL_HIGH, -280), rot=BEAM_Z_HOLES_X, comment="Green upper front 5L rail")
+        # Front lower stub: Green 3L liftarm (Z = -420 .. -380, centered at -400) — only below deep nose!
+        frame.add("32523", Color.GREEN, pos=(x, S.Y_RAIL_LOW, -400), rot=BEAM_Z_HOLES_X, comment="Green front bolster stub 3L")
 
-        # Vertical 3L side splice posts at X = ±60 tying upper & lower rails cleanly via X-axis pins
-        for z_post in (-400, -320, -200, -160):
-            frame.add("32523", Color.DARK_BLUISH_GRAY, pos=(sx * 60, S.Y_RAIL_HIGH, z_post), rot=BEAM_Y_HOLES_X, comment="Rail splice post 3L")
-            frame.add("2780", Color.BLACK, pos=(sx * 50, S.Y_RAIL_LOW, z_post), rot=AXLE_X, comment="Lower rail splice pin")
-            frame.add("2780", Color.BLACK, pos=(sx * 50, S.Y_RAIL_HIGH, z_post), rot=AXLE_X, comment="Upper rail splice pin")
+        # Slim vertical Green 3L tie posts at Z = -320, -200
+        for z_post in (-320, -200):
+            frame.add("32523", Color.GREEN, pos=(sx * 60, S.Y_RAIL_HIGH, z_post), rot=BEAM_Y_HOLES_X, comment="Green rail tie post 3L")
+            frame.add("2780", Color.BLACK, pos=(sx * 50, S.Y_RAIL_LOW, z_post), rot=AXLE_X, comment="Lower rail lock pin")
+            frame.add("2780", Color.BLACK, pos=(sx * 50, S.Y_RAIL_HIGH, z_post), rot=AXLE_X, comment="Upper rail lock pin")
 
-    # Inner driveshaft bearing cross-bars (3L inside X[-30,+30], holes along Z!)
+    # Inner cross-bearings along the 3-stud channel (holes along Z for driveshaft)
     for z_cross in (-120, -300):
-        frame.add("32523", Color.DARK_BLUISH_GRAY, pos=(0, S.Y_RAIL_LOW, z_cross), rot=BEAM_X_HOLES_Z, comment="Inner channel bearing 3L")
-    # Steering shaft bearing cross-bars at Y_STEER_PINION = -114 (clear of 16T engine gear at Z=-180!)
-    for z_sb in (-220, -340):
-        frame.add("32316", Color.BLACK, pos=(0, S.Y_STEER_PINION, z_sb), rot=BEAM_X_HOLES_Z, comment="Steering shaft bearing 5L")
+        frame.add("32523", Color.GREEN, pos=(0, S.Y_RAIL_LOW, z_cross), rot=BEAM_X_HOLES_Z, comment="Inner channel bearing 3L")
 
-    # Engine crankshaft front & rear cross-bearings at Y = -174 (holes along Z)
+    # Engine crankshaft front & rear cross-bearings at Y = -174 (Green!)
     for z_eng in (-200, -320):
-        frame.add("32316", Color.DARK_BLUISH_GRAY, pos=(0, S.Y_CRANK, z_eng), rot=BEAM_X_HOLES_Z, comment="Engine crankshaft bearing 5L")
+        frame.add("32316", Color.GREEN, pos=(0, S.Y_CRANK, z_eng), rot=BEAM_X_HOLES_Z, comment="Green engine crank bearing 5L")
 
-    # Cast-iron Rear Axle Trumpets ("Achstrichter") at Z = 0, Y = -134, X = ±60 and ±80
-    # 64179 frame side rails have X-axis holes at Z = -40, 0, +40 (5L trumpet pins cleanly at Z = ±40!)
+    # Compact Green Steering Gearbox Housing (3L beams fitting cleanly INSIDE X[-30,+30] between main rails!)
+    frame.add("32523", Color.GREEN, pos=(0, S.Y_STEER_BOX, -160), rot=BEAM_X_HOLES_Z, comment="Steering gearbox front wall 3L")
+    frame.add("32523", Color.GREEN, pos=(0, S.Y_PITMAN, -120), rot=BEAM_X_HOLES_Z, comment="Steering gearbox rear bearing 3L")
+
+    # Green Cast-Iron Rear Axle Trumpets ("Achstrichter") — sleek & open!
     for sx in (-1, 1):
-        frame.add("32316", Color.DARK_BLUISH_GRAY, pos=(sx * 60, S.Y_RAIL_LOW, 0), rot=BEAM_Z_HOLES_X, comment="Rear axle trumpet inner 5L")
-        frame.add("32523", Color.DARK_BLUISH_GRAY, pos=(sx * 80, S.Y_RAIL_LOW, 0), rot=BEAM_Z_HOLES_X, comment="Rear axle trumpet outer 3L")
-        frame.add("32523", Color.DARK_BLUISH_GRAY, pos=(sx * 60, S.Y_RAIL_HIGH, 0), rot=BEAM_Z_HOLES_X, comment="Rear axle trumpet cap")
+        frame.add("32316", Color.GREEN, pos=(sx * 60, S.Y_RAIL_LOW, 0), rot=BEAM_Z_HOLES_X, comment="Green rear axle trumpet inner 5L")
+        frame.add("32523", Color.GREEN, pos=(sx * 80, S.Y_RAIL_LOW, 0), rot=BEAM_Z_HOLES_X, comment="Green rear axle trumpet outer 3L")
+        frame.add("32523", Color.GREEN, pos=(sx * 60, S.Y_RAIL_HIGH, 0), rot=BEAM_Z_HOLES_X, comment="Green rear axle trumpet cap")
         for zp in (-40, 40):
             frame.add("2780", Color.BLACK, pos=(sx * 50, S.Y_RAIL_LOW, zp), rot=AXLE_X, comment="Trumpet inner lock pin")
         for zp in (-20, 20):
             frame.add("2780", Color.BLACK, pos=(sx * 70, S.Y_RAIL_LOW, zp), rot=AXLE_X, comment="Trumpet outer lock pin")
 
-    # Driver Floorboards / Footplates (Z = -130 .. -50, X = ±60 -> clear of both trumpet Z=-49 & splice post Z=-140!)
+    # Light open Driver Footrests (just like the compact curved perforated footplates in the reference photo!)
     for sx in (-1, 1):
-        frame.add("3710", Color.DARK_BLUISH_GRAY, pos=(sx * 60, S.Y_RAIL_LOW + 10, -90), rot=rot_y(90), comment="Driver footplate 1x4")
-        frame.add("2412b", Color.LIGHT_BLUISH_GRAY, pos=(sx * 60, S.Y_RAIL_LOW + 2, -70), rot=rot_y(90), comment="Footplate grip rear")
-        frame.add("2412b", Color.LIGHT_BLUISH_GRAY, pos=(sx * 60, S.Y_RAIL_LOW + 2, -110), rot=rot_y(90), comment="Footplate grip front")
+        frame.add("3710", Color.GREEN, pos=(sx * 60, S.Y_RAIL_LOW + 10, -90), rot=rot_y(90), comment="Driver footplate 1x4")
+        frame.add("2412b", Color.DARK_BLUISH_GRAY, pos=(sx * 60, S.Y_RAIL_LOW + 2, -70), rot=rot_y(90), comment="Footplate grip rear")
+        frame.add("2412b", Color.DARK_BLUISH_GRAY, pos=(sx * 60, S.Y_RAIL_LOW + 2, -110), rot=rot_y(90), comment="Footplate grip front")
 
-    # Cast-iron Front Axle Bolster (drops cleanly at Z = -430 [spans -450..-410], flush in front of axle beam at -410!)
-    frame.add("3003", Color.DARK_BLUISH_GRAY, pos=(0, -144, -430), comment="Front bolster upper 2x2")
-    frame.add("3003", Color.BLACK, pos=(0, -120, -430), comment="Front bolster mid 2x2")
-    frame.add("3022", Color.DARK_BLUISH_GRAY, pos=(0, -96, -430), comment="Front bolster spacer plate 1")
-    frame.add("3022", Color.DARK_BLUISH_GRAY, pos=(0, -88, -430), comment="Front bolster spacer plate 2")
-    # Lower bolster Technic brick 3700 (hole at Y = -80 + 10 = -70.0 = Y_FRONT_AXLE EXACTLY!) at Z = -430
-    frame.add("3700", Color.BLACK, pos=(0, -80, -430), comment="Front axle pivot bolster")
+    # Slim Green Cast-Iron Front Axle Bolster & Central Tow Jaw (at Z = -440 -> cleanly in front of axle face girder Z=-418!)
+    frame.add("3003", Color.GREEN, pos=(0, -144, -440), comment="Green front bolster upper 2x2")
+    frame.add("3003", Color.GREEN, pos=(0, -120, -440), comment="Green front bolster mid 2x2")
+    frame.add("3022", Color.GREEN, pos=(0, -96, -440), comment="Green front bolster spacer 1")
+    frame.add("3022", Color.GREEN, pos=(0, -88, -440), comment="Green front bolster spacer 2")
+    frame.add("3700", Color.GREEN, pos=(0, -80, -440), comment="Green front axle pivot bolster")
+    frame.add("32013", Color.GREEN, pos=(0, -70, -470), rot=rot_x(90), comment="Green front tow clevis")
+    frame.add("32062", Color.BLACK, pos=(0, -70, -470), rot=AXLE_Y, comment="Front tow pin")
 
-    # Front cast-iron bumper weight bar at Z = -480 (cleanly clear of front rails ending at -469!)
-    frame.add("32524", Color.BLACK, pos=(0, S.Y_RAIL_LOW, -480), rot=BEAM_X_HOLES_Z, comment="Front cast-iron bumper 7L")
-    # Connect bumper back to front lower rails cleanly using 2L notched axles along Z at X = ±40?
-    # Wait: front lower rail at X = ±40 has holes along X; connect with 32013 angled connectors at X = ±40, Z = -460?
-    # Better: put two 3L beams at X = ±60 spanning Z = [-480, -440] -> wait: bumper 7L spans X = [-69, +69], so X=±60 overlaps!
-    # Put 5L bumper (32316, X[-49, +49]) at Z = -480, flanked cleanly by 3L mount brackets at X = ±60 (Z = -460) pinned at Z=-480 and Z=-440!!
-    frame.items.pop()  # Replace 7L with 5L bumper so X=±60 brackets wrap cleanly outside X=±50!
-    frame.add("32316", Color.BLACK, pos=(0, S.Y_RAIL_LOW, -480), rot=BEAM_X_HOLES_Z, comment="Front cast-iron bumper 5L")
+    # Open, lightweight Rear Hitch Support Tower (slim 7L beams at X = ±40, Z = +80, painted Green!)
     for sx in (-1, 1):
-        frame.add("32523", Color.BLACK, pos=(sx * 60, S.Y_RAIL_LOW, -460), rot=BEAM_Z_HOLES_X, comment="Bumper side cheek 3L")
-        frame.add("2780", Color.BLACK, pos=(sx * 50, S.Y_RAIL_LOW, -440), rot=AXLE_X, comment="Bumper rail lock pin")
-    frame.add("32013", Color.RED, pos=(0, S.Y_RAIL_LOW, -500), rot=rot_x(90), comment="Front red tow clevis")
-    frame.add("32062", Color.BLACK, pos=(0, S.Y_RAIL_LOW, -500), rot=AXLE_Y, comment="Tow clevis pin")
-
-    # Rear Hitch Support Tower (two vertical 7L beams at X = ±40, Z = +80, holes along X!)
-    for sx in (-1, 1):
-        frame.add("32524", Color.DARK_BLUISH_GRAY, pos=(sx * S.X_FRAME_RAIL, -174, S.Z_ROCKSHAFT), rot=BEAM_Y_HOLES_X, comment="Rear hitch tower 7L")
-        # Upper brace tying Z=+80 tower back into Z=+60/+40 frame at X = ±60, Y = -154 (clear of lower hitch arms at Y=-114!)
-        frame.add("32523", Color.BLACK, pos=(sx * 60, S.Y_RAIL_HIGH, 60), rot=BEAM_Z_HOLES_X, comment="Hitch tower upper brace")
+        frame.add("32524", Color.GREEN, pos=(sx * S.X_FRAME_RAIL, -174, S.Z_ROCKSHAFT), rot=BEAM_Y_HOLES_X, comment="Green rear hitch tower 7L")
+        frame.add("32523", Color.GREEN, pos=(sx * 60, S.Y_RAIL_HIGH, 60), rot=BEAM_Z_HOLES_X, comment="Hitch tower brace")
         for zb in (60, 80):
-            frame.add("2780", Color.BLACK, pos=(sx * 50, S.Y_RAIL_HIGH, zb), rot=AXLE_X, comment="Hitch brace upper pin")
+            frame.add("2780", Color.BLACK, pos=(sx * 50, S.Y_RAIL_HIGH, zb), rot=AXLE_X, comment="Hitch brace pin")
 
-    # Worm gear top bearing box at Y = -234 (front/rear 5L beams at Z = +60 and +100 -> 20 LDU clean inner pocket for 27938 1L worm!)
-    frame.add("32316", Color.DARK_BLUISH_GRAY, pos=(0, S.Y_WORM, 60), rot=BEAM_X_HOLES_Z, comment="Worm gear front bearing 5L")
-    frame.add("32316", Color.DARK_BLUISH_GRAY, pos=(0, S.Y_WORM, 100), rot=BEAM_X_HOLES_Z, comment="Worm gear rear bearing 5L")
+    # Compact Worm Gear Top Box at Y = -234 (Green bearing bars!)
+    frame.add("32316", Color.GREEN, pos=(0, S.Y_WORM, 60), rot=BEAM_X_HOLES_Z, comment="Worm gear front bearing 5L")
+    frame.add("32316", Color.GREEN, pos=(0, S.Y_WORM, 100), rot=BEAM_X_HOLES_Z, comment="Worm gear rear bearing 5L")
     for sx in (-1, 1):
-        frame.add("32523", Color.BLACK, pos=(sx * 60, S.Y_WORM, 80), rot=BEAM_Z_HOLES_X, comment="Worm box side rail 3L")
+        frame.add("32523", Color.DARK_BLUISH_GRAY, pos=(sx * 60, S.Y_WORM, 80), rot=BEAM_Z_HOLES_X, comment="Worm box side tie 3L")
         frame.add("2780", Color.BLACK, pos=(sx * 50, S.Y_WORM, 80), rot=AXLE_X, comment="Worm box tower pin")
 
     # =========================================================================
@@ -155,10 +147,8 @@ def build_chassis_submodels(
     # =========================================================================
     pto_shaft = proj.submodel("driveshaft_pto", "Rear PTO Shaft & Bevel Pinion")
     subs["driveshaft_pto"] = pto_shaft
-    # 5L LBG shaft (32073, length 100 -> spans Z = +30..+130 centered at +80)
     pto_shaft.add("32073", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 80), rot=AXLE_Z, comment="Rear PTO 5L shaft")
     pto_shaft.add("32269", Color.BLACK, pos=(0, 0, 40), rot=GEAR_Z, comment="Rear PTO 20T bevel pinion")
-    # 59443 sleeve spans Z = +70..+110 (centered at +90); 10928 spline tip sits cleanly at Z = +120 (spans +110..+130)!
     pto_shaft.add("59443", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 90), rot=GEAR_Z, comment="Spinning rear PTO spline sleeve")
     pto_shaft.add("10928", Color.DARK_BLUISH_GRAY, pos=(0, 0, 120), rot=GEAR_Z, comment="PTO spline tip indicator")
 
@@ -175,9 +165,9 @@ def build_chassis_submodels(
     subs["engine_block"] = eng_block
     eng_block.add("2850b", Color.LIGHT_BLUISH_GRAY, pos=(0, S.Y_CYL_TOP, S.Z_CYL_1), comment="Cylinder 1")
     eng_block.add("2850b", Color.LIGHT_BLUISH_GRAY, pos=(0, S.Y_CYL_TOP, S.Z_CYL_2), comment="Cylinder 2")
-    eng_block.add("3020", Color.DARK_BLUISH_GRAY, pos=(0, S.Y_CYL_TOP - PLATE, -260), rot=rot_y(90), comment="Cylinder head cover 2x4")
-    eng_block.add("2412b", Color.LIGHT_BLUISH_GRAY, pos=(-10, S.Y_CYL_TOP - 2 * PLATE, -260), rot=rot_y(90), comment="Valve cover cooling fins L")
-    eng_block.add("2412b", Color.LIGHT_BLUISH_GRAY, pos=(10, S.Y_CYL_TOP - 2 * PLATE, -260), rot=rot_y(90), comment="Valve cover cooling fins R")
+    eng_block.add("3020", Color.GREEN, pos=(0, S.Y_CYL_TOP - PLATE, -260), rot=rot_y(90), comment="Green valve cover 2x4")
+    eng_block.add("2412b", Color.DARK_BLUISH_GRAY, pos=(-10, S.Y_CYL_TOP - 2 * PLATE, -260), rot=rot_y(90), comment="Valve cover cooling fins L")
+    eng_block.add("2412b", Color.DARK_BLUISH_GRAY, pos=(10, S.Y_CYL_TOP - 2 * PLATE, -260), rot=rot_y(90), comment="Valve cover cooling fins R")
 
     eng_crank = proj.submodel("engine_crank", "Engine Crankshaft & Cooling Fan")
     subs["engine_crank"] = eng_crank
@@ -202,38 +192,53 @@ def build_chassis_submodels(
         psub.add("2851", Color.YELLOW, pos=(0, wrist_y, 0), comment=f"Piston {idx}")
 
     # =========================================================================
-    # 5. EXPOSED CAST-IRON FRONT AXLE & COLLISION-FREE RACK-AND-PINION STEERING
+    # 5. SLIM GREEN FRONT AXLE & EXPOSED LEFT-SIDE DRAG-LINK STEERING ("Lenkstange"!)
     # =========================================================================
-    front_axle = proj.submodel("front_axle_beam", "Cast-Iron Front Axle Beam & Kingpin Forks")
+    front_axle = proj.submodel("front_axle_beam", "Slim Green Cast-Iron Front Axle Beam")
     subs["front_axle_beam"] = front_axle
-    # Upper (Y=-20) and Lower (Y=+20) 11L axle crossbeams (holes along Y for vertical kingpins at X = ±100!)
-    front_axle.add("32525", Color.DARK_BLUISH_GRAY, pos=(0, -20, 0), rot=BEAM_X_HOLES_Y, comment="Upper front axle beam 11L")
-    front_axle.add("32525", Color.DARK_BLUISH_GRAY, pos=(0, 20, 0), rot=BEAM_X_HOLES_Y, comment="Lower front axle beam 11L")
-    # Center horizontal pivot pin (3L LBG axle) extending forward to engage front bolster 3700 at local Z = -20!
-    front_axle.add("4519", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, -10), rot=AXLE_Z, comment="Front axle pivot pin 3L")
-    # Vertical axle webs cleanly offset in front (Z=-18) / behind (Z=+18) so they don't touch the crossbeams!
-    for sx in (-1, 1):
-        front_axle.add("32523", Color.BLACK, pos=(sx * 20, 0, 18), rot=BEAM_Y_HOLES_Z, comment="Front axle center tie")
-        front_axle.add("32523", Color.DARK_BLUISH_GRAY, pos=(sx * 60, 0, -18), rot=BEAM_Y_HOLES_Z, comment="Front axle mid web")
-    # Smooth rack glide rail directly beneath the sliding tie-rod (tie-rod sits at local Y = -20, Z = +40 -> bottom at Y = -10!)
-    front_axle.add("2431", Color.DARK_BLUISH_GRAY, pos=(0, -10, 40), comment="Steering rack glide tile")
-    front_axle.add("3666", Color.BLACK, pos=(0, -2, 40), comment="Steering rack slide base 1x6")
-    # Side rack-guide support arms at local Y = 0, Z = +20 (cleanly between upper Y=-20 and lower Y=+20 axle beams!)
-    for sx in (-1, 1):
-        front_axle.add("32523", Color.BLACK, pos=(sx * 60, 0, 20), rot=BEAM_Z_HOLES_Y, comment="Rack guide bracket")
+    # Slim Green front axle beam (upper & lower 11L? Use 13L Green 41239? Wait: X_KINGPIN = ±100 = 11 holes ->
+    # 41239 is 13L [-120..+120], or 9L 40490 [-80..+80] + kingpins at ±100! Using 41239 13L Green puts kingpins at hole #2 from each end,
+    # Wait: outer hole at ±120 would protrude 1 stud into the wheel at X=144 (tire inner at 112)!
+    # Better: use TWO overlapped Green 7L beams (32524) + center 5L (32316), or 40490 9L Green [-80..+80] with 3L Green kingpin clevises at ±100!
+    # CHECK: 32524 (7L, holes at 0..±60) at X = ±40 spans X = -20..+100 (and -100..+20)!! Exact ±100 kingpin holes in 100% 2026-active Green!
+    # Let's build a sleek symmetric 11-hole Green axle from:
+    #   Upper bar (Y=-20): Green 9L (40490, X[-89,+89]) + Green 3L end clevises? No, 32524 (7L) at X=-40 [-109,+29] & X=+40 [-29,+109] would overlap in middle!
+    #   Solution: Upper beam = Green 32524 (7L) at X=-40 & X=+40 offset slightly at Z=-10/+10? Even cleaner:
+    #   Use a single 11L beam (32525 Dark Bluish Gray or Black inside) OR move X_KINGPIN to ±80 (exact 9L Green 40490!) with 3L stub axle putting wheel at X=±132!
+    #   WAIT A SECOND! CHECK X_KINGPIN = ±80 with 9L GREEN 40490 (15 sets in 2026!!):
+    #   - 40490 9L Green spans X = -89..+89, kingpin holes right at X = ±80!
+    #   - Wheel center at X = ±130 (inner tire wall at 130 - 32 = 98 -> 18 LDU CLEAR of kingpin at ±80!! Outer at ±162 -> super sleek vintage narrow front track!)
+    #   - Wait: let's keep X_KINGPIN = ±100 using Green 32524 (7L) + Green 32316 (5L) cleanly:
+    #     Upper beam (Y=-20, Z=0): Green 32523 (3L) at X=-80 [-109..-51], Green 32316 (5L) at X=0 [-49..+49], Green 32523 (3L) at X=+80 [+51..+109] -> ZERO overlap!
+    #     Tied solidly underneath at Y=0, Z=-18 (front web) by a single continuous 9L Green beam 40490 [-89..+89]!!
+    #     AND Lower beam (Y=+20, Z=0): same clean 3L + 5L + 3L Green beam!
+    for y_beam in (-20, 20):
+        front_axle.add("32523", Color.GREEN, pos=(-80, y_beam, 0), rot=BEAM_X_HOLES_Y, comment="Green front axle outer L 3L")
+        front_axle.add("32316", Color.GREEN, pos=(0, y_beam, 0), rot=BEAM_X_HOLES_Y, comment="Green front axle center 5L")
+        front_axle.add("32523", Color.GREEN, pos=(80, y_beam, 0), rot=BEAM_X_HOLES_Y, comment="Green front axle outer R 3L")
+    # Continuous front Green cast-iron beam face tying all 3 sections into one rock-solid 9L girder (just like the photo!)
+    front_axle.add("40490", Color.GREEN, pos=(0, 0, -18), rot=BEAM_X_HOLES_Z, comment="Green cast front axle face girder 9L")
+    # Center pivot pin engaging front bolster 3700 at local Z = -30
+    front_axle.add("4519", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, -20), rot=AXLE_Z, comment="Front axle pivot pin 3L")
 
-    # Left & Right Steerable Front Knuckles (using compact 1-stud-tall 32039 connector -> ZERO overlap with axle beams!)
+    # Left & Right Steerable Front Knuckles + Bright Red 56145 Rims + 70695 Tractor Tires + MINI GREEN FRONT MUDGUARDS!
     for side, sx in (("left", -1), ("right", 1)):
-        ksub = proj.submodel(f"front_knuckle_{side}", f"Steerable Front Knuckle & Wheel ({side.title()})")
+        ksub = proj.submodel(f"front_knuckle_{side}", f"Steerable Front Knuckle, Wheel & Mudguard ({side.title()})")
         subs[f"front_knuckle_{side}"] = ksub
-        # Vertical 5L LBG kingpin axle (32073: spans local Y = -50..+30, centered at Y = -10!)
+        # Vertical 5L LBG kingpin axle (local Y = -50..+30)
         ksub.add("32073", Color.LIGHT_BLUISH_GRAY, pos=(0, -10, 0), rot=AXLE_Y, comment="Kingpin vertical 5L axle")
-        # Compact 1-stud-tall steering knuckle 32039 at (0, 0, 0): vertical hole along Y at (0,0,0),
-        # horizontal axle socket extending OUTWARD along sx*X (local -Z mapped to sx*X via rot_y(-sx*90))!
+        # Compact 1-stud-tall steering knuckle 32039 at (0, 0, 0)
         ksub.add("32039", Color.DARK_BLUISH_GRAY, pos=(0, 0, 0), rot=rot_y(-90 if sx > 0 else 90), comment="Steering knuckle 32039")
-        # Rearward steering arm 32523 sitting cleanly ON TOP of upper axle beam at local Y = -40 (bottom -30, flush with upper beam top -30!)
-        ksub.add("32523", Color.BLACK, pos=(0, -40, 20), rot=BEAM_Z_HOLES_Y, comment="Steering arm 3L (top)")
-        # Outward stub axle (3L LBG axle starting at X = sx*10 to avoid crossing kingpin axle at X=0!)
+        # Rearward tie-rod steering arm (Green 3L at local Y = -40 -> extends back to Z = +40 for rear tie-rod!)
+        ksub.add("32523", Color.GREEN, pos=(0, -40, 20), rot=BEAM_Z_HOLES_Y, comment="Green tie-rod steering arm 3L")
+        # On LEFT knuckle ONLY (sx = -1): add the INWARD Green drag-link steering horn (32523 3L extending along +X from 0 to +40 at Y = -40 -> global X = -100 to -60!)
+        if sx < 0:
+            # Inward drag-link horn extending from kingpin (0, -40, 0) to (+22, -40, 0) -> global X = -78, Y = -110!
+            ksub.add("32523", Color.GREEN, pos=(20, -40, 0), rot=BEAM_X_HOLES_Y, comment="Left drag-link inward steering horn 3L")
+            # Frictionless pivot pin connecting horn tip cleanly to the exposed 13L Green side drag-link!
+            ksub.add("3673", Color.LIGHT_BLUISH_GRAY, pos=(22, -26, 0), rot=AXLE_X, comment="Front drag-link pivot pin")
+
+        # Outward stub axle (3L LBG axle)
         ksub.add("4519", Color.LIGHT_BLUISH_GRAY, pos=(sx * 38, 0, 0), rot=AXLE_X, comment="Front wheel stub axle 3L")
         rim_rot = GEAR_X if sx > 0 else GEAR_NX
         w_off = sx * (S.X_FRONT_WHEEL - S.X_KINGPIN)
@@ -241,72 +246,87 @@ def build_chassis_submodels(
         ksub.add("70695", Color.BLACK, pos=(w_off, 0, 0), rot=rim_rot, comment="56x26 front tractor tire")
         ksub.add("3713", Color.RED, pos=(w_off + sx * 16, 0, 0), rot=rim_rot, comment="Front red hub cap")
 
-    # Sliding Steering Tie-Rod & 1x4 Gear Rack (centered at X=0, global Y=-90 [local Y=-20], Z=Z_STEER_RACK=-360)
-    rack_sub = proj.submodel("steering_rack", "Sliding Steering Tie-Rod & 1x4 Gear Rack")
-    subs["steering_rack"] = rack_sub
-    # 11L tie-rod bar at local Y = -20 (flush below steering arm at Y = -40, flush above glide tile at Y = -10!)
-    rack_sub.add("32525", Color.LIGHT_BLUISH_GRAY, pos=(0, -20, 0), rot=BEAM_X_HOLES_Y, comment="Steering tie-rod 11L")
+        # Slim curved Green Front Mini-Mudguard bolted cleanly to the knuckle, hugging the rear-upper arc of the front tire!
+        ksub.add("3023", Color.GREEN, pos=(w_off - sx * 22, -46, 22), rot=rot_y(90), comment="Front mudguard stay bracket")
+        ksub.add("15068", Color.GREEN, pos=(w_off, -68, 30), rot=rot_x(-24), comment="Slim curved Green front mudguard upper")
+        ksub.add("15068", Color.GREEN, pos=(w_off, -48, 60), rot=rot_x(-60), comment="Slim curved Green front mudguard rear lip")
+
+    # Wait: remember we noticed on the LEFT knuckle that both tie-rod arm and inward horn were at Y = -40!
+    # Let's cleanly put BOTH left & right tie-rod arms at local Y = +40 (underneath lower axle beam Y=+20 — hidden & ultra-clean,
+    # just like the low rear tie-rod behind the front axle in the reference photo!) while the LEFT drag-link horn sits cleanly at Y = -40!
+    for side in ("left", "right"):
+        ksub = subs[f"front_knuckle_{side}"]
+        for item in ksub.items:
+            if hasattr(item, "comment") and item.comment == "Green tie-rod steering arm 3L":
+                item.pos = (0, 40, 20)  # Cleanly below lower axle beam (Y=+20 -> bottom +30, arm top +30!)
+            if hasattr(item, "comment") and item.comment == "Kingpin vertical 5L axle":
+                # Extend kingpin to 6L Black axle (3706, length 120: Y = -60..+60) so it engages Y=-40 horn AND Y=+40 tie-rod arm!
+                item.part = "3706.dat"
+                item.color = Color.BLACK
+                item.pos = (0, 0, 0)
+
+    # Rear Green Tie-Rod ("Spurstange") connecting Left & Right tie-rod arms at global Z = -360, Y = -70 + 20 = -50!
+    # Wait: tie-rod arms sit at local Y = +40 (global -30); place tie-rod cleanly ABOVE them at local Y = +20?
+    # Lower axle beam is at Z = 0, Y = +20; tie-rod is 2 studs BEHIND at Z = +40, so local Y = +20 (global -50) is 100% clear!
+    tie_sub = proj.submodel("steering_tierod", "Green Front Steering Tie-Rod (Spurstange)")
+    subs["steering_tierod"] = tie_sub
+    tie_sub.add("32523", Color.GREEN, pos=(-80, 20, 0), rot=BEAM_X_HOLES_Y, comment="Green tie-rod L 3L")
+    tie_sub.add("32316", Color.GREEN, pos=(0, 20, 0), rot=BEAM_X_HOLES_Y, comment="Green tie-rod center 5L")
+    tie_sub.add("32523", Color.GREEN, pos=(80, 20, 0), rot=BEAM_X_HOLES_Y, comment="Green tie-rod R 3L")
+    tie_sub.add("40490", Color.GREEN, pos=(0, 20, 18), rot=BEAM_X_HOLES_Z, comment="Green tie-rod splice girder 9L")
     for sx in (-1, 1):
-        # Vertical 2L pin centered at Y = -30 cleanly coupling tie-rod (Y=-20) to steering arm (Y=-40)!
-        rack_sub.add("2780", Color.BLACK, pos=(sx * S.X_KINGPIN, -30, 0), rot=AXLE_Y, comment="Tie-rod pivot pin")
-    # 1x4 Gear Rack 3743 mounted cleanly FLUSH on top of tie-rod center (local Y = -38 -> bottom -30 flush with tie-rod top -30!)
-    rack_sub.add("3743", Color.BLACK, pos=(0, -38, 0), comment="1x4 steering gear rack")
+        tie_sub.add("2780", Color.BLACK, pos=(sx * S.X_KINGPIN, 30, 0), rot=AXLE_Y, comment="Tie-rod pivot pin")
 
-    # Continuous Steering Gear Train (Pinion at X=-20, Y=-114; rear bevel below lower rail at Y=-98 -> clears rail completely!):
-    steer_shaft = proj.submodel("steering_pinion_shaft", "Lower Steering Pinion Shaft")
-    subs["steering_pinion_shaft"] = steer_shaft
-    steer_shaft.add("10928", Color.DARK_BLUISH_GRAY, pos=(0, 0, 0), rot=GEAR_Z, comment="8T steering pinion gear")
-    steer_shaft.add("3737", Color.BLACK, pos=(0, 0, 100), rot=AXLE_Z, comment="Lower steering shaft 10L")
-    steer_shaft.add("32270", Color.BLACK, pos=(0, 0, 200), rot=GEAR_Z, comment="Steering box lower 12T bevel")
+    # EXPOSED LEFT-SIDE STEERING PITMAN ARM ("Lenkhebel") — pivots around X at (X = -60, Y = -154, Z = -160)!
+    pitman = proj.submodel("steering_pitman", "Left-Side Steering Pitman Arm (Lenkhebel)")
+    subs["steering_pitman"] = pitman
+    pitman.add("3705", Color.BLACK, pos=(30, 0, 0), rot=AXLE_X, comment="Steering box output 4L axle")
+    pitman.add("32270", Color.BLACK, pos=(46, 0, 0), rot=GEAR_X, comment="Steering box output 12T bevel")
+    pitman.add("32523", Color.GREEN, pos=(0, 20, 0), rot=BEAM_Y_HOLES_X, comment="Exposed Green Pitman arm 3L")
+    pitman.add("3673", Color.LIGHT_BLUISH_GRAY, pos=(-10, 30, 0), rot=AXLE_X, comment="Pitman arm lower pivot pin")
 
-    steer_riser = proj.submodel("steering_riser", "Vertical Steering Riser & Dashboard Offset")
-    subs["steering_riser"] = steer_riser
-    # Riser bottom bevel sits at global Y = -98 (cleanly below lower rail bottom -124!), meshing with shaft bevel at Y = -114!
-    steer_riser.add("32270", Color.BLACK, pos=(0, 0, 0), rot=GEAR_Y, comment="Steering riser bottom 12T bevel")
-    # 5L LBG axle rising vertically at X = -20 (R=6 -> clears rail at X=-30!) from global Y = -98 up to -198!
-    steer_riser.add("32073", Color.LIGHT_BLUISH_GRAY, pos=(0, -50, 0), rot=AXLE_Y, comment="Steering riser 5L axle")
-    steer_riser.add("10928", Color.DARK_BLUISH_GRAY, pos=(0, -96, 0), rot=GEAR_Y, comment="Dashboard step-over 8T gear L")
+    # EXPOSED LEFT-SIDE GREEN STEERING DRAG-LINK ROD ("Lenkstange", sloping cleanly forward-down just like the photo!!)
+    # Runs outside the engine block at X = -78 from Pitman arm (-78, -124, -160) forward-down to Left Knuckle (-78, -96, -400)!
+    draglink = proj.submodel("steering_draglink", "Exposed Left-Side Green Steering Drag-Link (Lenkstange)")
+    subs["steering_draglink"] = draglink
+    draglink.add("41239", Color.GREEN, pos=(0, 0, -120), rot=BEAM_Z_HOLES_X, comment="Exposed 13L Green side steering drag-link!")
 
-    steer_col = proj.submodel("steering_column", "Steering Column & 3-Spoke Steering Wheel")
+    # Slanted Tall Vintage Steering Column & 3-Spoke Steering Wheel (centered at X = 0, pivoted at (0, -194, -140))!
+    steer_col = proj.submodel("steering_column", "Tall Classic Steering Column & 3-Spoke Wheel")
     subs["steering_column"] = steer_col
-    # Centerline 8T gear at base (local Y = 0), U-joint cleanly separated above at local Y = -42 (spans [-72, -12], 2 LDU clear of 8T gear [-10,+10]!)
-    steer_col.add("10928", Color.DARK_BLUISH_GRAY, pos=(0, 0, 0), rot=GEAR_Y, comment="Dashboard step-over 8T gear C")
-    steer_col.add("61903", Color.LIGHT_BLUISH_GRAY, pos=(0, -42, 0), rot=GEAR_Y, comment="Steering U-joint 3L")
-    # 7L LBG steering column axle 44294 extending UP from U-joint (local Y = -42 .. -182 -> centered at -112)
-    steer_col.add("44294", Color.LIGHT_BLUISH_GRAY, pos=(0, -112, 0), rot=AXLE_Y, comment="Steering column 7L axle")
-    steer_col.add("62462", Color.BLACK, pos=(0, -92, 0), rot=AXLE_Y, comment="Steering column tube lower")
-    steer_col.add("62462", Color.BLACK, pos=(0, -132, 0), rot=AXLE_Y, comment="Steering column tube upper")
-    steer_col.add("2819", Color.BLACK, pos=(0, -180, 0), comment="Classic 3-spoke steering wheel")
+    # Bottom 12T bevel gear cleanly separated below U-joint (U-joint at Y = -24 -> bottom at +6; 12T at Y = +24 -> top at +14!)
+    steer_col.add("32270", Color.BLACK, pos=(0, 24, 0), rot=GEAR_Y, comment="Steering column bottom 12T bevel")
+    steer_col.add("61903", Color.LIGHT_BLUISH_GRAY, pos=(0, -24, 0), rot=GEAR_Y, comment="Steering U-joint 3L")
+    steer_col.add("3707", Color.BLACK, pos=(0, -100, 0), rot=AXLE_Y, comment="Tall steering column 8L axle")
+    steer_col.add("62462", Color.BLACK, pos=(0, -76, 0), rot=AXLE_Y, comment="Steering column tube lower")
+    steer_col.add("62462", Color.BLACK, pos=(0, -116, 0), rot=AXLE_Y, comment="Steering column tube mid")
+    steer_col.add("62462", Color.BLACK, pos=(0, -150, 0), rot=AXLE_Y, comment="Steering column tube upper")
+    steer_col.add("2819", Color.BLACK, pos=(0, -178, 0), comment="Classic 3-spoke steering wheel")
 
     # =========================================================================
     # 6. WORKING LEVER-OPERATED WORM-GEAR REAR 3-POINT HITCH ("KRAFTHEBER")
     # =========================================================================
-    # Centered at X = 0 (clears X=±40 tower walls by 12+ LDU AND clears lowered top_link at Y=-154!)
     hitch_worm = proj.submodel("hitch_worm_lever", "Self-Locking Worm Gear & Hitch Lift Lever")
     subs["hitch_worm_lever"] = hitch_worm
     hitch_worm.add("3705", Color.BLACK, pos=(0, 0, 0), rot=AXLE_Z, comment="Worm gear 4L shaft")
     hitch_worm.add("27938", Color.DARK_BLUISH_GRAY, pos=(0, 0, 0), rot=GEAR_Z, comment="1L self-locking worm gear")
-    # Side lift crank arm extending cleanly to driver's right hip at X = +50 (clears pan seat [-40,+40] & inner fender +60!)
-    hitch_worm.add("32523", Color.DARK_BLUISH_GRAY, pos=(30, 0, -40), rot=BEAM_X_HOLES_Z, comment="Hitch lift crank arm 3L")
+    hitch_worm.add("32523", Color.GREEN, pos=(30, 0, -40), rot=BEAM_X_HOLES_Z, comment="Hitch lift crank arm 3L")
     hitch_worm.add("32062", Color.BLACK, pos=(50, 0, -50), rot=AXLE_Z, comment="Hitch handle stub axle")
     hitch_worm.add("3713", Color.RED, pos=(50, 0, -60), rot=GEAR_Z, comment="Red hitch control handle")
 
     rockshaft = proj.submodel("hitch_rockshaft", "3-Point Hitch Rockshaft & Lift Arms")
     subs["hitch_rockshaft"] = rockshaft
     rockshaft.add("44294", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 0), rot=AXLE_X, comment="Rockshaft 7L axle")
-    # 24T gear centered at X = 0 directly under the 27938 worm gear (40 LDU = 2 studs center distance!)
     rockshaft.add("3648b", Color.DARK_BLUISH_GRAY, pos=(0, 0, 0), rot=GEAR_X, comment="Rockshaft 24T driven gear")
     for sx in (-1, 1):
-        rockshaft.add("32523", Color.DARK_BLUISH_GRAY, pos=(sx * 60, 0, 20), rot=BEAM_Z_HOLES_X, comment="Upper rockshaft lift arm 3L")
+        rockshaft.add("32523", Color.GREEN, pos=(sx * 60, 0, 20), rot=BEAM_Z_HOLES_X, comment="Upper rockshaft lift arm 3L")
         rockshaft.add("2780", Color.BLACK, pos=(sx * 70, 0, 40), rot=AXLE_X, comment="Upper lift rod pivot pin")
 
     lower_arms = proj.submodel("hitch_lower_arms", "3-Point Hitch Lower Draft Arms & Lift Rods")
     subs["hitch_lower_arms"] = lower_arms
-    # Pivots directly through the hitch tower lower hole at Z = +80, Y = -114!
     lower_arms.add("44294", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 0), rot=AXLE_X, comment="Lower hitch pivot 7L axle")
     for sx in (-1, 1):
         lower_arms.add("32524", Color.DARK_BLUISH_GRAY, pos=(sx * 60, 0, 60), rot=BEAM_Z_HOLES_X, comment="Lower 3-point draft arm 7L")
-        # Vertical 5L lift rod at local Z = +40 (global Z = 80 + 40 = +120, matching rockshaft arm tip Z = 80 + 40 = +120!)
         lower_arms.add("32316", Color.LIGHT_BLUISH_GRAY, pos=(sx * 78, -40, 40), rot=BEAM_Y_HOLES_X, comment="Vertical lift rod 5L")
         lower_arms.add("2780", Color.BLACK, pos=(sx * 70, 0, 40), rot=AXLE_X, comment="Lower lift rod pivot pin")
         lower_arms.add("6628", Color.BLACK, pos=(sx * 60, 0, 120), rot=AXLE_X if sx > 0 else rot_y(180), comment="Lower implement towball")
@@ -320,9 +340,10 @@ def build_chassis_submodels(
     # ASSEMBLE ALL CHASSIS SUBMODELS INTO MAIN PROJECT
     # =========================================================================
     steer_rad = math.radians(steer_deg)
-    rack_dx = 40.0 * math.sin(steer_rad)
+    tierod_dx = 40.0 * math.sin(steer_rad)
+    drag_dz = -S.PITMAN_ARM_LEN * math.sin(steer_rad)
 
-    proj.main.add_submodel(frame, pos=(0, 0, 0), comment="Static cast-iron chassis frame")
+    proj.main.add_submodel(frame, pos=(0, 0, 0), comment="Green cast-iron chassis frame")
     proj.main.step()
     proj.main.add_submodel(diff, pos=(0, S.Y_REAR_AXLE, S.Z_REAR_AXLE), comment="Rear differential")
     proj.main.add_submodel(subs["rear_wheel_left"], pos=(0, S.Y_REAR_AXLE, S.Z_REAR_AXLE), comment="Rear left wheel")
@@ -335,30 +356,40 @@ def build_chassis_submodels(
     proj.main.add_submodel(subs["engine_piston_1"], pos=(0, S.Y_CRANK, S.Z_CYL_1), comment="Piston 1")
     proj.main.add_submodel(subs["engine_piston_2"], pos=(0, S.Y_CRANK, S.Z_CYL_2), comment="Piston 2")
     proj.main.step()
-    proj.main.add_submodel(front_axle, pos=(0, S.Y_FRONT_AXLE, S.Z_FRONT_AXLE), comment="Front axle beam")
+    proj.main.add_submodel(front_axle, pos=(0, S.Y_FRONT_AXLE, S.Z_FRONT_AXLE), comment="Slim Green front axle")
     proj.main.add_submodel(
         subs["front_knuckle_left"],
         pos=(-S.X_KINGPIN, S.Y_FRONT_AXLE, S.Z_FRONT_AXLE),
         rot=rot_y(steer_deg),
-        comment="Front left steerable wheel",
+        comment="Front left steerable wheel & mini mudguard",
     )
     proj.main.add_submodel(
         subs["front_knuckle_right"],
         pos=(S.X_KINGPIN, S.Y_FRONT_AXLE, S.Z_FRONT_AXLE),
         rot=rot_y(steer_deg),
-        comment="Front right steerable wheel",
+        comment="Front right steerable wheel & mini mudguard",
     )
-    proj.main.add_submodel(rack_sub, pos=(rack_dx, S.Y_FRONT_AXLE, S.Z_STEER_RACK), comment="Steering tie-rod & rack")
-    proj.main.add_submodel(steer_shaft, pos=(-20, S.Y_STEER_PINION, S.Z_STEER_RACK), comment="Steering pinion shaft (X=-20)")
-    proj.main.add_submodel(steer_riser, pos=(-20, -98, -140), comment="Steering vertical riser")
+    proj.main.add_submodel(tie_sub, pos=(tierod_dx, S.Y_FRONT_AXLE, S.Z_STEER_TIEROD), comment="Rear Green tie-rod")
+    proj.main.add_submodel(
+        pitman,
+        pos=(S.X_PITMAN, S.Y_PITMAN, S.Z_PITMAN),
+        rot=rot_x(steer_deg),
+        comment="Exposed left-side Green Pitman arm",
+    )
+    proj.main.add_submodel(
+        draglink,
+        pos=(S.X_DRAGLINK, S.Y_DRAGLINK_REAR, S.Z_PITMAN + drag_dz),
+        rot=rot_x(6.0),  # Positive X rot maps -Z (front) DOWN toward +Y -> exact downward slope matching reference photo!
+        comment="Exposed left-side 13L Green steering drag-link",
+    )
     proj.main.add_submodel(
         steer_col,
-        pos=(0, -194, -140),
+        pos=(0, S.Y_STEER_BOX, S.Z_STEER_BOX),
         rot=rot_x(-S.STEER_COL_PITCH_DEG),
-        comment="Angled steering column & wheel",
+        comment="Tall vintage steering column & 3-spoke wheel",
     )
     proj.main.step()
-    proj.main.add_submodel(hitch_worm, pos=(0, S.Y_WORM, S.Z_ROCKSHAFT), comment="Worm gear & lift lever (X=0)")
+    proj.main.add_submodel(hitch_worm, pos=(0, S.Y_WORM, S.Z_ROCKSHAFT), comment="Worm gear & lift lever")
     proj.main.add_submodel(
         rockshaft,
         pos=(0, S.Y_ROCKSHAFT, S.Z_ROCKSHAFT),
