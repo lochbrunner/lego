@@ -58,23 +58,23 @@ def build_mower_submodels(
     mount.add("32524", Color.GREEN, pos=(60, -94, S.Z_MOWER + 40), rot=BEAM_Y_HOLES_X, comment="Mower vertical drop bracket 7L")
     mount.add("2780", Color.BLACK, pos=(50, S.Y_RAIL_LOW, S.Z_MOWER + 40), rot=AXLE_X, comment="Mower mount lower rail pin")
     mount.add("2780", Color.BLACK, pos=(50, S.Y_RAIL_HIGH, S.Z_MOWER + 40), rot=AXLE_X, comment="Mower mount upper rail pin")
-    # Red lower hinge bracket bridging cleanly forward from Z=-160 drop arm to Z=-180 hinge clevis (20 LDU clear behind Z=-200 bar!)
-    mount.add("32523", Color.RED, pos=(S.X_MOWER_HINGE, S.Y_MOWER_HINGE, S.Z_MOWER + 40), rot=BEAM_Z_HOLES_X, comment="Red mower lower hinge arm 3L")
-    mount.add("2780", Color.BLACK, pos=(70, S.Y_MOWER_HINGE, S.Z_MOWER + 40), rot=AXLE_X, comment="Mower hinge arm lock pin")
-    mount.add("15100", Color.BLACK, pos=(S.X_MOWER_HINGE, S.Y_MOWER_HINGE, S.Z_MOWER + 20), rot=rot_x(90), comment="Mower hinge clevis coupler")
-    # Compact 2L hinge axle bridging cleanly from clevis (Z=-180) into inner shoe (Z=-200), stopping flush at Z=-210 clear of knife plane!
-    mount.add("32062", Color.BLACK, pos=(S.X_MOWER_HINGE, S.Y_MOWER_HINGE, S.Z_MOWER + 10), rot=AXLE_Z, comment="Mower fold hinge 2L axle")
+    # 15100 clevis pins INWARD (-X) directly into Green 7L drop arm bottom hole (60,-34,-160); 3L axle (4519) + Red 3713 spacer bridges cleanly to Z=-200 bar!
+    mount.add("15100", Color.BLACK, pos=(S.X_MOWER_HINGE, S.Y_MOWER_HINGE, S.Z_MOWER + 40), rot=mat_mul(rot_y(180), rot_x(90)), comment="Mower hinge clevis coupler")
+    mount.add("4519", Color.LIGHT_BLUISH_GRAY, pos=(S.X_MOWER_HINGE, S.Y_MOWER_HINGE, S.Z_MOWER + 20), rot=AXLE_Z, comment="Mower fold hinge 3L axle")
+    mount.add("3713", Color.RED, pos=(S.X_MOWER_HINGE, S.Y_MOWER_HINGE, S.Z_MOWER + 20), rot=GEAR_Z, comment="Red mower hinge spacer bush")
 
     # Dual under-belly eccentric shaft bearings at Z = -100 (rear, hanger Z=-80) and Z = -280 (front, hanger Z=-260 -> 25 LDU clear of crank pin!)
-    # Both Z=-80 and Z=-260 hangers share the 6558 3L pins in chassis_frame (ZERO double-pin collisions!)
+    # 5L DBG bearings (X=-40..+40) let outboard 15100s at X=±40 pin INWARD into X=±20 hanger bottom holes cleanly!
+    PIN15100_PX_HZ = rot_x(90)
+    PIN15100_NX_HZ = mat_mul(rot_y(180), rot_x(90))
     for z_brg, z_hng in ((-100.0, -80.0), (-280.0, -260.0)):
-        mount.add("32523", Color.DARK_BLUISH_GRAY, pos=(0, S.Y_MOWER_DRIVE, z_brg), rot=BEAM_X_HOLES_Z, comment="Mower drive shaft bearing 3L")
+        mount.add("32316", Color.DARK_BLUISH_GRAY, pos=(0, S.Y_MOWER_DRIVE, z_brg), rot=BEAM_X_HOLES_Z, comment="Mower drive shaft bearing 5L")
         z_pin = (z_brg + z_hng) * 0.5
-        p_ang = -90 if z_brg < z_hng else 90
         for sx in (-1, 1):
             mount.add("32523", Color.DARK_BLUISH_GRAY, pos=(sx * 20, -114, z_hng), rot=BEAM_Y_HOLES_X, comment="Mower bearing hanger 3L")
-            mount.add("15100", Color.BLACK, pos=(sx * 20, S.Y_MOWER_DRIVE, z_hng), rot=rot_x(p_ang) if sx > 0 else mat_mul(rot_y(180), rot_x(-p_ang)), comment="Mower bearing perp connector")
-            mount.add("2780", Color.BLACK, pos=(sx * 20, S.Y_MOWER_DRIVE, z_pin), rot=AXLE_Z, comment="Mower bearing lock pin")
+            rot_in = PIN15100_NX_HZ if sx > 0 else PIN15100_PX_HZ
+            mount.add("15100", Color.BLACK, pos=(sx * 40, S.Y_MOWER_DRIVE, z_hng), rot=rot_in, comment="Mower bearing perp connector")
+            mount.add("2780", Color.BLACK, pos=(sx * 40, S.Y_MOWER_DRIVE, z_pin), rot=AXLE_Z, comment="Mower bearing lock pin")
 
     # Right-side clutch pivot bearing 1 stud BELOW 6641 (Y=-74, Z=-140 -> 40 LDU clear below Y=-114 main rail!):
     # 6536 vertical AXLE hole at (40, -74, -140), PIN hole at (40, -74, -160) along X pinned DIRECTLY into Green 7L drop arm (60, -74, -160)!
@@ -123,9 +123,9 @@ def build_mower_submodels(
     pitman = proj.submodel("mower_pitman_rod", "Reciprocating Hardwood-Tone Technic Pitman Rod (Treibholz)")
     subs["mower_pitman_rod"] = pitman
     # Origin at exact rest crank pin world (20, -94, -240):
-    # Exact Pythagorean match! Crank (20, -94) -> Knife 6541 pin (130, -46): dx=110, dy=48 -> L = sqrt(110^2+48^2) = 120.017 LDU = 7L (32524)!
-    # Hole #1 sits dead-on local (0,0,0) = crank pin; Hole #7 sits dead-on local (109.98, 47.99, 0) = knife head 3673 pin!
-    pitman.add("32524", Color.REDDISH_BROWN, pos=(54.991, 23.996, 0), rot=mat_mul(rot_z(23.5782), BEAM_X_HOLES_Z), comment="Hardwood Technic pitman rod 7L")
+    # Exact crank-slider match! Crank (20, -94) -> Knife 6541 real pin hole (131.647, -50): dx=111.647, dy=44.0 -> L = 120.000 LDU = 7L (32524)!
+    # Hole #1 sits dead-on local (0,0,0) = crank pin; Hole #7 sits dead-on local (111.647, 44.0, 0) = knife head 3673 pin!
+    pitman.add("32524", Color.REDDISH_BROWN, pos=(55.823, 22.0, 0), rot=mat_mul(rot_z(21.5105), BEAM_X_HOLES_Z), comment="Hardwood Technic pitman rod 7L")
 
     # =========================================================================
     # 4. LONG BRIGHT-RED HINGED MÄHBALKEN CUTTER BAR (12-stud blade, 0.0 LDU overlap!)
@@ -147,33 +147,35 @@ def build_mower_submodels(
     bar.add("3460", Color.RED, pos=(140, -10, 0), comment="Bright Red Mähbalken bar cover inner 1x8")
     bar.add("3623", Color.RED, pos=(250, -10, 0), comment="Bright Red Mähbalken bar cover outer 1x3")
     bar.add("4162", Color.RED, pos=(180, -18, 0), comment="Bright Red smooth top tile inner 1x8")
-    bar.add("3070b", Color.RED, pos=(270, -18, 0), comment="Bright Red smooth top tile tip 1x1")
 
     # Row of 11 Flat Silver Metallic Mower Finger Guards (49668: teeth jutting forward along -Z!)
     for idx in range(11):
         fx = 70.0 + idx * 20.0
         bar.add("49668", Color.FLAT_SILVER, pos=(fx, 8, 0), rot=IDENTITY, comment=f"Mower metallic finger guard #{idx+1}")
 
-    # Classic Bright RED Outer Divider Shoe & Real Bar-Clip Attached Swath Board ("Schwadbrett") at tip (X = +300)
-    bar.add("3020", Color.RED, pos=(300, -2, 10), rot=rot_y(90), comment="Red outer shoe base 2x4")
-    bar.add("11477", Color.RED, pos=(310, -2, -10), rot=IDENTITY, comment="Red outer crop divider nose 1x2")
-    bar.add("2540", Color.RED, pos=(300, -10, 40), rot=rot_y(180), comment="Outer shoe swath hinge bar")
-    bar.add("61252", Color.RED, pos=(300, -10, 68), rot=IDENTITY, comment="Swath board hinge clip")
-    bar.add("2431", Color.RED, pos=(300, -18, 98), rot=rot_y(90), comment="Classic Red swath board (Schwadbrett)")
-    bar.add("11090", Color.RED, pos=(300, -24, 52), rot=rot_x(135), comment="Swath guide stick bar holder")
-    bar.add("30374", Color.RED, pos=(300, -26, 52), rot=rot_x(135), comment="Red swath guide rod sweeping up-back")
+    # Classic Bright RED Outer Divider Shoe & Real Bar-Clip Attached Swath Board ("Schwadbrett") — 100% clear of knife slide & folded fender!
+    bar.add("3021", Color.RED, pos=(280, -18, 20), rot=rot_y(90), comment="Red outer shoe base 2x3")
+    bar.add("11477", Color.RED, pos=(290, -18, 10), rot=IDENTITY, comment="Red outer crop divider nose 1x2")
+    bar.add("2540", Color.RED, pos=(280, -26, 40), rot=rot_y(180), comment="Outer shoe swath hinge bar")
+    # 2540 bar centerline at (280, -24, 60) -> 10 LDU clear behind 3021 (Z=+50); 61252 at (280, -26, 80) grips bar with 0.00 LDU error!
+    bar.add("61252", Color.RED, pos=(280, -26, 80), rot=IDENTITY, comment="Swath board hinge clip")
+    bar.add("3069b", Color.RED, pos=(290, -34, 80), rot=IDENTITY, comment="Classic Red swath board (Schwadbrett)")
+    # 11090 grips outer end of 2540 bar at (295, -24, 60) with local +Y sweeping up-and-slightly-back (160°) clear of folded fender!
+    rod_rot = mat_mul(rot_x(160), rot_y(90))
+    bar.add("11090", Color.RED, pos=(295, -24, 60), rot=rod_rot, comment="Swath guide stick bar holder")
+    bar.add("30374", Color.RED, pos=(295, -33.397, 63.420), rot=rod_rot, comment="Red swath guide rod sweeping up-back")
 
     # =========================================================================
     # 5. LONG 12-STUD RECIPROCATING SERRATED KNIFE BAR (Pinned directly to Pitman rod!)
     # =========================================================================
     knife = proj.submodel("mower_knife_blade", "Reciprocating Serrated Mähbalken Knife Blade")
     subs["mower_knife_blade"] = knife
-    # Single continuous 1x12 LBG steel knife bar (60479: X=40..280) with real 6541 Technic brick clicked onto inner stud!
-    knife.add("6541", Color.LIGHT_BLUISH_GRAY, pos=(50, -26, -20), rot=IDENTITY, comment="Reciprocating knife head Technic brick 1x1")
-    knife.add("3673", Color.LIGHT_BLUISH_GRAY, pos=(50, -12, -30), rot=AXLE_Z, comment="Knife head Pitman pivot pin")
-    knife.add("60479", Color.LIGHT_BLUISH_GRAY, pos=(160, -2, -20), comment="Continuous sliding steel knife bar 1x12")
+    # Single continuous 1x12 LBG steel knife bar (60479) shifted +1.647 so 6541 real pin hole sits DEAD-ON world (131.647, -50, -220)!
+    knife.add("6541", Color.LIGHT_BLUISH_GRAY, pos=(51.647, -26, -20), rot=IDENTITY, comment="Reciprocating knife head Technic brick 1x1")
+    knife.add("3673", Color.LIGHT_BLUISH_GRAY, pos=(51.647, -16, -30), rot=AXLE_Z, comment="Knife head Pitman pivot pin")
+    knife.add("60479", Color.LIGHT_BLUISH_GRAY, pos=(161.647, -2, -20), comment="Continuous sliding steel knife bar 1x12")
     for idx in range(10):
-        kx = 70.0 + idx * 20.0
+        kx = 71.647 + idx * 20.0
         knife.add("54200", Color.LIGHT_BLUISH_GRAY, pos=(kx, -2, -20), rot=rot_y(180), comment=f"Reciprocating knife tooth #{idx+1}")
 
     # =========================================================================

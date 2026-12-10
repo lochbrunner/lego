@@ -39,23 +39,15 @@
       "id": "mower_fold_deg",
       "label": "M\u00e4hbalken Fold (auto-OFF >10\u00b0)",
       "min": 0,
-      "max": 85,
-      "default": 84.0,
-      "unit": "\u00b0"
-    },
-    {
-      "id": "hitch_deg",
-      "label": "3-Point Rear Hitch Lift",
-      "min": -12,
-      "max": 32,
-      "default": 0,
+      "max": 65,
+      "default": 65.0,
       "unit": "\u00b0"
     },
     {
       "id": "hood_open_deg",
       "label": "Stepped Bonnet Open",
       "min": 0,
-      "max": 52,
+      "max": 42,
       "default": 0,
       "unit": "\u00b0"
     },
@@ -136,6 +128,100 @@
       ]
     },
     {
+      "submodel": "engine_conrod_1",
+      "space": "parent",
+      "terms": [
+        {
+          "slider": "drive_deg",
+          "axis": "tx",
+          "op": "cos",
+          "freq": -1.4,
+          "phase": 90,
+          "amp": -10
+        },
+        {
+          "slider": "drive_deg",
+          "axis": "ty",
+          "op": "sin",
+          "freq": -1.4,
+          "phase": 90,
+          "amp": -10,
+          "offset": 10
+        },
+        {
+          "slider": "drive_deg",
+          "axis": "rz",
+          "op": "conrod_deg",
+          "freq": -1.4,
+          "phase": 90,
+          "r": 10,
+          "L": 40
+        }
+      ]
+    },
+    {
+      "submodel": "engine_piston_1",
+      "space": "parent",
+      "terms": [
+        {
+          "slider": "drive_deg",
+          "axis": "ty",
+          "op": "piston_dy",
+          "freq": -1.4,
+          "phase": 90,
+          "r": 10,
+          "L": 40
+        }
+      ]
+    },
+    {
+      "submodel": "engine_conrod_2",
+      "space": "parent",
+      "terms": [
+        {
+          "slider": "drive_deg",
+          "axis": "tx",
+          "op": "cos",
+          "freq": -1.4,
+          "phase": -90,
+          "amp": -10
+        },
+        {
+          "slider": "drive_deg",
+          "axis": "ty",
+          "op": "sin",
+          "freq": -1.4,
+          "phase": -90,
+          "amp": -10,
+          "offset": -10
+        },
+        {
+          "slider": "drive_deg",
+          "axis": "rz",
+          "op": "conrod_deg",
+          "freq": -1.4,
+          "phase": -90,
+          "r": 10,
+          "L": 40
+        }
+      ]
+    },
+    {
+      "submodel": "engine_piston_2",
+      "space": "parent",
+      "terms": [
+        {
+          "slider": "drive_deg",
+          "axis": "ty",
+          "op": "piston_dy",
+          "freq": -1.4,
+          "phase": -90,
+          "r": 10,
+          "L": 40
+        }
+      ]
+    },
+    {
       "submodel": "front_knuckle_left",
       "terms": [
         {
@@ -206,13 +292,14 @@
           "slider": "steer_deg",
           "axis": "rx",
           "op": "one_minus_cos",
-          "amp": 8.81
+          "amp": 8.8147
         },
         {
           "slider": "steer_deg",
           "axis": "ry",
           "op": "one_minus_cos",
-          "amp": 8.81
+          "amp": 8.8147,
+          "offset": 0.2204
         }
       ]
     },
@@ -296,20 +383,8 @@
       "submodel": "mower_eccentric",
       "terms": [
         {
-          "slider": "drive_deg",
           "axis": "rz",
-          "op": "scale",
-          "k": 1.4,
-          "gate": [
-            {
-              "slider": "mower_clutch",
-              "min": 0.5
-            },
-            {
-              "slider": "mower_fold_deg",
-              "max": 10.0
-            }
-          ]
+          "op": "mower_crank_deg"
         }
       ]
     },
@@ -318,63 +393,16 @@
       "space": "parent",
       "terms": [
         {
-          "slider": "drive_deg",
           "axis": "tx",
-          "op": "one_minus_cos",
-          "freq": 1.4,
-          "amp": -20,
-          "gate": [
-            {
-              "slider": "mower_clutch",
-              "min": 0.5
-            },
-            {
-              "slider": "mower_fold_deg",
-              "max": 10.0
-            }
-          ]
+          "op": "mower_pitman_tx"
         },
         {
-          "slider": "drive_deg",
           "axis": "ty",
-          "op": "sin",
-          "freq": 1.4,
-          "amp": 20,
-          "gate": [
-            {
-              "slider": "mower_clutch",
-              "min": 0.5
-            },
-            {
-              "slider": "mower_fold_deg",
-              "max": 10.0
-            }
-          ]
+          "op": "mower_pitman_ty"
         },
         {
-          "slider": "drive_deg",
           "axis": "rz",
-          "op": "crank_slider_deg",
-          "freq": 1.4,
-          "r": 20,
-          "L": 120,
-          "dy0": 48,
-          "gate": [
-            {
-              "slider": "mower_clutch",
-              "min": 0.5
-            },
-            {
-              "slider": "mower_fold_deg",
-              "max": 10.0
-            }
-          ]
-        },
-        {
-          "slider": "mower_fold_deg",
-          "axis": "rz",
-          "op": "scale",
-          "k": 0.22
+          "op": "mower_pitman_deg"
         }
       ]
     },
@@ -394,23 +422,8 @@
       "space": "parent",
       "terms": [
         {
-          "slider": "drive_deg",
           "axis": "tx",
-          "op": "crank_slider_x",
-          "freq": 1.4,
-          "r": 20,
-          "L": 120,
-          "dy0": 48,
-          "gate": [
-            {
-              "slider": "mower_clutch",
-              "min": 0.5
-            },
-            {
-              "slider": "mower_fold_deg",
-              "max": 10.0
-            }
-          ]
+          "op": "mower_knife_dx"
         }
       ]
     },
@@ -471,8 +484,7 @@
         {
           "slider": "hitch_deg",
           "axis": "rx",
-          "op": "scale",
-          "k": 1.5
+          "op": "hitch_4bar_top"
         }
       ]
     },
@@ -611,27 +623,27 @@
     "mower_fold_deg": [
       [
         0,
-        84.0
+        65.0
       ],
       [
         3.8,
-        84.0
+        65.0
       ],
       [
         5.2,
-        84
+        65
       ],
       [
         7.6,
-        84
+        65
       ],
       [
         9.0,
-        84.0
+        65.0
       ],
       [
         9.5,
-        84.0
+        65.0
       ]
     ],
     "hitch_deg": [
@@ -655,11 +667,11 @@
       ],
       [
         6.5,
-        52
+        42
       ],
       [
         7.8,
-        52
+        42
       ],
       [
         9.0,

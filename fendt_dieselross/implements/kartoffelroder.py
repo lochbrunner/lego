@@ -84,10 +84,10 @@ def build_kartoffelroder(
         frame.add("2780", Color.BLACK, pos=(sx * 60, Y_LOWER, Z_HITCH + 10), rot=AXLE_Z, comment="Headstock lower post pin")
         frame.add("2780", Color.BLACK, pos=(sx * 60, Y_TOP, Z_HITCH + 10), rot=AXLE_Z, comment="Headstock upper post pin")
 
-    # Twin Heavy Red Gearbox Spines at X = ±40 spanning Z = +220 .. +340 (7L Red centered at Z=+280 -> ends cleanly at Z=+349!)
+    # Twin Heavy Red Gearbox Spines at X = ±40 spanning Z = +220 .. +380 (9L Red 40490 centered at Z=+300 -> engages Z=360 rear bearing 15100s cleanly & clears Z=400 spinner!)
     for sx in (-1, 1):
-        frame.add("32524", Color.RED, pos=(sx * 40, Y_PTO, 280), rot=BEAM_Z_HOLES_X, comment="Roder main upper spine 7L")
-        frame.add("32524", Color.RED, pos=(sx * 40, Y_SPINNER, 280), rot=BEAM_Z_HOLES_X, comment="Roder main lower spine 7L")
+        frame.add("40490", Color.RED, pos=(sx * 40, Y_PTO, 300), rot=BEAM_Z_HOLES_X, comment="Roder main upper spine 9L")
+        frame.add("40490", Color.RED, pos=(sx * 40, Y_SPINNER, 300), rot=BEAM_Z_HOLES_X, comment="Roder main lower spine 9L")
         # Vertical spine tie posts at X = ±60, Z = 260 & Z = 340 locking upper & lower spines rigidly!
         for zt in (260, 340):
             frame.add("32523", Color.RED, pos=(sx * 60, Y_LOWER, zt), rot=BEAM_Y_HOLES_X, comment="Roder spine tie post 3L")
@@ -150,13 +150,13 @@ def build_kartoffelroder(
     frame.add("61254", Color.RUBBER_BLACK, pos=(-80, -34, 280), rot=GEAR_X, comment="Depth wheel tire (R=30, outboard clear)")
 
     # =========================================================================
-    # 2. PTO INPUT DRIVESHAFT (U-joint at Z=+160 clear of tractor PTO tip Z=+122!)
+    # 2. PTO INPUT DRIVESHAFT (U-joint at Z=+206 matching Kreiselheuer -> clears lowered & lifted top link!)
     # =========================================================================
     pto = proj.submodel("impl_roder_pto", "Schleuderradroder PTO Input Shaft & Upper 16T Gear")
     subs["impl_roder_pto"] = pto
-    pto.add("61903", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, -130), rot=GEAR_Z, comment="PTO universal joint")
-    pto.add("3737", Color.BLACK, pos=(0, 0, -50), rot=AXLE_Z, comment="PTO input 10L shaft (dual-bearing)")
-    pto.add("62462", Color.YELLOW, pos=(0, 0, -65), rot=AXLE_Z, comment="Yellow PTO safety guard sleeve")
+    pto.add("61903", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, -104), rot=GEAR_Z, comment="PTO universal joint")
+    pto.add("3737", Color.BLACK, pos=(0, 0, -44), rot=AXLE_Z, comment="PTO input 10L shaft (dual-bearing)")
+    pto.add("32123b", Color.YELLOW, pos=(0, 0, -64), rot=IDENTITY, comment="Yellow PTO safety guard half-bush")
     pto.add("94925", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 0), rot=GEAR_Z, comment="Upper 16T PTO drive gear")
 
     # =========================================================================
@@ -173,32 +173,41 @@ def build_kartoffelroder(
     spinner.add("4032", Color.YELLOW, pos=(0, 0, 20), rot=mat_mul(rot_z(45), rot_x(90)), comment="Spinner spoke hub plate B (45 deg)")
     spinner.add("3713", Color.RED, pos=(0, 0, 46), rot=GEAR_Z, comment="Red spinner hub rear retainer bush")
 
-    # Two spaced planes of 4 real on-stud 61252 clips (Plate A at z=+8, phase 0°; Plate B at z=+28, phase 45°)!
+    # Two spaced planes of 4 real on-stud 61252 clips pointing RADIALLY OUTWARD (minR=30.6 LDU -> 0 hub/clip overlap!)
     for plane_idx, (z_clip, phase_deg, col) in enumerate(((8.0, 0.0, Color.RED), (28.0, 45.0, Color.LIGHT_BLUISH_GRAY))):
         prad = math.radians(phase_deg)
         cp, sp = math.cos(prad), math.sin(prad)
-        for j, (sx_s, sy_s, clip_rot_z, dir_x, dir_y) in enumerate((
-            (10.0, -10.0, 0.0, 1.0, 0.0),
-            (10.0, 10.0, 90.0, 0.0, 1.0),
-            (-10.0, 10.0, 180.0, -1.0, 0.0),
-            (-10.0, -10.0, 270.0, 0.0, -1.0),
+        for j, (sx_s, sy_s, clip_rot_z) in enumerate((
+            (10.0, -10.0, 180.0),
+            (10.0, 10.0, -90.0),
+            (-10.0, 10.0, 0.0),
+            (-10.0, -10.0, 90.0),
         )):
             cx = cp * sx_s - sp * sy_s
             cy = sp * sx_s + cp * sy_s
-            dx = cp * dir_x - sp * dir_y
-            dy = sp * dir_x + cp * dir_y
-            ang = math.degrees(math.atan2(dy, dx))
-            # 61252 on-stud (no clip-vs-clip or clip-vs-4032 overlap!): rot_x(90) puts plate in XY, studs along +Z, jaw along +Y!
             c_rot = mat_mul(rot_z(phase_deg + clip_rot_z), rot_x(90))
             spinner.add("61252", col, pos=(cx, cy, z_clip), rot=c_rot, comment=f"Spinner hub clip #{plane_idx*4+j+1}")
-            # Clip jaw sits 14 LDU along jaw axis perpendicular to spoke direction
-            jaw_rad = math.radians(phase_deg + clip_rot_z - 90.0)
-            jx = cx + 14.0 * math.cos(jaw_rad)
-            jy = cy + 14.0 * math.sin(jaw_rad)
-            bar_rot = rot_z(ang - 90.0)
-            spinner.add("87994", col, pos=(jx, jy, z_clip + 4.0), rot=bar_rot, comment=f"Spinner radial tine spoke #{plane_idx*4+j+1}")
-            tx, ty = jx + 54.0 * dx, jy + 54.0 * dy
-            spinner.add("48729b", Color.LIGHT_BLUISH_GRAY, pos=(tx, ty, z_clip + 4.0), rot=mat_mul(rot_z(ang), rot_x(90)), comment=f"Spinner digging fork clip #{plane_idx*4+j+1}")
+            # Transform 61252 jaw center (0, +2, -20) and outward bar axis (-1, 0, 0) via exact c_rot!
+            jx = cx + c_rot[0][1] * 2.0 + c_rot[0][2] * (-20.0)
+            jy = cy + c_rot[1][1] * 2.0 + c_rot[1][2] * (-20.0)
+            jz = z_clip + c_rot[2][1] * 2.0 + c_rot[2][2] * (-20.0)
+            dx, dy, dz = -c_rot[0][0], -c_rot[1][0], -c_rot[2][0]
+            spinner.add(
+                "87994",
+                col,
+                pos=(jx - 4.0 * dx, jy - 4.0 * dy, jz - 4.0 * dz),
+                rot=mat_mul(c_rot, rot_z(90)),
+                comment=f"Spinner radial tine spoke #{plane_idx*4+j+1}",
+            )
+            # 48729b clip jaw runs along local Z -> rot_y(90) aligns local Z with c_rot X (EXACT coaxial grip!)
+            tx, ty, tz = jx + 50.0 * dx, jy + 50.0 * dy, jz + 50.0 * dz
+            spinner.add(
+                "48729b",
+                Color.LIGHT_BLUISH_GRAY,
+                pos=(tx, ty, tz),
+                rot=mat_mul(c_rot, rot_y(90)),
+                comment=f"Spinner digging fork clip #{plane_idx*4+j+1}",
+            )
 
     if attach_to_main:
         proj.main.step()

@@ -193,6 +193,50 @@ export function parseLDrawMPD(text) {
  * Supports linear scale, sin/cos/one_minus_cos of degrees, constant offset,
  * and optional conditional gate predicates (e.g. clutch engaged AND mower lowered).
  */
+function _evalMowerClosedLoop(sliderValues) {
+  const drive = sliderValues.drive_deg ?? 0;
+  const clutch = sliderValues.mower_clutch ?? 1;
+  const fold = sliderValues.mower_fold_deg ?? 0;
+  const engaged = clutch >= 0.5 && fold <= 10.0;
+  const tDeg = engaged ? drive * 1.4 : Math.max(0, Math.min(90, ((fold - 10) / 55) * 90));
+  const t = (tDeg * Math.PI) / 180;
+  const Cx = 20 * Math.cos(t);
+  const Cy = -94 + 20 * Math.sin(t);
+  const a = (-fold * Math.PI) / 180;
+  const ca = Math.cos(a), sa = Math.sin(a);
+  const Hx = 80, Hy = -34, L = 120;
+  const px = Hx + 16 * sa - Cx;
+  const py = Hy - 16 * ca - Cy;
+  const b = 2 * (px * ca + py * sa);
+  const c = px * px + py * py - L * L;
+  const s = (-b + Math.sqrt(Math.max(1e-6, b * b - 4 * c))) * 0.5;
+  const kx = Hx + 16 * sa + s * ca;
+  const ky = Hy - 16 * ca + s * sa;
+  const pitDeg = (Math.atan2(ky - Cy, kx - Cx) * 180) / Math.PI;
+  const s0 = Math.sqrt(120 * 120 - 44 * 44) - 60; // 51.646652...
+  const a0 = (Math.asin(44 / 120) * 180) / Math.PI; // 21.510537...
+  return { tDeg, tx: Cx - 20, ty: Cy - -94, pitDeg: pitDeg - a0, knifeDx: s - s0 };
+}
+
+function _evalHitch4Bar(hitchDeg) {
+  const h = (hitchDeg * Math.PI) / 180;
+  const By = -114 - 120 * Math.sin(h);
+  const Bz = 80 + 120 * Math.cos(h);
+  const Dy = -174, Dz = 120;
+  const vy = By - Dy, vz = Bz - Dz;
+  const d = Math.hypot(vy, vz);
+  const a = (80 * 80 - 60 * 60 + d * d) / (2 * d);
+  const b = Math.sqrt(Math.max(0, 80 * 80 - a * a));
+  const uy = vy / d, uz = vz / d;
+  const c1y = Dy + a * uy - b * uz, c1z = Dz + a * uz + b * uy;
+  const c2y = Dy + a * uy + b * uz, c2z = Dz + a * uz - b * uy;
+  const Cy = c1y < c2y ? c1y : c2y;
+  const Cz = c1y < c2y ? c1z : c2z;
+  const topAlpha = (Math.atan2(-(Cy - Dy), Cz - Dz) * 180) / Math.PI;
+  const implPhi = (Math.atan2(-(Cz - Bz), -(Cy - By)) * 180) / Math.PI;
+  return { topAlpha, implPhi };
+}
+
 function evalTerm(term, sliderValues) {
   if (Array.isArray(term.gate) && term.gate.length > 0) {
     let active = true;
@@ -218,15 +262,42 @@ function evalTerm(term, sliderValues) {
       return Math.cos(rad) * (term.amp ?? 1) + (term.offset ?? 0);
     case "one_minus_cos":
       return (1 - Math.cos(rad)) * (term.amp ?? 1) + (term.offset ?? 0);
+    case "conrod_deg": {
+      const r = term.r ?? 10, L = term.L ?? 40;
+      const px = -r * Math.cos(rad);
+      return (Math.asin(Math.max(-0.9999, Math.min(0.9999, -px / L))) * 180) / Math.PI + (term.offset ?? 0);
+    }
+    case "piston_dy": {
+      const r = term.r ?? 10, L = term.L ?? 40;
+      const px = -r * Math.cos(rad);
+      const py = -r * Math.sin(rad);
+      const pRad = ((term.phase ?? 0) * Math.PI) / 180;
+      const py0 = -r * Math.sin(pRad);
+      return (py - Math.sqrt(Math.max(1e-6, L * L - px * px))) - (py0 - L) + (term.offset ?? 0);
+    }
+    case "mower_crank_deg":
+      return _evalMowerClosedLoop(sliderValues).tDeg;
+    case "mower_pitman_tx":
+      return _evalMowerClosedLoop(sliderValues).tx;
+    case "mower_pitman_ty":
+      return _evalMowerClosedLoop(sliderValues).ty;
+    case "mower_pitman_deg":
+      return _evalMowerClosedLoop(sliderValues).pitDeg;
+    case "mower_knife_dx":
+      return _evalMowerClosedLoop(sliderValues).knifeDx;
+    case "hitch_4bar_top":
+      return _evalHitch4Bar(sliderValues[term.slider ?? "hitch_deg"] ?? 0).topAlpha;
+    case "hitch_4bar_pitch":
+      return _evalHitch4Bar(sliderValues[term.slider ?? "hitch_deg"] ?? 0).implPhi;
     case "crank_slider_x": {
-      const r = term.r ?? 20, L = term.L ?? 120, dy0 = term.dy0 ?? 48;
+      const r = term.r ?? 20, L = term.L ?? 120, dy0 = term.dy0 ?? 44;
       const dy = dy0 - r * Math.sin(rad);
       const dx = Math.sqrt(Math.max(1e-6, L * L - dy * dy));
       const dx0 = Math.sqrt(Math.max(1e-6, L * L - dy0 * dy0));
       return r * Math.cos(rad) + dx - (r + dx0) + (term.offset ?? 0);
     }
     case "crank_slider_deg": {
-      const r = term.r ?? 20, L = term.L ?? 120, dy0 = term.dy0 ?? 48;
+      const r = term.r ?? 20, L = term.L ?? 120, dy0 = term.dy0 ?? 44;
       const dy = dy0 - r * Math.sin(rad);
       const a = Math.asin(Math.max(-0.9999, Math.min(0.9999, dy / L)));
       const a0 = Math.asin(Math.max(-0.9999, Math.min(0.9999, dy0 / L)));
@@ -311,7 +382,7 @@ export function updateSceneTransforms(scene, rigDef, sliderValues, explodeAmount
         if (ry) rm = mat4Mul(rm, mat4RotY(ry));
         if (rx) rm = mat4Mul(rm, mat4RotX(rx));
       }
-      bindingDeltas.set(b.submodel, { tm, rm });
+      bindingDeltas.set(b.submodel, { tm, rm, pivot: Array.isArray(b.pivot) ? b.pivot : null });
     }
   }
 
@@ -319,7 +390,13 @@ export function updateSceneTransforms(scene, rigDef, sliderValues, explodeAmount
     let localM = node.baseLocalMat;
     const bind = bindingDeltas.get(node.name);
     if (bind) {
-      if (bind.rm) localM = mat4Mul(localM, bind.rm);
+      if (bind.rm && bind.pivot) {
+        const [px, py, pz] = bind.pivot;
+        const pivRot = mat4Mul(mat4Translate(px, py, pz), mat4Mul(bind.rm, mat4Translate(-px, -py, -pz)));
+        localM = mat4Mul(pivRot, localM);
+      } else if (bind.rm) {
+        localM = mat4Mul(localM, bind.rm);
+      }
       if (bind.tm) localM = mat4Mul(bind.tm, localM);
     }
     if (explodeAmount > 0.0001 && node.parent) {

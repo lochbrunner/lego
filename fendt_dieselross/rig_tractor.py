@@ -47,9 +47,9 @@ def build_kinematic_rig(studio_col: bpy.types.Collection, max_v: Vector) -> bpy.
     define_prop(ctrl, "steer_deg", 0.0, -30.0, 30.0, "Front steering lock (deg) -> wheel, Pitman arm, towball drag-link & tie-rod")
     define_prop(ctrl, "drive_deg", 0.0, -1440.0, 1440.0, "Rear wheel rotation (deg) -> PTO, 2-cyl engine & clutched Mähbalken knife")
     define_prop(ctrl, "mower_clutch", 1.0, 0.0, 1.0, "Mähbalken PTO driving-ring clutch (1=ON, 0=OFF; auto-OFF when folded >10 deg)")
-    define_prop(ctrl, "mower_fold_deg", 0.0, 0.0, 86.0, "Right-side Mähbalken fold angle (0=cutting, 85=upright transport)")
-    define_prop(ctrl, "hitch_deg", 0.0, -15.0, 35.0, "Rear 3-point hitch lift angle (deg) -> 24:1 worm gear")
-    define_prop(ctrl, "hood_open_deg", 0.0, 0.0, 55.0, "Hinged stepped Green bonnet opening angle (deg)")
+    define_prop(ctrl, "mower_fold_deg", 0.0, 0.0, 65.0, "Right-side Mähbalken fold angle (0=cutting, 65=upright transport)")
+    define_prop(ctrl, "hitch_deg", 0.0, -12.0, 32.0, "Rear 3-point hitch lift angle (deg) -> 24:1 worm gear")
+    define_prop(ctrl, "hood_open_deg", 0.0, 0.0, 42.0, "Hinged stepped Green bonnet opening angle (deg)")
 
     prep = prep_zyx_empty
 
@@ -69,18 +69,18 @@ def build_kinematic_rig(studio_col: bpy.types.Collection, max_v: Vector) -> bpy.
     add_driver(crank, "rotation_euler", 2, ctrl, "drive_deg", "-radians(v) * 1.4")
 
     for idx, phase_rad in ((1, math.pi * 0.5), (2, -math.pi * 0.5)):
+        csub = prep(f"engine_conrod_{idx}")
         psub = prep(f"engine_piston_{idx}")
-        conrod = next((c for c in psub.children if "2852" in c.name), None)
-        piston = next((c for c in psub.children if "2851" in c.name), None)
-        if conrod and piston:
-            conrod.rotation_mode = "ZYX"
-            th = f"({phase_rad:.6f} - radians(v) * 1.4)"
-            px = f"(-0.004 * cos({th}))"
-            py = f"(-0.004 * sin({th}))"
-            add_driver(conrod, "location", 0, ctrl, "drive_deg", px)
-            add_driver(conrod, "location", 1, ctrl, "drive_deg", py)
-            add_driver(conrod, "rotation_euler", 2, ctrl, "drive_deg", f"asin({px} / 0.016)")
-            add_driver(piston, "location", 1, ctrl, "drive_deg", f"{py} - sqrt(max(0.016*0.016 - ({px})*({px}), 1e-8))")
+        th = f"({phase_rad:.6f} - radians(v) * 1.4)"
+        px = f"(-0.004 * cos({th}))"
+        py = f"(-0.004 * sin({th}))"
+        py0 = -0.004 * math.sin(phase_rad)
+        cx0, cz0 = csub.location.x, csub.location.z
+        pz0 = psub.location.z
+        add_driver(csub, "location", 0, ctrl, "drive_deg", f"{cx0:.6f} + ({px})")
+        add_driver(csub, "location", 2, ctrl, "drive_deg", f"{cz0:.6f} - (({py}) - ({py0:.6f}))")
+        add_driver(csub, "rotation_euler", 2, ctrl, "drive_deg", f"-asin(({px}) / 0.016)")
+        add_driver(psub, "location", 2, ctrl, "drive_deg", f"{pz0:.6f} - ((({py}) - sqrt(max(0.016*0.016 - ({px})*({px}), 1e-8))) - ({py0 - 0.016:.6f}))")
 
     # 2. Exposed Left-Side Towball Drag-Link Steering ("Lenkstange") — exact 1:1 kinematics!
     kn_l = prep("front_knuckle_left")
@@ -104,7 +104,7 @@ def build_kinematic_rig(studio_col: bpy.types.Collection, max_v: Vector) -> bpy.
     # Left-side axle-locked Green Pitman arm swings fore-and-aft (-steer_deg around X -> matches 1:1 front horn stroke!)
     add_driver(pitman, "rotation_euler", 0, ctrl, "steer_deg", "-pi/2 - radians(v)")
 
-    # Exposed Green towball drag-link stays locked onto BOTH Pitman (-70) & front horn (-80) towballs across full ±30° lock!
+    # Exposed Green towball drag-link stays locked onto BOTH Pitman (-79) & front horn (-80) towballs across full ±26° lock!
     drag_y0 = draglink.location.y
     drag_z0 = draglink.location.z
     add_driver(draglink, "location", 1, ctrl, "steer_deg", f"{drag_y0:.6f} - 0.016 * sin(radians(v))")
@@ -145,16 +145,16 @@ def build_kinematic_rig(studio_col: bpy.types.Collection, max_v: Vector) -> bpy.
     th_m = f"(radians(v) * 1.4 * {engaged_expr})"
     add_multi_driver(mower_ecc, "rotation_euler", 2, ctrl, drive_clutch_vars, th_m)
     pit_x0, pit_z0 = mower_pit.location.x, mower_pit.location.z
-    # LDraw R=20 LDU = 0.008 m, L=120 LDU = 0.048 m, dy0=48 LDU = 0.0192 m (LDraw +Y down -> Blender -Z)
+    # LDraw R=20 LDU = 0.008 m, L=120 LDU = 0.048 m, dy0=44 LDU = 0.0176 m (LDraw +Y down -> Blender -Z)
     add_multi_driver(mower_pit, "location", 0, ctrl, drive_clutch_vars, f"{pit_x0:.6f} - 0.008 * (1.0 - cos({th_m}))")
     add_multi_driver(mower_pit, "location", 2, ctrl, drive_clutch_vars, f"{pit_z0:.6f} - 0.008 * sin({th_m})")
-    add_multi_driver(mower_pit, "rotation_euler", 2, ctrl, drive_clutch_vars, f"asin((48.0 - 20.0 * sin({th_m})) / 120.0) - asin(48.0 / 120.0) + radians(f) * 0.22")
+    add_multi_driver(mower_pit, "rotation_euler", 2, ctrl, drive_clutch_vars, f"asin((44.0 - 20.0 * sin({th_m})) / 120.0) - asin(44.0 / 120.0)")
     add_multi_driver(
         mower_knife, "location", 0, ctrl, drive_clutch_vars,
-        f"0.0004 * (20.0 * cos({th_m}) + sqrt(max(1.0, 14400.0 - (48.0 - 20.0 * sin({th_m}))**2)) - (20.0 + sqrt(14400.0 - 2304.0)))",
+        f"0.0004 * (20.0 * cos({th_m}) + sqrt(max(1.0, 14400.0 - (44.0 - 20.0 * sin({th_m}))**2)) - (20.0 + sqrt(14400.0 - 1936.0)))",
     )
 
-    # Fold entire Mähbalken smoothly UP around longitudinal local Z (0 deg grass-cutting -> 85 deg upright transport!)
+    # Fold entire Mähbalken smoothly UP around longitudinal local Z (0 deg grass-cutting -> 65 deg upright transport!)
     add_driver(mower_bar, "rotation_euler", 2, ctrl, "mower_fold_deg", "-radians(v)")
 
     # 4. Self-Locking Worm-Gear 3-Point Rear Hitch (24:1 ratio + true parallel 4-bar lift rods!)

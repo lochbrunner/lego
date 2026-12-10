@@ -191,12 +191,12 @@ def build_chassis_submodels(
     for side, sx in (("left", -1), ("right", 1)):
         wsub = proj.submodel(f"rear_wheel_{side}", f"Rear Tractor Wheel ({side.title()})")
         subs[f"rear_wheel_{side}"] = wsub
-        wsub.add("3707", Color.BLACK, pos=(sx * 90, 0, 0), rot=AXLE_X, comment="Rear 8L half-axle")
+        wsub.add("3707", Color.BLACK, pos=(sx * 96, 0, 0), rot=AXLE_X, comment="Rear 8L half-axle")
         wsub.add("6589", Color.TAN, pos=(sx * 16, 0, 0), rot=GEAR_NX if sx > 0 else GEAR_X, comment="Diff output bevel")
         rim_rot = GEAR_X if sx > 0 else GEAR_NX
         wsub.add("15038", Color.RED, pos=(sx * S.X_REAR_WHEEL, 0, 0), rot=rim_rot, comment="Bright Red 56x34 tractor rim")
         wsub.add("23798", Color.RUBBER_BLACK, pos=(sx * S.X_REAR_WHEEL, 0, 0), rot=rim_rot, comment="107x44 chevron tractor tire")
-        wsub.add("3713", Color.RED, pos=(sx * (S.X_REAR_WHEEL + 18), 0, 0), rot=rim_rot, comment="Outer red hub cap")
+        wsub.add("3713", Color.RED, pos=(sx * (S.X_REAR_WHEEL + 30), 0, 0), rot=rim_rot, comment="Outer red hub cap")
 
     # =========================================================================
     # 3. LONGITUDINAL DRIVESHAFT & SPINNING REAR PTO SHAFT
@@ -233,21 +233,23 @@ def build_chassis_submodels(
     eng_crank.add("2853a", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, S.Z_CYL_1), rot=rot_z(90 + crank_deg), comment="Crank throw cyl 1")
     eng_crank.add("2853a", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, S.Z_CYL_2), rot=rot_z(-90 + crank_deg), comment="Crank throw cyl 2")
     eng_crank.add("3705", Color.BLACK, pos=(0, 0, -340), rot=AXLE_Z, comment="Fan drive shaft 4L")
-    eng_crank.add("4185", Color.DARK_BLUISH_GRAY, pos=(0, 0, -355), rot=GEAR_Z, comment="Front flywheel pulley")
-    # Compact 4-blade Black knob fan (32072, R=19 LDU -> 12 LDU clear above X=±20 nose spines!)
-    eng_crank.add("32072", Color.BLACK, pos=(0, 0, -372), rot=GEAR_Z, comment="4-blade radiator cooling fan")
+    eng_crank.add("4185", Color.DARK_BLUISH_GRAY, pos=(0, 0, -359), rot=GEAR_Z, comment="Front flywheel pulley")
+    # Compact 4-blade Black knob fan (32072, Z=-385..-365 -> 1 LDU clear of 4185 & 15 LDU clear behind Z=-400 grille!)
+    eng_crank.add("32072", Color.BLACK, pos=(0, 0, -375), rot=GEAR_Z, comment="4-blade radiator cooling fan")
 
     for idx, (zcyl, phase) in enumerate(((S.Z_CYL_1, 90.0), (S.Z_CYL_2, -90.0)), start=1):
-        psub = proj.submodel(f"engine_piston_{idx}", f"Engine Piston & Conrod #{idx}")
+        csub = proj.submodel(f"engine_conrod_{idx}", f"Engine Connecting Rod #{idx}")
+        psub = proj.submodel(f"engine_piston_{idx}", f"Engine Piston #{idx}")
+        subs[f"engine_conrod_{idx}"] = csub
         subs[f"engine_piston_{idx}"] = psub
         theta = math.radians(phase + crank_deg)
         px = -10.0 * math.cos(theta)
         py = -10.0 * math.sin(theta)
         rod_len = 40.0
-        wrist_y = py - math.sqrt(max(rod_len * rod_len - px * px, 1.0))
         rod_tilt_deg = math.degrees(math.asin(px / rod_len))
-        psub.add("2852", Color.LIGHT_BLUISH_GRAY, pos=(px, py, 0), rot=rot_z(rod_tilt_deg), comment=f"Conrod {idx}")
-        psub.add("2851", Color.YELLOW, pos=(0, wrist_y, 0), comment=f"Piston {idx}")
+        # Conrod origin sits DEAD-ON the big-end crankpin so live Z rotation pivots on the throw!
+        csub.add("2852", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 0), rot=rot_z(rod_tilt_deg), comment=f"Conrod {idx}")
+        psub.add("2851", Color.YELLOW, pos=(0, 0, 0), comment=f"Piston {idx}")
 
     # =========================================================================
     # 5. REAL PENDULAR FRONT AXLE, WIDENED OFFSET-HOLE KINGPINS & TOWBALL STEERING
@@ -268,7 +270,8 @@ def build_chassis_submodels(
         front_axle.add("2780", Color.BLACK, pos=(sx * 40, 0, -10), rot=AXLE_Z, comment="Upper clevis ear lock pin")
         front_axle.add("15100", Color.BLACK, pos=(sx * 60, 0, 0), rot=PIN15100_PY_HZ, comment="Lower clevis ear perp coupler")
         front_axle.add("2780", Color.BLACK, pos=(sx * 60, 0, -10), rot=AXLE_Z, comment="Lower clevis ear lock pin")
-        front_axle.add("6558", Color.BLACK, pos=(sx * 100, 4, 0), rot=AXLE_Y, comment="Outer clevis 3L vertical lock pin")
+        # 3L LBG axle (4519: Y=-30..+30) ties upper clevis ear (-18) + 3713 spacer bush (0) + lower clevis ear (+20) solidly!
+        front_axle.add("4519", Color.LIGHT_BLUISH_GRAY, pos=(sx * 100, 0, 0), rot=AXLE_Y, comment="Outer clevis 3L vertical lock axle")
         front_axle.add("3713", Color.BLACK, pos=(sx * 100, 0, 0), rot=GEAR_Y, comment="Outer clevis spacer bush")
 
     # Left & Right Steerable Front Knuckles — REAL 1-stud outboard offset 32039 hubs (ZERO kingpin-vs-stub axle collision!)
@@ -306,10 +309,10 @@ def build_chassis_submodels(
         ksub.add("3022", Color.GREEN, pos=(w_mud, -108, 10), rot=IDENTITY, comment="Front mudguard top base 2x2")
         ksub.add("15068", Color.GREEN, pos=(w_mud, -108, 10), rot=IDENTITY, comment="Slim curved Green front mudguard crown")
         ksub.add("2540", Color.GREEN, pos=(w_mud, -100, 20), rot=rot_y(180), comment="Front mudguard rear hinge bar")
-        # 2540 bar at (w_mud, -96, 34); twin 61252 clips at sx*{40,60} grip bar & seat BOTH front cells of 15068 rear lip 100% flush!
+        # 2540 bar centerline at (w_mud, -98.0, 40.0); twin 61252 clips at rot_x(-45) grip bar with 0.00 LDU error & seat 15068 rear lip flush!
         for xm in (40.0, 60.0):
-            ksub.add("61252", Color.GREEN, pos=(sx * xm, -86, 48), rot=rot_x(-45), comment="Front mudguard rear hinge clip")
-        ksub.add("15068", Color.GREEN, pos=(w_mud, -78.93, 55.07), rot=rot_x(-45), comment="Slim curved Green front mudguard rear lip")
+            ksub.add("61252", Color.GREEN, pos=(sx * xm, -85.272, 55.556), rot=rot_x(-45), comment="Front mudguard rear hinge clip")
+        ksub.add("15068", Color.GREEN, pos=(w_mud, -78.201, 62.627), rot=rot_x(-45), comment="Slim curved Green front mudguard rear lip")
 
     # Single-Piece Rigid Rear Tie-Rod ("Spurstange", 13L DBG beam 41239 spanning exact X = -120..+120, 2 LDU clear below 6632!)
     tie_sub = proj.submodel("steering_tierod", "Rigid 13L Rear Steering Tie-Rod (Spurstange)")
@@ -355,14 +358,12 @@ def build_chassis_submodels(
     # =========================================================================
     # 6. WORKING LEVER-OPERATED WORM-GEAR REAR 3-POINT HITCH (TRUE PARALLEL 4-BAR!)
     # =========================================================================
-    hitch_worm = proj.submodel("hitch_worm_lever", "Self-Locking Worm Gear & Rear Hitch Lift Crank")
+    hitch_worm = proj.submodel("hitch_worm_lever", "Self-Locking Worm Gear & Rear Hitch Handwheel")
     subs["hitch_worm_lever"] = hitch_worm
     hitch_worm.add("3705", Color.BLACK, pos=(0, 0, 10), rot=AXLE_Z, comment="Worm gear 4L shaft")
     hitch_worm.add("27938", Color.DARK_BLUISH_GRAY, pos=(0, 0, 0), rot=GEAR_Z, comment="1L self-locking worm gear")
-    # Compact 2L Green lift crank cleanly BEHIND rear worm bearing at local Z=+39 (2 LDU clear of bearing & clear of raised top link!)
-    hitch_worm.add("60483", Color.GREEN, pos=(0, 0, 39), rot=mat_mul(rot_y(90), rot_x(90)), comment="Hitch lift crank arm 2L")
-    hitch_worm.add("32062", Color.BLACK, pos=(20, 0, 44), rot=AXLE_Z, comment="Hitch handle stub axle")
-    hitch_worm.add("3713", Color.RED, pos=(20, 0, 49), rot=GEAR_Z, comment="Red hitch control handle")
+    # Classic Yellow 4-spoke handwheel knob at local Z=+42 (world Z=112..132 -> 4 LDU clear of bearing & 13+ LDU clear above raised top link!)
+    hitch_worm.add("32072", Color.YELLOW, pos=(0, 0, 42), rot=GEAR_Z, comment="Yellow hitch lift worm handwheel")
 
     rockshaft = proj.submodel("hitch_rockshaft", "3-Point Hitch Rockshaft & Lift Arms")
     subs["hitch_rockshaft"] = rockshaft
@@ -417,8 +418,13 @@ def build_chassis_submodels(
     proj.main.add_submodel(fwd_shaft, pos=(0, S.Y_DRIVESHAFT, 0), comment="Engine forward driveshaft")
     proj.main.add_submodel(eng_block, pos=(0, 0, 0), comment="2-cylinder engine block")
     proj.main.add_submodel(eng_crank, pos=(0, S.Y_CRANK, 0), comment="Engine crankshaft & fan")
-    proj.main.add_submodel(subs["engine_piston_1"], pos=(0, S.Y_CRANK, S.Z_CYL_1), comment="Piston 1")
-    proj.main.add_submodel(subs["engine_piston_2"], pos=(0, S.Y_CRANK, S.Z_CYL_2), comment="Piston 2")
+    for idx, (zcyl, phase) in enumerate(((S.Z_CYL_1, 90.0), (S.Z_CYL_2, -90.0)), start=1):
+        theta = math.radians(phase + crank_deg)
+        px = -10.0 * math.cos(theta)
+        py = -10.0 * math.sin(theta)
+        wrist_y = py - math.sqrt(max(1600.0 - px * px, 1.0))
+        proj.main.add_submodel(subs[f"engine_conrod_{idx}"], pos=(px, S.Y_CRANK + py, zcyl), comment=f"Connecting rod {idx}")
+        proj.main.add_submodel(subs[f"engine_piston_{idx}"], pos=(0, S.Y_CRANK + wrist_y, zcyl), comment=f"Piston {idx}")
     proj.main.step()
     proj.main.add_submodel(front_axle, pos=(0, S.Y_FRONT_AXLE, S.Z_FRONT_AXLE), comment="Slim Green front axle")
     proj.main.add_submodel(

@@ -184,33 +184,40 @@ def build_kreiselheuer(
         rot_sub.add("4032", Color.RED, pos=(0, -2, 0), rot=rot_y(phase), comment="Red rotor hub plate")
 
         # Four axis-aligned 61252 Yellow clips snapped cleanly onto the 4 REAL (±10, ±10) studs of 4032 (ZERO clip overlap!)
-        # Each clip grips an 87994 Red 3L tine arm tangentially outward; 48729b silver hay-tine fork clips directly onto arm tip!
-        prad = math.radians(phase)
-        cp, sp = math.cos(prad), math.sin(prad)
-        for k, (sx_s, sz_s, clip_yaw, arm_dir_x, arm_dir_z) in enumerate((
-            (10.0, -10.0, 0.0, 1.0, 0.0),    # stud (+10,-10), clip jaw along -Z -> arm extends +X along Z=-18!
-            (10.0, 10.0, 90.0, 0.0, 1.0),    # stud (+10,+10), clip jaw along +X -> arm extends +Z along X=+18!
-            (-10.0, 10.0, 180.0, -1.0, 0.0), # stud (-10,+10), clip jaw along +Z -> arm extends -X along Z=+18!
-            (-10.0, -10.0, 270.0, 0.0, -1.0),# stud (-10,-10), clip jaw along -X -> arm extends -Z along X=-18!
+        # Exact 61252 jaw centerline is at local (0, +2, -20) along local +X -> 0.0 LDU error on both 87994 arm & 48729b fork clip!
+        for k, (sx_s, sz_s, clip_yaw) in enumerate((
+            (10.0, -10.0, 0.0),
+            (10.0, 10.0, -90.0),
+            (-10.0, 10.0, 180.0),
+            (-10.0, -10.0, 90.0),
         )):
-            # Rotate stud & arm direction by rotor phase around Y
-            def _ry(x: float, z: float) -> tuple[float, float]:
-                return (cp * x + sp * z, -sp * x + cp * z)
-
-            cx, cz = _ry(sx_s, sz_s)
-            rot_sub.add("61252", Color.YELLOW, pos=(cx, 6, cz), rot=rot_y(phase + clip_yaw), comment=f"Hub arm clip #{k+1}")
-            # Bar gripped in clip mouth (offset 18 LDU radially from center on the jaw side, extending 60 LDU outward!)
-            bx0, bz0 = _ry(sx_s + 8.0 * arm_dir_x + (0.0 if arm_dir_x == 0 else 0.0), sz_s + 8.0 * arm_dir_z)
-            # Exact clip jaw center in 61252 local coords is (0, +4, -14): rotate (0, -14) by (phase + clip_yaw)
-            jaw_ang = math.radians(phase + clip_yaw)
-            jx = cx - 14.0 * math.sin(jaw_ang)
-            jz = cz - 14.0 * math.cos(jaw_ang)
-            adx, adz = _ry(arm_dir_x, arm_dir_z)
-            arm_yaw = math.degrees(math.atan2(-adz, adx))
-            rot_sub.add("87994", Color.RED, pos=(jx, 10, jz), rot=mat_mul(rot_y(arm_yaw), rot_z(-90)), comment=f"Red tine arm 3L #{k+1}")
-            # Real 48729b silver hay-tine fork clipped DIRECTLY onto outer end (54 LDU along arm) -> ZERO floating or redundant clip!
-            tx, tz = jx + 54.0 * adx, jz + 54.0 * adz
-            rot_sub.add("48729b", Color.LIGHT_BLUISH_GRAY, pos=(tx, 10, tz), rot=mat_mul(rot_y(arm_yaw + 90), rot_x(10)), comment=f"Steel hay tine fork #{k+1}")
+            prad = math.radians(phase)
+            cp, sp = math.cos(prad), math.sin(prad)
+            cx, cz = (cp * sx_s + sp * sz_s, -sp * sx_s + cp * sz_s)
+            c_rot = rot_y(phase + clip_yaw)
+            rot_sub.add("61252", Color.YELLOW, pos=(cx, 6, cz), rot=c_rot, comment=f"Hub arm clip #{k+1}")
+            # Transform 61252 jaw center (0, +2, -20) and bar axis (+1, 0, 0) using exact c_rot!
+            jx = cx + c_rot[0][2] * (-20.0)
+            jy = 6.0 + 2.0
+            jz = cz + c_rot[2][2] * (-20.0)
+            adx, adz = c_rot[0][0], c_rot[2][0]
+            # Start 87994 4 LDU inboard of jaw center so clip firmly grips bar; local +Y aligns with +X of c_rot via rot_z(-90)!
+            rot_sub.add(
+                "87994",
+                Color.RED,
+                pos=(jx - 4.0 * adx, jy, jz - 4.0 * adz),
+                rot=mat_mul(c_rot, rot_z(-90)),
+                comment=f"Red tine arm 3L #{k+1}",
+            )
+            # 48729b clip jaw runs along local Z -> rot_y(90) aligns local Z with c_rot +X (EXACT coaxial grip!), rot_z(12) sweeps tine cleanly AROUND bar!
+            tx, tz = jx + 50.0 * adx, jz + 50.0 * adz
+            rot_sub.add(
+                "48729b",
+                Color.LIGHT_BLUISH_GRAY,
+                pos=(tx, jy, tz),
+                rot=mat_mul(c_rot, mat_mul(rot_y(90), rot_z(12))),
+                comment=f"Steel hay tine fork #{k+1}",
+            )
 
     if attach_to_main:
         proj.main.step()

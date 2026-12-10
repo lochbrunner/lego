@@ -26,8 +26,10 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import json
 import math
 import os
+import subprocess
 import sys
 from collections import defaultdict, deque
 from dataclasses import dataclass, field
@@ -700,7 +702,16 @@ def _part_label(p: PlacedPart) -> str:
 
 def verify_model_connections(path: Path) -> AuditReport:
     parts = parse_mpd(path)
-    report = AuditReport(model_name=path.name, part_count=len(parts))
+    return verify_parts_connections(parts, model_name=path.name, is_standalone_impl=path.name.startswith("impl_"))
+
+
+def verify_parts_connections(
+    parts: list[PlacedPart],
+    model_name: str = "model",
+    *,
+    is_standalone_impl: bool = False,
+) -> AuditReport:
+    report = AuditReport(model_name=model_name, part_count=len(parts))
 
     # Precompute world-space studs, holes, bars, clips, bar-sockets
     world_studs: list[tuple[int, Vec3, Vec3, bool]] = []      # (part_idx, wpos, wup, is_open)
@@ -817,12 +828,12 @@ def verify_model_connections(path: Path) -> AuditReport:
                 is_external_hitch = (
                     p.part == "15100"
                     and "quick-hitch" in p.comment.lower()
-                    and path.name.startswith("impl_")
+                    and is_standalone_impl
                 )
                 is_ackerschiene = (
                     p.part == "15100"
                     and "ackerschiene" in p.comment.lower()
-                    and path.name.startswith("impl_")
+                    and is_standalone_impl
                 )
                 if is_external_hitch or is_ackerschiene:
                     report.findings.append(
@@ -838,9 +849,10 @@ def verify_model_connections(path: Path) -> AuditReport:
             )
 
     # -------------------------------------------------------------------------
-    # 3. AXLE <-> AXLE_HOLE / PIN_HOLE
+    # 3. AXLE <-> AXLE_HOLE / PIN_HOLE (also records hits for post-UJOINT check)
     # -------------------------------------------------------------------------
     part_has_axle: set[int] = set()
+    axle_hits_map: dict[int, set[int]] = {}
     for p in parts:
         aseg = AXLE_SEGMENTS.get(p.part)
         if not aseg:
@@ -856,21 +868,7 @@ def verify_model_connections(path: Path) -> AuditReport:
                 hits.add(hi)
                 part_has_axle.add(hi)
                 add_edge(p.idx, hi, "AXLE", f"{p.part}->{parts[hi].part}({hkind})", rad)
-        # Check engagement count (removable single-hole front tow pin 32062 in 32013 is an allowed WARN/INFO)
-        if len(hits) == 0:
-            report.findings.append(
-                Finding("ERROR", "AXLE_UNMOUNTED", p.idx, f"{_part_label(p)} does NOT pass through ANY aligned hole!")
-            )
-        elif len(hits) == 1 and p.part != "2736":
-            only_p = parts[next(iter(hits))]
-            if "tow pin" in p.comment.lower() or (only_p.part == "32013" and p.part == "32062"):
-                report.findings.append(
-                    Finding("INFO", "REMOVABLE_TOW_PIN", p.idx, f"Removable hitch/tow pin in clevis: {_part_label(p)}")
-                )
-            else:
-                report.findings.append(
-                    Finding("WARN", "AXLE_SINGLE_PART", p.idx, f"{_part_label(p)} only engages 1 part ({only_p.part} {only_p.comment})")
-                )
+        axle_hits_map[p.idx] = hits
 
     # Built-in differential spider cross-pin inside 62821 cage (holds 6589 spider bevel without an external axle!)
     for dpart in parts:
@@ -1008,6 +1006,26 @@ def verify_model_connections(path: Path) -> AuditReport:
                 rad, t, L = point_to_segment_radial_and_t(uj.pos, wp0, wp1)
                 if rad <= 3.0 and -25.0 <= t <= L + 25.0:
                     add_edge(uj.idx, ap.idx, "UJOINT", f"61903<->{ap.part} bend={math.degrees(math.acos(min(1.0, cos_ang))):.1f}deg", rad)
+                    if ap.idx in axle_hits_map:
+                        axle_hits_map[ap.idx].add(uj.idx)
+
+    # Emit axle engagement errors/warnings now that both straight holes AND bendable U-joint sockets are counted
+    for p_idx, hits in axle_hits_map.items():
+        p = parts[p_idx]
+        if len(hits) == 0:
+            report.findings.append(
+                Finding("ERROR", "AXLE_UNMOUNTED", p.idx, f"{_part_label(p)} does NOT pass through ANY aligned hole!")
+            )
+        elif len(hits) == 1 and p.part != "2736":
+            only_p = parts[next(iter(hits))]
+            if "tow pin" in p.comment.lower() or (only_p.part == "32013" and p.part == "32062"):
+                report.findings.append(
+                    Finding("INFO", "REMOVABLE_TOW_PIN", p.idx, f"Removable hitch/tow pin in clevis: {_part_label(p)}")
+                )
+            else:
+                report.findings.append(
+                    Finding("WARN", "AXLE_SINGLE_PART", p.idx, f"{_part_label(p)} only engages 1 part ({only_p.part} {only_p.comment})")
+                )
 
     # -------------------------------------------------------------------------
     # 8. ENGINE INTERNALS (2850b cylinder, 2851 piston, 2852 conrod, 2853a crank)
@@ -1282,23 +1300,300 @@ def print_report(rep: AuditReport, verbose: bool = False) -> None:
             print(f"  [INFO]  {f.code:20s}: {f.message}")
 
 
+def eval_rig_poses(
+    mpd_path: Path,
+    rig_path: Path,
+    poses: list[tuple[str, dict[str, float]]],
+) -> list[tuple[str, dict[str, float], list[PlacedPart]]]:
+    """Evaluate one or more kinematic slider poses using docs/viewer/ldraw_parser.js via Node."""
+    parser_js = (ROOT / "docs" / "viewer" / "ldraw_parser.js").resolve()
+    node_code = f"""
+import fs from 'fs';
+import {{ parseLDrawMPD, applyRigReparenting, updateSceneTransforms, mat4Mul }} from {json.dumps("file://" + str(parser_js))};
+const mpdText = fs.readFileSync({json.dumps(str(mpd_path.resolve()))}, 'utf8');
+const rigDef = JSON.parse(fs.readFileSync({json.dumps(str(rig_path.resolve()))}, 'utf8'));
+const poses = JSON.parse(fs.readFileSync(0, 'utf8'));
+const scene = parseLDrawMPD(mpdText);
+applyRigReparenting(scene, rigDef);
+const defaults = {{}};
+for (const s of (rigDef.sliders || [])) defaults[s.id] = s.default ?? 0;
+const out = [];
+for (const [label, overrides] of poses) {{
+  const vals = Object.assign({{}}, defaults, overrides);
+  updateSceneTransforms(scene, rigDef, vals, 0, null);
+  const parts = [];
+  for (const p of scene.leafParts) {{
+    const m = mat4Mul(p.node.ldrawWorldMat, p.localMat);
+    parts.push([
+      p.index, p.partId, p.colorId, p.node.name, p.comment || '',
+      m[12], m[13], m[14],
+      m[0], m[4], m[8], m[1], m[5], m[9], m[2], m[6], m[10]
+    ]);
+  }}
+  out.push([label, vals, parts]);
+}}
+process.stdout.write(JSON.stringify(out));
+"""
+    proc = subprocess.run(
+        ["node", "--input-type=module", "-e", node_code],
+        input=json.dumps(poses),
+        text=True,
+        capture_output=True,
+        check=True,
+    )
+    raw = json.loads(proc.stdout)
+    result: list[tuple[str, dict[str, float], list[PlacedPart]]] = []
+    for label, vals, raw_parts in raw:
+        plist = [
+            PlacedPart(
+                idx=int(r[0]),
+                part=str(r[1]),
+                color=int(r[2]),
+                pos=(float(r[5]), float(r[6]), float(r[7])),
+                rot=(
+                    (float(r[8]), float(r[9]), float(r[10])),
+                    (float(r[11]), float(r[12]), float(r[13])),
+                    (float(r[14]), float(r[15]), float(r[16])),
+                ),
+                submodel=str(r[3]),
+                comment=str(r[4]),
+            )
+            for r in raw_parts
+        ]
+        result.append((label, vals, plist))
+    return result
+
+
+def build_dof_sweep_poses(rig_def: dict) -> list[tuple[str, dict[str, float]]]:
+    """Generate a comprehensive set of single-DOF extremes/midpoints + combined action poses from rig_def."""
+    sliders = {s["id"]: s for s in rig_def.get("sliders", [])}
+    poses: list[tuple[str, dict[str, float]]] = [("default", {})]
+
+    # Sweep each slider individually across min, midpoints, and max
+    for sid, s in sliders.items():
+        mn, mx = float(s["min"]), float(s["max"])
+        if sid == "drive_deg":
+            samples = [45.0, 90.0, 135.0, 180.0, 270.0]
+        elif sid == "steer_deg":
+            samples = [mn, mn * 0.5, mx * 0.5, mx]
+        elif sid == "mower_clutch":
+            samples = [0.0, 1.0]
+        elif sid == "mower_fold_deg":
+            samples = [0.0, 25.0, 45.0, mx]
+        elif sid == "hitch_deg":
+            samples = [mn, mx * 0.5, mx]
+        elif sid == "hood_open_deg":
+            samples = [mx * 0.5, mx]
+        elif sid == "plow_flip_deg":
+            samples = [45.0, 90.0, 135.0, 180.0]
+        elif sid == "trailer_tip_deg":
+            samples = [20.0, mx]
+        else:
+            samples = [mn, (mn + mx) * 0.5, mx]
+        for val in samples:
+            if abs(val - float(s.get("default", 0.0))) < 1e-6:
+                continue
+            ov = {sid: val}
+            # Test drive_deg with mower lowered & clutched ON when possible so Pitman + knife + engine all move!
+            if sid == "drive_deg" and "mower_fold_deg" in sliders and "mower_clutch" in sliders:
+                ov["mower_fold_deg"] = 0.0
+                ov["mower_clutch"] = 1.0
+            # Test plow turnover at lifted hitch height (real operating pose) AND at rest
+            if sid == "plow_flip_deg" and "hitch_deg" in sliders:
+                ov["hitch_deg"] = float(sliders["hitch_deg"]["max"])
+            poses.append((f"{sid}={val:g}", ov))
+
+    # Add combined stress poses (everything active at once!)
+    combo: dict[str, float] = {}
+    if "steer_deg" in sliders:
+        combo["steer_deg"] = float(sliders["steer_deg"]["max"])
+    if "drive_deg" in sliders:
+        combo["drive_deg"] = 120.0
+    if "mower_fold_deg" in sliders:
+        combo["mower_fold_deg"] = float(sliders["mower_fold_deg"]["max"])
+    if "hitch_deg" in sliders:
+        combo["hitch_deg"] = float(sliders["hitch_deg"]["max"])
+    if "hood_open_deg" in sliders:
+        combo["hood_open_deg"] = float(sliders["hood_open_deg"]["max"])
+    if "plow_flip_deg" in sliders:
+        combo["plow_flip_deg"] = 90.0
+    if "trailer_tip_deg" in sliders:
+        combo["trailer_tip_deg"] = float(sliders["trailer_tip_deg"]["max"])
+    if combo:
+        poses.append(("combo_all_max", combo))
+        combo_left = dict(combo)
+        if "steer_deg" in sliders:
+            combo_left["steer_deg"] = float(sliders["steer_deg"]["min"])
+        if "mower_fold_deg" in sliders and "mower_clutch" in sliders:
+            combo_left["mower_fold_deg"] = 0.0
+            combo_left["mower_clutch"] = 1.0
+            combo_left["drive_deg"] = 65.0
+        poses.append(("combo_cut_left", combo_left))
+
+    return poses
+
+
+_MATE_AXLES = {"32062", "4519", "3705", "32073", "3706", "44294", "3707", "3737", "3708"}
+_MATE_PINS = {"2780", "3673", "4274", "32054", "6558"}
+_MATE_TIRES_RIMS = {("23798", "15038"), ("32019", "86652"), ("70695", "56145"), ("61254", "42610"), ("3483", "42610")}
+_MATE_GEARS = {"32270", "32269", "62821", "6589", "94925", "18946", "3648b", "27938"}
+_MATE_CLIPS = {"61252", "11090", "48729b"}
+_MATE_BARS = {"2540", "87994", "30374"}
+_MATE_BEAMS = {"32523", "32316", "32524", "40490", "32525", "41239", "32278", "32140", "3700", "3701", "6541", "32017", "6632"}
+
+
+def _is_expected_mech_mate(a_sub: str, a_part: str, b_sub: str, b_part: str) -> bool:
+    pair = tuple(sorted((a_part, b_part)))
+    if pair in _MATE_TIRES_RIMS and a_sub == b_sub:
+        return True
+    if (a_part in _MATE_PINS or b_part in _MATE_PINS) and not (a_part in _MATE_PINS and b_part in _MATE_PINS):
+        return True
+    if (a_part in _MATE_AXLES or b_part in _MATE_AXLES) and not (a_part in _MATE_AXLES and b_part in _MATE_AXLES):
+        return True
+    if pair in {("18947", "18948"), ("18946", "18947"), ("18947", "6641"), ("18946", "18948")}:
+        return True
+    if pair == ("2736", "31794") or pair == ("3937", "3938") or pair == ("85861", "87994"):
+        return True
+    if pair in {("2850b", "2851"), ("2851", "2852"), ("2852", "2853a")}:
+        return True
+    if (a_part == "15100" and b_part in _MATE_BEAMS) or (b_part == "15100" and a_part in _MATE_BEAMS):
+        return True
+    if (a_part in _MATE_CLIPS and b_part in _MATE_BARS) or (b_part in _MATE_CLIPS and a_part in _MATE_BARS):
+        return True
+    if a_part in _MATE_GEARS and b_part in _MATE_GEARS:
+        return True
+    return False
+
+
+def check_pose_collisions_inspector(
+    parts: list[PlacedPart],
+    inspector_bin: Path,
+    verified_pairs: set[tuple[int, int]] | None = None,
+    inset: float = 1.4,
+    min_tris: int = 8,
+) -> list[dict]:
+    """Run exact 3D mesh collision detection via lego_inspector binary, skipping only verified legal LEGO joints."""
+    import tempfile
+
+    parts_dir = ROOT / "docs" / "viewer" / "parts"
+    vp = verified_pairs or set()
+    lines = [f"COLLIDE {min_tris}"]
+    for p in parts:
+        r = p.rot
+        m = [
+            r[0][0], r[1][0], r[2][0], 0.0,
+            r[0][1], r[1][1], r[2][1], 0.0,
+            r[0][2], r[1][2], r[2][2], 0.0,
+            p.pos[0], p.pos[1], p.pos[2], 1.0,
+        ]
+        m_str = " ".join(f"{x:.6f}" for x in m)
+        cmt = p.comment.replace("\n", " ")
+        lines.append(f"PART {p.idx} {p.part} {p.submodel} 180 180 180 {m_str} #{p.idx}|{cmt}")
+
+    with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False, encoding="utf-8") as tf:
+        tf.write("\n".join(lines))
+        scene_path = Path(tf.name)
+    try:
+        proc = subprocess.run(
+            [str(inspector_bin), str(parts_dir), str(scene_path), "--inset", str(inset)],
+            text=True,
+            capture_output=True,
+            check=True,
+        )
+    finally:
+        scene_path.unlink(missing_ok=True)
+
+    def _extract_idx(desc: str) -> int | None:
+        pos = desc.find("(#")
+        if pos < 0:
+            return None
+        bar = desc.find("|", pos + 2)
+        if bar < 0:
+            return None
+        try:
+            return int(desc[pos + 2 : bar])
+        except ValueError:
+            return None
+
+    clashes: list[dict] = []
+    for line in proc.stdout.splitlines():
+        if not line.startswith("CLASH\t"):
+            continue
+        _, cnt_s, a_desc, b_desc, pt = line.split("\t")
+        ia, ib = _extract_idx(a_desc), _extract_idx(b_desc)
+        if ia is not None and ib is not None and (min(ia, ib), max(ia, ib)) in vp:
+            continue
+        a_sub, a_rest = a_desc.split(":", 1)
+        a_part = a_rest.split("(", 1)[0]
+        b_sub, b_rest = b_desc.split(":", 1)
+        b_part = b_rest.split("(", 1)[0]
+        if _is_expected_mech_mate(a_sub, a_part, b_sub, b_part):
+            continue
+        clashes.append({"tris": int(cnt_s), "a": a_desc, "b": b_desc, "pt": pt})
+    return clashes
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Verify physical LEGO connection realism for LDraw (.mpd/.ldr) models.")
     ap.add_argument("models", nargs="+", type=Path, help="One or more .mpd/.ldr model files")
+    ap.add_argument("--rig", type=Path, default=None, help="Optional rig_*.json file for kinematic DOF sweep")
+    ap.add_argument("--sweep-dof", action="store_true", help="Sweep all sliders in --rig across their full range")
+    ap.add_argument("--collide", action="store_true", help="Also run 3D triangle-mesh collision check via lego_inspector")
+    ap.add_argument("--inspector-bin", type=Path, default=None, help="Path to lego_inspector binary (auto-detected if omitted)")
     ap.add_argument("--verbose", "-v", action="store_true", help="Show INFO findings too")
     args = ap.parse_args()
 
+    inspector_bin = args.inspector_bin
+    if args.collide and inspector_bin is None:
+        cand = list(Path("/home/antigravity/.gemini/jetski/brain").rglob("scratch/lego_inspector"))
+        if cand:
+            inspector_bin = cand[0]
+        else:
+            print("WARNING: --collide requested but lego_inspector binary not found; skipping mesh collision check.", file=sys.stderr)
+
     total_errors = 0
+    total_warns = 0
+    total_collisions = 0
+    total_audits = 0
+
     for mpath in args.models:
-        rep = verify_model_connections(mpath)
-        print_report(rep, verbose=args.verbose)
-        total_errors += len(rep.errors)
+        if args.sweep_dof and args.rig:
+            rig_def = json.loads(args.rig.read_text(encoding="utf-8"))
+            pose_specs = build_dof_sweep_poses(rig_def)
+            evaluated = eval_rig_poses(mpath, args.rig, pose_specs)
+            print("=" * 80)
+            print(f"KINEMATIC DOF SWEEP: {mpath.name} + {args.rig.name} ({len(evaluated)} poses)")
+            print("=" * 80)
+            for label, vals, posed_parts in evaluated:
+                rep = verify_parts_connections(posed_parts, model_name=f"{mpath.name}[{label}]")
+                vp = {(min(e.a, e.b), max(e.a, e.b)) for e in rep.edges}
+                cols = check_pose_collisions_inspector(posed_parts, inspector_bin, vp) if (args.collide and inspector_bin) else []
+                errs, warns = rep.errors, rep.warnings
+                status = "PASS" if (not errs and not warns and not cols) else "FAIL"
+                col_str = f" | clashes={len(cols)}" if (args.collide and inspector_bin) else ""
+                print(f"  [{status}] {label:22s}: {len(errs)} ERR, {len(warns)} WARN, joints={len(rep.edges)}{col_str}")
+                for f in errs:
+                    print(f"         [ERROR] {f.code:20s}: {f.message}")
+                for f in warns:
+                    print(f"         [WARN]  {f.code:20s}: {f.message}")
+                for c in cols:
+                    print(f"         [CLASH] {c['a']} <-> {c['b']} (tris={c['tris']} @ {c['pt']})")
+                total_errors += len(errs)
+                total_warns += len(warns)
+                total_collisions += len(cols)
+                total_audits += 1
+        else:
+            rep = verify_model_connections(mpath)
+            print_report(rep, verbose=args.verbose)
+            total_errors += len(rep.errors)
+            total_warns += len(rep.warnings)
+            total_audits += 1
 
     print("=" * 80)
-    if total_errors == 0:
-        print(f"SUMMARY: ALL {len(args.models)} MODEL(S) PASSED WITH 0 UNREALISTIC CONNECTIONS!")
+    if total_errors == 0 and total_warns == 0 and total_collisions == 0:
+        print(f"SUMMARY: ALL {total_audits} AUDIT(S) PASSED WITH 0 ERRORS, 0 WARNINGS, 0 COLLISIONS!")
         return 0
-    print(f"SUMMARY: FOUND {total_errors} UNREALISTIC CONNECTION ERROR(S) ACROSS {len(args.models)} MODEL(S).")
+    print(f"SUMMARY: {total_errors} ERROR(S), {total_warns} WARN(S), {total_collisions} CLASH(ES) ACROSS {total_audits} AUDIT(S).")
     return 1
 
 

@@ -119,10 +119,10 @@ def build_kipper(
     _add_kipper_crossbar(chassis, Y_COUPLER, 420.0, z_pin_dir=1, comment="Trailer ram crossbeam 3L")
     _add_kipper_crossbar(chassis, Y_COUPLER, 540.0, z_pin_dir=-1, comment="Trailer rear crossbeam 3L")
 
-    # Compact retracted front parking jack crank pinned cleanly to side of hitch ring (top hole at Y=-114 shares 6558 3L pin at Z=+260!)
+    # Compact retracted front parking jack leg (top hole shares 6558 3L pin at Z=+260; side hand crank in lower X-hole clear of rails!)
     chassis.add("32523", Color.DARK_BLUISH_GRAY, pos=(20, -94, 260), rot=BEAM_Y_HOLES_X, comment="Retracted parking jack leg")
-    chassis.add("32062", Color.BLACK, pos=(20, -124, 260), rot=AXLE_Y, comment="Jack crank stem axle")
-    chassis.add("3713", Color.RED, pos=(20, -134, 260), rot=GEAR_Y, comment="Jack crank Red handle")
+    chassis.add("32062", Color.BLACK, pos=(30, -74, 260), rot=AXLE_X, comment="Jack crank horizontal 2L stem axle")
+    chassis.add("3713", Color.RED, pos=(40, -74, 260), rot=GEAR_X, comment="Jack crank Red handle")
 
     # Physically Anchored Open-Center Hydraulic Cylinder Cradle (Z=+380, 40 LDU clear behind Z=320 connectors!)
     for sx in (-1, 1):
@@ -160,9 +160,11 @@ def build_kipper(
     # =========================================================================
     wheels = proj.submodel("impl_kipper_wheels", "Einachs-Kipper Matching Red Rims & 56x26 Matte Rubber Tires")
     subs["impl_kipper_wheels"] = wheels
-    wheels.add("3708", Color.BLACK, pos=(0, 0, 0), rot=AXLE_X, comment="Trailer 12L main axle")
+    # Twin 7L half-axles (44294) joined by center 59443 inline joiner -> spans X=-149..+149 engaging hangers, rims & Red 3713 hub caps!
+    wheels.add("59443", Color.DARK_BLUISH_GRAY, pos=(0, 0, 0), rot=rot_y(90), comment="Trailer axle center inline joiner")
     for sx in (-1, 1):
         rim_rot = GEAR_X if sx > 0 else GEAR_NX
+        wheels.add("44294", Color.LIGHT_BLUISH_GRAY, pos=(sx * 79, 0, 0), rot=AXLE_X, comment="Trailer 7L half-axle")
         wheels.add("56145", Color.RED, pos=(sx * X_TRAILER_WHEEL, 0, 0), rot=rim_rot, comment="Bright Red 30.4x20 trailer rim")
         wheels.add("70695", Color.RUBBER_BLACK, pos=(sx * X_TRAILER_WHEEL, 0, 0), rot=rim_rot, comment="56x26 trailer tractor tire")
         wheels.add("3713", Color.RED, pos=(sx * (X_TRAILER_WHEEL + 22), 0, 0), rot=rim_rot, comment="Trailer Red hub cap")
@@ -205,7 +207,7 @@ def build_kipper(
         bed.add("3008", Color.MEDIUM_NOUGAT, pos=(x, y_floor - 72, -240), rot=rot_y(90), comment="Wooden sideboard row 3 front 1x8")
         bed.add("6636", Color.REDDISH_BROWN, pos=(x, y_floor - 80, -80), rot=rot_y(90), comment="Sideboard top cap rear 1x6")
         bed.add("4162", Color.REDDISH_BROWN, pos=(x, y_floor - 80, -240), rot=rot_y(90), comment="Sideboard top cap front 1x8")
-        # Real Black 2540 bar-plate snapped onto sideboard rear stud X=±110, projecting bar cleanly rearward at X=±90..±110!
+        # Real Black 2540 bar-plate snapped onto sideboard rear stud X=±110, projecting bar cleanly rearward at bed-local (X=±100, Y=y_floor-78, Z=+10)!
         bed.add("2540", Color.BLACK, pos=(sx * 100, y_floor - 80, -10), rot=rot_y(180), comment="Swinging tailgate hinge bar plate")
 
         strap_rot = rot_z(90) if sx > 0 else rot_z(-90)
@@ -222,42 +224,42 @@ def build_kipper(
     bed.add("2431", Color.REDDISH_BROWN, pos=(60, y_floor - 80, -310), comment="Front headboard cap right 1x4")
 
     for lx, ly, col in (
-        (-66, y_floor - 20, Color.REDDISH_BROWN),
-        (-22, y_floor - 20, Color.DARK_BROWN),
-        (22, y_floor - 20, Color.REDDISH_BROWN),
-        (66, y_floor - 20, Color.DARK_BROWN),
-        (-44, y_floor - 60, Color.DARK_BROWN),
-        (0, y_floor - 60, Color.REDDISH_BROWN),
-        (44, y_floor - 60, Color.DARK_BROWN),
+        (-66, y_floor - 24, Color.REDDISH_BROWN),
+        (-22, y_floor - 24, Color.DARK_BROWN),
+        (22, y_floor - 24, Color.REDDISH_BROWN),
+        (66, y_floor - 24, Color.DARK_BROWN),
+        (-44, y_floor - 64, Color.DARK_BROWN),
+        (0, y_floor - 64, Color.REDDISH_BROWN),
+        (44, y_floor - 64, Color.DARK_BROWN),
     ):
         bed.add("3737", Color.BLACK, pos=(lx, ly, -152), rot=AXLE_Z, comment="Firewood log core 10L axle")
         for lz in (-56, -80, -104, -128, -152, -176, -200, -224, -248):
             bed.add("3941", col, pos=(lx, ly, lz), rot=rot_x(90), comment="Rustic firewood log cargo")
 
     # =========================================================================
-    # 4. SWINGING REAR WOODEN TAILGATE (Hinged cleanly BEHIND rear bed edge at Z=+14 -> ZERO floor/sideboard clash!)
+    # 4. SWINGING REAR WOODEN TAILGATE (Origin DEAD-ON 2540 bar centerline -> 0.0 LDU clip lock at 0..42 deg tip!)
     # =========================================================================
     gate = proj.submodel("impl_kipper_tailgate", "Swinging Rear Wooden Tailgate")
     subs["impl_kipper_tailgate"] = gate
-    # Top corner Black hinge clips (61252) snapped directly onto outer studs X=±90 of 3009/3010, gripping the 2540 bars!
+    # 61252 clip jaw at local (0, +2, -20) sits DEAD-ON gate-local (sx*90, 0, 0) = exact 2540 bar centerline!
     for sx in (-1, 1):
-        gate.add("61252", Color.BLACK, pos=(sx * 90, 0, 0), rot=IDENTITY, comment="Tailgate hinge clip")
-    gate.add("4162", Color.REDDISH_BROWN, pos=(0, 0, 0), comment="Tailgate top cap 1x8")
-    gate.add("3009", Color.MEDIUM_NOUGAT, pos=(-40, 8, 0), comment="Tailgate row 3 left 1x6")
-    gate.add("3010", Color.MEDIUM_NOUGAT, pos=(60, 8, 0), comment="Tailgate row 3 right 1x4")
-    gate.add("3010", Color.TAN, pos=(-60, 32, 0), comment="Tailgate row 2 left 1x4")
-    gate.add("3009", Color.TAN, pos=(40, 32, 0), comment="Tailgate row 2 right 1x6")
-    gate.add("3009", Color.MEDIUM_NOUGAT, pos=(-40, 56, 0), comment="Tailgate row 1 left 1x6")
-    gate.add("3010", Color.MEDIUM_NOUGAT, pos=(60, 56, 0), comment="Tailgate row 1 right 1x4")
+        gate.add("61252", Color.BLACK, pos=(sx * 90, -2, 20), rot=IDENTITY, comment="Tailgate hinge clip")
+    gate.add("4162", Color.REDDISH_BROWN, pos=(0, -2, 20), comment="Tailgate top cap 1x8")
+    gate.add("3009", Color.MEDIUM_NOUGAT, pos=(-40, 6, 20), comment="Tailgate row 3 left 1x6")
+    gate.add("3010", Color.MEDIUM_NOUGAT, pos=(60, 6, 20), comment="Tailgate row 3 right 1x4")
+    gate.add("3010", Color.TAN, pos=(-60, 30, 20), comment="Tailgate row 2 left 1x4")
+    gate.add("3009", Color.TAN, pos=(40, 30, 20), comment="Tailgate row 2 right 1x6")
+    gate.add("3009", Color.MEDIUM_NOUGAT, pos=(-40, 54, 20), comment="Tailgate row 1 left 1x6")
+    gate.add("3010", Color.MEDIUM_NOUGAT, pos=(60, 54, 20), comment="Tailgate row 1 right 1x4")
 
     # =========================================================================
     # 5. TELESCOPING HYDRAULIC TIPPING RAM (Seated cleanly atop 3941 barrel & guided through open center!)
     # =========================================================================
     ram = proj.submodel("impl_kipper_ram", "Telescoping Chrome Hydraulic Tipping Piston Rod")
     subs["impl_kipper_ram"] = ram
-    # 3062b cap sits 4 LDU clear above 3941 barrel (global Y=-144..-120) & well below raised floor (-164)!
+    # 3062b cap sits 4 LDU clear above 3941 barrel (global Y=-144..-120); 7L 44294 rod stays guided in 32316+4032+3941 up to 42° tip!
     ram.add("3062b", Color.LIGHT_BLUISH_GRAY, pos=(0, -28, 0), comment="Tipping hydraulic ram top cap")
-    ram.add("32073", Color.LIGHT_BLUISH_GRAY, pos=(0, 22, 0), rot=AXLE_Y, comment="Telescoping LBG hydraulic piston rod 5L")
+    ram.add("44294", Color.LIGHT_BLUISH_GRAY, pos=(0, 42, 0), rot=AXLE_Y, comment="Telescoping LBG hydraulic piston rod 7L")
 
     if attach_to_main:
         proj.main.step()
@@ -272,7 +274,7 @@ def build_kipper(
         )
         proj.main.add_submodel(
             gate,
-            pos=(0, Y_TIP_HINGE + y_floor - 80, Z_TIP_HINGE + 22 + z_offset),
+            pos=(0, Y_TIP_HINGE + y_floor - 78, Z_TIP_HINGE + 10 + z_offset),
             rot=rot_x(-tip_deg),
             comment="Einachs-Kipper swinging rear tailgate",
         )
