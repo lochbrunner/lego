@@ -115,6 +115,25 @@ ROT_Y90 = rot_y(90)
 ROT_Y180 = rot_y(180)
 ROT_Y270 = rot_y(270)
 
+# Verified Technic Liftarm orientations (LDraw default: length along Z, holes along Y)
+BEAM_Z_HOLES_Y = IDENTITY
+BEAM_Z_HOLES_X = rot_z(90)
+BEAM_X_HOLES_Y = rot_y(90)
+BEAM_X_HOLES_Z = mat_mul(rot_y(90), rot_z(90))
+BEAM_Y_HOLES_X = mat_mul(rot_x(90), rot_z(90))
+BEAM_Y_HOLES_Z = rot_x(90)
+
+# Verified Technic Axle / Pin orientations (LDraw default: axis along X)
+AXLE_X = IDENTITY
+AXLE_Y = rot_z(90)
+AXLE_Z = rot_y(90)
+
+# Verified Technic Gear / Wheel / U-joint orientations (LDraw default: axis along Z)
+GEAR_Z = IDENTITY
+GEAR_X = rot_y(90)
+GEAR_NX = rot_y(-90)
+GEAR_Y = rot_x(90)
+
 
 def normalize_part_ref(part: str) -> str:
     p = part.strip().replace("\\", "/")
@@ -183,41 +202,31 @@ def _transform_point(
 
 @lru_cache(maxsize=4096)
 def ldraw_part_bbox(part_ref: str, ldraw_dir: Path = LDRAW_DIR) -> BBox | None:
-    """Compute the exact bounding box (in LDU) of an LDraw .dat file by recursively expanding subfiles."""
+    """Compute the exact vertex bounding box (in LDU) of an LDraw .dat file."""
     path = resolve_ldraw_file(normalize_part_ref(part_ref), ldraw_dir)
     if path is None:
         return None
-    return _file_bbox(path, ldraw_dir, 0)
-
-
-def _file_bbox(path: Path, ldraw_dir: Path, depth: int) -> BBox | None:
-    if depth > 16:
+    acc = [float("inf"), float("-inf"), float("inf"), float("-inf"), float("inf"), float("-inf")]
+    _accum_bbox(path, ldraw_dir, IDENTITY, (0.0, 0.0, 0.0), 0, acc)
+    if acc[0] == float("inf"):
         return None
+    return BBox(acc[0], acc[1], acc[2], acc[3], acc[4], acc[5])
 
-    min_x = min_y = min_z = float("inf")
-    max_x = max_y = max_z = float("-inf")
-    found = False
 
-    def include_pt(x: float, y: float, z: float) -> None:
-        nonlocal min_x, max_x, min_y, max_y, min_z, max_z, found
-        found = True
-        if x < min_x:
-            min_x = x
-        if x > max_x:
-            max_x = x
-        if y < min_y:
-            min_y = y
-        if y > max_y:
-            max_y = y
-        if z < min_z:
-            min_z = z
-        if z > max_z:
-            max_z = z
-
+def _accum_bbox(
+    path: Path,
+    ldraw_dir: Path,
+    m: Mat3,
+    t: tuple[float, float, float],
+    depth: int,
+    acc: list[float],
+) -> None:
+    if depth > 14:
+        return
     try:
         text = path.read_text(encoding="utf-8", errors="ignore")
     except OSError:
-        return None
+        return
 
     for raw in text.splitlines():
         line = raw.strip()
@@ -232,36 +241,33 @@ def _file_bbox(path: Path, ldraw_dir: Path, depth: int) -> BBox | None:
             sub_path = resolve_ldraw_file(sub_ref, ldraw_dir)
             if sub_path is None:
                 continue
-            sub_bb = _cached_file_bbox(sub_path, ldraw_dir, depth + 1)
-            if sub_bb is None:
+            sm: Mat3 = ((a, b, c), (d, e, f), (g, h, i))
+            rx, ry, rz = mat_vec(m, (x, y, z))
+            nt = (rx + t[0], ry + t[1], rz + t[2])
+            nm = mat_mul(m, sm)
+            _accum_bbox(sub_path, ldraw_dir, nm, nt, depth + 1, acc)
+        elif code in ("3", "4"):
+            n = 3 if code == "3" else 4
+            if len(parts) < 2 + 3 * n:
                 continue
-            m: Mat3 = ((a, b, c), (d, e, f), (g, h, i))
-            t = (x, y, z)
-            for cx in (sub_bb.min_x, sub_bb.max_x):
-                for cy in (sub_bb.min_y, sub_bb.max_y):
-                    for cz in (sub_bb.min_z, sub_bb.max_z):
-                        px, py, pz = _transform_point(m, t, (cx, cy, cz))
-                        include_pt(px, py, pz)
-        elif code == "3" and len(parts) >= 11:
-            vals = [float(v) for v in parts[2:11]]
-            include_pt(vals[0], vals[1], vals[2])
-            include_pt(vals[3], vals[4], vals[5])
-            include_pt(vals[6], vals[7], vals[8])
-        elif code == "4" and len(parts) >= 14:
-            vals = [float(v) for v in parts[2:14]]
-            include_pt(vals[0], vals[1], vals[2])
-            include_pt(vals[3], vals[4], vals[5])
-            include_pt(vals[6], vals[7], vals[8])
-            include_pt(vals[9], vals[10], vals[11])
-
-    if not found:
-        return None
-    return BBox(min_x, max_x, min_y, max_y, min_z, max_z)
-
-
-@lru_cache(maxsize=8192)
-def _cached_file_bbox(path: Path, ldraw_dir: Path, depth: int) -> BBox | None:
-    return _file_bbox(path, ldraw_dir, depth)
+            vals = [float(v) for v in parts[2 : 2 + 3 * n]]
+            for k in range(n):
+                vx, vy, vz = mat_vec(m, (vals[3 * k], vals[3 * k + 1], vals[3 * k + 2]))
+                vx += t[0]
+                vy += t[1]
+                vz += t[2]
+                if vx < acc[0]:
+                    acc[0] = vx
+                if vx > acc[1]:
+                    acc[1] = vx
+                if vy < acc[2]:
+                    acc[2] = vy
+                if vy > acc[3]:
+                    acc[3] = vy
+                if vz < acc[4]:
+                    acc[4] = vz
+                if vz > acc[5]:
+                    acc[5] = vz
 
 
 @dataclass

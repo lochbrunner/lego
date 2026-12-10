@@ -126,9 +126,11 @@ def validate_bom(
 
         # Find exact or related mold/alternate Rebrickable part IDs
         candidates = [part_id]
-        # Strip common LDraw mold suffix fallback (e.g. 3001a -> 3001)
+        # Strip common LDraw mold suffix fallback (e.g. 3001a -> 3001) or try adding a/b (e.g. 62821 -> 62821b)
         if len(part_id) > 2 and part_id[-1].isalpha() and part_id[:-1].isdigit():
             candidates.append(part_id[:-1])
+        else:
+            candidates.extend([f"{part_id}b", f"{part_id}a"])
 
         expanded: list[str] = []
         for c in candidates:

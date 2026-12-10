@@ -1,0 +1,1037 @@
+0 FILE fendt_dieselross.ldr
+0 Classic 1950s Fendt Dieselross F24/F28 (1:11 Scale Functional LEGO Model)
+0 Name: fendt_dieselross.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // Static cast-iron chassis frame
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 chassis_frame.ldr
+0 STEP
+0 // Rear differential
+1 16 0 -134 0 1 0 0 0 1 0 0 0 1 rear_diff.ldr
+0 // Rear left wheel
+1 16 0 -134 0 1 0 0 0 1 0 0 0 1 rear_wheel_left.ldr
+0 // Rear right wheel
+1 16 0 -134 0 1 0 0 0 1 0 0 0 1 rear_wheel_right.ldr
+0 STEP
+0 // Spinning rear PTO shaft
+1 16 0 -134 0 1 0 0 0 1 0 0 0 1 driveshaft_pto.ldr
+0 // Engine forward driveshaft
+1 16 0 -134 0 1 0 0 0 1 0 0 0 1 driveshaft_engine.ldr
+0 // 2-cylinder engine block
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 engine_block.ldr
+0 // Engine crankshaft & fan
+1 16 0 -174 0 1 0 0 0 1 0 0 0 1 engine_crank.ldr
+0 // Piston 1
+1 16 0 -174 -240 1 0 0 0 1 0 0 0 1 engine_piston_1.ldr
+0 // Piston 2
+1 16 0 -174 -280 1 0 0 0 1 0 0 0 1 engine_piston_2.ldr
+0 STEP
+0 // Front axle beam
+1 16 0 -70 -400 1 0 0 0 1 0 0 0 1 front_axle_beam.ldr
+0 // Front left steerable wheel
+1 16 -100 -70 -400 1 0 0 0 1 0 0 0 1 front_knuckle_left.ldr
+0 // Front right steerable wheel
+1 16 100 -70 -400 1 0 0 0 1 0 0 0 1 front_knuckle_right.ldr
+0 // Steering tie-rod & rack
+1 16 0 -70 -360 1 0 0 0 1 0 0 0 1 steering_rack.ldr
+0 // Steering pinion shaft (X=-20)
+1 16 -20 -114 -360 1 0 0 0 1 0 0 0 1 steering_pinion_shaft.ldr
+0 // Steering vertical riser
+1 16 -20 -98 -140 1 0 0 0 1 0 0 0 1 steering_riser.ldr
+0 // Angled steering column & wheel
+1 16 0 -194 -140 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 steering_column.ldr
+0 STEP
+0 // Worm gear & lift lever (X=0)
+1 16 0 -234 80 1 0 0 0 1 0 0 0 1 hitch_worm_lever.ldr
+0 // Hitch rockshaft
+1 16 0 -194 80 1 0 0 0 1 0 0 0 1 hitch_rockshaft.ldr
+0 // Hitch lower draft arms
+1 16 0 -114 80 1 0 0 0 1 0 0 0 1 hitch_lower_arms.ldr
+0 // Hitch top link
+1 16 0 -154 80 1 0 0 0 1 0 0 0 1 hitch_top_link.ldr
+0 STEP
+0 // Hinged Fendt Dieselross green hood
+1 16 0 -280 -140 1 0 0 0 1 0 0 0 1 hood_hinged.ldr
+0 STEP
+0 // Static bodywork, exhaust, seat & rear fenders
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 body_static.ldr
+0 NOFILE
+
+0 FILE chassis_frame.ldr
+0 Cast-Iron Backbone, Rear Axle Trumpets & Front Bolster
+0 Name: chassis_frame.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // Rear differential 5x7 frame
+1 0 0 -134 0 1 0 0 0 1 0 0 0 1 64179.dat
+0 // Main lower 15L rail
+1 72 -40 -134 -220 0 -1 0 1 0 0 0 0 1 32278.dat
+0 // Upper rear-mid 15L rail
+1 72 -40 -154 -80 0 -1 0 1 0 0 0 0 1 32278.dat
+0 // Upper mid-front 11L rail
+1 72 -40 -154 -340 0 -1 0 1 0 0 0 0 1 32525.dat
+0 // Front lower 5L nose rail
+1 0 -40 -134 -420 0 -1 0 1 0 0 0 0 1 32316.dat
+0 // Rail splice post 3L
+1 72 -60 -154 -400 0 -1 0 0 0 -1 1 0 0 32523.dat
+0 // Lower rail splice pin
+1 0 -50 -134 -400 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Upper rail splice pin
+1 0 -50 -154 -400 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Rail splice post 3L
+1 72 -60 -154 -320 0 -1 0 0 0 -1 1 0 0 32523.dat
+0 // Lower rail splice pin
+1 0 -50 -134 -320 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Upper rail splice pin
+1 0 -50 -154 -320 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Rail splice post 3L
+1 72 -60 -154 -200 0 -1 0 0 0 -1 1 0 0 32523.dat
+0 // Lower rail splice pin
+1 0 -50 -134 -200 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Upper rail splice pin
+1 0 -50 -154 -200 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Rail splice post 3L
+1 72 -60 -154 -160 0 -1 0 0 0 -1 1 0 0 32523.dat
+0 // Lower rail splice pin
+1 0 -50 -134 -160 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Upper rail splice pin
+1 0 -50 -154 -160 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Main lower 15L rail
+1 72 40 -134 -220 0 -1 0 1 0 0 0 0 1 32278.dat
+0 // Upper rear-mid 15L rail
+1 72 40 -154 -80 0 -1 0 1 0 0 0 0 1 32278.dat
+0 // Upper mid-front 11L rail
+1 72 40 -154 -340 0 -1 0 1 0 0 0 0 1 32525.dat
+0 // Front lower 5L nose rail
+1 0 40 -134 -420 0 -1 0 1 0 0 0 0 1 32316.dat
+0 // Rail splice post 3L
+1 72 60 -154 -400 0 -1 0 0 0 -1 1 0 0 32523.dat
+0 // Lower rail splice pin
+1 0 50 -134 -400 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Upper rail splice pin
+1 0 50 -154 -400 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Rail splice post 3L
+1 72 60 -154 -320 0 -1 0 0 0 -1 1 0 0 32523.dat
+0 // Lower rail splice pin
+1 0 50 -134 -320 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Upper rail splice pin
+1 0 50 -154 -320 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Rail splice post 3L
+1 72 60 -154 -200 0 -1 0 0 0 -1 1 0 0 32523.dat
+0 // Lower rail splice pin
+1 0 50 -134 -200 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Upper rail splice pin
+1 0 50 -154 -200 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Rail splice post 3L
+1 72 60 -154 -160 0 -1 0 0 0 -1 1 0 0 32523.dat
+0 // Lower rail splice pin
+1 0 50 -134 -160 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Upper rail splice pin
+1 0 50 -154 -160 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Inner channel bearing 3L
+1 72 0 -134 -120 0 0 1 1 0 0 0 1 0 32523.dat
+0 // Inner channel bearing 3L
+1 72 0 -134 -300 0 0 1 1 0 0 0 1 0 32523.dat
+0 // Steering shaft bearing 5L
+1 0 0 -114 -220 0 0 1 1 0 0 0 1 0 32316.dat
+0 // Steering shaft bearing 5L
+1 0 0 -114 -340 0 0 1 1 0 0 0 1 0 32316.dat
+0 // Engine crankshaft bearing 5L
+1 72 0 -174 -200 0 0 1 1 0 0 0 1 0 32316.dat
+0 // Engine crankshaft bearing 5L
+1 72 0 -174 -320 0 0 1 1 0 0 0 1 0 32316.dat
+0 // Rear axle trumpet inner 5L
+1 72 -60 -134 0 0 -1 0 1 0 0 0 0 1 32316.dat
+0 // Rear axle trumpet outer 3L
+1 72 -80 -134 0 0 -1 0 1 0 0 0 0 1 32523.dat
+0 // Rear axle trumpet cap
+1 72 -60 -154 0 0 -1 0 1 0 0 0 0 1 32523.dat
+0 // Trumpet inner lock pin
+1 0 -50 -134 -40 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Trumpet inner lock pin
+1 0 -50 -134 40 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Trumpet outer lock pin
+1 0 -70 -134 -20 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Trumpet outer lock pin
+1 0 -70 -134 20 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Rear axle trumpet inner 5L
+1 72 60 -134 0 0 -1 0 1 0 0 0 0 1 32316.dat
+0 // Rear axle trumpet outer 3L
+1 72 80 -134 0 0 -1 0 1 0 0 0 0 1 32523.dat
+0 // Rear axle trumpet cap
+1 72 60 -154 0 0 -1 0 1 0 0 0 0 1 32523.dat
+0 // Trumpet inner lock pin
+1 0 50 -134 -40 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Trumpet inner lock pin
+1 0 50 -134 40 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Trumpet outer lock pin
+1 0 70 -134 -20 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Trumpet outer lock pin
+1 0 70 -134 20 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Driver footplate 1x4
+1 72 -60 -124 -90 0 0 1 0 1 0 -1 0 0 3710.dat
+0 // Footplate grip rear
+1 71 -60 -132 -70 0 0 1 0 1 0 -1 0 0 2412b.dat
+0 // Footplate grip front
+1 71 -60 -132 -110 0 0 1 0 1 0 -1 0 0 2412b.dat
+0 // Driver footplate 1x4
+1 72 60 -124 -90 0 0 1 0 1 0 -1 0 0 3710.dat
+0 // Footplate grip rear
+1 71 60 -132 -70 0 0 1 0 1 0 -1 0 0 2412b.dat
+0 // Footplate grip front
+1 71 60 -132 -110 0 0 1 0 1 0 -1 0 0 2412b.dat
+0 // Front bolster upper 2x2
+1 72 0 -144 -430 1 0 0 0 1 0 0 0 1 3003.dat
+0 // Front bolster mid 2x2
+1 0 0 -120 -430 1 0 0 0 1 0 0 0 1 3003.dat
+0 // Front bolster spacer plate 1
+1 72 0 -96 -430 1 0 0 0 1 0 0 0 1 3022.dat
+0 // Front bolster spacer plate 2
+1 72 0 -88 -430 1 0 0 0 1 0 0 0 1 3022.dat
+0 // Front axle pivot bolster
+1 0 0 -80 -430 1 0 0 0 1 0 0 0 1 3700.dat
+0 // Front cast-iron bumper 5L
+1 0 0 -134 -480 0 0 1 1 0 0 0 1 0 32316.dat
+0 // Bumper side cheek 3L
+1 0 -60 -134 -460 0 -1 0 1 0 0 0 0 1 32523.dat
+0 // Bumper rail lock pin
+1 0 -50 -134 -440 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Bumper side cheek 3L
+1 0 60 -134 -460 0 -1 0 1 0 0 0 0 1 32523.dat
+0 // Bumper rail lock pin
+1 0 50 -134 -440 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Front red tow clevis
+1 4 0 -134 -500 1 0 0 0 0 -1 0 1 0 32013.dat
+0 // Tow clevis pin
+1 0 0 -134 -500 0 -1 0 1 0 0 0 0 1 32062.dat
+0 // Rear hitch tower 7L
+1 72 -40 -174 80 0 -1 0 0 0 -1 1 0 0 32524.dat
+0 // Hitch tower upper brace
+1 0 -60 -154 60 0 -1 0 1 0 0 0 0 1 32523.dat
+0 // Hitch brace upper pin
+1 0 -50 -154 60 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Hitch brace upper pin
+1 0 -50 -154 80 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Rear hitch tower 7L
+1 72 40 -174 80 0 -1 0 0 0 -1 1 0 0 32524.dat
+0 // Hitch tower upper brace
+1 0 60 -154 60 0 -1 0 1 0 0 0 0 1 32523.dat
+0 // Hitch brace upper pin
+1 0 50 -154 60 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Hitch brace upper pin
+1 0 50 -154 80 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Worm gear front bearing 5L
+1 72 0 -234 60 0 0 1 1 0 0 0 1 0 32316.dat
+0 // Worm gear rear bearing 5L
+1 72 0 -234 100 0 0 1 1 0 0 0 1 0 32316.dat
+0 // Worm box side rail 3L
+1 0 -60 -234 80 0 -1 0 1 0 0 0 0 1 32523.dat
+0 // Worm box tower pin
+1 0 -50 -234 80 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Worm box side rail 3L
+1 0 60 -234 80 0 -1 0 1 0 0 0 0 1 32523.dat
+0 // Worm box tower pin
+1 0 50 -234 80 1 0 0 0 1 0 0 0 1 2780.dat
+0 NOFILE
+
+0 FILE rear_diff.ldr
+0 Rear 28T Bevel Differential
+0 Name: rear_diff.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // 28T bevel differential
+1 72 0 0 0 0 0 1 0 1 0 -1 0 0 62821.dat
+0 // Diff spider bevel gear
+1 19 0 -16 0 1 0 0 0 0 -1 0 1 0 6589.dat
+0 NOFILE
+
+0 FILE rear_wheel_left.ldr
+0 Rear Tractor Wheel (Left)
+0 Name: rear_wheel_left.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // Rear 8L half-axle
+1 0 -90 0 0 1 0 0 0 1 0 0 0 1 3707.dat
+0 // Diff output bevel
+1 19 -16 0 0 0 0 1 0 1 0 -1 0 0 6589.dat
+0 // Bright Red 56x34 tractor rim
+1 4 -140 0 0 0 0 -1 0 1 0 1 0 0 15038.dat
+0 // 107x44 chevron tractor tire
+1 0 -140 0 0 0 0 -1 0 1 0 1 0 0 23798.dat
+0 // Outer red hub cap
+1 4 -155 0 0 0 0 -1 0 1 0 1 0 0 3713.dat
+0 NOFILE
+
+0 FILE rear_wheel_right.ldr
+0 Rear Tractor Wheel (Right)
+0 Name: rear_wheel_right.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // Rear 8L half-axle
+1 0 90 0 0 1 0 0 0 1 0 0 0 1 3707.dat
+0 // Diff output bevel
+1 19 16 0 0 0 0 -1 0 1 0 1 0 0 6589.dat
+0 // Bright Red 56x34 tractor rim
+1 4 140 0 0 0 0 1 0 1 0 -1 0 0 15038.dat
+0 // 107x44 chevron tractor tire
+1 0 140 0 0 0 0 1 0 1 0 -1 0 0 23798.dat
+0 // Outer red hub cap
+1 4 155 0 0 0 0 1 0 1 0 -1 0 0 3713.dat
+0 NOFILE
+
+0 FILE driveshaft_pto.ldr
+0 Rear PTO Shaft & Bevel Pinion
+0 Name: driveshaft_pto.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // Rear PTO 5L shaft
+1 71 0 0 80 0 0 1 0 1 0 -1 0 0 32073.dat
+0 // Rear PTO 20T bevel pinion
+1 0 0 0 40 1 0 0 0 1 0 0 0 1 32269.dat
+0 // Spinning rear PTO spline sleeve
+1 71 0 0 90 1 0 0 0 1 0 0 0 1 59443.dat
+0 // PTO spline tip indicator
+1 72 0 0 120 1 0 0 0 1 0 0 0 1 10928.dat
+0 NOFILE
+
+0 FILE driveshaft_engine.ldr
+0 Forward Engine Driveshaft
+0 Name: driveshaft_engine.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // Engine driveshaft 8L
+1 0 0 0 -110 0 0 1 0 1 0 -1 0 0 3707.dat
+0 // Forward diff 20T bevel pinion
+1 0 0 0 -40 1 0 0 0 1 0 0 0 1 32269.dat
+0 // Lower 16T engine drive gear
+1 71 0 0 -180 1 0 0 0 1 0 0 0 1 94925.dat
+0 NOFILE
+
+0 FILE engine_block.ldr
+0 2-Cylinder Inline Dieselross Engine Block
+0 Name: engine_block.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // Cylinder 1
+1 71 0 -240 -240 1 0 0 0 1 0 0 0 1 2850b.dat
+0 // Cylinder 2
+1 71 0 -240 -280 1 0 0 0 1 0 0 0 1 2850b.dat
+0 // Cylinder head cover 2x4
+1 72 0 -248 -260 0 0 1 0 1 0 -1 0 0 3020.dat
+0 // Valve cover cooling fins L
+1 71 -10 -256 -260 0 0 1 0 1 0 -1 0 0 2412b.dat
+0 // Valve cover cooling fins R
+1 71 10 -256 -260 0 0 1 0 1 0 -1 0 0 2412b.dat
+0 NOFILE
+
+0 FILE engine_crank.ldr
+0 Engine Crankshaft & Cooling Fan
+0 Name: engine_crank.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // Crank rear shaft 3L
+1 71 0 0 -200 0 0 1 0 1 0 -1 0 0 4519.dat
+0 // Upper 16T crank gear
+1 71 0 0 -180 0.9808 -0.1951 0 0.1951 0.9808 0 0 0 1 94925.dat
+0 // Crank throw cyl 1
+1 71 0 0 -240 0 -1 0 1 0 0 0 0 1 2853a.dat
+0 // Crank throw cyl 2
+1 71 0 0 -280 0 1 0 -1 0 0 0 0 1 2853a.dat
+0 // Fan drive shaft 4L
+1 0 0 0 -340 0 0 1 0 1 0 -1 0 0 3705.dat
+0 // Front flywheel pulley
+1 72 0 0 -355 1 0 0 0 1 0 0 0 1 4185.dat
+0 // 3-blade radiator cooling fan
+1 0 0 0 -372 1 0 0 0 1 0 0 0 1 6041.dat
+0 NOFILE
+
+0 FILE engine_piston_1.ldr
+0 Engine Piston & Conrod #1
+0 Name: engine_piston_1.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // Conrod 1
+1 71 0 -10 0 1 0 0 0 1 0 0 0 1 2852.dat
+0 // Piston 1
+1 14 0 -50 0 1 0 0 0 1 0 0 0 1 2851.dat
+0 NOFILE
+
+0 FILE engine_piston_2.ldr
+0 Engine Piston & Conrod #2
+0 Name: engine_piston_2.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // Conrod 2
+1 71 0 10 0 1 0 0 0 1 0 0 0 1 2852.dat
+0 // Piston 2
+1 14 0 -30 0 1 0 0 0 1 0 0 0 1 2851.dat
+0 NOFILE
+
+0 FILE front_axle_beam.ldr
+0 Cast-Iron Front Axle Beam & Kingpin Forks
+0 Name: front_axle_beam.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // Upper front axle beam 11L
+1 72 0 -20 0 0 0 1 0 1 0 -1 0 0 32525.dat
+0 // Lower front axle beam 11L
+1 72 0 20 0 0 0 1 0 1 0 -1 0 0 32525.dat
+0 // Front axle pivot pin 3L
+1 71 0 0 -10 0 0 1 0 1 0 -1 0 0 4519.dat
+0 // Front axle center tie
+1 0 -20 0 18 1 0 0 0 0 -1 0 1 0 32523.dat
+0 // Front axle mid web
+1 72 -60 0 -18 1 0 0 0 0 -1 0 1 0 32523.dat
+0 // Front axle center tie
+1 0 20 0 18 1 0 0 0 0 -1 0 1 0 32523.dat
+0 // Front axle mid web
+1 72 60 0 -18 1 0 0 0 0 -1 0 1 0 32523.dat
+0 // Steering rack glide tile
+1 72 0 -10 40 1 0 0 0 1 0 0 0 1 2431.dat
+0 // Steering rack slide base 1x6
+1 0 0 -2 40 1 0 0 0 1 0 0 0 1 3666.dat
+0 // Rack guide bracket
+1 0 -60 0 20 1 0 0 0 1 0 0 0 1 32523.dat
+0 // Rack guide bracket
+1 0 60 0 20 1 0 0 0 1 0 0 0 1 32523.dat
+0 NOFILE
+
+0 FILE front_knuckle_left.ldr
+0 Steerable Front Knuckle & Wheel (Left)
+0 Name: front_knuckle_left.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // Kingpin vertical 5L axle
+1 71 0 -10 0 0 -1 0 1 0 0 0 0 1 32073.dat
+0 // Steering knuckle 32039
+1 72 0 0 0 0 0 1 0 1 0 -1 0 0 32039.dat
+0 // Steering arm 3L (top)
+1 0 0 -40 20 1 0 0 0 1 0 0 0 1 32523.dat
+0 // Front wheel stub axle 3L
+1 71 -38 0 0 1 0 0 0 1 0 0 0 1 4519.dat
+0 // Bright Red 30.4x20 front rim
+1 4 -44 0 0 0 0 -1 0 1 0 1 0 0 56145.dat
+0 // 56x26 front tractor tire
+1 0 -44 0 0 0 0 -1 0 1 0 1 0 0 70695.dat
+0 // Front red hub cap
+1 4 -60 0 0 0 0 -1 0 1 0 1 0 0 3713.dat
+0 NOFILE
+
+0 FILE front_knuckle_right.ldr
+0 Steerable Front Knuckle & Wheel (Right)
+0 Name: front_knuckle_right.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // Kingpin vertical 5L axle
+1 71 0 -10 0 0 -1 0 1 0 0 0 0 1 32073.dat
+0 // Steering knuckle 32039
+1 72 0 0 0 0 0 -1 0 1 0 1 0 0 32039.dat
+0 // Steering arm 3L (top)
+1 0 0 -40 20 1 0 0 0 1 0 0 0 1 32523.dat
+0 // Front wheel stub axle 3L
+1 71 38 0 0 1 0 0 0 1 0 0 0 1 4519.dat
+0 // Bright Red 30.4x20 front rim
+1 4 44 0 0 0 0 1 0 1 0 -1 0 0 56145.dat
+0 // 56x26 front tractor tire
+1 0 44 0 0 0 0 1 0 1 0 -1 0 0 70695.dat
+0 // Front red hub cap
+1 4 60 0 0 0 0 1 0 1 0 -1 0 0 3713.dat
+0 NOFILE
+
+0 FILE steering_rack.ldr
+0 Sliding Steering Tie-Rod & 1x4 Gear Rack
+0 Name: steering_rack.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // Steering tie-rod 11L
+1 71 0 -20 0 0 0 1 0 1 0 -1 0 0 32525.dat
+0 // Tie-rod pivot pin
+1 0 -100 -30 0 0 -1 0 1 0 0 0 0 1 2780.dat
+0 // Tie-rod pivot pin
+1 0 100 -30 0 0 -1 0 1 0 0 0 0 1 2780.dat
+0 // 1x4 steering gear rack
+1 0 0 -38 0 1 0 0 0 1 0 0 0 1 3743.dat
+0 NOFILE
+
+0 FILE steering_pinion_shaft.ldr
+0 Lower Steering Pinion Shaft
+0 Name: steering_pinion_shaft.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // 8T steering pinion gear
+1 72 0 0 0 1 0 0 0 1 0 0 0 1 10928.dat
+0 // Lower steering shaft 10L
+1 0 0 0 100 0 0 1 0 1 0 -1 0 0 3737.dat
+0 // Steering box lower 12T bevel
+1 0 0 0 200 1 0 0 0 1 0 0 0 1 32270.dat
+0 NOFILE
+
+0 FILE steering_riser.ldr
+0 Vertical Steering Riser & Dashboard Offset
+0 Name: steering_riser.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // Steering riser bottom 12T bevel
+1 0 0 0 0 1 0 0 0 0 -1 0 1 0 32270.dat
+0 // Steering riser 5L axle
+1 71 0 -50 0 0 -1 0 1 0 0 0 0 1 32073.dat
+0 // Dashboard step-over 8T gear L
+1 72 0 -96 0 1 0 0 0 0 -1 0 1 0 10928.dat
+0 NOFILE
+
+0 FILE steering_column.ldr
+0 Steering Column & 3-Spoke Steering Wheel
+0 Name: steering_column.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // Dashboard step-over 8T gear C
+1 72 0 0 0 1 0 0 0 0 -1 0 1 0 10928.dat
+0 // Steering U-joint 3L
+1 71 0 -42 0 1 0 0 0 0 -1 0 1 0 61903.dat
+0 // Steering column 7L axle
+1 71 0 -112 0 0 -1 0 1 0 0 0 0 1 44294.dat
+0 // Steering column tube lower
+1 0 0 -92 0 0 -1 0 1 0 0 0 0 1 62462.dat
+0 // Steering column tube upper
+1 0 0 -132 0 0 -1 0 1 0 0 0 0 1 62462.dat
+0 // Classic 3-spoke steering wheel
+1 0 0 -180 0 1 0 0 0 1 0 0 0 1 2819.dat
+0 NOFILE
+
+0 FILE hitch_worm_lever.ldr
+0 Self-Locking Worm Gear & Hitch Lift Lever
+0 Name: hitch_worm_lever.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // Worm gear 4L shaft
+1 0 0 0 0 0 0 1 0 1 0 -1 0 0 3705.dat
+0 // 1L self-locking worm gear
+1 72 0 0 0 1 0 0 0 1 0 0 0 1 27938.dat
+0 // Hitch lift crank arm 3L
+1 72 30 0 -40 0 0 1 1 0 0 0 1 0 32523.dat
+0 // Hitch handle stub axle
+1 0 50 0 -50 0 0 1 0 1 0 -1 0 0 32062.dat
+0 // Red hitch control handle
+1 4 50 0 -60 1 0 0 0 1 0 0 0 1 3713.dat
+0 NOFILE
+
+0 FILE hitch_rockshaft.ldr
+0 3-Point Hitch Rockshaft & Lift Arms
+0 Name: hitch_rockshaft.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // Rockshaft 7L axle
+1 71 0 0 0 1 0 0 0 1 0 0 0 1 44294.dat
+0 // Rockshaft 24T driven gear
+1 72 0 0 0 0 0 1 0 1 0 -1 0 0 3648b.dat
+0 // Upper rockshaft lift arm 3L
+1 72 -60 0 20 0 -1 0 1 0 0 0 0 1 32523.dat
+0 // Upper lift rod pivot pin
+1 0 -70 0 40 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Upper rockshaft lift arm 3L
+1 72 60 0 20 0 -1 0 1 0 0 0 0 1 32523.dat
+0 // Upper lift rod pivot pin
+1 0 70 0 40 1 0 0 0 1 0 0 0 1 2780.dat
+0 NOFILE
+
+0 FILE hitch_lower_arms.ldr
+0 3-Point Hitch Lower Draft Arms & Lift Rods
+0 Name: hitch_lower_arms.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // Lower hitch pivot 7L axle
+1 71 0 0 0 1 0 0 0 1 0 0 0 1 44294.dat
+0 // Lower 3-point draft arm 7L
+1 72 -60 0 60 0 -1 0 1 0 0 0 0 1 32524.dat
+0 // Vertical lift rod 5L
+1 71 -78 -40 40 0 -1 0 0 0 -1 1 0 0 32316.dat
+0 // Lower lift rod pivot pin
+1 0 -70 0 40 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Lower implement towball
+1 0 -60 0 120 -1 0 0 0 1 0 0 0 -1 6628.dat
+0 // Lower 3-point draft arm 7L
+1 72 60 0 60 0 -1 0 1 0 0 0 0 1 32524.dat
+0 // Vertical lift rod 5L
+1 71 78 -40 40 0 -1 0 0 0 -1 1 0 0 32316.dat
+0 // Lower lift rod pivot pin
+1 0 70 0 40 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Lower implement towball
+1 0 60 0 120 1 0 0 0 1 0 0 0 1 6628.dat
+0 NOFILE
+
+0 FILE hitch_top_link.ldr
+0 3-Point Hitch Top Link
+0 Name: hitch_top_link.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // 3-point hitch top link 7L
+1 71 0 0 60 0 -1 0 1 0 0 0 0 1 32524.dat
+0 // Top link implement towball
+1 0 0 0 120 1 0 0 0 1 0 0 0 1 6628.dat
+0 NOFILE
+
+0 FILE hood_hinged.ldr
+0 Hinged Rounded Green Fendt Dieselross Bonnet
+0 Name: hood_hinged.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // Yellow trim stripe rear 1x8
+1 14 -50 88 -80 0 0 1 0 1 0 -1 0 0 3460.dat
+0 // Yellow trim stripe front 1x6
+1 14 -50 88 -220 0 0 1 0 1 0 -1 0 0 3666.dat
+0 // Yellow trim stripe rear 1x8
+1 14 50 88 -80 0 0 1 0 1 0 -1 0 0 3460.dat
+0 // Yellow trim stripe front 1x6
+1 14 50 88 -220 0 0 1 0 1 0 -1 0 0 3666.dat
+0 // Hood wall row1 rear 1x4
+1 2 -50 64 -40 0 0 1 0 1 0 -1 0 0 3010.dat
+0 // Hood louver SNOT brick
+1 2 -50 64 -90 0 0 1 0 1 0 -1 0 0 87087.dat
+0 // Hood louver SNOT brick
+1 2 -50 64 -110 0 0 1 0 1 0 -1 0 0 87087.dat
+0 // Hood louver SNOT brick
+1 2 -50 64 -130 0 0 1 0 1 0 -1 0 0 87087.dat
+0 // Hood louver SNOT brick
+1 2 -50 64 -150 0 0 1 0 1 0 -1 0 0 87087.dat
+0 // Engine side louver rear
+1 72 -68 76 -100 0 1 0 0 0 1 1 0 0 2412b.dat
+0 // Engine side louver front
+1 72 -68 76 -140 0 1 0 0 0 1 1 0 0 2412b.dat
+0 // Hood wall row1 front 1x6
+1 2 -50 64 -220 0 0 1 0 1 0 -1 0 0 3009.dat
+0 // Hood wall row2 rear 1x6
+1 2 -50 40 -60 0 0 1 0 1 0 -1 0 0 3009.dat
+0 // Hood wall row2 front 1x8
+1 2 -50 40 -200 0 0 1 0 1 0 -1 0 0 3008.dat
+0 // Hood wall row3 rear 1x8
+1 2 -50 16 -80 0 0 1 0 1 0 -1 0 0 3008.dat
+0 // Hood wall row3 front 1x6
+1 2 -50 16 -220 0 0 1 0 1 0 -1 0 0 3009.dat
+0 // Hood wall row1 rear 1x4
+1 2 50 64 -40 0 0 1 0 1 0 -1 0 0 3010.dat
+0 // Hood louver SNOT brick
+1 2 50 64 -90 0 0 -1 0 1 0 1 0 0 87087.dat
+0 // Hood louver SNOT brick
+1 2 50 64 -110 0 0 -1 0 1 0 1 0 0 87087.dat
+0 // Hood louver SNOT brick
+1 2 50 64 -130 0 0 -1 0 1 0 1 0 0 87087.dat
+0 // Hood louver SNOT brick
+1 2 50 64 -150 0 0 -1 0 1 0 1 0 0 87087.dat
+0 // Engine side louver rear
+1 72 68 76 -100 0 -1 0 0 0 -1 1 0 0 2412b.dat
+0 // Engine side louver front
+1 72 68 76 -140 0 -1 0 0 0 -1 1 0 0 2412b.dat
+0 // Hood wall row1 front 1x6
+1 2 50 64 -220 0 0 1 0 1 0 -1 0 0 3009.dat
+0 // Hood wall row2 rear 1x6
+1 2 50 40 -60 0 0 1 0 1 0 -1 0 0 3009.dat
+0 // Hood wall row2 front 1x8
+1 2 50 40 -200 0 0 1 0 1 0 -1 0 0 3008.dat
+0 // Hood wall row3 rear 1x8
+1 2 50 16 -80 0 0 1 0 1 0 -1 0 0 3008.dat
+0 // Hood wall row3 front 1x6
+1 2 50 16 -220 0 0 1 0 1 0 -1 0 0 3009.dat
+0 // Hood top bridge 4x6 rear [-80..0]
+1 2 0 8 -40 1 0 0 0 1 0 0 0 1 3032.dat
+0 // Hood top bridge 4x6 mid [-160..-80]
+1 2 0 8 -120 1 0 0 0 1 0 0 0 1 3032.dat
+0 // Hood top bridge 4x6 front [-240..-160]
+1 2 0 8 -200 1 0 0 0 1 0 0 0 1 3032.dat
+0 // Hood top bridge 2x6 nose [-280..-240]
+1 2 0 8 -260 1 0 0 0 1 0 0 0 1 3795.dat
+0 // Left rounded hood shoulder 2x2
+1 2 -40 8 -20 0 0 1 0 1 0 -1 0 0 15068.dat
+0 // Right rounded hood shoulder 2x2
+1 2 40 8 -20 0 0 -1 0 1 0 1 0 0 15068.dat
+0 // Left rounded hood shoulder 2x2
+1 2 -40 8 -60 0 0 1 0 1 0 -1 0 0 15068.dat
+0 // Right rounded hood shoulder 2x2
+1 2 40 8 -60 0 0 -1 0 1 0 1 0 0 15068.dat
+0 // Left rounded hood shoulder 2x2
+1 2 -40 8 -100 0 0 1 0 1 0 -1 0 0 15068.dat
+0 // Right rounded hood shoulder 2x2
+1 2 40 8 -100 0 0 -1 0 1 0 1 0 0 15068.dat
+0 // Left rounded hood shoulder 2x2
+1 2 -40 8 -140 0 0 1 0 1 0 -1 0 0 15068.dat
+0 // Right rounded hood shoulder 2x2
+1 2 40 8 -140 0 0 -1 0 1 0 1 0 0 15068.dat
+0 // Left rounded hood shoulder 2x2
+1 2 -40 8 -180 0 0 1 0 1 0 -1 0 0 15068.dat
+0 // Right rounded hood shoulder 2x2
+1 2 40 8 -180 0 0 -1 0 1 0 1 0 0 15068.dat
+0 // Left rounded hood shoulder 2x2
+1 2 -40 8 -220 0 0 1 0 1 0 -1 0 0 15068.dat
+0 // Right rounded hood shoulder 2x2
+1 2 40 8 -220 0 0 -1 0 1 0 1 0 0 15068.dat
+0 // Bonnet spine riser rear 2x8 [-160..0]
+1 2 0 0 -80 0 0 1 0 1 0 -1 0 0 3034.dat
+0 // Bonnet spine riser front 2x4 [-240..-160]
+1 2 0 0 -200 0 0 1 0 1 0 -1 0 0 3020.dat
+0 // Bonnet crown smooth tile 2x2
+1 2 0 -8 -20 1 0 0 0 1 0 0 0 1 3068b.dat
+0 // Bonnet crown smooth tile 2x2
+1 2 0 -8 -60 1 0 0 0 1 0 0 0 1 3068b.dat
+0 // Bonnet crown smooth tile 2x2
+1 2 0 -8 -100 1 0 0 0 1 0 0 0 1 3068b.dat
+0 // Bonnet crown smooth tile 2x2
+1 2 0 -8 -140 1 0 0 0 1 0 0 0 1 3068b.dat
+0 // Bonnet crown smooth tile 2x2
+1 2 0 -8 -180 1 0 0 0 1 0 0 0 1 3068b.dat
+0 // Radiator cap pad 2x2
+1 2 0 -8 -220 1 0 0 0 1 0 0 0 1 3022.dat
+0 // Trim behind radiator cap
+1 2 0 -16 -210 1 0 0 0 1 0 0 0 1 3069b.dat
+0 // Chrome radiator filler cap
+1 71 0 -16 -230 1 0 0 0 1 0 0 0 1 6141.dat
+0 // Flush rounded nose forehead L 2x2
+1 2 -20 8 -260 1 0 0 0 1 0 0 0 1 15068.dat
+0 // Flush rounded nose forehead R 2x2
+1 2 20 8 -260 1 0 0 0 1 0 0 0 1 15068.dat
+0 // Flush rounded nose corner L 2x1
+1 2 -50 8 -260 1 0 0 0 1 0 0 0 1 11477.dat
+0 // Flush rounded nose corner R 2x1
+1 2 50 8 -260 1 0 0 0 1 0 0 0 1 11477.dat
+0 // Radiator grille SNOT backing
+1 0 -30 16 -270 1 0 0 0 1 0 0 0 1 87087.dat
+0 // Radiator grille SNOT backing
+1 0 -10 16 -270 1 0 0 0 1 0 0 0 1 87087.dat
+0 // Radiator grille SNOT backing
+1 0 10 16 -270 1 0 0 0 1 0 0 0 1 87087.dat
+0 // Radiator grille SNOT backing
+1 0 30 16 -270 1 0 0 0 1 0 0 0 1 87087.dat
+0 // Radiator grille SNOT backing
+1 0 -30 40 -270 1 0 0 0 1 0 0 0 1 87087.dat
+0 // Radiator grille SNOT backing
+1 0 -10 40 -270 1 0 0 0 1 0 0 0 1 87087.dat
+0 // Radiator grille SNOT backing
+1 0 10 40 -270 1 0 0 0 1 0 0 0 1 87087.dat
+0 // Radiator grille SNOT backing
+1 0 30 40 -270 1 0 0 0 1 0 0 0 1 87087.dat
+0 // Radiator grille SNOT backing
+1 0 -30 64 -270 1 0 0 0 1 0 0 0 1 87087.dat
+0 // Radiator grille SNOT backing
+1 0 -10 64 -270 1 0 0 0 1 0 0 0 1 87087.dat
+0 // Radiator grille SNOT backing
+1 0 10 64 -270 1 0 0 0 1 0 0 0 1 87087.dat
+0 // Radiator grille SNOT backing
+1 0 30 64 -270 1 0 0 0 1 0 0 0 1 87087.dat
+0 // Lower radiator chin apron 1x4
+1 2 0 88 -270 1 0 0 0 1 0 0 0 1 3710.dat
+0 // Yellow Dieselross nose emblem 1x4
+1 14 0 26 -288 1 0 0 0 0 -1 0 1 0 2431.dat
+0 // Vertical silver radiator grille
+1 179 -30 56 -288 0 0 1 1 0 0 0 1 0 2412b.dat
+0 // Vertical silver radiator grille
+1 179 -10 56 -288 0 0 1 1 0 0 0 1 0 2412b.dat
+0 // Vertical silver radiator grille
+1 179 10 56 -288 0 0 1 1 0 0 0 1 0 2412b.dat
+0 // Vertical silver radiator grille
+1 179 30 56 -288 0 0 1 1 0 0 0 1 0 2412b.dat
+0 // Lower silver radiator grille
+1 179 -20 86 -288 1 0 0 0 0 -1 0 1 0 2412b.dat
+0 // Lower silver radiator grille
+1 179 20 86 -288 1 0 0 0 0 -1 0 1 0 2412b.dat
+0 // Headlight stalk arm 1x2
+1 0 -78 76 -260 1 0 0 0 1 0 0 0 1 3023.dat
+0 // Headlight rear tapered cone
+1 0 -92 56 -220 1 0 0 0 0 1 0 -1 0 4589.dat
+0 // Headlight round housing
+1 0 -92 56 -268 1 0 0 0 0 -1 0 1 0 3941.dat
+0 // Trans-Clear bug-eye headlight lens
+1 47 -92 56 -276 1 0 0 0 0 -1 0 1 0 4740.dat
+0 // Headlight stalk arm 1x2
+1 0 78 76 -260 1 0 0 0 1 0 0 0 1 3023.dat
+0 // Headlight rear tapered cone
+1 0 92 56 -220 1 0 0 0 0 1 0 -1 0 4589.dat
+0 // Headlight round housing
+1 0 92 56 -268 1 0 0 0 0 -1 0 1 0 3941.dat
+0 // Trans-Clear bug-eye headlight lens
+1 47 92 56 -276 1 0 0 0 0 -1 0 1 0 4740.dat
+0 NOFILE
+
+0 FILE body_static.ldr
+0 Engine Waist Dress, Exhaust, Air Cleaner, Dashboard, Seat & Fenders
+0 Name: body_static.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // Cast-iron engine block side cover
+1 72 -58 -144 -260 0 1 0 0 0 1 1 0 0 3020.dat
+0 // Front timing cover plate
+1 0 -58 -144 -360 0 1 0 0 0 1 1 0 0 3022.dat
+0 // Clutch bellhousing side cover
+1 72 -58 -144 -170 0 1 0 0 0 1 1 0 0 3023.dat
+0 // Cast-iron engine block side cover
+1 72 58 -144 -260 0 -1 0 0 0 -1 1 0 0 3020.dat
+0 // Front timing cover plate
+1 0 58 -144 -360 0 -1 0 0 0 -1 1 0 0 3022.dat
+0 // Clutch bellhousing side cover
+1 72 58 -144 -170 0 -1 0 0 0 -1 1 0 0 3023.dat
+0 // Cast-iron starter motor body
+1 0 70 -156 -240 1 0 0 0 0 -1 0 1 0 3062b.dat
+0 // Starter motor solenoid
+1 72 70 -156 -264 1 0 0 0 0 -1 0 1 0 3062b.dat
+0 // Exhaust manifold stub below hood
+1 72 66 -176 -250 1 0 0 0 1 0 0 0 1 3023.dat
+0 // Exhaust riser elbow
+1 72 84 -200 -250 1 0 0 0 1 0 0 0 1 3062b.dat
+0 // Exhaust muffler lower
+1 72 84 -224 -250 1 0 0 0 1 0 0 0 1 3941.dat
+0 // Exhaust muffler upper
+1 72 84 -248 -250 1 0 0 0 1 0 0 0 1 3941.dat
+0 // Exhaust tailpipe segment
+1 0 84 -272 -250 1 0 0 0 1 0 0 0 1 3062b.dat
+0 // Exhaust tailpipe segment
+1 0 84 -296 -250 1 0 0 0 1 0 0 0 1 3062b.dat
+0 // Exhaust tailpipe segment
+1 0 84 -320 -250 1 0 0 0 1 0 0 0 1 3062b.dat
+0 // Exhaust tailpipe segment
+1 0 84 -344 -250 1 0 0 0 1 0 0 0 1 3062b.dat
+0 // Exhaust stack angled tip
+1 0 84 -368 -250 0 0 1 0 1 0 -1 0 0 4599b.dat
+0 // Air intake elbow stub below hood
+1 0 -66 -176 -310 1 0 0 0 1 0 0 0 1 3023.dat
+0 // Air cleaner vertical pipe
+1 0 -84 -200 -310 1 0 0 0 1 0 0 0 1 3062b.dat
+0 // Air cleaner vertical pipe
+1 0 -84 -224 -310 1 0 0 0 1 0 0 0 1 3062b.dat
+0 // Air cleaner vertical pipe
+1 0 -84 -248 -310 1 0 0 0 1 0 0 0 1 3062b.dat
+0 // Air cleaner vertical pipe
+1 0 -84 -272 -310 1 0 0 0 1 0 0 0 1 3062b.dat
+0 // Air cleaner vertical pipe
+1 0 -84 -296 -310 1 0 0 0 1 0 0 0 1 3062b.dat
+0 // Mushroom air-cleaner cap
+1 0 -84 -304 -310 1 0 0 0 1 0 0 0 1 4740.dat
+0 // Dashboard firewall wing 2x2
+1 2 -40 -188 -120 1 0 0 0 1 0 0 0 1 3003.dat
+0 // Dashboard firewall wing 2x2
+1 2 -40 -212 -120 1 0 0 0 1 0 0 0 1 3003.dat
+0 // Dashboard firewall wing 2x2
+1 2 -40 -236 -120 1 0 0 0 1 0 0 0 1 3003.dat
+0 // Dashboard firewall wing 2x2
+1 2 -40 -260 -120 1 0 0 0 1 0 0 0 1 3003.dat
+0 // Dashboard shoulder spacer
+1 2 -40 -268 -120 1 0 0 0 1 0 0 0 1 3022.dat
+0 // Dashboard top curve
+1 2 -40 -272 -120 0 0 1 0 1 0 -1 0 0 15068.dat
+0 // Dashboard sloped cheek
+1 2 -40 -212 -90 -1 0 0 0 1 0 0 0 -1 3039.dat
+0 // Dashboard firewall wing 2x2
+1 2 40 -188 -120 1 0 0 0 1 0 0 0 1 3003.dat
+0 // Dashboard firewall wing 2x2
+1 2 40 -212 -120 1 0 0 0 1 0 0 0 1 3003.dat
+0 // Dashboard firewall wing 2x2
+1 2 40 -236 -120 1 0 0 0 1 0 0 0 1 3003.dat
+0 // Dashboard firewall wing 2x2
+1 2 40 -260 -120 1 0 0 0 1 0 0 0 1 3003.dat
+0 // Dashboard shoulder spacer
+1 2 40 -268 -120 1 0 0 0 1 0 0 0 1 3022.dat
+0 // Dashboard top curve
+1 2 40 -272 -120 0 0 -1 0 1 0 1 0 0 15068.dat
+0 // Dashboard sloped cheek
+1 2 40 -212 -90 -1 0 0 0 1 0 0 0 -1 3039.dat
+0 // Instrument panel bridge
+1 72 0 -272 -130 1 0 0 0 1 0 0 0 1 3023.dat
+0 // Speedometer / RPM dial gauge
+1 15 -10 -280 -130 1 0 0 0 1 0 0 0 1 6141.dat
+0 // Oil pressure warning lamp
+1 4 10 -280 -130 1 0 0 0 1 0 0 0 1 6141.dat
+0 // Gear lever boot
+1 0 20 -172 -60 1 0 0 0 1 0 0 0 1 3024.dat
+0 // Classic tractor gear shifter
+1 0 20 -180 -60 1 0 0 0 0.9781 0.2079 0 -0.2079 0.9781 3957b.dat
+0 // Hand throttle lever
+1 71 40 -220 -100 1 0 0 0 0.8192 0.5736 0 -0.5736 0.8192 3957b.dat
+0 // Seat pedestal base 2x2
+1 72 0 -188 10 1 0 0 0 1 0 0 0 1 3003.dat
+0 // Seat pedestal column 2x2
+1 0 0 -212 10 1 0 0 0 1 0 0 0 1 3003.dat
+0 // Seat spring housing 2x2
+1 72 0 -236 10 1 0 0 0 1 0 0 0 1 3003.dat
+0 // Pan seat cushion base 2x4
+1 70 0 -244 10 1 0 0 0 1 0 0 0 1 3020.dat
+0 // Pan seat cushion center 2x2
+1 70 0 -252 10 1 0 0 0 1 0 0 0 1 3068b.dat
+0 // Pan seat left bolster
+1 70 -30 -244 10 0 0 1 0 1 0 -1 0 0 11477.dat
+0 // Pan seat right bolster
+1 70 30 -244 10 0 0 -1 0 1 0 1 0 0 11477.dat
+0 // Pan seat backrest wall 1x4
+1 70 0 -268 40 1 0 0 0 1 0 0 0 1 3010.dat
+0 // Pan seat curved backrest L
+1 70 -20 -268 40 -1 0 0 0 1 0 0 0 -1 15068.dat
+0 // Pan seat curved backrest R
+1 70 20 -268 40 -1 0 0 0 1 0 0 0 -1 15068.dat
+0 // Inner fender support wall 1x6
+1 2 -70 -188 0 0 0 1 0 1 0 -1 0 0 3009.dat
+0 // Inner fender support wall 1x6
+1 2 -70 -212 0 0 0 1 0 1 0 -1 0 0 3009.dat
+0 // Inner fender support wall 1x6
+1 2 -70 -236 0 0 0 1 0 1 0 -1 0 0 3009.dat
+0 // Inner fender support wall 1x6
+1 2 -70 -260 0 0 0 1 0 1 0 -1 0 0 3009.dat
+0 // Inner fender support wall 1x6
+1 2 -70 -284 0 0 0 1 0 1 0 -1 0 0 3009.dat
+0 // Fender crown plate 4x6 front
+1 2 -130 -292 -20 1 0 0 0 1 0 0 0 1 3032.dat
+0 // Fender crown plate 2x6 rear
+1 2 -130 -292 40 1 0 0 0 1 0 0 0 1 3795.dat
+0 // Fender inner crown tile 1x6
+1 2 -80 -300 0 0 0 1 0 1 0 -1 0 0 6636.dat
+0 // Fender mid-inner crown tile 1x6
+1 2 -100 -300 0 0 0 1 0 1 0 -1 0 0 6636.dat
+0 // Fender passenger bench slat 1
+1 70 -120 -300 0 0 0 1 0 1 0 -1 0 0 6636.dat
+0 // Fender passenger bench slat 2
+1 70 -140 -300 0 0 0 1 0 1 0 -1 0 0 6636.dat
+0 // Fender passenger grab rail
+1 0 -160 -324 0 0 0 1 0 1 0 -1 0 0 2432.dat
+0 // Fender tile front of rail
+1 2 -160 -300 -40 0 0 1 0 1 0 -1 0 0 3069b.dat
+0 // Fender tile rear of rail
+1 2 -160 -300 40 0 0 1 0 1 0 -1 0 0 3069b.dat
+0 // Fender outer crown tile 1x6
+1 2 -180 -300 0 0 0 1 0 1 0 -1 0 0 6636.dat
+0 // Fender bend hinge base
+1 0 -110 -284 -60 1 0 0 0 1 0 0 0 1 3937.dat
+0 // Fender bend hinge base outer
+1 0 -150 -284 -60 1 0 0 0 1 0 0 0 1 3937.dat
+0 // Fender bend hinge base
+1 0 -110 -284 60 1 0 0 0 1 0 0 0 1 3937.dat
+0 // Fender bend hinge base outer
+1 0 -150 -284 60 1 0 0 0 1 0 0 0 1 3937.dat
+0 // Front clamshell skirt 4x6
+1 2 -130 -263.7157 -88.2843 1 0 0 0 0.7071 -0.7071 0 0.7071 0.7071 3032.dat
+0 // Front skirt smooth green tile 2x2
+1 2 -90 -283.5147 -79.799 1 0 0 0 0.7071 -0.7071 0 0.7071 0.7071 3068b.dat
+0 // Front skirt smooth green tile 2x2
+1 2 -90 -255.2304 -108.0833 1 0 0 0 0.7071 -0.7071 0 0.7071 0.7071 3068b.dat
+0 // Front skirt smooth green tile 2x2
+1 2 -130 -283.5147 -79.799 1 0 0 0 0.7071 -0.7071 0 0.7071 0.7071 3068b.dat
+0 // Front skirt smooth green tile 2x2
+1 2 -130 -255.2304 -108.0833 1 0 0 0 0.7071 -0.7071 0 0.7071 0.7071 3068b.dat
+0 // Front skirt smooth green tile 2x2
+1 2 -170 -283.5147 -79.799 1 0 0 0 0.7071 -0.7071 0 0.7071 0.7071 3068b.dat
+0 // Front skirt smooth green tile 2x2
+1 2 -170 -255.2304 -108.0833 1 0 0 0 0.7071 -0.7071 0 0.7071 0.7071 3068b.dat
+0 // Rear clamshell skirt 4x6
+1 2 -130 -263.7157 88.2843 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 3032.dat
+0 // Rear skirt smooth green tile 2x2
+1 2 -90 -283.5147 79.799 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 3068b.dat
+0 // Rear skirt smooth green tile 2x2
+1 2 -90 -255.2304 108.0833 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 3068b.dat
+0 // Rear skirt smooth green tile 2x2
+1 2 -130 -283.5147 79.799 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 3068b.dat
+0 // Rear skirt smooth green tile 2x2
+1 2 -130 -255.2304 108.0833 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 3068b.dat
+0 // Rear skirt smooth green tile 2x2
+1 2 -170 -283.5147 79.799 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 3068b.dat
+0 // Rear skirt smooth green tile 2x2
+1 2 -170 -255.2304 108.0833 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 3068b.dat
+0 // Rear lower mudflap 4x6
+1 2 -130 -196 148 1 0 0 0 0 1 0 -1 0 3032.dat
+0 // Rear mudflap smooth tile upper
+1 2 -90 -216 156 1 0 0 0 0 1 0 -1 0 3068b.dat
+0 // Rear mudflap smooth tile upper
+1 2 -130 -216 156 1 0 0 0 0 1 0 -1 0 3068b.dat
+0 // Rear mudflap smooth tile upper
+1 2 -170 -216 156 1 0 0 0 0 1 0 -1 0 3068b.dat
+0 // Rear mudflap smooth tile lower inner
+1 2 -90 -176 156 1 0 0 0 0 1 0 -1 0 3068b.dat
+0 // Rear taillight housing
+1 0 -170 -176 156 1 0 0 0 0 1 0 -1 0 3023.dat
+0 // Rear brake/tail light
+1 36 -180 -176 164 1 0 0 0 0 1 0 -1 0 6141.dat
+0 // Rear amber turn signal
+1 57 -160 -176 164 1 0 0 0 0 1 0 -1 0 6141.dat
+0 // Rear mudflap support bracket
+1 0 -70 -216 108 0 0 1 0 1 0 -1 0 0 3020.dat
+0 // Inner fender support wall 1x6
+1 2 70 -188 0 0 0 1 0 1 0 -1 0 0 3009.dat
+0 // Inner fender support wall 1x6
+1 2 70 -212 0 0 0 1 0 1 0 -1 0 0 3009.dat
+0 // Inner fender support wall 1x6
+1 2 70 -236 0 0 0 1 0 1 0 -1 0 0 3009.dat
+0 // Inner fender support wall 1x6
+1 2 70 -260 0 0 0 1 0 1 0 -1 0 0 3009.dat
+0 // Inner fender support wall 1x6
+1 2 70 -284 0 0 0 1 0 1 0 -1 0 0 3009.dat
+0 // Fender crown plate 4x6 front
+1 2 130 -292 -20 1 0 0 0 1 0 0 0 1 3032.dat
+0 // Fender crown plate 2x6 rear
+1 2 130 -292 40 1 0 0 0 1 0 0 0 1 3795.dat
+0 // Fender inner crown tile 1x6
+1 2 80 -300 0 0 0 1 0 1 0 -1 0 0 6636.dat
+0 // Fender mid-inner crown tile 1x6
+1 2 100 -300 0 0 0 1 0 1 0 -1 0 0 6636.dat
+0 // Fender passenger bench slat 1
+1 70 120 -300 0 0 0 1 0 1 0 -1 0 0 6636.dat
+0 // Fender passenger bench slat 2
+1 70 140 -300 0 0 0 1 0 1 0 -1 0 0 6636.dat
+0 // Fender passenger grab rail
+1 0 160 -324 0 0 0 1 0 1 0 -1 0 0 2432.dat
+0 // Fender tile front of rail
+1 2 160 -300 -40 0 0 1 0 1 0 -1 0 0 3069b.dat
+0 // Fender tile rear of rail
+1 2 160 -300 40 0 0 1 0 1 0 -1 0 0 3069b.dat
+0 // Fender outer crown tile 1x6
+1 2 180 -300 0 0 0 1 0 1 0 -1 0 0 6636.dat
+0 // Fender bend hinge base
+1 0 110 -284 -60 1 0 0 0 1 0 0 0 1 3937.dat
+0 // Fender bend hinge base outer
+1 0 150 -284 -60 1 0 0 0 1 0 0 0 1 3937.dat
+0 // Fender bend hinge base
+1 0 110 -284 60 1 0 0 0 1 0 0 0 1 3937.dat
+0 // Fender bend hinge base outer
+1 0 150 -284 60 1 0 0 0 1 0 0 0 1 3937.dat
+0 // Front clamshell skirt 4x6
+1 2 130 -263.7157 -88.2843 1 0 0 0 0.7071 -0.7071 0 0.7071 0.7071 3032.dat
+0 // Front skirt smooth green tile 2x2
+1 2 90 -283.5147 -79.799 1 0 0 0 0.7071 -0.7071 0 0.7071 0.7071 3068b.dat
+0 // Front skirt smooth green tile 2x2
+1 2 90 -255.2304 -108.0833 1 0 0 0 0.7071 -0.7071 0 0.7071 0.7071 3068b.dat
+0 // Front skirt smooth green tile 2x2
+1 2 130 -283.5147 -79.799 1 0 0 0 0.7071 -0.7071 0 0.7071 0.7071 3068b.dat
+0 // Front skirt smooth green tile 2x2
+1 2 130 -255.2304 -108.0833 1 0 0 0 0.7071 -0.7071 0 0.7071 0.7071 3068b.dat
+0 // Front skirt smooth green tile 2x2
+1 2 170 -283.5147 -79.799 1 0 0 0 0.7071 -0.7071 0 0.7071 0.7071 3068b.dat
+0 // Front skirt smooth green tile 2x2
+1 2 170 -255.2304 -108.0833 1 0 0 0 0.7071 -0.7071 0 0.7071 0.7071 3068b.dat
+0 // Rear clamshell skirt 4x6
+1 2 130 -263.7157 88.2843 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 3032.dat
+0 // Rear skirt smooth green tile 2x2
+1 2 90 -283.5147 79.799 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 3068b.dat
+0 // Rear skirt smooth green tile 2x2
+1 2 90 -255.2304 108.0833 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 3068b.dat
+0 // Rear skirt smooth green tile 2x2
+1 2 130 -283.5147 79.799 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 3068b.dat
+0 // Rear skirt smooth green tile 2x2
+1 2 130 -255.2304 108.0833 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 3068b.dat
+0 // Rear skirt smooth green tile 2x2
+1 2 170 -283.5147 79.799 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 3068b.dat
+0 // Rear skirt smooth green tile 2x2
+1 2 170 -255.2304 108.0833 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 3068b.dat
+0 // Rear lower mudflap 4x6
+1 2 130 -196 148 1 0 0 0 0 1 0 -1 0 3032.dat
+0 // Rear mudflap smooth tile upper
+1 2 90 -216 156 1 0 0 0 0 1 0 -1 0 3068b.dat
+0 // Rear mudflap smooth tile upper
+1 2 130 -216 156 1 0 0 0 0 1 0 -1 0 3068b.dat
+0 // Rear mudflap smooth tile upper
+1 2 170 -216 156 1 0 0 0 0 1 0 -1 0 3068b.dat
+0 // Rear mudflap smooth tile lower inner
+1 2 90 -176 156 1 0 0 0 0 1 0 -1 0 3068b.dat
+0 // Rear mudflap smooth tile lower mid R
+1 2 130 -176 156 1 0 0 0 0 1 0 -1 0 3068b.dat
+0 // Rear taillight housing
+1 0 170 -176 156 1 0 0 0 0 1 0 -1 0 3023.dat
+0 // Rear brake/tail light
+1 36 180 -176 164 1 0 0 0 0 1 0 -1 0 6141.dat
+0 // Rear amber turn signal
+1 57 160 -176 164 1 0 0 0 0 1 0 -1 0 6141.dat
+0 // Rear mudflap support bracket
+1 0 70 -216 108 0 0 1 0 1 0 -1 0 0 3020.dat
+0 // Vintage rear license plate
+1 15 -130 -176 156 1 0 0 0 0 1 0 -1 0 3068b.dat
+0 NOFILE

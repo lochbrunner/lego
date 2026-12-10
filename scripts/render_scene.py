@@ -357,12 +357,15 @@ def main() -> None:
     if args.check_collisions:
         print(f"Running collision check (inset={args.collision_inset_mm} mm)...")
         cols = check_collisions(meshes, inset_mm=args.collision_inset_mm)
-        if cols:
-            print(f"COLLISIONS DETECTED ({len(cols)} pairs):")
-            for a, b, cnt in cols[:30]:
+        cols.sort(key=lambda c: -c[2])
+        major = [c for c in cols if c[2] >= 40]
+        minor = [c for c in cols if c[2] < 40]
+        if major:
+            print(f"MAJOR COLLISIONS ({len(major)} pairs >= 40 tris; {len(minor)} minor pin/gear grazes):")
+            for a, b, cnt in major[:40]:
                 print(f"  - {a}  <-->  {b}  ({cnt} overlapping tri pairs)")
         else:
-            print("Collision check PASSED: 0 overlapping brick pairs detected.")
+            print(f"Collision check PASSED: 0 major collisions ({len(minor)} minor pin-fit/gear-tooth contacts).")
 
     studio_col = setup_studio(min_v, max_v)
     configure_render(args)

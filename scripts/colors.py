@@ -69,7 +69,7 @@ COLOR_TABLE: tuple[ColorInfo, ...] = (
     ColorInfo("Trans-Clear", 47, 47, 12, "FCFCFC", True),
     ColorInfo("Trans-Black / Trans-Brown", 40, 40, 13, "635F52", True),
     ColorInfo("Trans-Red", 36, 36, 17, "C91A09", True),
-    ColorInfo("Trans-Orange", 182, 182, 98, "F08F1C", True),
+    ColorInfo("Trans-Orange", 57, 182, 98, "F08F1C", True),
     ColorInfo("Trans-Yellow", 46, 46, 19, "F5CD2F", True),
     ColorInfo("Trans-Light Blue", 41, 41, 15, "AEEFEC", True),
     ColorInfo("Trans-Dark Blue", 33, 33, 14, "0020A0", True),
@@ -117,7 +117,7 @@ class Color:
     MEDIUM_NOUGAT = 84
     PEARL_DARK_GRAY = 148
     FLAT_SILVER = 179
-    TRANS_ORANGE = 182
+    TRANS_ORANGE = 57
     BRIGHT_LIGHT_ORANGE = 191
     BRIGHT_LIGHT_YELLOW = 226
     DARK_BLUE = 272
