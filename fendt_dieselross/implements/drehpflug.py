@@ -30,6 +30,7 @@ from lib.ldraw_builder import (
     BEAM_Y_HOLES_X,
     BEAM_Y_HOLES_Z,
     BEAM_Z_HOLES_X,
+    BEAM_Z_HOLES_Y,
     GEAR_X,
     GEAR_Z,
     IDENTITY,
@@ -129,24 +130,25 @@ def build_drehpflug(
     head.add("15100", Color.BLACK, pos=(20, Y_TOP, Z_HITCH - 20), rot=PIN15100_NX_HZ, comment="3-point top-link quick-hitch coupler")
     head.add("2780", Color.BLACK, pos=(20, Y_TOP, Z_HITCH - 10), rot=AXLE_Z, comment="3-point top-link coupler pin")
 
-    # Plane Z = +240: Twin vertical 5L Blue headstock struts (Y=-174..-94) + longitudinal 3L Blue turnover housing side rails
+    # Plane Z = +240: Twin vertical 5L Blue headstock struts (Y=-174..-94) + turnover housing upper side rails (BEAM_Z_HOLES_Y at Y=-134)
+    PIN15100_NY_HZ = mat_mul(rot_y(90), rot_z(-90))  # Pin pointing UP (-Y), perpendicular hole along Z
     for sx in (-1, 1):
         head.add("32316", Color.BLUE, pos=(sx * 40, -134, Z_HITCH + 20), rot=BEAM_Y_HOLES_Z, comment="Plow headstock vertical strut 5L")
         head.add("2780", Color.BLACK, pos=(sx * 40, Y_TOP, Z_HITCH + 10), rot=AXLE_Z, comment="Headstock strut upper pin")
-        head.add("32523", Color.BLUE, pos=(sx * 20, Y_LOWER, Z_HITCH + 40), rot=BEAM_Z_HOLES_X, comment="Turnover housing side rail 3L")
-        head.add("15100", Color.BLACK, pos=(sx * 40, Y_LOWER, Z_HITCH + 60), rot=PIN15100_NX_HZ if sx > 0 else PIN15100_PX_HZ, comment="Turnover rear bearing perp connector")
-        head.add("2780", Color.BLACK, pos=(sx * 40, Y_LOWER, Z_HITCH + 70), rot=AXLE_Z, comment="Turnover rear bearing lock pin")
-        head.add("15100", Color.BLACK, pos=(sx * 20, -134, Z_HITCH + 40), rot=PIN15100_PX_HZ if sx > 0 else PIN15100_NX_HZ, comment="Turnover side rail front tie")
-        head.add("2780", Color.BLACK, pos=(sx * 20, Y_LOWER, Z_HITCH + 30), rot=AXLE_Z, comment="Turnover side rail front lock pin")
+        head.add("32523", Color.BLUE, pos=(sx * 20, -134, Z_HITCH + 40), rot=BEAM_Z_HOLES_Y, comment="Turnover housing side rail 3L")
+        head.add("15100", Color.BLACK, pos=(sx * 20, Y_LOWER, Z_HITCH + 20), rot=PIN15100_NY_HZ, comment="Turnover front bearing perp connector")
+        head.add("2780", Color.BLACK, pos=(sx * 20, Y_LOWER, Z_HITCH + 10), rot=AXLE_Z, comment="Turnover front bearing lock pin")
+        head.add("15100", Color.BLACK, pos=(sx * 20, Y_LOWER, Z_HITCH + 60), rot=PIN15100_NY_HZ, comment="Turnover rear bearing perp connector")
+        head.add("2780", Color.BLACK, pos=(sx * 20, Y_LOWER, Z_HITCH + 70), rot=AXLE_Z, comment="Turnover rear bearing lock pin")
 
     # Dual Turnover Axle Bearings: front (Z=+220 crossbar center hole) & rear (Z=+300 5L DBG bar)
     head.add("32316", Color.DARK_BLUISH_GRAY, pos=(0, Y_LOWER, Z_PIVOT), rot=BEAM_X_HOLES_Z, comment="Turnover axle rear bearing 5L")
 
-    # Real Pinned Red Manual Turnover Latch Lever mounted cleanly on left headstock strut (X=-60, Y=-154 -> Z=+240, 100% clear!)
-    head.add("32523", Color.RED, pos=(-60, -174, Z_HITCH + 20), rot=BEAM_Y_HOLES_X, comment="Red manual turnover latch lever 3L")
-    head.add("2780", Color.BLACK, pos=(-50, -154, Z_HITCH + 20), rot=AXLE_X, comment="Turnover latch pivot pin")
-    head.add("32062", Color.BLACK, pos=(-70, -194, Z_HITCH + 20), rot=AXLE_X, comment="Turnover latch handle stub axle")
-    head.add("3713", Color.RED, pos=(-80, -194, Z_HITCH + 20), rot=GEAR_X, comment="Red turnover latch grip knob")
+    # Real Pinned Red Manual Turnover Latch Lever pinned via real Z-hole on left headstock strut (-40, -154, Z=+240)!
+    head.add("32523", Color.RED, pos=(-40, -174, Z_HITCH + 40), rot=BEAM_Y_HOLES_Z, comment="Red manual turnover latch lever 3L")
+    head.add("2780", Color.BLACK, pos=(-40, -154, Z_HITCH + 30), rot=AXLE_Z, comment="Turnover latch pivot pin")
+    head.add("32062", Color.BLACK, pos=(-40, -194, Z_HITCH + 50), rot=AXLE_Z, comment="Turnover latch handle stub axle")
+    head.add("3713", Color.RED, pos=(-40, -194, Z_HITCH + 60), rot=GEAR_Z, comment="Red turnover latch grip knob")
 
     # =========================================================================
     # 2. REVERSIBLE 2-FURROW PLOW BODY (Pivots 0 <-> 180 deg around Z at (0, -114, +300)!)
@@ -184,7 +186,7 @@ def build_drehpflug(
     for y_b in (-20.0, 20.0):
         body.add("2780", Color.BLACK, pos=_beam_pt(180.0, -30.0, y_b), rot=mat_mul(beam_rot, AXLE_X), comment="Coulter shank twin-beam pin")
     body.add("32062", Color.BLACK, pos=_beam_pt(180.0, -52.0, 60.0), rot=mat_mul(beam_rot, AXLE_X), comment="Disc coulter hub axle")
-    body.add("4740", Color.LIGHT_BLUISH_GRAY, pos=_beam_pt(180.0, -64.0, 60.0), rot=mat_mul(beam_rot, rot_z(-90)), comment="Spinning steel disc coulter")
+    body.add("4185", Color.DARK_BLUISH_GRAY, pos=_beam_pt(180.0, -56.0, 60.0), rot=mat_mul(beam_rot, GEAR_X), comment="Spinning steel disc coulter")
 
     # Rear Depth Control Wheel at tail of 15L twin beams (s = 320, 2-pin locked fork at d=0, wheel 1 stud inboard at d=-20!)
     body.add("32524", Color.BLUE, pos=_beam_pt(320.0, 0.0, 20.0), rot=mat_mul(beam_rot, BEAM_Y_HOLES_X), comment="Rear depth wheel 2-pin fork 7L")

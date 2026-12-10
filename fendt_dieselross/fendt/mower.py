@@ -133,49 +133,48 @@ def build_mower_submodels(
     bar = proj.submodel("mower_bar_hinged", "Long Bright-Red Hinged Mähbalken Cutter Bar & Swath Board")
     subs["mower_bar_hinged"] = bar
 
-    # Inner RED Hinge Shoe ("Innenschuh"): center hole dead-on local (0,0,0) = X_MOWER_HINGE (80)!
-    bar.add("32523", Color.RED, pos=(0, 0, 0), rot=BEAM_X_HOLES_Z, comment="Red inner shoe hinge beam 3L")
+    # Inner RED Hinge Shoe ("Innenschuh"): Hole #1 at (0,0,0) = hinge axle; Hole #3 at (40,0,0) pins directly into 3700 at (40,-10,20)!
+    bar.add("32523", Color.RED, pos=(20, 0, 0), rot=BEAM_X_HOLES_Z, comment="Red inner shoe hinge beam 3L")
     bar.add("3700", Color.RED, pos=(40, -10, 20), rot=IDENTITY, comment="Red Technic-to-System cutter bridge 1x2")
-    bar.add("2780", Color.BLACK, pos=(20, 0, 10), rot=AXLE_Z, comment="Inner shoe bridge lock pin")
+    bar.add("2780", Color.BLACK, pos=(40, 0, 10), rot=AXLE_Z, comment="Inner shoe bridge lock pin")
     # Real inverted curved slope (24201) clicking directly into 3700 outer bottom anti-stud at (50, 14, 20) -> 0 overlap & 20+ LDU fold clearance!
     bar.add("24201", Color.RED, pos=(50, 14, 20), rot=IDENTITY, comment="Red inner curved grass skid shoe (inverted)")
 
-    # Long 12-Stud Cutter Bar Spine (local X = +40 .. +280 = 240 LDU = 96 mm blade)
-    bar.add("3022", Color.RED, pos=(40, -18, 10), comment="Red shoe-to-bar lock plate 2x2")
-    bar.add("3460", Color.DARK_BLUISH_GRAY, pos=(120, -2, 0), comment="Mähbalken steel cutter spine inner 1x8")
-    bar.add("3710", Color.DARK_BLUISH_GRAY, pos=(240, -2, 0), comment="Mähbalken steel cutter spine outer 1x4")
-    bar.add("3460", Color.RED, pos=(120, -10, 0), comment="Bright Red Mähbalken bar cover inner 1x8")
-    bar.add("3710", Color.RED, pos=(240, -10, 0), comment="Bright Red Mähbalken bar cover outer 1x4")
-    bar.add("4162", Color.RED, pos=(140, -18, 0), comment="Bright Red smooth top tile inner 1x8")
-    bar.add("2431", Color.RED, pos=(260, -18, 0), comment="Bright Red smooth top tile outer 1x4")
+    # Long 11-Stud Cutter Bar Spine (local X = +60 .. +280 -> 10 LDU clear beyond 32523 hinge beam!)
+    bar.add("3020", Color.RED, pos=(60, -18, 10), comment="Red shoe-to-bar lock plate 2x4")
+    bar.add("3460", Color.DARK_BLUISH_GRAY, pos=(140, -2, 0), comment="Mähbalken steel cutter spine inner 1x8")
+    bar.add("3623", Color.DARK_BLUISH_GRAY, pos=(250, -2, 0), comment="Mähbalken steel cutter spine outer 1x3")
+    bar.add("3460", Color.RED, pos=(140, -10, 0), comment="Bright Red Mähbalken bar cover inner 1x8")
+    bar.add("3623", Color.RED, pos=(250, -10, 0), comment="Bright Red Mähbalken bar cover outer 1x3")
+    bar.add("4162", Color.RED, pos=(180, -18, 0), comment="Bright Red smooth top tile inner 1x8")
+    bar.add("3070b", Color.RED, pos=(270, -18, 0), comment="Bright Red smooth top tile tip 1x1")
 
-    # Row of 12 Flat Silver Metallic Mower Finger Guards (49668: teeth jutting forward along -Z!)
-    for idx in range(12):
-        fx = 50.0 + idx * 20.0
+    # Row of 11 Flat Silver Metallic Mower Finger Guards (49668: teeth jutting forward along -Z!)
+    for idx in range(11):
+        fx = 70.0 + idx * 20.0
         bar.add("49668", Color.FLAT_SILVER, pos=(fx, 8, 0), rot=IDENTITY, comment=f"Mower metallic finger guard #{idx+1}")
 
     # Classic Bright RED Outer Divider Shoe & Real Bar-Clip Attached Swath Board ("Schwadbrett") at tip (X = +300)
     bar.add("3020", Color.RED, pos=(300, -2, 10), rot=rot_y(90), comment="Red outer shoe base 2x4")
-    bar.add("11477", Color.RED, pos=(300, -2, -30), rot=IDENTITY, comment="Red outer crop divider nose")
+    bar.add("11477", Color.RED, pos=(310, -2, -10), rot=IDENTITY, comment="Red outer crop divider nose 1x2")
     bar.add("2540", Color.RED, pos=(300, -10, 40), rot=rot_y(180), comment="Outer shoe swath hinge bar")
     bar.add("61252", Color.RED, pos=(300, -10, 68), rot=IDENTITY, comment="Swath board hinge clip")
-    bar.add("2431", Color.RED, pos=(300, -18, 86), rot=rot_y(90), comment="Classic Red swath board (Schwadbrett)")
+    bar.add("2431", Color.RED, pos=(300, -18, 98), rot=rot_y(90), comment="Classic Red swath board (Schwadbrett)")
     bar.add("11090", Color.RED, pos=(300, -24, 52), rot=rot_x(135), comment="Swath guide stick bar holder")
     bar.add("30374", Color.RED, pos=(300, -26, 52), rot=rot_x(135), comment="Red swath guide rod sweeping up-back")
 
     # =========================================================================
-    # 5. LONG 11-STUD RECIPROCATING SERRATED KNIFE BAR (Pinned directly to Pitman rod!)
+    # 5. LONG 12-STUD RECIPROCATING SERRATED KNIFE BAR (Pinned directly to Pitman rod!)
     # =========================================================================
     knife = proj.submodel("mower_knife_blade", "Reciprocating Serrated Mähbalken Knife Blade")
     subs["mower_knife_blade"] = knife
-    # Real LBG 6541 1x1 Technic Brick clicked onto 3460 inner stud (50, -2, -20) -> pin hole dead-on world (130, -46, -220)!
+    # Single continuous 1x12 LBG steel knife bar (60479: X=40..280) with real 6541 Technic brick clicked onto inner stud!
     knife.add("6541", Color.LIGHT_BLUISH_GRAY, pos=(50, -26, -20), rot=IDENTITY, comment="Reciprocating knife head Technic brick 1x1")
     knife.add("3673", Color.LIGHT_BLUISH_GRAY, pos=(50, -12, -30), rot=AXLE_Z, comment="Knife head Pitman pivot pin")
-    knife.add("3460", Color.LIGHT_BLUISH_GRAY, pos=(120, -2, -20), comment="Sliding steel knife bar inner 1x8")
-    knife.add("3623", Color.LIGHT_BLUISH_GRAY, pos=(230, -2, -20), comment="Sliding steel knife bar outer 1x3")
+    knife.add("60479", Color.LIGHT_BLUISH_GRAY, pos=(160, -2, -20), comment="Continuous sliding steel knife bar 1x12")
     for idx in range(10):
         kx = 70.0 + idx * 20.0
-        knife.add("54200", Color.LIGHT_BLUISH_GRAY, pos=(kx, -10, -20), rot=rot_y(180), comment=f"Reciprocating knife tooth #{idx+1}")
+        knife.add("54200", Color.LIGHT_BLUISH_GRAY, pos=(kx, -2, -20), rot=rot_y(180), comment=f"Reciprocating knife tooth #{idx+1}")
 
     # =========================================================================
     # ASSEMBLE MÄHBALKEN SUBMODELS INTO MAIN PROJECT

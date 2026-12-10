@@ -13,7 +13,7 @@
 0 // Einachs-Kipper wooden tipping bed & cargo
 1 16 0 -154 560 1 0 0 0 1 0 0 0 1 impl_kipper_bed.ldr
 0 // Einachs-Kipper swinging rear tailgate
-1 16 0 -252 582 1 0 0 0 1 0 0 0 1 impl_kipper_tailgate.ldr
+1 16 0 -260 582 1 0 0 0 1 0 0 0 1 impl_kipper_tailgate.ldr
 0 NOFILE
 
 0 FILE impl_kipper_chassis.ldr
@@ -45,8 +45,8 @@
 1 2 -40 -114 420 0 -1 0 1 0 0 0 0 1 32278.dat
 0 // Rear tipping hinge ear 3L
 1 2 -60 -134 560 0 -1 0 0 0 -1 1 0 0 32523.dat
-0 // Tipping hinge ear lock pin
-1 0 -50 -114 560 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Tipping hinge ear & lightbar hanger 3L pin
+1 0 -60 -114 560 1 0 0 0 1 0 0 0 1 6558.dat
 0 // Trailer axle primary hanger 3L
 1 2 -60 -94 440 0 -1 0 0 0 -1 1 0 0 32523.dat
 0 // Axle primary hanger upper pin
@@ -63,8 +63,8 @@
 1 2 40 -114 420 0 -1 0 1 0 0 0 0 1 32278.dat
 0 // Rear tipping hinge ear 3L
 1 2 60 -134 560 0 -1 0 0 0 -1 1 0 0 32523.dat
-0 // Tipping hinge ear lock pin
-1 0 50 -114 560 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Tipping hinge ear & lightbar hanger 3L pin
+1 0 60 -114 560 1 0 0 0 1 0 0 0 1 6558.dat
 0 // Trailer axle primary hanger 3L
 1 2 60 -94 440 0 -1 0 0 0 -1 1 0 0 32523.dat
 0 // Axle primary hanger upper pin
@@ -118,11 +118,11 @@
 0 // Trailer rear crossbeam 3L lock pin
 1 0 20 -114 530 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Retracted parking jack leg
-1 72 20 -104 260 0 -1 0 0 0 -1 1 0 0 32523.dat
+1 72 20 -94 260 0 -1 0 0 0 -1 1 0 0 32523.dat
 0 // Jack crank stem axle
-1 0 20 -134 260 0 -1 0 1 0 0 0 0 1 32062.dat
+1 0 20 -124 260 0 -1 0 1 0 0 0 0 1 32062.dat
 0 // Jack crank Red handle
-1 4 20 -144 260 1 0 0 0 0 -1 0 1 0 3713.dat
+1 4 20 -134 260 1 0 0 0 0 -1 0 1 0 3713.dat
 0 // Hydraulic cradle side hanger 3L
 1 72 -60 -94 380 0 -1 0 0 0 -1 1 0 0 32523.dat
 0 // Hydraulic cradle rail pin
@@ -147,22 +147,52 @@
 1 72 0 -116 380 1 0 0 0 1 0 0 0 1 3941.dat
 0 // Rear tipping hinge 7L axle
 1 71 0 -154 560 1 0 0 0 1 0 0 0 1 44294.dat
-0 // Trailer rear taillight Technic mount
-1 0 -60 -144 580 1 0 0 0 1 0 0 0 1 3700.dat
-0 // Taillight mount ear pin
-1 0 -60 -134 570 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Rear lightbar vertical hanger 3L
+1 0 -80 -114 560 0 -1 0 0 0 -1 1 0 0 32523.dat
+0 // Lightbar hanger upper lock pin
+1 0 -70 -134 560 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Rear lightbar perp pin coupler
+1 0 -60 -94 560 -1 0 0 0 0 -1 0 -1 0 15100.dat
+0 // Rear lightbar Z-axis lock pin
+1 0 -60 -94 570 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Trailer rear bumper Technic mount 1x1
+1 0 -60 -104 580 1 0 0 0 1 0 0 0 1 6541.dat
+0 // Trailer rear bumper wing plate 1x3
+1 0 -60 -112 580 1 0 0 0 1 0 0 0 1 3623.dat
+0 // Trailer rear bumper center tie 1x2
+1 0 -30 -120 580 1 0 0 0 1 0 0 0 1 3023.dat
+0 // Trailer brake light rear SNOT brick
+1 0 -80 -136 580 -1 0 0 0 1 0 0 0 -1 87087.dat
+0 // Trailer turn signal rear SNOT brick
+1 0 -60 -136 580 -1 0 0 0 1 0 0 0 -1 87087.dat
 0 // Trailer red brake light
-1 36 -70 -134 594 1 0 0 0 0 1 0 -1 0 6141.dat
+1 36 -80 -126 598 1 0 0 0 0 1 0 -1 0 6141.dat
 0 // Trailer amber turn signal
-1 57 -50 -134 594 1 0 0 0 0 1 0 -1 0 6141.dat
-0 // Trailer rear taillight Technic mount
-1 0 60 -144 580 1 0 0 0 1 0 0 0 1 3700.dat
-0 // Taillight mount ear pin
-1 0 60 -134 570 0 0 1 0 1 0 -1 0 0 2780.dat
+1 57 -60 -126 598 1 0 0 0 0 1 0 -1 0 6141.dat
+0 // Rear lightbar vertical hanger 3L
+1 0 80 -114 560 0 -1 0 0 0 -1 1 0 0 32523.dat
+0 // Lightbar hanger upper lock pin
+1 0 70 -134 560 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Rear lightbar perp pin coupler
+1 0 60 -94 560 1 0 0 0 0 -1 0 1 0 15100.dat
+0 // Rear lightbar Z-axis lock pin
+1 0 60 -94 570 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Trailer rear bumper Technic mount 1x1
+1 0 60 -104 580 1 0 0 0 1 0 0 0 1 6541.dat
+0 // Trailer rear bumper wing plate 1x3
+1 0 60 -112 580 1 0 0 0 1 0 0 0 1 3623.dat
+0 // Trailer rear bumper center tie 1x2
+1 0 30 -120 580 1 0 0 0 1 0 0 0 1 3023.dat
+0 // Trailer brake light rear SNOT brick
+1 0 80 -136 580 -1 0 0 0 1 0 0 0 -1 87087.dat
+0 // Trailer turn signal rear SNOT brick
+1 0 60 -136 580 -1 0 0 0 1 0 0 0 -1 87087.dat
 0 // Trailer red brake light
-1 36 70 -134 594 1 0 0 0 0 1 0 -1 0 6141.dat
+1 36 80 -126 598 1 0 0 0 0 1 0 -1 0 6141.dat
 0 // Trailer amber turn signal
-1 57 50 -134 594 1 0 0 0 0 1 0 -1 0 6141.dat
+1 57 60 -126 598 1 0 0 0 0 1 0 -1 0 6141.dat
+0 // Trailer rear White license plate bridge 1x3
+1 15 0 -128 580 1 0 0 0 1 0 0 0 1 3623.dat
 0 NOFILE
 
 0 FILE impl_kipper_wheels.ldr
@@ -192,253 +222,273 @@
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
 0 // Bed steel tipping Technic brick rail 1x12
-1 72 -40 -10 -110 0 0 1 0 1 0 -1 0 0 3895.dat
+1 72 -40 -10 -100 0 0 1 0 1 0 -1 0 0 3895.dat
 0 // Bed steel tipping front brick rail 1x2
-1 72 -40 -10 -250 0 0 1 0 1 0 -1 0 0 3700.dat
+1 72 -40 -10 -240 0 0 1 0 1 0 -1 0 0 3700.dat
+0 // Rail-to-bed half-stud jumper 1x2
+1 72 -50 -18 -30 1 0 0 0 1 0 0 0 1 15573.dat
+0 // Rail-to-bed half-stud jumper 1x2
+1 72 -50 -18 -110 1 0 0 0 1 0 0 0 1 15573.dat
+0 // Rail-to-bed half-stud jumper 1x2
+1 72 -50 -18 -190 1 0 0 0 1 0 0 0 1 15573.dat
+0 // Rail-to-bed half-stud jumper 1x2
+1 72 -50 -18 -250 1 0 0 0 1 0 0 0 1 15573.dat
 0 // Bed steel tipping Technic brick rail 1x12
-1 72 40 -10 -110 0 0 1 0 1 0 -1 0 0 3895.dat
+1 72 40 -10 -100 0 0 1 0 1 0 -1 0 0 3895.dat
 0 // Bed steel tipping front brick rail 1x2
-1 72 40 -10 -250 0 0 1 0 1 0 -1 0 0 3700.dat
-0 // Wooden floor plank 4x8
-1 70 -80 -18 -80 0 0 1 0 1 0 -1 0 0 3035.dat
-0 // Wooden floor plank 4x8
-1 70 -80 -18 -240 0 0 1 0 1 0 -1 0 0 3035.dat
-0 // Wooden floor plank 4x8
-1 70 0 -18 -80 0 0 1 0 1 0 -1 0 0 3035.dat
-0 // Wooden floor plank 4x8
-1 70 0 -18 -240 0 0 1 0 1 0 -1 0 0 3035.dat
-0 // Wooden floor plank 4x8
-1 70 80 -18 -80 0 0 1 0 1 0 -1 0 0 3035.dat
-0 // Wooden floor plank 4x8
-1 70 80 -18 -240 0 0 1 0 1 0 -1 0 0 3035.dat
+1 72 40 -10 -240 0 0 1 0 1 0 -1 0 0 3700.dat
+0 // Rail-to-bed half-stud jumper 1x2
+1 72 50 -18 -30 1 0 0 0 1 0 0 0 1 15573.dat
+0 // Rail-to-bed half-stud jumper 1x2
+1 72 50 -18 -110 1 0 0 0 1 0 0 0 1 15573.dat
+0 // Rail-to-bed half-stud jumper 1x2
+1 72 50 -18 -190 1 0 0 0 1 0 0 0 1 15573.dat
+0 // Rail-to-bed half-stud jumper 1x2
+1 72 50 -18 -250 1 0 0 0 1 0 0 0 1 15573.dat
+0 // Wooden floor plank left 4x6
+1 70 -60 -26 -40 1 0 0 0 1 0 0 0 1 3032.dat
+0 // Wooden floor plank right 4x6
+1 70 60 -26 -40 1 0 0 0 1 0 0 0 1 3032.dat
+0 // Wooden floor plank left 4x6
+1 70 -60 -26 -120 1 0 0 0 1 0 0 0 1 3032.dat
+0 // Wooden floor plank right 4x6
+1 70 60 -26 -120 1 0 0 0 1 0 0 0 1 3032.dat
+0 // Wooden floor plank left 4x6
+1 70 -60 -26 -200 1 0 0 0 1 0 0 0 1 3032.dat
+0 // Wooden floor plank right 4x6
+1 70 60 -26 -200 1 0 0 0 1 0 0 0 1 3032.dat
+0 // Wooden floor plank left 4x6
+1 70 -60 -26 -280 1 0 0 0 1 0 0 0 1 3032.dat
+0 // Wooden floor plank right 4x6
+1 70 60 -26 -280 1 0 0 0 1 0 0 0 1 3032.dat
 0 // Wooden sideboard row 1 rear 1x8
-1 84 -110 -42 -80 0 0 1 0 1 0 -1 0 0 3008.dat
+1 84 -110 -50 -80 0 0 1 0 1 0 -1 0 0 3008.dat
 0 // Wooden sideboard row 1 front 1x8
-1 84 -110 -42 -240 0 0 1 0 1 0 -1 0 0 3008.dat
+1 84 -110 -50 -240 0 0 1 0 1 0 -1 0 0 3008.dat
 0 // Sideboard row 2 rear 1x2
-1 19 -110 -66 -20 0 0 1 0 1 0 -1 0 0 3004.dat
+1 19 -110 -74 -20 0 0 1 0 1 0 -1 0 0 3004.dat
 0 // Sideboard rear iron strap SNOT brick
-1 19 -110 -66 -50 0 0 1 0 1 0 -1 0 0 87087.dat
+1 19 -110 -74 -50 0 0 1 0 1 0 -1 0 0 87087.dat
 0 // Sideboard row 2 mid-rear 1x4
-1 19 -110 -66 -100 0 0 1 0 1 0 -1 0 0 3010.dat
+1 19 -110 -74 -100 0 0 1 0 1 0 -1 0 0 3010.dat
 0 // Sideboard mid iron strap SNOT brick
-1 19 -110 -66 -150 0 0 1 0 1 0 -1 0 0 87087.dat
+1 19 -110 -74 -150 0 0 1 0 1 0 -1 0 0 87087.dat
 0 // Sideboard row 2 filler 1x1
-1 19 -110 -66 -170 1 0 0 0 1 0 0 0 1 3005.dat
+1 19 -110 -74 -170 1 0 0 0 1 0 0 0 1 3005.dat
 0 // Sideboard row 2 mid-front 1x4
-1 19 -110 -66 -220 0 0 1 0 1 0 -1 0 0 3010.dat
+1 19 -110 -74 -220 0 0 1 0 1 0 -1 0 0 3010.dat
 0 // Sideboard front iron strap SNOT brick
-1 19 -110 -66 -270 0 0 1 0 1 0 -1 0 0 87087.dat
+1 19 -110 -74 -270 0 0 1 0 1 0 -1 0 0 87087.dat
 0 // Sideboard row 2 front 1x2
-1 19 -110 -66 -300 0 0 1 0 1 0 -1 0 0 3004.dat
+1 19 -110 -74 -300 0 0 1 0 1 0 -1 0 0 3004.dat
 0 // Wooden sideboard row 3 rear 1x8
-1 84 -110 -90 -80 0 0 1 0 1 0 -1 0 0 3008.dat
+1 84 -110 -98 -80 0 0 1 0 1 0 -1 0 0 3008.dat
 0 // Wooden sideboard row 3 front 1x8
-1 84 -110 -90 -240 0 0 1 0 1 0 -1 0 0 3008.dat
+1 84 -110 -98 -240 0 0 1 0 1 0 -1 0 0 3008.dat
 0 // Sideboard top cap rear 1x6
-1 70 -110 -98 -80 0 0 1 0 1 0 -1 0 0 6636.dat
+1 70 -110 -106 -80 0 0 1 0 1 0 -1 0 0 6636.dat
 0 // Sideboard top cap front 1x8
-1 70 -110 -98 -240 0 0 1 0 1 0 -1 0 0 4162.dat
+1 70 -110 -106 -240 0 0 1 0 1 0 -1 0 0 4162.dat
 0 // Swinging tailgate hinge bar plate
-1 0 -110 -98 -10 -1 0 0 0 1 0 0 0 -1 2540.dat
+1 0 -100 -106 -10 -1 0 0 0 1 0 0 0 -1 2540.dat
 0 // Iron sideboard vertical stake strap 1x3
-1 0 -128 -56 -50 0 1 0 -1 0 0 0 0 1 3623.dat
+1 0 -128 -64 -50 0 1 0 -1 0 0 0 0 1 3623.dat
 0 // Iron sideboard vertical stake strap 1x3
-1 0 -128 -56 -150 0 1 0 -1 0 0 0 0 1 3623.dat
+1 0 -128 -64 -150 0 1 0 -1 0 0 0 0 1 3623.dat
 0 // Iron sideboard vertical stake strap 1x3
-1 0 -128 -56 -270 0 1 0 -1 0 0 0 0 1 3623.dat
+1 0 -128 -64 -270 0 1 0 -1 0 0 0 0 1 3623.dat
 0 // Wooden sideboard row 1 rear 1x8
-1 84 110 -42 -80 0 0 1 0 1 0 -1 0 0 3008.dat
+1 84 110 -50 -80 0 0 1 0 1 0 -1 0 0 3008.dat
 0 // Wooden sideboard row 1 front 1x8
-1 84 110 -42 -240 0 0 1 0 1 0 -1 0 0 3008.dat
+1 84 110 -50 -240 0 0 1 0 1 0 -1 0 0 3008.dat
 0 // Sideboard row 2 rear 1x2
-1 19 110 -66 -20 0 0 1 0 1 0 -1 0 0 3004.dat
+1 19 110 -74 -20 0 0 1 0 1 0 -1 0 0 3004.dat
 0 // Sideboard rear iron strap SNOT brick
-1 19 110 -66 -50 0 0 -1 0 1 0 1 0 0 87087.dat
+1 19 110 -74 -50 0 0 -1 0 1 0 1 0 0 87087.dat
 0 // Sideboard row 2 mid-rear 1x4
-1 19 110 -66 -100 0 0 1 0 1 0 -1 0 0 3010.dat
+1 19 110 -74 -100 0 0 1 0 1 0 -1 0 0 3010.dat
 0 // Sideboard mid iron strap SNOT brick
-1 19 110 -66 -150 0 0 -1 0 1 0 1 0 0 87087.dat
+1 19 110 -74 -150 0 0 -1 0 1 0 1 0 0 87087.dat
 0 // Sideboard row 2 filler 1x1
-1 19 110 -66 -170 1 0 0 0 1 0 0 0 1 3005.dat
+1 19 110 -74 -170 1 0 0 0 1 0 0 0 1 3005.dat
 0 // Sideboard row 2 mid-front 1x4
-1 19 110 -66 -220 0 0 1 0 1 0 -1 0 0 3010.dat
+1 19 110 -74 -220 0 0 1 0 1 0 -1 0 0 3010.dat
 0 // Sideboard front iron strap SNOT brick
-1 19 110 -66 -270 0 0 -1 0 1 0 1 0 0 87087.dat
+1 19 110 -74 -270 0 0 -1 0 1 0 1 0 0 87087.dat
 0 // Sideboard row 2 front 1x2
-1 19 110 -66 -300 0 0 1 0 1 0 -1 0 0 3004.dat
+1 19 110 -74 -300 0 0 1 0 1 0 -1 0 0 3004.dat
 0 // Wooden sideboard row 3 rear 1x8
-1 84 110 -90 -80 0 0 1 0 1 0 -1 0 0 3008.dat
+1 84 110 -98 -80 0 0 1 0 1 0 -1 0 0 3008.dat
 0 // Wooden sideboard row 3 front 1x8
-1 84 110 -90 -240 0 0 1 0 1 0 -1 0 0 3008.dat
+1 84 110 -98 -240 0 0 1 0 1 0 -1 0 0 3008.dat
 0 // Sideboard top cap rear 1x6
-1 70 110 -98 -80 0 0 1 0 1 0 -1 0 0 6636.dat
+1 70 110 -106 -80 0 0 1 0 1 0 -1 0 0 6636.dat
 0 // Sideboard top cap front 1x8
-1 70 110 -98 -240 0 0 1 0 1 0 -1 0 0 4162.dat
+1 70 110 -106 -240 0 0 1 0 1 0 -1 0 0 4162.dat
 0 // Swinging tailgate hinge bar plate
-1 0 110 -98 -10 -1 0 0 0 1 0 0 0 -1 2540.dat
+1 0 100 -106 -10 -1 0 0 0 1 0 0 0 -1 2540.dat
 0 // Iron sideboard vertical stake strap 1x3
-1 0 128 -56 -50 0 -1 0 1 0 0 0 0 1 3623.dat
+1 0 128 -64 -50 0 -1 0 1 0 0 0 0 1 3623.dat
 0 // Iron sideboard vertical stake strap 1x3
-1 0 128 -56 -150 0 -1 0 1 0 0 0 0 1 3623.dat
+1 0 128 -64 -150 0 -1 0 1 0 0 0 0 1 3623.dat
 0 // Iron sideboard vertical stake strap 1x3
-1 0 128 -56 -270 0 -1 0 1 0 0 0 0 1 3623.dat
+1 0 128 -64 -270 0 -1 0 1 0 0 0 0 1 3623.dat
 0 // Front headboard row 1 left 1x6
-1 84 -40 -42 -310 1 0 0 0 1 0 0 0 1 3009.dat
+1 84 -40 -50 -310 1 0 0 0 1 0 0 0 1 3009.dat
 0 // Front headboard row 1 right 1x4
-1 84 60 -42 -310 1 0 0 0 1 0 0 0 1 3010.dat
+1 84 60 -50 -310 1 0 0 0 1 0 0 0 1 3010.dat
 0 // Front headboard row 2 left 1x4
-1 19 -60 -66 -310 1 0 0 0 1 0 0 0 1 3010.dat
+1 19 -60 -74 -310 1 0 0 0 1 0 0 0 1 3010.dat
 0 // Front headboard row 2 right 1x6
-1 19 40 -66 -310 1 0 0 0 1 0 0 0 1 3009.dat
+1 19 40 -74 -310 1 0 0 0 1 0 0 0 1 3009.dat
 0 // Front headboard row 3 left 1x6
-1 84 -40 -90 -310 1 0 0 0 1 0 0 0 1 3009.dat
+1 84 -40 -98 -310 1 0 0 0 1 0 0 0 1 3009.dat
 0 // Front headboard row 3 right 1x4
-1 84 60 -90 -310 1 0 0 0 1 0 0 0 1 3010.dat
+1 84 60 -98 -310 1 0 0 0 1 0 0 0 1 3010.dat
 0 // Front headboard cap left 1x6
-1 70 -40 -98 -310 1 0 0 0 1 0 0 0 1 6636.dat
+1 70 -40 -106 -310 1 0 0 0 1 0 0 0 1 6636.dat
 0 // Front headboard cap right 1x4
-1 70 60 -98 -310 1 0 0 0 1 0 0 0 1 2431.dat
+1 70 60 -106 -310 1 0 0 0 1 0 0 0 1 2431.dat
 0 // Firewood log core 10L axle
-1 0 -66 -38 -152 0 0 1 0 1 0 -1 0 0 3737.dat
+1 0 -66 -46 -152 0 0 1 0 1 0 -1 0 0 3737.dat
 0 // Rustic firewood log cargo
-1 70 -66 -38 -56 1 0 0 0 0 -1 0 1 0 3941.dat
+1 70 -66 -46 -56 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 70 -66 -38 -80 1 0 0 0 0 -1 0 1 0 3941.dat
+1 70 -66 -46 -80 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 70 -66 -38 -104 1 0 0 0 0 -1 0 1 0 3941.dat
+1 70 -66 -46 -104 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 70 -66 -38 -128 1 0 0 0 0 -1 0 1 0 3941.dat
+1 70 -66 -46 -128 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 70 -66 -38 -152 1 0 0 0 0 -1 0 1 0 3941.dat
+1 70 -66 -46 -152 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 70 -66 -38 -176 1 0 0 0 0 -1 0 1 0 3941.dat
+1 70 -66 -46 -176 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 70 -66 -38 -200 1 0 0 0 0 -1 0 1 0 3941.dat
+1 70 -66 -46 -200 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 70 -66 -38 -224 1 0 0 0 0 -1 0 1 0 3941.dat
+1 70 -66 -46 -224 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 70 -66 -38 -248 1 0 0 0 0 -1 0 1 0 3941.dat
+1 70 -66 -46 -248 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Firewood log core 10L axle
-1 0 -22 -38 -152 0 0 1 0 1 0 -1 0 0 3737.dat
+1 0 -22 -46 -152 0 0 1 0 1 0 -1 0 0 3737.dat
 0 // Rustic firewood log cargo
-1 308 -22 -38 -56 1 0 0 0 0 -1 0 1 0 3941.dat
+1 308 -22 -46 -56 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 308 -22 -38 -80 1 0 0 0 0 -1 0 1 0 3941.dat
+1 308 -22 -46 -80 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 308 -22 -38 -104 1 0 0 0 0 -1 0 1 0 3941.dat
+1 308 -22 -46 -104 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 308 -22 -38 -128 1 0 0 0 0 -1 0 1 0 3941.dat
+1 308 -22 -46 -128 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 308 -22 -38 -152 1 0 0 0 0 -1 0 1 0 3941.dat
+1 308 -22 -46 -152 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 308 -22 -38 -176 1 0 0 0 0 -1 0 1 0 3941.dat
+1 308 -22 -46 -176 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 308 -22 -38 -200 1 0 0 0 0 -1 0 1 0 3941.dat
+1 308 -22 -46 -200 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 308 -22 -38 -224 1 0 0 0 0 -1 0 1 0 3941.dat
+1 308 -22 -46 -224 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 308 -22 -38 -248 1 0 0 0 0 -1 0 1 0 3941.dat
+1 308 -22 -46 -248 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Firewood log core 10L axle
-1 0 22 -38 -152 0 0 1 0 1 0 -1 0 0 3737.dat
+1 0 22 -46 -152 0 0 1 0 1 0 -1 0 0 3737.dat
 0 // Rustic firewood log cargo
-1 70 22 -38 -56 1 0 0 0 0 -1 0 1 0 3941.dat
+1 70 22 -46 -56 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 70 22 -38 -80 1 0 0 0 0 -1 0 1 0 3941.dat
+1 70 22 -46 -80 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 70 22 -38 -104 1 0 0 0 0 -1 0 1 0 3941.dat
+1 70 22 -46 -104 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 70 22 -38 -128 1 0 0 0 0 -1 0 1 0 3941.dat
+1 70 22 -46 -128 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 70 22 -38 -152 1 0 0 0 0 -1 0 1 0 3941.dat
+1 70 22 -46 -152 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 70 22 -38 -176 1 0 0 0 0 -1 0 1 0 3941.dat
+1 70 22 -46 -176 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 70 22 -38 -200 1 0 0 0 0 -1 0 1 0 3941.dat
+1 70 22 -46 -200 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 70 22 -38 -224 1 0 0 0 0 -1 0 1 0 3941.dat
+1 70 22 -46 -224 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 70 22 -38 -248 1 0 0 0 0 -1 0 1 0 3941.dat
+1 70 22 -46 -248 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Firewood log core 10L axle
-1 0 66 -38 -152 0 0 1 0 1 0 -1 0 0 3737.dat
+1 0 66 -46 -152 0 0 1 0 1 0 -1 0 0 3737.dat
 0 // Rustic firewood log cargo
-1 308 66 -38 -56 1 0 0 0 0 -1 0 1 0 3941.dat
+1 308 66 -46 -56 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 308 66 -38 -80 1 0 0 0 0 -1 0 1 0 3941.dat
+1 308 66 -46 -80 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 308 66 -38 -104 1 0 0 0 0 -1 0 1 0 3941.dat
+1 308 66 -46 -104 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 308 66 -38 -128 1 0 0 0 0 -1 0 1 0 3941.dat
+1 308 66 -46 -128 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 308 66 -38 -152 1 0 0 0 0 -1 0 1 0 3941.dat
+1 308 66 -46 -152 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 308 66 -38 -176 1 0 0 0 0 -1 0 1 0 3941.dat
+1 308 66 -46 -176 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 308 66 -38 -200 1 0 0 0 0 -1 0 1 0 3941.dat
+1 308 66 -46 -200 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 308 66 -38 -224 1 0 0 0 0 -1 0 1 0 3941.dat
+1 308 66 -46 -224 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 308 66 -38 -248 1 0 0 0 0 -1 0 1 0 3941.dat
+1 308 66 -46 -248 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Firewood log core 10L axle
-1 0 -44 -78 -152 0 0 1 0 1 0 -1 0 0 3737.dat
+1 0 -44 -86 -152 0 0 1 0 1 0 -1 0 0 3737.dat
 0 // Rustic firewood log cargo
-1 308 -44 -78 -56 1 0 0 0 0 -1 0 1 0 3941.dat
+1 308 -44 -86 -56 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 308 -44 -78 -80 1 0 0 0 0 -1 0 1 0 3941.dat
+1 308 -44 -86 -80 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 308 -44 -78 -104 1 0 0 0 0 -1 0 1 0 3941.dat
+1 308 -44 -86 -104 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 308 -44 -78 -128 1 0 0 0 0 -1 0 1 0 3941.dat
+1 308 -44 -86 -128 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 308 -44 -78 -152 1 0 0 0 0 -1 0 1 0 3941.dat
+1 308 -44 -86 -152 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 308 -44 -78 -176 1 0 0 0 0 -1 0 1 0 3941.dat
+1 308 -44 -86 -176 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 308 -44 -78 -200 1 0 0 0 0 -1 0 1 0 3941.dat
+1 308 -44 -86 -200 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 308 -44 -78 -224 1 0 0 0 0 -1 0 1 0 3941.dat
+1 308 -44 -86 -224 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 308 -44 -78 -248 1 0 0 0 0 -1 0 1 0 3941.dat
+1 308 -44 -86 -248 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Firewood log core 10L axle
-1 0 0 -78 -152 0 0 1 0 1 0 -1 0 0 3737.dat
+1 0 0 -86 -152 0 0 1 0 1 0 -1 0 0 3737.dat
 0 // Rustic firewood log cargo
-1 70 0 -78 -56 1 0 0 0 0 -1 0 1 0 3941.dat
+1 70 0 -86 -56 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 70 0 -78 -80 1 0 0 0 0 -1 0 1 0 3941.dat
+1 70 0 -86 -80 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 70 0 -78 -104 1 0 0 0 0 -1 0 1 0 3941.dat
+1 70 0 -86 -104 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 70 0 -78 -128 1 0 0 0 0 -1 0 1 0 3941.dat
+1 70 0 -86 -128 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 70 0 -78 -152 1 0 0 0 0 -1 0 1 0 3941.dat
+1 70 0 -86 -152 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 70 0 -78 -176 1 0 0 0 0 -1 0 1 0 3941.dat
+1 70 0 -86 -176 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 70 0 -78 -200 1 0 0 0 0 -1 0 1 0 3941.dat
+1 70 0 -86 -200 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 70 0 -78 -224 1 0 0 0 0 -1 0 1 0 3941.dat
+1 70 0 -86 -224 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 70 0 -78 -248 1 0 0 0 0 -1 0 1 0 3941.dat
+1 70 0 -86 -248 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Firewood log core 10L axle
-1 0 44 -78 -152 0 0 1 0 1 0 -1 0 0 3737.dat
+1 0 44 -86 -152 0 0 1 0 1 0 -1 0 0 3737.dat
 0 // Rustic firewood log cargo
-1 308 44 -78 -56 1 0 0 0 0 -1 0 1 0 3941.dat
+1 308 44 -86 -56 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 308 44 -78 -80 1 0 0 0 0 -1 0 1 0 3941.dat
+1 308 44 -86 -80 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 308 44 -78 -104 1 0 0 0 0 -1 0 1 0 3941.dat
+1 308 44 -86 -104 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 308 44 -78 -128 1 0 0 0 0 -1 0 1 0 3941.dat
+1 308 44 -86 -128 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 308 44 -78 -152 1 0 0 0 0 -1 0 1 0 3941.dat
+1 308 44 -86 -152 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 308 44 -78 -176 1 0 0 0 0 -1 0 1 0 3941.dat
+1 308 44 -86 -176 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 308 44 -78 -200 1 0 0 0 0 -1 0 1 0 3941.dat
+1 308 44 -86 -200 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 308 44 -78 -224 1 0 0 0 0 -1 0 1 0 3941.dat
+1 308 44 -86 -224 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
-1 308 44 -78 -248 1 0 0 0 0 -1 0 1 0 3941.dat
+1 308 44 -86 -248 1 0 0 0 0 -1 0 1 0 3941.dat
 0 NOFILE
 
 0 FILE impl_kipper_tailgate.ldr
@@ -447,9 +497,9 @@
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
 0 // Tailgate hinge clip
-1 0 -110 0 0 1 0 0 0 1 0 0 0 1 61252.dat
+1 0 -90 0 0 1 0 0 0 1 0 0 0 1 61252.dat
 0 // Tailgate hinge clip
-1 0 110 0 0 1 0 0 0 1 0 0 0 1 61252.dat
+1 0 90 0 0 1 0 0 0 1 0 0 0 1 61252.dat
 0 // Tailgate top cap 1x8
 1 70 0 0 0 1 0 0 0 1 0 0 0 1 4162.dat
 0 // Tailgate row 3 left 1x6

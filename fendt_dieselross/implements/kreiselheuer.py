@@ -98,7 +98,9 @@ def build_kreiselheuer(
                 frame.add("15100", Color.BLACK, pos=(sx * 20, y_br, Z_HITCH + 20), rot=rot_c, comment="Headstock-to-rail perp connector")
                 frame.add("2780", Color.BLACK, pos=(sx * 20, y_br, Z_HITCH + 10), rot=AXLE_Z, comment="Headstock-to-rail lock pin")
             else:
-                frame.add("2780", Color.BLACK, pos=(sx * 50, y_br, Z_HITCH + 20), rot=AXLE_X, comment="Upper rail-to-post pin")
+                rot_in = PIN15100_NX_HZ if sx > 0 else PIN15100_PX_HZ
+                frame.add("15100", Color.BLACK, pos=(sx * 60, y_br, Z_HITCH + 40), rot=rot_in, comment="Upper rail-to-post perp connector")
+                frame.add("2780", Color.BLACK, pos=(sx * 60, y_br, Z_HITCH + 30), rot=AXLE_Z, comment="Upper rail-to-post Z-lock pin")
             frame.add("15100", Color.BLACK, pos=(sx * 20, y_br, Z_REAR_BOOM - 20), rot=rot_c, comment="Rail-to-rear-boom perp connector")
             frame.add("2780", Color.BLACK, pos=(sx * 20, y_br, Z_REAR_BOOM - 10), rot=AXLE_Z, comment="Rail-to-rear-boom lock pin")
 
@@ -176,8 +178,8 @@ def build_kreiselheuer(
         subs[f"impl_tedder_rotor_{side}"] = rot_sub
         rot_sub.add("3705", Color.BLACK, pos=(0, -36, 0), rot=AXLE_Y, comment="Rotor vertical 4L drive shaft")
         rot_sub.add("32270", Color.BLACK, pos=(0, -66, 0), rot=GEAR_Y, comment="Rotor top driven 12T bevel")
-        # 4740 dome cap cleanly 4 LDU above 4185 hub wheel (Y=-24 -> bottom -16, 4185 top -15 -> 0 clash!)
-        rot_sub.add("4740", Color.YELLOW, pos=(0, -24, 0), comment="Yellow rotor dome cap")
+        # Yellow 4032 (2x2 round plate with real axle hole!) threads directly onto 3705 vertical axle flush above 4185 hub!
+        rot_sub.add("4032", Color.YELLOW, pos=(0, -24, 0), comment="Yellow rotor hub cap 2x2 round")
         rot_sub.add("4185", Color.YELLOW, pos=(0, -10, 0), rot=GEAR_Y, comment="Yellow rotor hub wheel")
         rot_sub.add("4032", Color.RED, pos=(0, -2, 0), rot=rot_y(phase), comment="Red rotor hub plate")
 

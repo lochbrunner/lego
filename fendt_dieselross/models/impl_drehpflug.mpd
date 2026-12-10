@@ -36,39 +36,39 @@
 0 // Headstock strut upper pin
 1 0 -40 -174 230 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Turnover housing side rail 3L
-1 1 -20 -114 260 0 -1 0 1 0 0 0 0 1 32523.dat
+1 1 -20 -134 260 1 0 0 0 1 0 0 0 1 32523.dat
+0 // Turnover front bearing perp connector
+1 0 -20 -114 240 0 0 1 -1 0 0 0 -1 0 15100.dat
+0 // Turnover front bearing lock pin
+1 0 -20 -114 230 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Turnover rear bearing perp connector
-1 0 -40 -114 280 1 0 0 0 0 -1 0 1 0 15100.dat
+1 0 -20 -114 280 0 0 1 -1 0 0 0 -1 0 15100.dat
 0 // Turnover rear bearing lock pin
-1 0 -40 -114 290 0 0 1 0 1 0 -1 0 0 2780.dat
-0 // Turnover side rail front tie
-1 0 -20 -134 260 -1 0 0 0 0 -1 0 -1 0 15100.dat
-0 // Turnover side rail front lock pin
-1 0 -20 -114 250 0 0 1 0 1 0 -1 0 0 2780.dat
+1 0 -20 -114 290 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Plow headstock vertical strut 5L
 1 1 40 -134 240 1 0 0 0 0 -1 0 1 0 32316.dat
 0 // Headstock strut upper pin
 1 0 40 -174 230 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Turnover housing side rail 3L
-1 1 20 -114 260 0 -1 0 1 0 0 0 0 1 32523.dat
+1 1 20 -134 260 1 0 0 0 1 0 0 0 1 32523.dat
+0 // Turnover front bearing perp connector
+1 0 20 -114 240 0 0 1 -1 0 0 0 -1 0 15100.dat
+0 // Turnover front bearing lock pin
+1 0 20 -114 230 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Turnover rear bearing perp connector
-1 0 40 -114 280 -1 0 0 0 0 -1 0 -1 0 15100.dat
+1 0 20 -114 280 0 0 1 -1 0 0 0 -1 0 15100.dat
 0 // Turnover rear bearing lock pin
-1 0 40 -114 290 0 0 1 0 1 0 -1 0 0 2780.dat
-0 // Turnover side rail front tie
-1 0 20 -134 260 1 0 0 0 0 -1 0 1 0 15100.dat
-0 // Turnover side rail front lock pin
-1 0 20 -114 250 0 0 1 0 1 0 -1 0 0 2780.dat
+1 0 20 -114 290 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Turnover axle rear bearing 5L
 1 72 0 -114 300 0 0 1 1 0 0 0 1 0 32316.dat
 0 // Red manual turnover latch lever 3L
-1 4 -60 -174 240 0 -1 0 0 0 -1 1 0 0 32523.dat
+1 4 -40 -174 260 1 0 0 0 0 -1 0 1 0 32523.dat
 0 // Turnover latch pivot pin
-1 0 -50 -154 240 1 0 0 0 1 0 0 0 1 2780.dat
+1 0 -40 -154 250 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Turnover latch handle stub axle
-1 0 -70 -194 240 1 0 0 0 1 0 0 0 1 32062.dat
+1 0 -40 -194 270 0 0 1 0 1 0 -1 0 0 32062.dat
 0 // Red turnover latch grip knob
-1 4 -80 -194 240 0 0 1 0 1 0 -1 0 0 3713.dat
+1 4 -40 -194 280 1 0 0 0 1 0 0 0 1 3713.dat
 0 NOFILE
 
 0 FILE impl_plow_body.ldr
@@ -173,7 +173,7 @@
 0 // Disc coulter hub axle
 1 0 20.8413 60 226.1979 0.9239 0 0.3827 0 1 0 -0.3827 0 0.9239 32062.dat
 0 // Spinning steel disc coulter
-1 71 9.7547 60 230.7901 0 0.9239 0.3827 -1 0 0 0 -0.3827 0.9239 4740.dat
+1 72 17.1458 60 227.7286 -0.3827 0 0.9239 0 1 0 -0.9239 0 -0.3827 4185.dat
 0 // Rear depth wheel 2-pin fork 7L
 1 1 122.4587 20 335.6415 0.3827 -0.9239 0 0 0 -1 0.9239 0.3827 0 32524.dat
 0 // Depth wheel fork twin-beam pin

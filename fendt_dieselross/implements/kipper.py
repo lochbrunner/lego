@@ -98,7 +98,8 @@ def build_kipper(
         chassis.add("32278", Color.GREEN, pos=(sx * 40, Y_COUPLER, 420), rot=BEAM_Z_HOLES_X, comment="Trailer Green main rail 15L")
         # Rear tipping hinge tower ears rising cleanly to Y_TIP_HINGE = -154 at Z = +560 (3L vertical Green beam at X=±60!)
         chassis.add("32523", Color.GREEN, pos=(sx * 60, -134, Z_TIP_HINGE), rot=BEAM_Y_HOLES_X, comment="Rear tipping hinge ear 3L")
-        chassis.add("2780", Color.BLACK, pos=(sx * 50, Y_COUPLER, Z_TIP_HINGE), rot=AXLE_X, comment="Tipping hinge ear lock pin")
+        # 6558 3L pin locks X=±40 rail + X=±60 hinge ear + X=±80 rear lightbar hanger!
+        chassis.add("6558", Color.BLACK, pos=(sx * 60, Y_COUPLER, Z_TIP_HINGE), rot=AXLE_X, comment="Tipping hinge ear & lightbar hanger 3L pin")
         # Exact-grid 2-pin locked dual-bearing axle hangers at Z = +440 & +460 (Y=-114..-74) tied inboard at X=±40, Y=-74!
         chassis.add("32523", Color.GREEN, pos=(sx * 60, -94, Z_TRAILER_AXLE), rot=BEAM_Y_HOLES_X, comment="Trailer axle primary hanger 3L")
         chassis.add("2780", Color.BLACK, pos=(sx * 50, Y_COUPLER, Z_TRAILER_AXLE), rot=AXLE_X, comment="Axle primary hanger upper pin")
@@ -118,10 +119,10 @@ def build_kipper(
     _add_kipper_crossbar(chassis, Y_COUPLER, 420.0, z_pin_dir=1, comment="Trailer ram crossbeam 3L")
     _add_kipper_crossbar(chassis, Y_COUPLER, 540.0, z_pin_dir=-1, comment="Trailer rear crossbeam 3L")
 
-    # Compact retracted front parking jack crank pinned cleanly to side of hitch ring (shares 6558 3L pin at Z=+260!)
-    chassis.add("32523", Color.DARK_BLUISH_GRAY, pos=(20, -104, 260), rot=BEAM_Y_HOLES_X, comment="Retracted parking jack leg")
-    chassis.add("32062", Color.BLACK, pos=(20, -134, 260), rot=AXLE_Y, comment="Jack crank stem axle")
-    chassis.add("3713", Color.RED, pos=(20, -144, 260), rot=GEAR_Y, comment="Jack crank Red handle")
+    # Compact retracted front parking jack crank pinned cleanly to side of hitch ring (top hole at Y=-114 shares 6558 3L pin at Z=+260!)
+    chassis.add("32523", Color.DARK_BLUISH_GRAY, pos=(20, -94, 260), rot=BEAM_Y_HOLES_X, comment="Retracted parking jack leg")
+    chassis.add("32062", Color.BLACK, pos=(20, -124, 260), rot=AXLE_Y, comment="Jack crank stem axle")
+    chassis.add("3713", Color.RED, pos=(20, -134, 260), rot=GEAR_Y, comment="Jack crank Red handle")
 
     # Physically Anchored Open-Center Hydraulic Cylinder Cradle (Z=+380, 40 LDU clear behind Z=320 connectors!)
     for sx in (-1, 1):
@@ -136,12 +137,23 @@ def build_kipper(
     # Rear Tipping Hinge 7L Axle spanning X = -70..+70 through BOTH Green hinge ears (X=±60) AND bed 3895 Technic rails (X=±40)!
     chassis.add("44294", Color.LIGHT_BLUISH_GRAY, pos=(0, Y_TIP_HINGE, Z_TIP_HINGE), rot=AXLE_X, comment="Rear tipping hinge 7L axle")
 
-    # Rear Trailer Taillights mounted cleanly BEHIND Z=+560 hinge ears at Y=-134 middle hole (ZERO double-pin at Y=-114!)
+    # Low-Slung Full-Width Rear Trailer Bumper & Taillight Bar (100% real pin holes & 13-27 LDU CLEAR of tipping bed at 0-50 deg!)
     for sx in (-1, 1):
-        chassis.add("3700", Color.BLACK, pos=(sx * 60, -144, 580), rot=IDENTITY, comment="Trailer rear taillight Technic mount")
-        chassis.add("2780", Color.BLACK, pos=(sx * 60, -134, 570), rot=AXLE_Z, comment="Taillight mount ear pin")
-        chassis.add("6141", Color.TRANS_RED, pos=(sx * 70, -134, 594), rot=rot_x(-90), comment="Trailer red brake light")
-        chassis.add("6141", Color.TRANS_ORANGE, pos=(sx * 50, -134, 594), rot=rot_x(-90), comment="Trailer amber turn signal")
+        # Vertical 3L Black hanger at X=±80, Z=560 locked with TWO X-pins (6558 at Y=-114 + 2780 at Y=-134) -> zero twist!
+        chassis.add("32523", Color.BLACK, pos=(sx * 80, Y_COUPLER, Z_TIP_HINGE), rot=BEAM_Y_HOLES_X, comment="Rear lightbar vertical hanger 3L")
+        chassis.add("2780", Color.BLACK, pos=(sx * 70, -134, Z_TIP_HINGE), rot=AXLE_X, comment="Lightbar hanger upper lock pin")
+        # 15100 at (sx*60, -94, 560) pins OUTWARD into hanger bottom hole (sx*80, -94, 560) and offers real Z-hole for 6541!
+        rot_lb = PIN15100_PX_HZ if sx > 0 else PIN15100_NX_HZ
+        chassis.add("15100", Color.BLACK, pos=(sx * 60, -94, Z_TIP_HINGE), rot=rot_lb, comment="Rear lightbar perp pin coupler")
+        chassis.add("2780", Color.BLACK, pos=(sx * 60, -94, Z_TIP_HINGE + 10), rot=AXLE_Z, comment="Rear lightbar Z-axis lock pin")
+        chassis.add("6541", Color.BLACK, pos=(sx * 60, -104, 580), rot=IDENTITY, comment="Trailer rear bumper Technic mount 1x1")
+        chassis.add("3623", Color.BLACK, pos=(sx * 60, -112, 580), rot=IDENTITY, comment="Trailer rear bumper wing plate 1x3")
+        chassis.add("3023", Color.BLACK, pos=(sx * 30, -120, 580), rot=IDENTITY, comment="Trailer rear bumper center tie 1x2")
+        chassis.add("87087", Color.BLACK, pos=(sx * 80, -136, 580), rot=rot_y(180), comment="Trailer brake light rear SNOT brick")
+        chassis.add("87087", Color.BLACK, pos=(sx * 60, -136, 580), rot=rot_y(180), comment="Trailer turn signal rear SNOT brick")
+        chassis.add("6141", Color.TRANS_RED, pos=(sx * 80, -126, 598), rot=rot_x(-90), comment="Trailer red brake light")
+        chassis.add("6141", Color.TRANS_ORANGE, pos=(sx * 60, -126, 598), rot=rot_x(-90), comment="Trailer amber turn signal")
+    chassis.add("3623", Color.WHITE, pos=(0, -128, 580), rot=IDENTITY, comment="Trailer rear White license plate bridge 1x3")
 
     # =========================================================================
     # 2. MATCHING BRIGHT-RED TRAILER WHEELS (Matte Rubber Black 70695!)
@@ -156,19 +168,24 @@ def build_kipper(
         wheels.add("3713", Color.RED, pos=(sx * (X_TRAILER_WHEEL + 22), 0, 0), rot=rim_rot, comment="Trailer Red hub cap")
 
     # =========================================================================
-    # 3. 12x16 WOODEN-SLATTED TIPPING BED ON REAL 3895 TECHNIC BRICK RAILS!
+    # 3. 12x16 WOODEN-SLATTED TIPPING BED ON REAL 3895 RAILS + 15573 JUMPER BRIDGES!
     # =========================================================================
     bed = proj.submodel("impl_kipper_bed", "Classic 12x16 Wooden-Slatted Tipping Flatbed & Firewood Load")
     subs["impl_kipper_bed"] = bed
 
+    # 3895 at Z=-100 puts rear pin hole #11 DEAD-ON Z=0 hinge axle and all 12 top studs on exact odd-10 Z grid (-210..+10)!
+    # DBG 15573 jumper plates at X=±50 bridge even-20 rails (X=±40) 100% legally onto odd-10 bed floor studs (X=±50)!
     for sx in (-1, 1):
-        bed.add("3895", Color.DARK_BLUISH_GRAY, pos=(sx * 40, -10, -110), rot=rot_y(90), comment="Bed steel tipping Technic brick rail 1x12")
-        bed.add("3700", Color.DARK_BLUISH_GRAY, pos=(sx * 40, -10, -250), rot=rot_y(90), comment="Bed steel tipping front brick rail 1x2")
+        bed.add("3895", Color.DARK_BLUISH_GRAY, pos=(sx * 40, -10, -100), rot=rot_y(90), comment="Bed steel tipping Technic brick rail 1x12")
+        bed.add("3700", Color.DARK_BLUISH_GRAY, pos=(sx * 40, -10, -240), rot=rot_y(90), comment="Bed steel tipping front brick rail 1x2")
+        for zj in (-30, -110, -190, -250):
+            bed.add("15573", Color.DARK_BLUISH_GRAY, pos=(sx * 50, -18, zj), rot=IDENTITY, comment="Rail-to-bed half-stud jumper 1x2")
 
-    y_floor = -18.0
-    for fx in (-80, 0, 80):
-        for fz in (-80, -240):
-            bed.add("3035", Color.REDDISH_BROWN, pos=(fx, y_floor, fz), rot=rot_y(90), comment="Wooden floor plank 4x8")
+    y_floor = -26.0
+    # 4 transverse pairs of Reddish Brown 3032 (4x6) plates spanning X=-120..+120 -> EVERY plank clicks directly onto X=±50 jumpers!
+    for fz in (-40, -120, -200, -280):
+        bed.add("3032", Color.REDDISH_BROWN, pos=(-60, y_floor, fz), rot=IDENTITY, comment="Wooden floor plank left 4x6")
+        bed.add("3032", Color.REDDISH_BROWN, pos=(60, y_floor, fz), rot=IDENTITY, comment="Wooden floor plank right 4x6")
 
     for sx in (-1, 1):
         x = sx * 110
@@ -188,8 +205,8 @@ def build_kipper(
         bed.add("3008", Color.MEDIUM_NOUGAT, pos=(x, y_floor - 72, -240), rot=rot_y(90), comment="Wooden sideboard row 3 front 1x8")
         bed.add("6636", Color.REDDISH_BROWN, pos=(x, y_floor - 80, -80), rot=rot_y(90), comment="Sideboard top cap rear 1x6")
         bed.add("4162", Color.REDDISH_BROWN, pos=(x, y_floor - 80, -240), rot=rot_y(90), comment="Sideboard top cap front 1x8")
-        # Real Black 2540 bar-plate pointing REARWARD (+Z) at rear top corner (Z=-10, X=±110 -> bar sits cleanly at Z=+4!)
-        bed.add("2540", Color.BLACK, pos=(x, y_floor - 80, -10), rot=rot_y(180), comment="Swinging tailgate hinge bar plate")
+        # Real Black 2540 bar-plate snapped onto sideboard rear stud X=±110, projecting bar cleanly rearward at X=±90..±110!
+        bed.add("2540", Color.BLACK, pos=(sx * 100, y_floor - 80, -10), rot=rot_y(180), comment="Swinging tailgate hinge bar plate")
 
         strap_rot = rot_z(90) if sx > 0 else rot_z(-90)
         for z_strap in (-50, -150, -270):
@@ -222,9 +239,9 @@ def build_kipper(
     # =========================================================================
     gate = proj.submodel("impl_kipper_tailgate", "Swinging Rear Wooden Tailgate")
     subs["impl_kipper_tailgate"] = gate
-    # Top corner Black hinge clips (61252) at X=±110 gripping the rearward-pointing 2540 bars cleanly!
+    # Top corner Black hinge clips (61252) snapped directly onto outer studs X=±90 of 3009/3010, gripping the 2540 bars!
     for sx in (-1, 1):
-        gate.add("61252", Color.BLACK, pos=(sx * 110, 0, 0), rot=IDENTITY, comment="Tailgate hinge clip")
+        gate.add("61252", Color.BLACK, pos=(sx * 90, 0, 0), rot=IDENTITY, comment="Tailgate hinge clip")
     gate.add("4162", Color.REDDISH_BROWN, pos=(0, 0, 0), comment="Tailgate top cap 1x8")
     gate.add("3009", Color.MEDIUM_NOUGAT, pos=(-40, 8, 0), comment="Tailgate row 3 left 1x6")
     gate.add("3010", Color.MEDIUM_NOUGAT, pos=(60, 8, 0), comment="Tailgate row 3 right 1x4")

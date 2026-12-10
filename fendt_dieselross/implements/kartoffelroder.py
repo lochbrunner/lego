@@ -93,11 +93,13 @@ def build_kartoffelroder(
             frame.add("32523", Color.RED, pos=(sx * 60, Y_LOWER, zt), rot=BEAM_Y_HOLES_X, comment="Roder spine tie post 3L")
             frame.add("2780", Color.BLACK, pos=(sx * 50, Y_PTO, zt), rot=AXLE_X, comment="Upper spine tie pin")
             frame.add("2780", Color.BLACK, pos=(sx * 50, Y_SPINNER, zt), rot=AXLE_X, comment="Lower spine tie pin")
-        # Tie headstock posts (Z=240) straight into upper spines (Z=240); on LEFT (-X) share a single 6558 3L pin with digging share shank!
-        if sx < 0:
-            frame.add("6558", Color.BLACK, pos=(-40, Y_PTO, 240), rot=AXLE_X, comment="Headstock-spine-share 3L lock pin")
-        else:
-            frame.add("2780", Color.BLACK, pos=(50, Y_PTO, 240), rot=AXLE_X, comment="Headstock-to-spine lock pin")
+        # Tie headstock posts (Z=240, holes along Z!) into upper & lower spines (X=±40, Z=220) via real 15100 + Z-axis 2780 pins!
+        rot_in = PIN15100_NX_HZ if sx > 0 else PIN15100_PX_HZ
+        for y_tie in (Y_PTO, Y_SPINNER):
+            frame.add("15100", Color.BLACK, pos=(sx * 60, y_tie, Z_HITCH), rot=rot_in, comment="Headstock-to-spine perp connector")
+            frame.add("2780", Color.BLACK, pos=(sx * 60, y_tie, Z_HITCH + 10), rot=AXLE_Z, comment="Headstock-to-spine Z-lock pin")
+    # Pin digging share shank (-20) directly into left upper spine (-40) at Z=240!
+    frame.add("2780", Color.BLACK, pos=(-30, Y_PTO, 240), rot=AXLE_X, comment="Digging share upper spine pin")
 
     # Dual Gearbox Bearing Plates at Z = +280 (15100 FORWARD at Z=260) & Z = +340 (15100 REARWARD at Z=360) ->
     # Leaves Z=289..331 100% OPEN around the Z=+310 16T meshing gears!
@@ -109,7 +111,7 @@ def build_kartoffelroder(
                 frame.add("15100", Color.BLACK, pos=(sx * 20, yg, zg + zdir * 20), rot=rot_c, comment="Gearbox bearing perp connector")
                 frame.add("2780", Color.BLACK, pos=(sx * 20, yg, zg + zdir * 10), rot=AXLE_Z, comment="Gearbox bearing lock pin")
 
-    # On-Grid Curved Steel Digging Share ("Rodeschar") at Z = +240 (shares 6558 3L upper pin at X=-40!)
+    # On-Grid Curved Steel Digging Share ("Rodeschar") at Z = +240 (pinned with TWO pins to left spines at Y_PTO & Y_SPINNER!)
     frame.add("32524", Color.DARK_BLUISH_GRAY, pos=(-20, -74, 240), rot=BEAM_Y_HOLES_X, comment="Digging share 2-pin shank 7L")
     frame.add("2780", Color.BLACK, pos=(-30, Y_SPINNER, 240), rot=AXLE_X, comment="Digging share lower spine pin")
     frame.add("3700", Color.DARK_BLUISH_GRAY, pos=(0, -24, 240), rot=rot_y(90), comment="Digging share Technic mount brick")
@@ -163,13 +165,13 @@ def build_kartoffelroder(
     # =========================================================================
     spinner = proj.submodel("impl_roder_spinner", "Schleuderradroder 8-Spoked Radial Tined Spinner Wheel")
     subs["impl_roder_spinner"] = spinner
-    # 8L Black axle (3707: length 160 -> local Z = -130..+30 = global Z = +270..+430 -> spans BOTH Z=280 & Z=340 bearings!)
-    spinner.add("3707", Color.BLACK, pos=(0, 0, -50), rot=AXLE_Z, comment="Spinner hub 8L shaft (dual-bearing)")
+    # 10L Black axle (3737: length 200 -> local Z = -144..+56 = global Z = +256..+456 -> spans BOTH bearings + rear retainer bush!)
+    spinner.add("3737", Color.BLACK, pos=(0, 0, -44), rot=AXLE_Z, comment="Spinner hub 10L shaft (dual-bearing)")
     spinner.add("94925", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, -90), rot=rot_z(11.25), comment="Lower 16T driven gear")
     spinner.add("4185", Color.YELLOW, pos=(0, 0, -14), rot=GEAR_Z, comment="Yellow spinner hub flywheel")
     spinner.add("4032", Color.RED, pos=(0, 0, 0), rot=rot_x(90), comment="Spinner spoke hub plate A (0 deg)")
     spinner.add("4032", Color.YELLOW, pos=(0, 0, 20), rot=mat_mul(rot_z(45), rot_x(90)), comment="Spinner spoke hub plate B (45 deg)")
-    spinner.add("4740", Color.RED, pos=(0, 0, 38), rot=rot_x(90), comment="Red spinner rear hub cap")
+    spinner.add("3713", Color.RED, pos=(0, 0, 46), rot=GEAR_Z, comment="Red spinner hub rear retainer bush")
 
     # Two spaced planes of 4 real on-stud 61252 clips (Plate A at z=+8, phase 0°; Plate B at z=+28, phase 45°)!
     for plane_idx, (z_clip, phase_deg, col) in enumerate(((8.0, 0.0, Color.RED), (28.0, 45.0, Color.LIGHT_BLUISH_GRAY))):

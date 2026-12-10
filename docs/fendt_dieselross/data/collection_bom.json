@@ -1,7 +1,7 @@
 {
   "title": "Classic 1950s Fendt Dieselross F24 \u2014 Complete 5-Model LEGO Collection",
-  "total_pieces": 1161,
-  "unique_lots": 206,
+  "total_pieces": 1195,
+  "unique_lots": 211,
   "errors": 0,
   "warnings": 2,
   "models": [
@@ -9,14 +9,14 @@
       "key": "tractor",
       "title": "Fendt Dieselross F24 + M\u00e4hbalken",
       "pieces": 590,
-      "unique_lots": 146,
+      "unique_lots": 151,
       "errors": 0,
       "warnings": 2
     },
     {
       "key": "kreiselheuer",
       "title": "Kreiselheuer (Rotary Hay Tedder)",
-      "pieces": 146,
+      "pieces": 148,
       "unique_lots": 25,
       "errors": 0,
       "warnings": 0
@@ -24,10 +24,10 @@
     {
       "key": "kartoffelroder",
       "title": "Kartoffelroder (Spinner Potato Digger)",
-      "pieces": 130,
-      "unique_lots": 28,
+      "pieces": 137,
+      "unique_lots": 26,
       "errors": 0,
-      "warnings": 1
+      "warnings": 0
     },
     {
       "key": "drehpflug",
@@ -40,8 +40,8 @@
     {
       "key": "kipper",
       "title": "Einachs-Kipper (Tipping Wooden Trailer)",
-      "pieces": 213,
-      "unique_lots": 43,
+      "pieces": 238,
+      "unique_lots": 48,
       "errors": 0,
       "warnings": 1
     }
@@ -55,16 +55,16 @@
       "rb_color": 0,
       "bl_color": 11,
       "hex": "#05131D",
-      "qty": 195,
+      "qty": 191,
       "element_id": "4121715",
       "set_count": 4142,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
-        "tractor": 69,
+        "tractor": 61,
         "kreiselheuer": 47,
-        "kartoffelroder": 33,
+        "kartoffelroder": 37,
         "drehpflug": 24,
         "kipper": 22
       }
@@ -77,7 +77,7 @@
       "rb_color": 0,
       "bl_color": 11,
       "hex": "#05131D",
-      "qty": 75,
+      "qty": 83,
       "element_id": "6073231",
       "set_count": 331,
       "max_year": 2026,
@@ -85,10 +85,10 @@
       "note": "common",
       "models": {
         "tractor": 21,
-        "kreiselheuer": 21,
-        "kartoffelroder": 14,
+        "kreiselheuer": 23,
+        "kartoffelroder": 18,
         "drehpflug": 7,
-        "kipper": 12
+        "kipper": 14
       }
     },
     {
@@ -99,14 +99,14 @@
       "rb_color": 2,
       "bl_color": 6,
       "hex": "#237841",
-      "qty": 42,
+      "qty": 36,
       "element_id": "6007973",
       "set_count": 30,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
-        "tractor": 29,
+        "tractor": 23,
         "kipper": 13
       }
     },
@@ -129,24 +129,6 @@
       }
     },
     {
-      "part": "3068b",
-      "ldraw_part": "3068b",
-      "name": "Tile 2 x 2 with Groove",
-      "color": "Green",
-      "rb_color": 2,
-      "bl_color": 6,
-      "hex": "#237841",
-      "qty": 29,
-      "element_id": "306828",
-      "set_count": 184,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 29
-      }
-    },
-    {
       "part": "3941",
       "ldraw_part": "3941",
       "name": "Brick Round 2 x 2 with Axle Hole",
@@ -165,6 +147,24 @@
       }
     },
     {
+      "part": "3068b",
+      "ldraw_part": "3068b",
+      "name": "Tile 2 x 2 with Groove",
+      "color": "Green",
+      "rb_color": 2,
+      "bl_color": 6,
+      "hex": "#237841",
+      "qty": 25,
+      "element_id": "306828",
+      "set_count": 184,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 25
+      }
+    },
+    {
       "part": "6558",
       "ldraw_part": "6558",
       "name": "Technic Pin Long with Friction Ridges Lengthwise, 2 Center Slots",
@@ -172,7 +172,7 @@
       "rb_color": 0,
       "bl_color": 11,
       "hex": "#05131D",
-      "qty": 22,
+      "qty": 23,
       "element_id": "655826",
       "set_count": 463,
       "max_year": 2013,
@@ -180,9 +180,8 @@
       "note": "old (last 2013)",
       "models": {
         "tractor": 14,
-        "kartoffelroder": 1,
         "drehpflug": 6,
-        "kipper": 1
+        "kipper": 3
       }
     },
     {
@@ -222,6 +221,25 @@
       "note": "common",
       "models": {
         "tractor": 18
+      }
+    },
+    {
+      "part": "87087",
+      "ldraw_part": "87087",
+      "name": "Brick Special 1 x 1 with Stud on 1 Side",
+      "color": "Black",
+      "rb_color": 0,
+      "bl_color": 11,
+      "hex": "#05131D",
+      "qty": 18,
+      "element_id": "4558954",
+      "set_count": 505,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 14,
+        "kipper": 4
       }
     },
     {
@@ -285,52 +303,37 @@
       }
     },
     {
-      "part": "87087",
-      "ldraw_part": "87087",
-      "name": "Brick Special 1 x 1 with Stud on 1 Side",
-      "color": "Black",
-      "rb_color": 0,
-      "bl_color": 11,
-      "hex": "#05131D",
-      "qty": 14,
-      "element_id": "4558954",
-      "set_count": 505,
+      "part": "3713",
+      "ldraw_part": "3713",
+      "name": "Technic Bush",
+      "color": "Red",
+      "rb_color": 4,
+      "bl_color": 5,
+      "hex": "#C91A09",
+      "qty": 12,
+      "element_id": "4227155",
+      "set_count": 704,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
-        "tractor": 14
+        "tractor": 6,
+        "kartoffelroder": 1,
+        "drehpflug": 2,
+        "kipper": 3
       }
     },
     {
-      "part": "3023",
-      "ldraw_part": "3023",
-      "name": "Plate 1 x 2",
+      "part": "61252",
+      "ldraw_part": "61252",
+      "name": "Plate Special 1 x 1 with Clip Horizontal [Thick Open O Clip]",
       "color": "Green",
       "rb_color": 2,
       "bl_color": 6,
       "hex": "#237841",
       "qty": 12,
-      "element_id": "302328",
-      "set_count": 766,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 12
-      }
-    },
-    {
-      "part": "49668",
-      "ldraw_part": "49668",
-      "name": "Plate Special 1 x 1 with Tooth",
-      "color": "Flat Silver",
-      "rb_color": 179,
-      "bl_color": 95,
-      "hex": "#898788",
-      "qty": 12,
-      "element_id": "4625146",
-      "set_count": 102,
+      "element_id": "601928",
+      "set_count": 8,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
@@ -355,6 +358,25 @@
       "models": {
         "kreiselheuer": 8,
         "kartoffelroder": 4
+      }
+    },
+    {
+      "part": "32316",
+      "ldraw_part": "32316",
+      "name": "Technic Beam 1 x 5 Thick",
+      "color": "Green",
+      "rb_color": 2,
+      "bl_color": 6,
+      "hex": "#237841",
+      "qty": 11,
+      "element_id": "6036569",
+      "set_count": 7,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 10,
+        "kipper": 1
       }
     },
     {
@@ -396,23 +418,41 @@
       }
     },
     {
-      "part": "3713",
-      "ldraw_part": "3713",
-      "name": "Technic Bush",
-      "color": "Red",
-      "rb_color": 4,
-      "bl_color": 5,
-      "hex": "#C91A09",
+      "part": "49668",
+      "ldraw_part": "49668",
+      "name": "Plate Special 1 x 1 with Tooth",
+      "color": "Flat Silver",
+      "rb_color": 179,
+      "bl_color": 95,
+      "hex": "#898788",
       "qty": 11,
-      "element_id": "4227155",
-      "set_count": 704,
+      "element_id": "4625146",
+      "set_count": 102,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
-        "tractor": 6,
-        "drehpflug": 2,
-        "kipper": 3
+        "tractor": 11
+      }
+    },
+    {
+      "part": "3737",
+      "ldraw_part": "3737",
+      "name": "Technic Axle 10",
+      "color": "Black",
+      "rb_color": 0,
+      "bl_color": 11,
+      "hex": "#05131D",
+      "qty": 10,
+      "element_id": "373726",
+      "set_count": 799,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 1,
+        "kartoffelroder": 2,
+        "kipper": 7
       }
     },
     {
@@ -444,24 +484,6 @@
       "qty": 10,
       "element_id": "4244372",
       "set_count": 872,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 10
-      }
-    },
-    {
-      "part": "61252",
-      "ldraw_part": "61252",
-      "name": "Plate Special 1 x 1 with Clip Horizontal [Thick Open O Clip]",
-      "color": "Green",
-      "rb_color": 2,
-      "bl_color": 6,
-      "hex": "#237841",
-      "qty": 10,
-      "element_id": "601928",
-      "set_count": 8,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
@@ -506,6 +528,24 @@
       }
     },
     {
+      "part": "3005",
+      "ldraw_part": "3005",
+      "name": "Brick 1 x 1",
+      "color": "Green",
+      "rb_color": 2,
+      "bl_color": 6,
+      "hex": "#237841",
+      "qty": 9,
+      "element_id": "300528",
+      "set_count": 340,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 9
+      }
+    },
+    {
       "part": "3032",
       "ldraw_part": "3032",
       "name": "Plate 4 x 6",
@@ -516,6 +556,24 @@
       "qty": 9,
       "element_id": "4116671",
       "set_count": 177,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 9
+      }
+    },
+    {
+      "part": "3069b",
+      "ldraw_part": "3069b",
+      "name": "Tile 1 x 2 with Groove",
+      "color": "Green",
+      "rb_color": 2,
+      "bl_color": 6,
+      "hex": "#237841",
+      "qty": 9,
+      "element_id": "306928",
+      "set_count": 292,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
@@ -543,23 +601,21 @@
       }
     },
     {
-      "part": "3737",
-      "ldraw_part": "3737",
-      "name": "Technic Axle 10",
-      "color": "Black",
-      "rb_color": 0,
-      "bl_color": 11,
-      "hex": "#05131D",
-      "qty": 9,
-      "element_id": "373726",
-      "set_count": 799,
+      "part": "15573",
+      "ldraw_part": "15573",
+      "name": "Plate Special 1 x 2 with 1 Stud with Groove and Inside Stud Holder (Jumper)",
+      "color": "Dark Bluish Gray",
+      "rb_color": 72,
+      "bl_color": 85,
+      "hex": "#6C6E68",
+      "qty": 8,
+      "element_id": "6092572",
+      "set_count": 954,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
-        "tractor": 1,
-        "kartoffelroder": 1,
-        "kipper": 7
+        "kipper": 8
       }
     },
     {
@@ -617,24 +673,6 @@
       }
     },
     {
-      "part": "3005",
-      "ldraw_part": "3005",
-      "name": "Brick 1 x 1",
-      "color": "Green",
-      "rb_color": 2,
-      "bl_color": 6,
-      "hex": "#237841",
-      "qty": 8,
-      "element_id": "300528",
-      "set_count": 340,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 8
-      }
-    },
-    {
       "part": "3008",
       "ldraw_part": "3008",
       "name": "Brick 1 x 8",
@@ -653,24 +691,6 @@
       }
     },
     {
-      "part": "3023",
-      "ldraw_part": "3023",
-      "name": "Plate 1 x 2",
-      "color": "Black",
-      "rb_color": 0,
-      "bl_color": 11,
-      "hex": "#05131D",
-      "qty": 8,
-      "element_id": "302326",
-      "set_count": 3290,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 8
-      }
-    },
-    {
       "part": "3024",
       "ldraw_part": "3024",
       "name": "Plate 1 x 1",
@@ -686,6 +706,24 @@
       "note": "common",
       "models": {
         "tractor": 8
+      }
+    },
+    {
+      "part": "3032",
+      "ldraw_part": "3032",
+      "name": "Plate 4 x 6",
+      "color": "Reddish Brown",
+      "rb_color": 70,
+      "bl_color": 88,
+      "hex": "#582A12",
+      "qty": 8,
+      "element_id": "4211213",
+      "set_count": 278,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "kipper": 8
       }
     },
     {
@@ -750,6 +788,24 @@
       }
     },
     {
+      "part": "3623",
+      "ldraw_part": "3623",
+      "name": "Plate 1 x 3",
+      "color": "Black",
+      "rb_color": 0,
+      "bl_color": 11,
+      "hex": "#05131D",
+      "qty": 8,
+      "element_id": "362326",
+      "set_count": 1529,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "kipper": 8
+      }
+    },
+    {
       "part": "61252",
       "ldraw_part": "61252",
       "name": "Plate Special 1 x 1 with Clip Horizontal [Thick Open O Clip]",
@@ -789,44 +845,6 @@
       }
     },
     {
-      "part": "32316",
-      "ldraw_part": "32316",
-      "name": "Technic Beam 1 x 5 Thick",
-      "color": "Green",
-      "rb_color": 2,
-      "bl_color": 6,
-      "hex": "#237841",
-      "qty": 7,
-      "element_id": "6036569",
-      "set_count": 7,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 6,
-        "kipper": 1
-      }
-    },
-    {
-      "part": "3707",
-      "ldraw_part": "3707",
-      "name": "Technic Axle 8",
-      "color": "Black",
-      "rb_color": 0,
-      "bl_color": 11,
-      "hex": "#05131D",
-      "qty": 7,
-      "element_id": "370726",
-      "set_count": 953,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 6,
-        "kartoffelroder": 1
-      }
-    },
-    {
       "part": "11090",
       "ldraw_part": "11090",
       "name": "Bar Holder with Clip",
@@ -837,6 +855,24 @@
       "qty": 6,
       "element_id": "6015891",
       "set_count": 425,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 6
+      }
+    },
+    {
+      "part": "15573",
+      "ldraw_part": "15573",
+      "name": "Plate Special 1 x 2 with 1 Stud with Groove and Inside Stud Holder (Jumper)",
+      "color": "Green",
+      "rb_color": 2,
+      "bl_color": 6,
+      "hex": "#237841",
+      "qty": 6,
+      "element_id": "6092586",
+      "set_count": 278,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
@@ -881,6 +917,43 @@
       }
     },
     {
+      "part": "3023",
+      "ldraw_part": "3023",
+      "name": "Plate 1 x 2",
+      "color": "Black",
+      "rb_color": 0,
+      "bl_color": 11,
+      "hex": "#05131D",
+      "qty": 6,
+      "element_id": "302326",
+      "set_count": 3290,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 4,
+        "kipper": 2
+      }
+    },
+    {
+      "part": "3023",
+      "ldraw_part": "3023",
+      "name": "Plate 1 x 2",
+      "color": "Green",
+      "rb_color": 2,
+      "bl_color": 6,
+      "hex": "#237841",
+      "qty": 6,
+      "element_id": "302328",
+      "set_count": 766,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 6
+      }
+    },
+    {
       "part": "3024",
       "ldraw_part": "3024",
       "name": "Plate 1 x 1",
@@ -899,42 +972,6 @@
       }
     },
     {
-      "part": "3035",
-      "ldraw_part": "3035",
-      "name": "Plate 4 x 8",
-      "color": "Reddish Brown",
-      "rb_color": 70,
-      "bl_color": 88,
-      "hex": "#582A12",
-      "qty": 6,
-      "element_id": "4211207",
-      "set_count": 179,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "kipper": 6
-      }
-    },
-    {
-      "part": "3623",
-      "ldraw_part": "3623",
-      "name": "Plate 1 x 3",
-      "color": "Black",
-      "rb_color": 0,
-      "bl_color": 11,
-      "hex": "#05131D",
-      "qty": 6,
-      "element_id": "362326",
-      "set_count": 1529,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "kipper": 6
-      }
-    },
-    {
       "part": "3673",
       "ldraw_part": "3673",
       "name": "Technic Pin without Friction Ridges Lengthwise",
@@ -945,6 +982,24 @@
       "qty": 6,
       "element_id": "3673194",
       "set_count": 1540,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 6
+      }
+    },
+    {
+      "part": "3707",
+      "ldraw_part": "3707",
+      "name": "Technic Axle 8",
+      "color": "Black",
+      "rb_color": 0,
+      "bl_color": 11,
+      "hex": "#05131D",
+      "qty": 6,
+      "element_id": "370726",
+      "set_count": 953,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
@@ -1045,43 +1100,6 @@
       }
     },
     {
-      "part": "3069b",
-      "ldraw_part": "3069b",
-      "name": "Tile 1 x 2 with Groove",
-      "color": "Green",
-      "rb_color": 2,
-      "bl_color": 6,
-      "hex": "#237841",
-      "qty": 5,
-      "element_id": "306928",
-      "set_count": 292,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 5
-      }
-    },
-    {
-      "part": "3700",
-      "ldraw_part": "3700",
-      "name": "Technic Brick 1 x 2 [1 Pin Hole]",
-      "color": "Black",
-      "rb_color": 0,
-      "bl_color": 11,
-      "hex": "#05131D",
-      "qty": 5,
-      "element_id": "370026",
-      "set_count": 902,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 3,
-        "kipper": 2
-      }
-    },
-    {
       "part": "3705",
       "ldraw_part": "3705",
       "name": "Technic Axle 4",
@@ -1153,6 +1171,42 @@
       "models": {
         "tractor": 1,
         "kartoffelroder": 4
+      }
+    },
+    {
+      "part": "6541",
+      "ldraw_part": "6541",
+      "name": "Technic Brick 1 x 1 with Pin Hole",
+      "color": "Green",
+      "rb_color": 2,
+      "bl_color": 6,
+      "hex": "#237841",
+      "qty": 5,
+      "element_id": "4542190",
+      "set_count": 56,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 5
+      }
+    },
+    {
+      "part": "15573",
+      "ldraw_part": "15573",
+      "name": "Plate Special 1 x 2 with 1 Stud with Groove and Inside Stud Holder (Jumper)",
+      "color": "Black",
+      "rb_color": 0,
+      "bl_color": 11,
+      "hex": "#05131D",
+      "qty": 4,
+      "element_id": "6092585",
+      "set_count": 1487,
+      "max_year": 2027,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 4
       }
     },
     {
@@ -1321,24 +1375,6 @@
       }
     },
     {
-      "part": "3700",
-      "ldraw_part": "3700",
-      "name": "Technic Brick 1 x 2 [1 Pin Hole]",
-      "color": "Green",
-      "rb_color": 2,
-      "bl_color": 6,
-      "hex": "#237841",
-      "qty": 4,
-      "element_id": "4157133",
-      "set_count": 41,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 4
-      }
-    },
-    {
       "part": "3701",
       "ldraw_part": "3701",
       "name": "Technic Brick 1 x 4 [3 Pin Holes]",
@@ -1491,18 +1527,19 @@
       "part": "6541",
       "ldraw_part": "6541",
       "name": "Technic Brick 1 x 1 with Pin Hole",
-      "color": "Green",
-      "rb_color": 2,
-      "bl_color": 6,
-      "hex": "#237841",
+      "color": "Black",
+      "rb_color": 0,
+      "bl_color": 11,
+      "hex": "#05131D",
       "qty": 4,
-      "element_id": "4542190",
-      "set_count": 56,
+      "element_id": "654126",
+      "set_count": 485,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
-        "tractor": 4
+        "tractor": 2,
+        "kipper": 2
       }
     },
     {
@@ -1618,6 +1655,24 @@
       "part": "3700",
       "ldraw_part": "3700",
       "name": "Technic Brick 1 x 2 [1 Pin Hole]",
+      "color": "Black",
+      "rb_color": 0,
+      "bl_color": 11,
+      "hex": "#05131D",
+      "qty": 3,
+      "element_id": "370026",
+      "set_count": 902,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 3
+      }
+    },
+    {
+      "part": "3700",
+      "ldraw_part": "3700",
+      "name": "Technic Brick 1 x 2 [1 Pin Hole]",
       "color": "Dark Bluish Gray",
       "rb_color": 72,
       "bl_color": 85,
@@ -1631,6 +1686,24 @@
       "models": {
         "kartoffelroder": 1,
         "kipper": 2
+      }
+    },
+    {
+      "part": "3700",
+      "ldraw_part": "3700",
+      "name": "Technic Brick 1 x 2 [1 Pin Hole]",
+      "color": "Green",
+      "rb_color": 2,
+      "bl_color": 6,
+      "hex": "#237841",
+      "qty": 3,
+      "element_id": "4157133",
+      "set_count": 41,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 3
       }
     },
     {
@@ -1671,6 +1744,25 @@
       }
     },
     {
+      "part": "4032a",
+      "ldraw_part": "4032",
+      "name": "Plate Round 2 x 2 with Axle Hole Type 2 (X Opening)",
+      "color": "Yellow",
+      "rb_color": 14,
+      "bl_color": 3,
+      "hex": "#F2CD37",
+      "qty": 3,
+      "element_id": "403224",
+      "set_count": 495,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "mapped\u21924032a",
+      "models": {
+        "kreiselheuer": 2,
+        "kartoffelroder": 1
+      }
+    },
+    {
       "part": "4162",
       "ldraw_part": "4162",
       "name": "Tile 1 x 8 with Groove",
@@ -1686,6 +1778,25 @@
       "note": "common",
       "models": {
         "kipper": 3
+      }
+    },
+    {
+      "part": "4185",
+      "ldraw_part": "4185",
+      "name": "Technic Wedge Belt Wheel [aka Pulley]",
+      "color": "Dark Bluish Gray",
+      "rb_color": 72,
+      "bl_color": 85,
+      "hex": "#6C6E68",
+      "qty": 3,
+      "element_id": "4587275",
+      "set_count": 68,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 2,
+        "drehpflug": 1
       }
     },
     {
@@ -1836,24 +1947,6 @@
       }
     },
     {
-      "part": "15068",
-      "ldraw_part": "15068",
-      "name": "Brick Curved 2 x 2 x 2/3",
-      "color": "Medium Nougat",
-      "rb_color": 84,
-      "bl_color": 150,
-      "hex": "#AA7D55",
-      "qty": 2,
-      "element_id": "6312473",
-      "set_count": 63,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 2
-      }
-    },
-    {
       "part": "18575",
       "ldraw_part": "32269",
       "name": "Technic Gear 20 Tooth Double Bevel with Axle Hole Type 2 [X Opening]",
@@ -1872,6 +1965,24 @@
       }
     },
     {
+      "part": "18674",
+      "ldraw_part": "18674",
+      "name": "Plate Special Round 2 x 2 with Center Stud (Jumper Plate)",
+      "color": "Light Bluish Gray",
+      "rb_color": 71,
+      "bl_color": 86,
+      "hex": "#A0A5A9",
+      "qty": 2,
+      "element_id": "6183782",
+      "set_count": 271,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 2
+      }
+    },
+    {
       "part": "23798",
       "ldraw_part": "23798",
       "name": "Tyre 107 x 44 Tractor",
@@ -1883,24 +1994,6 @@
       "element_id": "6141782",
       "set_count": 8,
       "max_year": 2023,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 2
-      }
-    },
-    {
-      "part": "2431",
-      "ldraw_part": "2431",
-      "name": "Tile 1 x 4 with Groove",
-      "color": "Red",
-      "rb_color": 4,
-      "bl_color": 5,
-      "hex": "#C91A09",
-      "qty": 2,
-      "element_id": "243121",
-      "set_count": 594,
-      "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
@@ -2088,6 +2181,42 @@
       }
     },
     {
+      "part": "3020",
+      "ldraw_part": "3020",
+      "name": "Plate 2 x 4",
+      "color": "Red",
+      "rb_color": 4,
+      "bl_color": 5,
+      "hex": "#C91A09",
+      "qty": 2,
+      "element_id": "302021",
+      "set_count": 1724,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 2
+      }
+    },
+    {
+      "part": "3021",
+      "ldraw_part": "3021",
+      "name": "Plate 2 x 3",
+      "color": "Medium Nougat",
+      "rb_color": 84,
+      "bl_color": 150,
+      "hex": "#AA7D55",
+      "qty": 2,
+      "element_id": "4645060",
+      "set_count": 95,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 2
+      }
+    },
+    {
       "part": "3022",
       "ldraw_part": "3022",
       "name": "Plate 2 x 2",
@@ -2134,6 +2263,42 @@
       "qty": 2,
       "element_id": "302324",
       "set_count": 1554,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 2
+      }
+    },
+    {
+      "part": "3070b",
+      "ldraw_part": "3070b",
+      "name": "Tile 1 x 1 with Groove",
+      "color": "Black",
+      "rb_color": 0,
+      "bl_color": 11,
+      "hex": "#05131D",
+      "qty": 2,
+      "element_id": "307026",
+      "set_count": 990,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 2
+      }
+    },
+    {
+      "part": "3070b",
+      "ldraw_part": "3070b",
+      "name": "Tile 1 x 1 with Groove",
+      "color": "Green",
+      "rb_color": 2,
+      "bl_color": 6,
+      "hex": "#237841",
+      "qty": 2,
+      "element_id": "4558593",
+      "set_count": 148,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
@@ -2235,6 +2400,24 @@
       "part": "32523",
       "ldraw_part": "32523",
       "name": "Technic Beam 1 x 3 Thick",
+      "color": "Black",
+      "rb_color": 0,
+      "bl_color": 11,
+      "hex": "#05131D",
+      "qty": 2,
+      "element_id": "4142822",
+      "set_count": 430,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "kipper": 2
+      }
+    },
+    {
+      "part": "32523",
+      "ldraw_part": "32523",
+      "name": "Technic Beam 1 x 3 Thick",
       "color": "Blue",
       "rb_color": 1,
       "bl_color": 7,
@@ -2314,6 +2497,24 @@
       "qty": 2,
       "element_id": "346024",
       "set_count": 329,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 2
+      }
+    },
+    {
+      "part": "3706",
+      "ldraw_part": "3706",
+      "name": "Technic Axle 6",
+      "color": "Black",
+      "rb_color": 0,
+      "bl_color": 11,
+      "hex": "#05131D",
+      "qty": 2,
+      "element_id": "370626",
+      "set_count": 1459,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
@@ -2467,24 +2668,6 @@
       }
     },
     {
-      "part": "4185",
-      "ldraw_part": "4185",
-      "name": "Technic Wedge Belt Wheel [aka Pulley]",
-      "color": "Dark Bluish Gray",
-      "rb_color": 72,
-      "bl_color": 85,
-      "hex": "#6C6E68",
-      "qty": 2,
-      "element_id": "4587275",
-      "set_count": 68,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 2
-      }
-    },
-    {
       "part": "42135",
       "ldraw_part": "32039",
       "name": "Technic Axle Connector with Axle Hole",
@@ -2518,24 +2701,6 @@
       "note": "common",
       "models": {
         "tractor": 2
-      }
-    },
-    {
-      "part": "4740",
-      "ldraw_part": "4740",
-      "name": "Dish 2 x 2 Inverted [Radar]",
-      "color": "Yellow",
-      "rb_color": 14,
-      "bl_color": 3,
-      "hex": "#F2CD37",
-      "qty": 2,
-      "element_id": "474024",
-      "set_count": 87,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "kreiselheuer": 2
       }
     },
     {
@@ -2575,6 +2740,24 @@
       }
     },
     {
+      "part": "6141",
+      "ldraw_part": "6141",
+      "name": "Plate Round 1 x 1 with Solid Stud",
+      "color": "Trans-Clear",
+      "rb_color": 47,
+      "bl_color": 12,
+      "hex": "#FCFCFC",
+      "qty": 2,
+      "element_id": "3005740",
+      "set_count": 1288,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 2
+      }
+    },
+    {
       "part": "62462",
       "ldraw_part": "62462",
       "name": "Technic Pin Connector Round [Slotted]",
@@ -2585,24 +2768,6 @@
       "qty": 2,
       "element_id": "6173119",
       "set_count": 567,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 2
-      }
-    },
-    {
-      "part": "6541",
-      "ldraw_part": "6541",
-      "name": "Technic Brick 1 x 1 with Pin Hole",
-      "color": "Black",
-      "rb_color": 0,
-      "bl_color": 11,
-      "hex": "#05131D",
-      "qty": 2,
-      "element_id": "654126",
-      "set_count": 485,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
@@ -2794,6 +2959,24 @@
       "part": "2431",
       "ldraw_part": "2431",
       "name": "Tile 1 x 4 with Groove",
+      "color": "Red",
+      "rb_color": 4,
+      "bl_color": 5,
+      "hex": "#C91A09",
+      "qty": 1,
+      "element_id": "243121",
+      "set_count": 594,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 1
+      }
+    },
+    {
+      "part": "2431",
+      "ldraw_part": "2431",
+      "name": "Tile 1 x 4 with Groove",
       "color": "Reddish Brown",
       "rb_color": 70,
       "bl_color": 88,
@@ -2899,24 +3082,6 @@
       }
     },
     {
-      "part": "3003",
-      "ldraw_part": "3003",
-      "name": "Brick 2 x 2",
-      "color": "Green",
-      "rb_color": 2,
-      "bl_color": 6,
-      "hex": "#237841",
-      "qty": 1,
-      "element_id": "300328",
-      "set_count": 508,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 1
-      }
-    },
-    {
       "part": "3020",
       "ldraw_part": "3020",
       "name": "Plate 2 x 4",
@@ -2953,52 +3118,16 @@
       }
     },
     {
-      "part": "3020",
-      "ldraw_part": "3020",
-      "name": "Plate 2 x 4",
-      "color": "Medium Nougat",
-      "rb_color": 84,
-      "bl_color": 150,
-      "hex": "#AA7D55",
+      "part": "3021",
+      "ldraw_part": "3021",
+      "name": "Plate 2 x 3",
+      "color": "Black",
+      "rb_color": 0,
+      "bl_color": 11,
+      "hex": "#05131D",
       "qty": 1,
-      "element_id": "6093494",
-      "set_count": 224,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 1
-      }
-    },
-    {
-      "part": "3020",
-      "ldraw_part": "3020",
-      "name": "Plate 2 x 4",
-      "color": "Red",
-      "rb_color": 4,
-      "bl_color": 5,
-      "hex": "#C91A09",
-      "qty": 1,
-      "element_id": "302021",
-      "set_count": 1724,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 1
-      }
-    },
-    {
-      "part": "3022",
-      "ldraw_part": "3022",
-      "name": "Plate 2 x 2",
-      "color": "Red",
-      "rb_color": 4,
-      "bl_color": 5,
-      "hex": "#C91A09",
-      "qty": 1,
-      "element_id": "302221",
-      "set_count": 1611,
+      "element_id": "302126",
+      "set_count": 2123,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
@@ -3072,6 +3201,24 @@
       "element_id": "6102990",
       "set_count": 120,
       "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 1
+      }
+    },
+    {
+      "part": "3070b",
+      "ldraw_part": "3070b",
+      "name": "Tile 1 x 1 with Groove",
+      "color": "Red",
+      "rb_color": 4,
+      "bl_color": 5,
+      "hex": "#C91A09",
+      "qty": 1,
+      "element_id": "307021",
+      "set_count": 692,
+      "max_year": 2027,
       "status": "OK",
       "note": "common",
       "models": {
@@ -3244,24 +3391,6 @@
       "part": "3460",
       "ldraw_part": "3460",
       "name": "Plate 1 x 8",
-      "color": "Light Bluish Gray",
-      "rb_color": 71,
-      "bl_color": 86,
-      "hex": "#A0A5A9",
-      "qty": 1,
-      "element_id": "4211425",
-      "set_count": 705,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 1
-      }
-    },
-    {
-      "part": "3460",
-      "ldraw_part": "3460",
-      "name": "Plate 1 x 8",
       "color": "Red",
       "rb_color": 4,
       "bl_color": 5,
@@ -3280,18 +3409,54 @@
       "part": "3623",
       "ldraw_part": "3623",
       "name": "Plate 1 x 3",
-      "color": "Light Bluish Gray",
-      "rb_color": 71,
-      "bl_color": 86,
-      "hex": "#A0A5A9",
+      "color": "Dark Bluish Gray",
+      "rb_color": 72,
+      "bl_color": 85,
+      "hex": "#6C6E68",
       "qty": 1,
-      "element_id": "3623194",
-      "set_count": 963,
+      "element_id": "4211133",
+      "set_count": 843,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 1
+      }
+    },
+    {
+      "part": "3623",
+      "ldraw_part": "3623",
+      "name": "Plate 1 x 3",
+      "color": "Red",
+      "rb_color": 4,
+      "bl_color": 5,
+      "hex": "#C91A09",
+      "qty": 1,
+      "element_id": "362321",
+      "set_count": 782,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 1
+      }
+    },
+    {
+      "part": "3623",
+      "ldraw_part": "3623",
+      "name": "Plate 1 x 3",
+      "color": "White",
+      "rb_color": 15,
+      "bl_color": 1,
+      "hex": "#FFFFFF",
+      "qty": 1,
+      "element_id": "362301",
+      "set_count": 1221,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "kipper": 1
       }
     },
     {
@@ -3331,52 +3496,16 @@
       }
     },
     {
-      "part": "3706",
-      "ldraw_part": "3706",
-      "name": "Technic Axle 6",
-      "color": "Black",
-      "rb_color": 0,
-      "bl_color": 11,
-      "hex": "#05131D",
-      "qty": 1,
-      "element_id": "370626",
-      "set_count": 1459,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 1
-      }
-    },
-    {
       "part": "3710",
       "ldraw_part": "3710",
       "name": "Plate 1 x 4",
-      "color": "Dark Bluish Gray",
-      "rb_color": 72,
-      "bl_color": 85,
-      "hex": "#6C6E68",
+      "color": "Medium Nougat",
+      "rb_color": 84,
+      "bl_color": 150,
+      "hex": "#AA7D55",
       "qty": 1,
-      "element_id": "4211001",
-      "set_count": 1347,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 1
-      }
-    },
-    {
-      "part": "3710",
-      "ldraw_part": "3710",
-      "name": "Plate 1 x 4",
-      "color": "Red",
-      "rb_color": 4,
-      "bl_color": 5,
-      "hex": "#C91A09",
-      "qty": 1,
-      "element_id": "371021",
-      "set_count": 1351,
+      "element_id": "6167700",
+      "set_count": 211,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
@@ -3493,24 +3622,6 @@
       }
     },
     {
-      "part": "4032a",
-      "ldraw_part": "4032",
-      "name": "Plate Round 2 x 2 with Axle Hole Type 2 (X Opening)",
-      "color": "Yellow",
-      "rb_color": 14,
-      "bl_color": 3,
-      "hex": "#F2CD37",
-      "qty": 1,
-      "element_id": "403224",
-      "set_count": 495,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "mapped\u21924032a",
-      "models": {
-        "kartoffelroder": 1
-      }
-    },
-    {
       "part": "40490",
       "ldraw_part": "40490",
       "name": "Technic Beam 1 x 9 Thick",
@@ -3583,42 +3694,6 @@
       }
     },
     {
-      "part": "4740",
-      "ldraw_part": "4740",
-      "name": "Dish 2 x 2 Inverted [Radar]",
-      "color": "Light Bluish Gray",
-      "rb_color": 71,
-      "bl_color": 86,
-      "hex": "#A0A5A9",
-      "qty": 1,
-      "element_id": "4211512",
-      "set_count": 421,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "drehpflug": 1
-      }
-    },
-    {
-      "part": "4740",
-      "ldraw_part": "4740",
-      "name": "Dish 2 x 2 Inverted [Radar]",
-      "color": "Red",
-      "rb_color": 4,
-      "bl_color": 5,
-      "hex": "#C91A09",
-      "qty": 1,
-      "element_id": "4107619",
-      "set_count": 114,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "kartoffelroder": 1
-      }
-    },
-    {
       "part": "59443",
       "ldraw_part": "59443",
       "name": "Technic Axle Connector Smooth [with x Hole + Orientation]",
@@ -3629,6 +3704,24 @@
       "qty": 1,
       "element_id": "4512360",
       "set_count": 448,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 1
+      }
+    },
+    {
+      "part": "60479",
+      "ldraw_part": "60479",
+      "name": "Plate 1 x 12",
+      "color": "Light Bluish Gray",
+      "rb_color": 71,
+      "bl_color": 86,
+      "hex": "#A0A5A9",
+      "qty": 1,
+      "element_id": "4514846",
+      "set_count": 323,
       "max_year": 2026,
       "status": "OK",
       "note": "common",

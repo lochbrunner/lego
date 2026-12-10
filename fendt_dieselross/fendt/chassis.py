@@ -103,15 +103,9 @@ def build_chassis_submodels(
         # 9L Green (40490) centered at Z = -360 spans Z = -440 .. -280 (shares 6558 3L pin at Z=-280 with rail & splice!)
         frame.add("40490", Color.GREEN, pos=(sx * 20, S.Y_RAIL_LOW, -360), rot=BEAM_Z_HOLES_X, comment="Green inner front nose spine 9L")
 
-        # Vertical 3L Green side splice posts at X = ±60 locking lower rail, upper rail & 64179 into one rigid girder!
-        # At Z=-300: single 6558 3L pin locks nose spine (X=±20) + lower rail (X=±40) + tie post (X=±60) with ZERO double-pin clash!
-        for z_post in (-300, -60):
-            frame.add("32523", Color.GREEN, pos=(sx * 60, S.Y_RAIL_HIGH, z_post), rot=BEAM_Y_HOLES_X, comment="Green rail tie post 3L")
-            if z_post == -300:
-                frame.add("6558", Color.BLACK, pos=(sx * 40, S.Y_RAIL_LOW, -300), rot=AXLE_X, comment="Nose-rail-post 3L lock pin")
-            else:
-                frame.add("2780", Color.BLACK, pos=(sx * 50, S.Y_RAIL_LOW, z_post), rot=AXLE_X, comment="Lower rail lock pin")
-            frame.add("2780", Color.BLACK, pos=(sx * 50, S.Y_RAIL_HIGH, z_post), rot=AXLE_X, comment="Upper rail lock pin")
+        # Vertical 3L Green side splice post at Z=-300 (outboard X=±60): single 6558 3L pin locks nose spine + lower rail + post; top locks cradle!
+        frame.add("32523", Color.GREEN, pos=(sx * 60, S.Y_RAIL_HIGH, -300), rot=BEAM_Y_HOLES_X, comment="Green front rail tie post 3L")
+        frame.add("6558", Color.BLACK, pos=(sx * 40, S.Y_RAIL_LOW, -300), rot=AXLE_X, comment="Nose-rail-post 3L lock pin")
 
         # 3L Green side splice beam at X = ±60, Y = -134, Z = -260 (spans -280..-240 -> 20 LDU clear ahead of folded mower teeth!)
         # Single 6558 3L pins lock nose+rail+splice at Z=-280 and mower hanger+rail+splice at Z=-260 (ZERO double pins!)
@@ -130,24 +124,24 @@ def build_chassis_submodels(
             frame.add("15100", Color.BLACK, pos=(sx * 20, S.Y_CRANK, z_eng + zdir * 20), rot=rot_c, comment="Crank bearing perp connector")
             frame.add("2780", Color.BLACK, pos=(sx * 20, S.Y_CRANK, z_eng + zdir * 10), rot=AXLE_Z, comment="Crank bearing lock pin")
     for sx in (-1, 1):
-        # Upper engine cradle rail at X=±40, Y=-174, Z=-260 (9L Green: Z=-340..-180 -> carries BOTH Z=-220 & Z=-340 bearing 15100s!)
+        # Upper engine cradle rail at X=±40, Y=-174, Z=-260 (9L Green: Z=-340..-180 -> carries Z=-220/-340 bearings, Z=-300 post & headlights!)
         frame.add("40490", Color.GREEN, pos=(sx * S.X_FRAME_RAIL, S.Y_CRANK, -260), rot=BEAM_Z_HOLES_X, comment="Green engine cradle rail 9L")
-        for zt in (-300, -180):
-            frame.add("2780", Color.BLACK, pos=(sx * 50, S.Y_CRANK, zt), rot=AXLE_X, comment="Engine cradle lock pin")
+        frame.add("2780", Color.BLACK, pos=(sx * 50, S.Y_CRANK, -300), rot=AXLE_X, comment="Engine cradle front lock pin")
 
     # Compact Steering Box Rear Cross-Tie at Z = -80 (15100 forward at Z=-100 -> zero conflict with rear pins!)
     _add_perp_crossbar_z(frame, Color.GREEN, S.Y_PITMAN, -80.0, z_pin_dir=-1, comment="Steering box rear cross-tie 3L")
 
-    # Green Cast-Iron Rear Axle Trumpets ("Achstrichter") — single 6558 3L pins lock 64179 + inner + outer cleanly!
+    # Green Cast-Iron Rear Axle Trumpets ("Achstrichter") — 5L 32316 beams pinned into 64179's REAL horizontal X-holes at Z = ±40!
     for sx in (-1, 1):
-        frame.add("32523", Color.GREEN, pos=(sx * 60, S.Y_RAIL_LOW, 0), rot=BEAM_Z_HOLES_X, comment="Green rear axle trumpet inner 3L")
-        frame.add("32523", Color.GREEN, pos=(sx * 80, S.Y_RAIL_LOW, 0), rot=BEAM_Z_HOLES_X, comment="Green rear axle trumpet outer 3L")
+        frame.add("32316", Color.GREEN, pos=(sx * 60, S.Y_RAIL_LOW, 0), rot=BEAM_Z_HOLES_X, comment="Green rear axle trumpet inner 5L")
+        frame.add("32316", Color.GREEN, pos=(sx * 80, S.Y_RAIL_LOW, 0), rot=BEAM_Z_HOLES_X, comment="Green rear axle trumpet outer 5L")
         frame.add("32523", Color.GREEN, pos=(sx * 60, S.Y_RAIL_HIGH, 0), rot=BEAM_Z_HOLES_X, comment="Green rear axle trumpet cap 3L")
-        for zp in (-20, 20):
+        for zp in (-40, 40):
             frame.add("6558", Color.BLACK, pos=(sx * 60, S.Y_RAIL_LOW, zp), rot=AXLE_X, comment="Trumpet 3-layer 3L lock pin")
+        for zp in (-20, 20):
             frame.add("2780", Color.BLACK, pos=(sx * 50, S.Y_RAIL_HIGH, zp), rot=AXLE_X, comment="Trumpet cap lock pin")
 
-    # Compact Open Driver Footrests at Z=-80 (footplate extends OUTWARD along X -> 10 LDU clear of BOTH Z=-100 cowl & Z=-60 tie post!)
+    # Compact Open Driver Footrests at Z=-80 (footplate extends OUTWARD along X -> 10 LDU clear of BOTH Z=-120 cowl & Z=-60 seat!)
     for sx in (-1, 1):
         frame.add("6541", Color.GREEN, pos=(sx * 60, S.Y_RAIL_LOW - 10, -80), rot=rot_y(90), comment="Footrest Technic mount brick 1x1")
         frame.add("6558", Color.BLACK, pos=(sx * 40, S.Y_RAIL_LOW, -80), rot=AXLE_X, comment="Footrest & mower rear hanger 3L lock pin")
@@ -155,10 +149,11 @@ def build_chassis_submodels(
         frame.add("2412b", Color.DARK_BLUISH_GRAY, pos=(sx * 70, S.Y_RAIL_LOW - 26, -80), rot=IDENTITY, comment="Footplate perforated grip")
 
     # Rock-Solid Pinned Green Cast-Iron Front Axle Bolster & Forward Tow Jaw (at Z = -440!)
-    frame.add("3700", Color.GREEN, pos=(0, -144, -440), rot=rot_y(90), comment="Green bolster top Technic brick")
+    # Captive 6541 (sandwiched cleanly between X=±20 nose spines!) -> 3005 -> 15573 jumper -> 3700 bolster (100% exact studs!)
+    frame.add("6541", Color.GREEN, pos=(0, -144, -440), rot=rot_y(90), comment="Green bolster top Technic brick 1x1")
     frame.add("4519", Color.LIGHT_BLUISH_GRAY, pos=(0, S.Y_RAIL_LOW, -440), rot=AXLE_X, comment="Bolster-to-spine 3L lock axle")
-    frame.add("3003", Color.GREEN, pos=(0, -120, -440), comment="Green front bolster mid 2x2")
-    frame.add("3022", Color.GREEN, pos=(0, -96, -440), comment="Green front bolster 1-plate spacer")
+    frame.add("3005", Color.GREEN, pos=(0, -120, -440), comment="Green front bolster mid 1x1")
+    frame.add("15573", Color.GREEN, pos=(0, -96, -440), comment="Green front bolster 1x2 jumper spacer")
     frame.add("3700", Color.GREEN, pos=(0, -88, -440), comment="Green front axle pivot bolster (hole at Y=-78.0)")
     # Forward-facing Green front tow clevis at Z=-480 (rot_y(180)*rot_z(90): vertical tow eye along Y, socket ends flush at Z=-450 bolster face!)
     frame.add("32013", Color.GREEN, pos=(0, -78, -480), rot=mat_mul(rot_y(180), rot_z(90)), comment="Green front tow clevis")
@@ -307,11 +302,14 @@ def build_chassis_submodels(
         ksub.add("32523", Color.GREEN, pos=(sx * 20, -90, 0), rot=BEAM_X_HOLES_Y, comment="Front mudguard kingpin arm 3L")
         ksub.add("4274", Color.LIGHT_BLUISH_GRAY, pos=(sx * 40, -100, 0), rot=rot_z(-90), comment="Mudguard mounting stud pin")
         w_mud = sx * 50.0
-        ksub.add("3023", Color.GREEN, pos=(w_mud, -108, 10), rot=rot_y(90), comment="Front mudguard top bridge 1x2")
-        ksub.add("15068", Color.GREEN, pos=(w_mud, -108, 0), rot=IDENTITY, comment="Slim curved Green front mudguard crown")
-        ksub.add("2540", Color.GREEN, pos=(w_mud, -108, 30), rot=rot_y(180), comment="Front mudguard rear hinge bar")
-        ksub.add("61252", Color.GREEN, pos=(w_mud, -96, 48), rot=rot_x(-45), comment="Front mudguard rear hinge clip")
-        ksub.add("15068", Color.GREEN, pos=(w_mud, -78, 66), rot=rot_x(-45), comment="Slim curved Green front mudguard rear lip")
+        # 3022 (2x2) bottom cell (sx*40, -100, 0) clicks DEAD-ON 4274 stud pin; 15068 crown clicks on all 4 top studs; 2540 hangs under rear studs!
+        ksub.add("3022", Color.GREEN, pos=(w_mud, -108, 10), rot=IDENTITY, comment="Front mudguard top base 2x2")
+        ksub.add("15068", Color.GREEN, pos=(w_mud, -108, 10), rot=IDENTITY, comment="Slim curved Green front mudguard crown")
+        ksub.add("2540", Color.GREEN, pos=(w_mud, -100, 20), rot=rot_y(180), comment="Front mudguard rear hinge bar")
+        # 2540 bar at (w_mud, -96, 34); twin 61252 clips at sx*{40,60} grip bar & seat BOTH front cells of 15068 rear lip 100% flush!
+        for xm in (40.0, 60.0):
+            ksub.add("61252", Color.GREEN, pos=(sx * xm, -86, 48), rot=rot_x(-45), comment="Front mudguard rear hinge clip")
+        ksub.add("15068", Color.GREEN, pos=(w_mud, -78.93, 55.07), rot=rot_x(-45), comment="Slim curved Green front mudguard rear lip")
 
     # Single-Piece Rigid Rear Tie-Rod ("Spurstange", 13L DBG beam 41239 spanning exact X = -120..+120, 2 LDU clear below 6632!)
     tie_sub = proj.submodel("steering_tierod", "Rigid 13L Rear Steering Tie-Rod (Spurstange)")

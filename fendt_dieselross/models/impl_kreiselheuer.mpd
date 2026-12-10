@@ -57,8 +57,10 @@
 1 0 -20 -114 330 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Tedder gearbox side rail 5L
 1 4 -40 -154 280 0 -1 0 1 0 0 0 0 1 32316.dat
-0 // Upper rail-to-post pin
-1 0 -50 -154 240 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Upper rail-to-post perp connector
+1 0 -60 -154 260 1 0 0 0 0 -1 0 1 0 15100.dat
+0 // Upper rail-to-post Z-lock pin
+1 0 -60 -154 250 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Rail-to-rear-boom perp connector
 1 0 -20 -154 320 -1 0 0 0 0 -1 0 -1 0 15100.dat
 0 // Rail-to-rear-boom lock pin
@@ -97,8 +99,10 @@
 1 0 20 -114 330 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Tedder gearbox side rail 5L
 1 4 40 -154 280 0 -1 0 1 0 0 0 0 1 32316.dat
-0 // Upper rail-to-post pin
-1 0 50 -154 240 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Upper rail-to-post perp connector
+1 0 60 -154 260 -1 0 0 0 0 -1 0 -1 0 15100.dat
+0 // Upper rail-to-post Z-lock pin
+1 0 60 -154 250 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Rail-to-rear-boom perp connector
 1 0 20 -154 320 1 0 0 0 0 -1 0 1 0 15100.dat
 0 // Rail-to-rear-boom lock pin
@@ -270,8 +274,8 @@
 1 0 0 -36 0 0 -1 0 1 0 0 0 0 1 3705.dat
 0 // Rotor top driven 12T bevel
 1 0 0 -66 0 1 0 0 0 0 -1 0 1 0 32270.dat
-0 // Yellow rotor dome cap
-1 14 0 -24 0 1 0 0 0 1 0 0 0 1 4740.dat
+0 // Yellow rotor hub cap 2x2 round
+1 14 0 -24 0 1 0 0 0 1 0 0 0 1 4032.dat
 0 // Yellow rotor hub wheel
 1 14 0 -10 0 1 0 0 0 0 -1 0 1 0 4185.dat
 0 // Red rotor hub plate
@@ -311,8 +315,8 @@
 1 0 0 -36 0 0 -1 0 1 0 0 0 0 1 3705.dat
 0 // Rotor top driven 12T bevel
 1 0 0 -66 0 1 0 0 0 0 -1 0 1 0 32270.dat
-0 // Yellow rotor dome cap
-1 14 0 -24 0 1 0 0 0 1 0 0 0 1 4740.dat
+0 // Yellow rotor hub cap 2x2 round
+1 14 0 -24 0 1 0 0 0 1 0 0 0 1 4032.dat
 0 // Yellow rotor hub wheel
 1 14 0 -10 0 1 0 0 0 0 -1 0 1 0 4185.dat
 0 // Red rotor hub plate

@@ -61,8 +61,14 @@
 1 0 -50 -134 340 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Lower spine tie pin
 1 0 -50 -94 340 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Headstock-spine-share 3L lock pin
-1 0 -40 -134 240 1 0 0 0 1 0 0 0 1 6558.dat
+0 // Headstock-to-spine perp connector
+1 0 -60 -134 220 1 0 0 0 0 -1 0 1 0 15100.dat
+0 // Headstock-to-spine Z-lock pin
+1 0 -60 -134 230 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Headstock-to-spine perp connector
+1 0 -60 -94 220 1 0 0 0 0 -1 0 1 0 15100.dat
+0 // Headstock-to-spine Z-lock pin
+1 0 -60 -94 230 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Roder main upper spine 7L
 1 4 40 -134 280 0 -1 0 1 0 0 0 0 1 32524.dat
 0 // Roder main lower spine 7L
@@ -79,8 +85,16 @@
 1 0 50 -134 340 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Lower spine tie pin
 1 0 50 -94 340 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Headstock-to-spine lock pin
-1 0 50 -134 240 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Headstock-to-spine perp connector
+1 0 60 -134 220 -1 0 0 0 0 -1 0 -1 0 15100.dat
+0 // Headstock-to-spine Z-lock pin
+1 0 60 -134 230 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Headstock-to-spine perp connector
+1 0 60 -94 220 -1 0 0 0 0 -1 0 -1 0 15100.dat
+0 // Headstock-to-spine Z-lock pin
+1 0 60 -94 230 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Digging share upper spine pin
+1 0 -30 -134 240 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Roder gearbox shaft bearing 3L
 1 4 0 -134 280 0 0 1 1 0 0 0 1 0 32523.dat
 0 // Gearbox bearing perp connector
@@ -231,8 +245,8 @@
 0 Name: impl_roder_spinner.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
-0 // Spinner hub 8L shaft (dual-bearing)
-1 0 0 0 -50 0 0 1 0 1 0 -1 0 0 3707.dat
+0 // Spinner hub 10L shaft (dual-bearing)
+1 0 0 0 -44 0 0 1 0 1 0 -1 0 0 3737.dat
 0 // Lower 16T driven gear
 1 71 0 0 -90 0.9808 -0.1951 0 0.1951 0.9808 0 0 0 1 94925.dat
 0 // Yellow spinner hub flywheel
@@ -241,8 +255,8 @@
 1 4 0 0 0 1 0 0 0 0 -1 0 1 0 4032.dat
 0 // Spinner spoke hub plate B (45 deg)
 1 14 0 0 20 0.7071 0 0.7071 0.7071 0 -0.7071 0 1 0 4032.dat
-0 // Red spinner rear hub cap
-1 4 0 0 38 1 0 0 0 0 -1 0 1 0 4740.dat
+0 // Red spinner hub rear retainer bush
+1 4 0 0 46 1 0 0 0 1 0 0 0 1 3713.dat
 0 // Spinner hub clip #1
 1 4 10 -10 8 1 0 0 0 0 -1 0 1 0 61252.dat
 0 // Spinner radial tine spoke #1
