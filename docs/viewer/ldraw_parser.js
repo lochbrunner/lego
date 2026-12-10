@@ -218,6 +218,20 @@ function evalTerm(term, sliderValues) {
       return Math.cos(rad) * (term.amp ?? 1) + (term.offset ?? 0);
     case "one_minus_cos":
       return (1 - Math.cos(rad)) * (term.amp ?? 1) + (term.offset ?? 0);
+    case "crank_slider_x": {
+      const r = term.r ?? 20, L = term.L ?? 120, dy0 = term.dy0 ?? 48;
+      const dy = dy0 - r * Math.sin(rad);
+      const dx = Math.sqrt(Math.max(1e-6, L * L - dy * dy));
+      const dx0 = Math.sqrt(Math.max(1e-6, L * L - dy0 * dy0));
+      return r * Math.cos(rad) + dx - (r + dx0) + (term.offset ?? 0);
+    }
+    case "crank_slider_deg": {
+      const r = term.r ?? 20, L = term.L ?? 120, dy0 = term.dy0 ?? 48;
+      const dy = dy0 - r * Math.sin(rad);
+      const a = Math.asin(Math.max(-0.9999, Math.min(0.9999, dy / L)));
+      const a0 = Math.asin(Math.max(-0.9999, Math.min(0.9999, dy0 / L)));
+      return ((a - a0) * 180) / Math.PI + (term.offset ?? 0);
+    }
     default:
       return 0;
   }

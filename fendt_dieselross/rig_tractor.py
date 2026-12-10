@@ -140,12 +140,19 @@ def build_kinematic_rig(studio_col: bpy.types.Collection, max_v: Vector) -> bpy.
     add_multi_driver(clutch_ring, "location", 1, ctrl, clutch_vars, f"{ring_y0:.6f} + 0.004 * (1.0 - {engaged_expr})")
     add_multi_driver(clutch_lever, "rotation_euler", 1, ctrl, clutch_vars, f"radians(-14.0) * {engaged_expr}")
 
-    # Eccentric flywheel, 5L hardwood Pitman rod & serrated knife reciprocate ONLY while clutch engaged AND mower lowered!
+    # Eccentric flywheel, 7L hardwood Pitman rod & serrated knife follow EXACT crank-slider kinematics while clutch engaged & lowered!
     drive_clutch_vars = {"v": "drive_deg", "c": "mower_clutch", "f": "mower_fold_deg"}
-    add_multi_driver(mower_ecc, "rotation_euler", 2, ctrl, drive_clutch_vars, f"radians(v) * 1.4 * {engaged_expr}")
-    pit_x0 = mower_pit.location.x
-    add_multi_driver(mower_pit, "location", 0, ctrl, drive_clutch_vars, f"{pit_x0:.6f} + 0.004 * sin(radians(v) * 1.4) * {engaged_expr}")
-    add_multi_driver(mower_knife, "location", 0, ctrl, drive_clutch_vars, f"0.004 * sin(radians(v) * 1.4) * {engaged_expr}")
+    th_m = f"(radians(v) * 1.4 * {engaged_expr})"
+    add_multi_driver(mower_ecc, "rotation_euler", 2, ctrl, drive_clutch_vars, th_m)
+    pit_x0, pit_z0 = mower_pit.location.x, mower_pit.location.z
+    # LDraw R=20 LDU = 0.008 m, L=120 LDU = 0.048 m, dy0=48 LDU = 0.0192 m (LDraw +Y down -> Blender -Z)
+    add_multi_driver(mower_pit, "location", 0, ctrl, drive_clutch_vars, f"{pit_x0:.6f} - 0.008 * (1.0 - cos({th_m}))")
+    add_multi_driver(mower_pit, "location", 2, ctrl, drive_clutch_vars, f"{pit_z0:.6f} - 0.008 * sin({th_m})")
+    add_multi_driver(mower_pit, "rotation_euler", 2, ctrl, drive_clutch_vars, f"asin((48.0 - 20.0 * sin({th_m})) / 120.0) - asin(48.0 / 120.0) + radians(f) * 0.22")
+    add_multi_driver(
+        mower_knife, "location", 0, ctrl, drive_clutch_vars,
+        f"0.0004 * (20.0 * cos({th_m}) + sqrt(max(1.0, 14400.0 - (48.0 - 20.0 * sin({th_m}))**2)) - (20.0 + sqrt(14400.0 - 2304.0)))",
+    )
 
     # Fold entire Mähbalken smoothly UP around longitudinal local Z (0 deg grass-cutting -> 85 deg upright transport!)
     add_driver(mower_bar, "rotation_euler", 2, ctrl, "mower_fold_deg", "-radians(v)")

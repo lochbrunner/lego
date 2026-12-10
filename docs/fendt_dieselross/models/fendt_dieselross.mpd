@@ -63,9 +63,9 @@
 0 // Mähbalken shutoff clutch lever
 1 16 40 -94 -140 0.9703 0 -0.2419 0 1 0 0.2419 0 0.9703 mower_clutch_lever.ldr
 0 // Mähbalken eccentric crank pulley
-1 16 0 -94 -205 1 0 0 0 1 0 0 0 1 mower_eccentric.ldr
+1 16 0 -94 -220 1 0 0 0 1 0 0 0 1 mower_eccentric.ldr
 0 // Mähbalken hardwood Technic pitman rod
-1 16 0 -94 -224 1 0 0 0 1 0 0 0 1 mower_pitman_rod.ldr
+1 16 20 -94 -240 1 0 0 0 1 0 0 0 1 mower_pitman_rod.ldr
 0 // Long Bright-Red hinged right-side Mähbalken cutter bar
 1 16 80 -34 -200 1 0 0 0 1 0 0 0 1 mower_bar_hinged.ldr
 0 // Reciprocating 12-stud Mähbalken serrated knife blade
@@ -742,8 +742,8 @@
 1 0 70 -34 -160 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Mower hinge clevis coupler
 1 0 80 -34 -180 1 0 0 0 0 -1 0 1 0 15100.dat
-0 // Mower fold hinge 3L axle
-1 71 80 -34 -190 0 0 1 0 1 0 -1 0 0 4519.dat
+0 // Mower fold hinge 2L axle
+1 0 80 -34 -190 0 0 1 0 1 0 -1 0 0 32062.dat
 0 // Mower drive shaft bearing 3L
 1 72 0 -94 -100 0 0 1 1 0 0 0 1 0 32523.dat
 0 // Mower bearing hanger 3L
@@ -755,7 +755,7 @@
 0 // Mower bearing hanger 3L
 1 72 20 -114 -80 0 -1 0 0 0 -1 1 0 0 32523.dat
 0 // Mower bearing perp connector
-1 0 20 -94 -80 1 0 0 0 0 -1 0 1 0 15100.dat
+1 0 20 -94 -80 1 0 0 0 0 1 0 -1 0 15100.dat
 0 // Mower bearing lock pin
 1 0 20 -94 -90 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Mower drive shaft bearing 3L
@@ -769,7 +769,7 @@
 0 // Mower bearing hanger 3L
 1 72 20 -114 -260 0 -1 0 0 0 -1 1 0 0 32523.dat
 0 // Mower bearing perp connector
-1 0 20 -94 -260 1 0 0 0 0 -1 0 1 0 15100.dat
+1 0 20 -94 -260 1 0 0 0 0 1 0 -1 0 15100.dat
 0 // Mower bearing lock pin
 1 0 20 -94 -270 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Clutch changeover vertical pivot bearing
@@ -821,13 +821,13 @@
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
 0 // Mower eccentric 10L drive axle
-1 0 0 0 20 0 0 1 0 1 0 -1 0 0 3737.dat
+1 0 0 0 35 0 0 1 0 1 0 -1 0 0 3737.dat
 0 // White 3L driving ring connector hub
-1 15 0 0 65 1 0 0 0 1 0 0 0 1 18948.dat
+1 15 0 0 80 1 0 0 0 1 0 0 0 1 18948.dat
 0 // Mower eccentric flywheel pulley
-1 72 0 0 0 1 0 0 0 1 0 0 0 1 4185.dat
+1 72 0 0 0 0 -1 0 1 0 0 0 0 1 4185.dat
 0 // Eccentric crank drive pin
-1 71 20 0 -12 0 0 1 0 1 0 -1 0 0 3673.dat
+1 71 20 0 -10 0 0 1 0 1 0 -1 0 0 3673.dat
 0 NOFILE
 
 0 FILE mower_pitman_rod.ldr
@@ -835,8 +835,8 @@
 0 Name: mower_pitman_rod.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
-0 // Hardwood Technic pitman rod 5L
-1 70 50 15 0 -0.4478 0 0.8942 0.8942 0 0.4478 0 1 0 32316.dat
+0 // Hardwood Technic pitman rod 7L
+1 70 54.991 23.996 0 -0.4 0 0.9165 0.9165 0 0.4 0 1 0 32524.dat
 0 NOFILE
 
 0 FILE mower_bar_hinged.ldr
@@ -911,8 +911,10 @@
 0 Name: mower_knife_blade.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
-0 // Reciprocating knife head pad 1x1
-1 71 50 -10 -20 1 0 0 0 1 0 0 0 1 3024.dat
+0 // Reciprocating knife head Technic brick 1x1
+1 71 50 -26 -20 1 0 0 0 1 0 0 0 1 6541.dat
+0 // Knife head Pitman pivot pin
+1 71 50 -12 -30 0 0 1 0 1 0 -1 0 0 3673.dat
 0 // Sliding steel knife bar inner 1x8
 1 71 120 -2 -20 1 0 0 0 1 0 0 0 1 3460.dat
 0 // Sliding steel knife bar outer 1x3

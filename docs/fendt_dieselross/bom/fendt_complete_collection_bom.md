@@ -1,6 +1,6 @@
 # BOM Report: fendt_complete_collection
 
-- **Total pieces:** 1160
+- **Total pieces:** 1161
 - **Unique lots:** 206
 - **Errors (unavailable):** 0
 - **Warnings (rare/retired):** 2
@@ -16,8 +16,8 @@
 | WARN | 22 | `6558` | Black | 463 | 2013 | `655826` | Technic Pin Long with Friction Ridges Lengthwise, 2 Center Slots | old (last 2013) |
 | OK | 19 | `32523` | Red | 174 | 2026 | `4153718` | Technic Beam 1 x 3 Thick | common |
 | OK | 18 | `15068` | Green | 100 | 2026 | `6116259` | Brick Curved 2 x 2 x 2/3 | common |
+| OK | 16 | `32062` | Black | 1231 | 2026 | `3206226` | Technic Axle 2 Notched | common |
 | OK | 16 | `48729b` | Light Bluish Gray | 296 | 2025 | `4222045` | Bar 1L with Clip [Cut Edges and One Side Hole] [Gap in Clip] | common |
-| OK | 15 | `32062` | Black | 1231 | 2026 | `3206226` | Technic Axle 2 Notched | common |
 | OK | 14 | `4274` | Light Bluish Gray | 1415 | 2026 | `4274194` | Technic Pin 1/2 without Friction Ridges | common |
 | OK | 14 | `87087` | Black | 505 | 2026 | `4558954` | Brick Special 1 x 1 with Stud on 1 Side | common |
 | OK | 12 | `3023` | Green | 766 | 2026 | `302328` | Plate 1 x 2 | common |
@@ -54,17 +54,17 @@
 | OK | 6 | `3024` | Yellow | 673 | 2026 | `302424` | Plate 1 x 1 | common |
 | OK | 6 | `3035` | Reddish Brown | 179 | 2026 | `4211207` | Plate 4 x 8 | common |
 | OK | 6 | `3623` | Black | 1529 | 2026 | `362326` | Plate 1 x 3 | common |
-| OK | 6 | `4519` | Light Bluish Gray | 1652 | 2026 | `4211815` | Technic Axle 3 | common |
+| OK | 6 | `3673` | Light Bluish Gray | 1540 | 2026 | `3673194` | Technic Pin without Friction Ridges Lengthwise | common |
 | OK | 6 | `6141` | Green | 363 | 2026 | `4218588` | Plate Round 1 x 1 with Open Stud | mapped→6141 |
 | OK | 6 | `6141` | Trans-Orange | 868 | 2026 | `4222960` | Plate Round 1 x 1 with Solid Stud | common |
 | OK | 6 | `87087` | Tan | 358 | 2026 | `4579260` | Brick Special 1 x 1 with Stud on 1 Side | common |
 | OK | 5 | `3010` | Medium Nougat | 87 | 2026 | `6047565` | Brick 1 x 4 | common |
 | OK | 5 | `3062b` | Black | 1041 | 2026 | `306226` | Brick Round 1 x 1 Open Stud | common |
 | OK | 5 | `3069b` | Green | 292 | 2026 | `306928` | Tile 1 x 2 with Groove | common |
-| OK | 5 | `3673` | Light Bluish Gray | 1540 | 2026 | `3673194` | Technic Pin without Friction Ridges Lengthwise | common |
 | OK | 5 | `3700` | Black | 902 | 2026 | `370026` | Technic Brick 1 x 2 [1 Pin Hole] | common |
 | OK | 5 | `3705` | Black | 1922 | 2026 | `370526` | Technic Axle 4 | common |
 | OK | 5 | `3710` | Green | 455 | 2026 | `371028` | Plate 1 x 4 | common |
+| OK | 5 | `4519` | Light Bluish Gray | 1652 | 2026 | `4211815` | Technic Axle 3 | common |
 | OK | 5 | `61252` | Red | 213 | 2026 | `601921` | Plate Special 1 x 1 with Clip Horizontal [Thick Open O Clip] | common |
 | OK | 4 | `2412b` | Dark Bluish Gray | 968 | 2026 | `4210631` | Tile Special 1 x 2 Grille with Bottom Groove | common |
 | OK | 4 | `3004` | Tan | 758 | 2026 | `300405` | Brick 1 x 2 | common |
@@ -168,7 +168,6 @@
 | OK | 1 | `3020` | Medium Nougat | 224 | 2026 | `6093494` | Plate 2 x 4 | common |
 | OK | 1 | `3020` | Red | 1724 | 2026 | `302021` | Plate 2 x 4 | common |
 | OK | 1 | `3022` | Red | 1611 | 2026 | `302221` | Plate 2 x 2 | common |
-| OK | 1 | `3024` | Light Bluish Gray | 1045 | 2026 | `4211399` | Plate 1 x 1 | common |
 | OK | 1 | `3034` | Green | 208 | 2026 | `303428` | Plate 2 x 8 | common |
 | OK | 1 | `30374` | Red | 84 | 2026 | `4648251` | Bar 4L (Lightsaber Blade / Wand) | common |
 | OK | 1 | `3062b` | Light Bluish Gray | 583 | 2026 | `4211412` | Brick Round 1 x 1 Open Stud | common |
@@ -179,7 +178,7 @@
 | OK | 1 | `32039` | Red | 138 | 2026 | `4118897` | Technic Axle Connector with Axle Hole | common |
 | OK | 1 | `32072` | Black | 168 | 2026 | `6284188` | Technic Knob Wheel | common |
 | OK | 1 | `32123b` | Yellow | 872 | 2026 | `4239601` | Technic Bush 1/2 Smooth with Axle Hole Semi-Reduced | common |
-| OK | 1 | `32316` | Reddish Brown | 16 | 2026 | `4211334` | Technic Beam 1 x 5 Thick | common |
+| OK | 1 | `32524` | Reddish Brown | 15 | 2026 | `4211277` | Technic Beam 1 x 7 Thick | common |
 | OK | 1 | `3460` | Black | 1169 | 2026 | `346026` | Plate 1 x 8 | common |
 | OK | 1 | `3460` | Dark Bluish Gray | 686 | 2026 | `4210998` | Plate 1 x 8 | common |
 | OK | 1 | `3460` | Light Bluish Gray | 705 | 2026 | `4211425` | Plate 1 x 8 | common |
@@ -212,4 +211,5 @@
 | OK | 1 | `62821b` | Dark Bluish Gray | 97 | 2026 | `4525184` | Technic Gear Differential with Inner Tabs and Closed Center, 28 Bevel Teeth [Beveled Edge] | mapped→62821b |
 | OK | 1 | `64179` | Black | 66 | 2026 | `6016154` | Technic Beam Frame 5 x 7 with 3 x 5 Opening Thick | common |
 | OK | 1 | `6536` | Dark Bluish Gray | 198 | 2026 | `4210851` | Technic Axle and Pin Connector Perpendicular | common |
+| OK | 1 | `6541` | Light Bluish Gray | 392 | 2026 | `4211535` | Technic Brick 1 x 1 with Pin Hole | common |
 | OK | 1 | `6641` | Red | 85 | 2026 | `6313493` | Technic Changeover Catch - + Opening | common |

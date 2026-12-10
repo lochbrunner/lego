@@ -316,9 +316,9 @@
         {
           "slider": "drive_deg",
           "axis": "tx",
-          "op": "sin",
+          "op": "one_minus_cos",
           "freq": 1.4,
-          "amp": 10,
+          "amp": -20,
           "gate": [
             {
               "slider": "mower_clutch",
@@ -329,6 +329,48 @@
               "max": 10.0
             }
           ]
+        },
+        {
+          "slider": "drive_deg",
+          "axis": "ty",
+          "op": "sin",
+          "freq": 1.4,
+          "amp": 20,
+          "gate": [
+            {
+              "slider": "mower_clutch",
+              "min": 0.5
+            },
+            {
+              "slider": "mower_fold_deg",
+              "max": 10.0
+            }
+          ]
+        },
+        {
+          "slider": "drive_deg",
+          "axis": "rz",
+          "op": "crank_slider_deg",
+          "freq": 1.4,
+          "r": 20,
+          "L": 120,
+          "dy0": 48,
+          "gate": [
+            {
+              "slider": "mower_clutch",
+              "min": 0.5
+            },
+            {
+              "slider": "mower_fold_deg",
+              "max": 10.0
+            }
+          ]
+        },
+        {
+          "slider": "mower_fold_deg",
+          "axis": "rz",
+          "op": "scale",
+          "k": 0.22
         }
       ]
     },
@@ -350,9 +392,11 @@
         {
           "slider": "drive_deg",
           "axis": "tx",
-          "op": "sin",
+          "op": "crank_slider_x",
           "freq": 1.4,
-          "amp": 10,
+          "r": 20,
+          "L": 120,
+          "dy0": 48,
           "gate": [
             {
               "slider": "mower_clutch",

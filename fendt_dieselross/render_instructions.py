@@ -89,7 +89,7 @@ BOOKS: tuple[BookSpec, ...] = (
             StepSpec(
                 "tractor_s09",
                 "Mähbalken Clutch Gearbox, Shutoff Lever & Hardwood Pitman",
-                "Pin the vertical Green mower drop bracket and dual lower shaft bearings, install the real Technic driving-ring clutch (18946 Red 16T clutch gear + 18948 hub + 18947 driving ring + 6641 Red changeover catch & outboard shutoff lever), eccentric pulley, and 5L hardwood Pitman rod.",
+                "Pin the vertical Green mower drop bracket and dual lower shaft bearings, install the real Technic driving-ring clutch (18946 Red 16T clutch gear + 18948 hub + 18947 driving ring + 6641 Red changeover catch & outboard shutoff lever), eccentric pulley, and double-pinned 7L hardwood Pitman rod.",
                 (("mower_mount", None, None), ("mower_clutch_gear", None, None), ("mower_clutch_ring", None, None), ("mower_clutch_lever", None, None), ("mower_eccentric", None, None), ("mower_pitman_rod", None, None)),
                 48.0, 22.0,
             ),

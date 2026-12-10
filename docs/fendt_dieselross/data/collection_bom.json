@@ -1,6 +1,6 @@
 {
   "title": "Classic 1950s Fendt Dieselross F24 \u2014 Complete 5-Model LEGO Collection",
-  "total_pieces": 1160,
+  "total_pieces": 1161,
   "unique_lots": 206,
   "errors": 0,
   "warnings": 2,
@@ -8,7 +8,7 @@
     {
       "key": "tractor",
       "title": "Fendt Dieselross F24 + M\u00e4hbalken",
-      "pieces": 589,
+      "pieces": 590,
       "unique_lots": 146,
       "errors": 0,
       "warnings": 2
@@ -225,6 +225,28 @@
       }
     },
     {
+      "part": "32062",
+      "ldraw_part": "32062",
+      "name": "Technic Axle 2 Notched",
+      "color": "Black",
+      "rb_color": 0,
+      "bl_color": 11,
+      "hex": "#05131D",
+      "qty": 16,
+      "element_id": "3206226",
+      "set_count": 1231,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 8,
+        "kreiselheuer": 2,
+        "kartoffelroder": 1,
+        "drehpflug": 3,
+        "kipper": 2
+      }
+    },
+    {
       "part": "48729b",
       "ldraw_part": "48729b",
       "name": "Bar 1L with Clip [Cut Edges and One Side Hole] [Gap in Clip]",
@@ -241,28 +263,6 @@
       "models": {
         "kreiselheuer": 8,
         "kartoffelroder": 8
-      }
-    },
-    {
-      "part": "32062",
-      "ldraw_part": "32062",
-      "name": "Technic Axle 2 Notched",
-      "color": "Black",
-      "rb_color": 0,
-      "bl_color": 11,
-      "hex": "#05131D",
-      "qty": 15,
-      "element_id": "3206226",
-      "set_count": 1231,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 7,
-        "kreiselheuer": 2,
-        "kartoffelroder": 1,
-        "drehpflug": 3,
-        "kipper": 2
       }
     },
     {
@@ -935,16 +935,16 @@
       }
     },
     {
-      "part": "4519",
-      "ldraw_part": "4519",
-      "name": "Technic Axle 3",
+      "part": "3673",
+      "ldraw_part": "3673",
+      "name": "Technic Pin without Friction Ridges Lengthwise",
       "color": "Light Bluish Gray",
       "rb_color": 71,
       "bl_color": 86,
       "hex": "#A0A5A9",
       "qty": 6,
-      "element_id": "4211815",
-      "set_count": 1652,
+      "element_id": "3673194",
+      "set_count": 1540,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
@@ -1063,24 +1063,6 @@
       }
     },
     {
-      "part": "3673",
-      "ldraw_part": "3673",
-      "name": "Technic Pin without Friction Ridges Lengthwise",
-      "color": "Light Bluish Gray",
-      "rb_color": 71,
-      "bl_color": 86,
-      "hex": "#A0A5A9",
-      "qty": 5,
-      "element_id": "3673194",
-      "set_count": 1540,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 5
-      }
-    },
-    {
       "part": "3700",
       "ldraw_part": "3700",
       "name": "Technic Brick 1 x 2 [1 Pin Hole]",
@@ -1129,6 +1111,24 @@
       "qty": 5,
       "element_id": "371028",
       "set_count": 455,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 5
+      }
+    },
+    {
+      "part": "4519",
+      "ldraw_part": "4519",
+      "name": "Technic Axle 3",
+      "color": "Light Bluish Gray",
+      "rb_color": 71,
+      "bl_color": 86,
+      "hex": "#A0A5A9",
+      "qty": 5,
+      "element_id": "4211815",
+      "set_count": 1652,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
@@ -3007,24 +3007,6 @@
       }
     },
     {
-      "part": "3024",
-      "ldraw_part": "3024",
-      "name": "Plate 1 x 1",
-      "color": "Light Bluish Gray",
-      "rb_color": 71,
-      "bl_color": 86,
-      "hex": "#A0A5A9",
-      "qty": 1,
-      "element_id": "4211399",
-      "set_count": 1045,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 1
-      }
-    },
-    {
       "part": "3034",
       "ldraw_part": "3034",
       "name": "Plate 2 x 8",
@@ -3205,16 +3187,16 @@
       }
     },
     {
-      "part": "32316",
-      "ldraw_part": "32316",
-      "name": "Technic Beam 1 x 5 Thick",
+      "part": "32524",
+      "ldraw_part": "32524",
+      "name": "Technic Beam 1 x 7 Thick",
       "color": "Reddish Brown",
       "rb_color": 70,
       "bl_color": 88,
       "hex": "#582A12",
       "qty": 1,
-      "element_id": "4211334",
-      "set_count": 16,
+      "element_id": "4211277",
+      "set_count": 15,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
@@ -3791,6 +3773,24 @@
       "qty": 1,
       "element_id": "4210851",
       "set_count": 198,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 1
+      }
+    },
+    {
+      "part": "6541",
+      "ldraw_part": "6541",
+      "name": "Technic Brick 1 x 1 with Pin Hole",
+      "color": "Light Bluish Gray",
+      "rb_color": 71,
+      "bl_color": 86,
+      "hex": "#A0A5A9",
+      "qty": 1,
+      "element_id": "4211535",
+      "set_count": 392,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
