@@ -15,5 +15,7 @@ data/downloads/
 *.blend2
 renders/*.png
 renders/*.jpg
-renders/*.mp4
+*.mp4
+*.mov
+*.webm
 sim/*.blend

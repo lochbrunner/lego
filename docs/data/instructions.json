@@ -1,0 +1,2984 @@
+{
+  "project": "Classic 1950s Fendt Dieselross F24 \u2014 LEGO Technic & System Collection",
+  "total_books": 5,
+  "total_steps": 28,
+  "total_pieces": 1061,
+  "books": [
+    {
+      "book_id": "tractor",
+      "book_num": 1,
+      "title": "Fendt Dieselross F24 + M\u00e4hbalken",
+      "subtitle": "Classic 1950s Open-Frame 1:11 Scale Tractor with Working Steering, 2-Cyl Engine, PTO, 3-Point Hitch & Folding Side Mower",
+      "hero_img": "img/hero/fendt_v2_ref_front_left.png",
+      "bom_stem": "fendt_dieselross",
+      "total_pieces": 558,
+      "step_count": 16,
+      "steps": [
+        {
+          "step_num": 1,
+          "step_id": "tractor_s01",
+          "title": "Green Cast-Iron Backbone & Narrow Nose Spine",
+          "note": "Assemble the Black 5\u00d77 differential frame (64179), twin Fendt Green lower/upper rails, narrow X=\u00b120 front nose spine (40490), and vertical rail tie posts locked with Black 2780 friction pins.",
+          "image": "img/steps/tractor_s01.png",
+          "pieces_added": 45,
+          "pieces_cumulative": 45,
+          "parts": [
+            {
+              "part": "2780",
+              "name": "Technic Pin with Friction Ridges Lengthwise and Center Slots",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 22,
+              "element_id": "4121715"
+            },
+            {
+              "part": "32523",
+              "name": "Technic Beam 1 x 3 Thick",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 14,
+              "element_id": "6007973"
+            },
+            {
+              "part": "40490",
+              "name": "Technic Beam 1 x 9 Thick",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 4,
+              "element_id": "6036624"
+            },
+            {
+              "part": "15100",
+              "name": "Technic Pin Connector Hub with 1 Pin with Friction Ridges Lengthwise",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 2,
+              "element_id": "6073231"
+            },
+            {
+              "part": "32278",
+              "name": "Technic Beam 1 x 15 Thick",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 2,
+              "element_id": "4163802"
+            },
+            {
+              "part": "64179",
+              "name": "Technic Beam Frame 5 x 7 with 3 x 5 Opening Thick",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 1,
+              "element_id": "6016154"
+            }
+          ]
+        },
+        {
+          "step_num": 2,
+          "step_id": "tractor_s02",
+          "title": "Engine Cradle, Steering Gearbox & Rear Axle Trumpets",
+          "note": "Add the upper engine crank bearings, perpendicular 15100 steering box walls, compact Green rear axle trumpets (Achstrichter), and pinned 3700 driver footplates.",
+          "image": "img/steps/tractor_s02.png",
+          "pieces_added": 50,
+          "pieces_cumulative": 95,
+          "parts": [
+            {
+              "part": "2780",
+              "name": "Technic Pin with Friction Ridges Lengthwise and Center Slots",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 26,
+              "element_id": "4121715"
+            },
+            {
+              "part": "15100",
+              "name": "Technic Pin Connector Hub with 1 Pin with Friction Ridges Lengthwise",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 8,
+              "element_id": "6073231"
+            },
+            {
+              "part": "32523",
+              "name": "Technic Beam 1 x 3 Thick",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 8,
+              "element_id": "6007973"
+            },
+            {
+              "part": "2412b",
+              "name": "Tile Special 1 x 2 Grille with Bottom Groove",
+              "color": "Dark Bluish Gray",
+              "hex": "#6C6E68",
+              "qty": 2,
+              "element_id": "4210631"
+            },
+            {
+              "part": "3023",
+              "name": "Plate 1 x 2",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 2,
+              "element_id": "302328"
+            },
+            {
+              "part": "32524",
+              "name": "Technic Beam 1 x 7 Thick",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 2,
+              "element_id": "6038628"
+            },
+            {
+              "part": "3700",
+              "name": "Technic Brick 1 x 2 [1 Pin Hole]",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 2,
+              "element_id": "4157133"
+            }
+          ]
+        },
+        {
+          "step_num": 3,
+          "step_id": "tractor_s03",
+          "title": "Front Axle Bolster, Hitch Tower & Worm Box",
+          "note": "Pin the front 3700 bolster stack (hole at exact Y=-78 for Option B front wheels) onto the nose spine with a 3L axle, and build the open Green rear 3-point hitch towers and top worm-gear bearing box.",
+          "image": "img/steps/tractor_s03.png",
+          "pieces_added": 27,
+          "pieces_cumulative": 122,
+          "parts": [
+            {
+              "part": "2780",
+              "name": "Technic Pin with Friction Ridges Lengthwise and Center Slots",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 8,
+              "element_id": "4121715"
+            },
+            {
+              "part": "32523",
+              "name": "Technic Beam 1 x 3 Thick",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 6,
+              "element_id": "6007973"
+            },
+            {
+              "part": "4519",
+              "name": "Technic Axle 3",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 3,
+              "element_id": "4211815"
+            },
+            {
+              "part": "15100",
+              "name": "Technic Pin Connector Hub with 1 Pin with Friction Ridges Lengthwise",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 2,
+              "element_id": "6073231"
+            },
+            {
+              "part": "32524",
+              "name": "Technic Beam 1 x 7 Thick",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 2,
+              "element_id": "6038628"
+            },
+            {
+              "part": "3700",
+              "name": "Technic Brick 1 x 2 [1 Pin Hole]",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 2,
+              "element_id": "4157133"
+            },
+            {
+              "part": "3003",
+              "name": "Brick 2 x 2",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 1,
+              "element_id": "300328"
+            },
+            {
+              "part": "3022",
+              "name": "Plate 2 x 2",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 1,
+              "element_id": "302228"
+            },
+            {
+              "part": "32013",
+              "name": "Technic Axle and Pin Connector Angled #1",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 1,
+              "element_id": "4199244"
+            },
+            {
+              "part": "32062",
+              "name": "Technic Axle 2 Notched",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 1,
+              "element_id": "3206226"
+            }
+          ]
+        },
+        {
+          "step_num": 4,
+          "step_id": "tractor_s04",
+          "title": "Rear Differential, Spinning PTO & Forward Driveshaft",
+          "note": "Install the 62821 28T bevel differential inside the 5\u00d77 frame, mesh the rear PTO 20T bevel pinion & spline sleeve behind it, and install the forward 16T engine driveshaft.",
+          "image": "img/steps/tractor_s04.png",
+          "pieces_added": 9,
+          "pieces_cumulative": 131,
+          "parts": [
+            {
+              "part": "18575",
+              "name": "Technic Gear 20 Tooth Double Bevel with Axle Hole Type 2 [X Opening]",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 2,
+              "element_id": "6346535"
+            },
+            {
+              "part": "10928",
+              "name": "Technic Gear 8 Tooth [Reinforced]",
+              "color": "Dark Bluish Gray",
+              "hex": "#6C6E68",
+              "qty": 1,
+              "element_id": "6631413"
+            },
+            {
+              "part": "32073",
+              "name": "Technic Axle 5",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 1,
+              "element_id": "4211639"
+            },
+            {
+              "part": "3707",
+              "name": "Technic Axle 8",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 1,
+              "element_id": "370726"
+            },
+            {
+              "part": "59443",
+              "name": "Technic Axle Connector Smooth [with x Hole + Orientation]",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 1,
+              "element_id": "4512360"
+            },
+            {
+              "part": "62821b",
+              "name": "Technic Gear Differential with Inner Tabs and Closed Center, 28 Bevel Teeth [Beveled Edge]",
+              "color": "Dark Bluish Gray",
+              "hex": "#6C6E68",
+              "qty": 1,
+              "element_id": "4525184"
+            },
+            {
+              "part": "6589",
+              "name": "Technic Gear 12 Tooth Bevel",
+              "color": "Tan",
+              "hex": "#E4CD9E",
+              "qty": 1,
+              "element_id": "4565452"
+            },
+            {
+              "part": "94925",
+              "name": "Technic Gear 16 Tooth Reinforced [New Style]",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 1,
+              "element_id": "4211563"
+            }
+          ]
+        },
+        {
+          "step_num": 5,
+          "step_id": "tractor_s05",
+          "title": "2-Cylinder Inline Dieselross Piston Engine & Fan",
+          "note": "Mount the twin Technic cylinders (2850b) with Green valve cover, crankshaft throws (2853a) phased 180\u00b0 apart, yellow pistons & conrods, front flywheel pulley, and 3-blade radiator fan.",
+          "image": "img/steps/tractor_s05.png",
+          "pieces_added": 16,
+          "pieces_cumulative": 147,
+          "parts": [
+            {
+              "part": "2412b",
+              "name": "Tile Special 1 x 2 Grille with Bottom Groove",
+              "color": "Dark Bluish Gray",
+              "hex": "#6C6E68",
+              "qty": 2,
+              "element_id": "4210631"
+            },
+            {
+              "part": "2850b",
+              "name": "Technic Engine Cylinder without Side Slots, with Bottom Slots",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 2,
+              "element_id": "6514436"
+            },
+            {
+              "part": "2851",
+              "name": "Technic Engine Piston Round",
+              "color": "Yellow",
+              "hex": "#F2CD37",
+              "qty": 2,
+              "element_id": "4112203"
+            },
+            {
+              "part": "2852",
+              "name": "Technic Engine Connecting Rod",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 2,
+              "element_id": "6000018"
+            },
+            {
+              "part": "2853",
+              "name": "Technic Engine Crankshaft",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 2,
+              "element_id": "6640384"
+            },
+            {
+              "part": "3020",
+              "name": "Plate 2 x 4",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 1,
+              "element_id": "302028"
+            },
+            {
+              "part": "3705",
+              "name": "Technic Axle 4",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 1,
+              "element_id": "370526"
+            },
+            {
+              "part": "4185",
+              "name": "Technic Wedge Belt Wheel [aka Pulley]",
+              "color": "Dark Bluish Gray",
+              "hex": "#6C6E68",
+              "qty": 1,
+              "element_id": "4587275"
+            },
+            {
+              "part": "4519",
+              "name": "Technic Axle 3",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 1,
+              "element_id": "4211815"
+            },
+            {
+              "part": "6041",
+              "name": "Propeller 3 Blade 3 Diameter with Axle Cross",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 1,
+              "element_id": "604126"
+            },
+            {
+              "part": "94925",
+              "name": "Technic Gear 16 Tooth Reinforced [New Style]",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 1,
+              "element_id": "4211563"
+            }
+          ]
+        },
+        {
+          "step_num": 6,
+          "step_id": "tractor_s06",
+          "title": "Slim Green Front Axle, Option B Wheels & Mini-Mudguards",
+          "note": "Build the monolithic pinned 9L Green front axle beam, fit both steerable kingpin knuckles with Option B slim tall 32019 matte rubber tires on Red 86652 6-lug rims, and attach the curved Green front mini-mudguards.",
+          "image": "img/steps/tractor_s06.png",
+          "pieces_added": 42,
+          "pieces_cumulative": 189,
+          "parts": [
+            {
+              "part": "32523",
+              "name": "Technic Beam 1 x 3 Thick",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 8,
+              "element_id": "6007973"
+            },
+            {
+              "part": "15068",
+              "name": "Brick Curved 2 x 2 x 2/3",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 4,
+              "element_id": "6116259"
+            },
+            {
+              "part": "32054",
+              "name": "Technic Pin Long with Friction Ridges Lengthwise and Stop Bush [3 Lateral Holes, Big Pin Hole]",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 4,
+              "element_id": "4107742"
+            },
+            {
+              "part": "4519",
+              "name": "Technic Axle 3",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 3,
+              "element_id": "4211815"
+            },
+            {
+              "part": "2540",
+              "name": "Plate Special 1 x 2 Side Handle [Free Ends]",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 2,
+              "element_id": "4176649"
+            },
+            {
+              "part": "3023",
+              "name": "Plate 1 x 2",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 2,
+              "element_id": "302328"
+            },
+            {
+              "part": "32019",
+              "name": "Tyre 62.4 x 20",
+              "color": "Black",
+              "hex": "#212121",
+              "qty": 2,
+              "element_id": "6411639"
+            },
+            {
+              "part": "3707",
+              "name": "Technic Axle 8",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 2,
+              "element_id": "370726"
+            },
+            {
+              "part": "3713",
+              "name": "Technic Bush",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 2,
+              "element_id": "4227155"
+            },
+            {
+              "part": "42135",
+              "name": "Technic Axle Connector with Axle Hole",
+              "color": "Dark Bluish Gray",
+              "hex": "#6C6E68",
+              "qty": 2,
+              "element_id": "4210669"
+            },
+            {
+              "part": "4274",
+              "name": "Technic Pin 1/2 without Friction Ridges",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 2,
+              "element_id": "4274194"
+            },
+            {
+              "part": "61252",
+              "name": "Plate Special 1 x 1 with Clip Horizontal [Thick Open O Clip]",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 2,
+              "element_id": "601928"
+            },
+            {
+              "part": "6536",
+              "name": "Technic Axle and Pin Connector Perpendicular",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 2,
+              "element_id": "4173665"
+            },
+            {
+              "part": "86652",
+              "name": "Wheel 43.2 x 18 with Flush Axle Stem",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 2,
+              "element_id": "6613799"
+            },
+            {
+              "part": "3673",
+              "name": "Technic Pin without Friction Ridges Lengthwise",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 1,
+              "element_id": "3673194"
+            },
+            {
+              "part": "3713",
+              "name": "Technic Bush",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 1,
+              "element_id": "4211622"
+            },
+            {
+              "part": "40490",
+              "name": "Technic Beam 1 x 9 Thick",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 1,
+              "element_id": "6036624"
+            }
+          ]
+        },
+        {
+          "step_num": 7,
+          "step_id": "tractor_s07",
+          "title": "Exposed Drag-Link Steering & Massive Rear Tractor Wheels",
+          "note": "Connect the rigid 11L rear tie-rod, left-side Pitman arm, exposed 13L Green side drag-link (Lenkstange), tall slanted steering column with U-joint & 3-spoke wheel, and slide on both 107\u00d744 Red-rim rear tractor wheels.",
+          "image": "img/steps/tractor_s07.png",
+          "pieces_added": 25,
+          "pieces_cumulative": 214,
+          "parts": [
+            {
+              "part": "3673",
+              "name": "Technic Pin without Friction Ridges Lengthwise",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 3,
+              "element_id": "3673194"
+            },
+            {
+              "part": "3707",
+              "name": "Technic Axle 8",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 3,
+              "element_id": "370726"
+            },
+            {
+              "part": "62462",
+              "name": "Technic Pin Connector Round [Slotted]",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 3,
+              "element_id": "6173119"
+            },
+            {
+              "part": "15038",
+              "name": "Wheel 56 x 34 Technic Racing Medium with 6 Pin Holes",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 2,
+              "element_id": "6149984"
+            },
+            {
+              "part": "23798",
+              "name": "Tyre 107 x 44 Tractor",
+              "color": "Black",
+              "hex": "#212121",
+              "qty": 2,
+              "element_id": "6141782"
+            },
+            {
+              "part": "32270",
+              "name": "Technic Gear 12 Tooth Double Bevel",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 2,
+              "element_id": "4177431"
+            },
+            {
+              "part": "3713",
+              "name": "Technic Bush",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 2,
+              "element_id": "4227155"
+            },
+            {
+              "part": "6589",
+              "name": "Technic Gear 12 Tooth Bevel",
+              "color": "Tan",
+              "hex": "#E4CD9E",
+              "qty": 2,
+              "element_id": "4565452"
+            },
+            {
+              "part": "2819",
+              "name": "Technic Steering Wheel Small (3 Studs Diameter)",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 1,
+              "element_id": "4580509"
+            },
+            {
+              "part": "32523",
+              "name": "Technic Beam 1 x 3 Thick",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 1,
+              "element_id": "6007973"
+            },
+            {
+              "part": "32525",
+              "name": "Technic Beam 1 x 11 Thick",
+              "color": "Dark Bluish Gray",
+              "hex": "#6C6E68",
+              "qty": 1,
+              "element_id": "4534914"
+            },
+            {
+              "part": "3705",
+              "name": "Technic Axle 4",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 1,
+              "element_id": "370526"
+            },
+            {
+              "part": "41239",
+              "name": "Technic Beam 1 x 13 Thick",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 1,
+              "element_id": "6036632"
+            },
+            {
+              "part": "61903",
+              "name": "Technic Universal Joint 3L [Complete Assembly]",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 1,
+              "element_id": "6321309"
+            }
+          ]
+        },
+        {
+          "step_num": 8,
+          "step_id": "tractor_s08",
+          "title": "Self-Locking Worm-Gear Rear 3-Point Hitch",
+          "note": "Insert the 27938 1L worm gear with Red lift handle into the top box, meshing with the 24T rockshaft gear (3648b) to lift the lower draft arms and top link smoothly via twin vertical lift rods.",
+          "image": "img/steps/tractor_s08.png",
+          "pieces_added": 20,
+          "pieces_cumulative": 234,
+          "parts": [
+            {
+              "part": "3673",
+              "name": "Technic Pin without Friction Ridges Lengthwise",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 5,
+              "element_id": "3673194"
+            },
+            {
+              "part": "32523",
+              "name": "Technic Beam 1 x 3 Thick",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 3,
+              "element_id": "6007973"
+            },
+            {
+              "part": "32316",
+              "name": "Technic Beam 1 x 5 Thick",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 2,
+              "element_id": "4211651"
+            },
+            {
+              "part": "32524",
+              "name": "Technic Beam 1 x 7 Thick",
+              "color": "Dark Bluish Gray",
+              "hex": "#6C6E68",
+              "qty": 2,
+              "element_id": "4210752"
+            },
+            {
+              "part": "44294",
+              "name": "Technic Axle 7",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 2,
+              "element_id": "44294194"
+            },
+            {
+              "part": "27938",
+              "name": "Technic Worm Gear Short",
+              "color": "Dark Bluish Gray",
+              "hex": "#6C6E68",
+              "qty": 1,
+              "element_id": "6170153"
+            },
+            {
+              "part": "32062",
+              "name": "Technic Axle 2 Notched",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 1,
+              "element_id": "3206226"
+            },
+            {
+              "part": "32524",
+              "name": "Technic Beam 1 x 7 Thick",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 1,
+              "element_id": "4495930"
+            },
+            {
+              "part": "3648b",
+              "name": "Technic Gear 24 Tooth [New Style with Single Axle Hole]",
+              "color": "Dark Bluish Gray",
+              "hex": "#6C6E68",
+              "qty": 1,
+              "element_id": "6133119"
+            },
+            {
+              "part": "3705",
+              "name": "Technic Axle 4",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 1,
+              "element_id": "370526"
+            },
+            {
+              "part": "3713",
+              "name": "Technic Bush",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 1,
+              "element_id": "4227155"
+            }
+          ]
+        },
+        {
+          "step_num": 9,
+          "step_id": "tractor_s09",
+          "title": "M\u00e4hbalken Under-Chassis Bracket & Hardwood Pitman Drive",
+          "note": "Pin the vertical 7L Green mower drop bracket and Red lower hinge clevis on the right side, hang the under-belly eccentric crank flywheel, and link the Reddish Brown 7L Technic pitman rod (Treibholz).",
+          "image": "img/steps/tractor_s09.png",
+          "pieces_added": 20,
+          "pieces_cumulative": 254,
+          "parts": [
+            {
+              "part": "2780",
+              "name": "Technic Pin with Friction Ridges Lengthwise and Center Slots",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 7,
+              "element_id": "4121715"
+            },
+            {
+              "part": "32523",
+              "name": "Technic Beam 1 x 3 Thick",
+              "color": "Dark Bluish Gray",
+              "hex": "#6C6E68",
+              "qty": 3,
+              "element_id": "32523199"
+            },
+            {
+              "part": "15100",
+              "name": "Technic Pin Connector Hub with 1 Pin with Friction Ridges Lengthwise",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 2,
+              "element_id": "6073231"
+            },
+            {
+              "part": "3673",
+              "name": "Technic Pin without Friction Ridges Lengthwise",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 2,
+              "element_id": "3673194"
+            },
+            {
+              "part": "32524",
+              "name": "Technic Beam 1 x 7 Thick",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 1,
+              "element_id": "6038628"
+            },
+            {
+              "part": "32524",
+              "name": "Technic Beam 1 x 7 Thick",
+              "color": "Reddish Brown",
+              "hex": "#582A12",
+              "qty": 1,
+              "element_id": "4211277"
+            },
+            {
+              "part": "3705",
+              "name": "Technic Axle 4",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 1,
+              "element_id": "370526"
+            },
+            {
+              "part": "4185",
+              "name": "Technic Wedge Belt Wheel [aka Pulley]",
+              "color": "Dark Bluish Gray",
+              "hex": "#6C6E68",
+              "qty": 1,
+              "element_id": "4587275"
+            },
+            {
+              "part": "4519",
+              "name": "Technic Axle 3",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 1,
+              "element_id": "4211815"
+            },
+            {
+              "part": "6536",
+              "name": "Technic Axle and Pin Connector Perpendicular",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 1,
+              "element_id": "4118881"
+            }
+          ]
+        },
+        {
+          "step_num": 10,
+          "step_id": "tractor_s10",
+          "title": "12-Stud Bright-Red M\u00e4hbalken Cutter Bar, Knife & Swath Board",
+          "note": "Bridge the Red hinge shoe to the 12-stud bright-Red cutter bar via a Red 3700 Technic brick, attach all 12 Flat Silver finger guards, nest the reciprocating LBG serrated knife bar, and clip on the Red swath board & guide rod.",
+          "image": "img/steps/tractor_s10.png",
+          "pieces_added": 43,
+          "pieces_cumulative": 297,
+          "parts": [
+            {
+              "part": "49668",
+              "name": "Plate Special 1 x 1 with Tooth",
+              "color": "Flat Silver",
+              "hex": "#898788",
+              "qty": 12,
+              "element_id": "4625146"
+            },
+            {
+              "part": "54200",
+              "name": "Brick Sloped 30\u00b0 1 x 1 x 2/3 (Cheese Slope)",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 11,
+              "element_id": "4244372"
+            },
+            {
+              "part": "11477",
+              "name": "Brick Curved 2 x 1 No Studs [1/2 Bow]",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 2,
+              "element_id": "6029946"
+            },
+            {
+              "part": "2431",
+              "name": "Tile 1 x 4 with Groove",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 2,
+              "element_id": "243121"
+            },
+            {
+              "part": "11090",
+              "name": "Bar Holder with Clip",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 1,
+              "element_id": "6328911"
+            },
+            {
+              "part": "2540",
+              "name": "Plate Special 1 x 2 Side Handle [Free Ends]",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 1,
+              "element_id": "254021"
+            },
+            {
+              "part": "2780",
+              "name": "Technic Pin with Friction Ridges Lengthwise and Center Slots",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 1,
+              "element_id": "4121715"
+            },
+            {
+              "part": "3020",
+              "name": "Plate 2 x 4",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 1,
+              "element_id": "302021"
+            },
+            {
+              "part": "3022",
+              "name": "Plate 2 x 2",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 1,
+              "element_id": "302221"
+            },
+            {
+              "part": "30374",
+              "name": "Bar 4L (Lightsaber Blade / Wand)",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 1,
+              "element_id": "4648251"
+            },
+            {
+              "part": "32523",
+              "name": "Technic Beam 1 x 3 Thick",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 1,
+              "element_id": "4153718"
+            },
+            {
+              "part": "3460",
+              "name": "Plate 1 x 8",
+              "color": "Dark Bluish Gray",
+              "hex": "#6C6E68",
+              "qty": 1,
+              "element_id": "4210998"
+            },
+            {
+              "part": "3460",
+              "name": "Plate 1 x 8",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 1,
+              "element_id": "4211425"
+            },
+            {
+              "part": "3460",
+              "name": "Plate 1 x 8",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 1,
+              "element_id": "346021"
+            },
+            {
+              "part": "3700",
+              "name": "Technic Brick 1 x 2 [1 Pin Hole]",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 1,
+              "element_id": "370021"
+            },
+            {
+              "part": "3710",
+              "name": "Plate 1 x 4",
+              "color": "Dark Bluish Gray",
+              "hex": "#6C6E68",
+              "qty": 1,
+              "element_id": "4211001"
+            },
+            {
+              "part": "3710",
+              "name": "Plate 1 x 4",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 1,
+              "element_id": "4211445"
+            },
+            {
+              "part": "3710",
+              "name": "Plate 1 x 4",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 1,
+              "element_id": "371021"
+            },
+            {
+              "part": "4162",
+              "name": "Tile 1 x 8 with Groove",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 1,
+              "element_id": "416221"
+            },
+            {
+              "part": "61252",
+              "name": "Plate Special 1 x 1 with Clip Horizontal [Thick Open O Clip]",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 1,
+              "element_id": "601921"
+            }
+          ]
+        },
+        {
+          "step_num": 11,
+          "step_id": "tractor_s11",
+          "title": "Round Headlights, Left Cylindrical Muffler & Dashboard Cowl",
+          "note": "Pin both round bug-eye headlights and the chunky Black left muffler + tall vertical exhaust stack onto the engine cradle, then build the anchored Green cowl with real 3937 bonnet hinge bases, vintage dials, and gear/throttle levers.",
+          "image": "img/steps/tractor_s11.png",
+          "pieces_added": 44,
+          "pieces_cumulative": 341,
+          "parts": [
+            {
+              "part": "3004",
+              "name": "Brick 1 x 2",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 8,
+              "element_id": "300428"
+            },
+            {
+              "part": "2780",
+              "name": "Technic Pin with Friction Ridges Lengthwise and Center Slots",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 6,
+              "element_id": "4121715"
+            },
+            {
+              "part": "3062b",
+              "name": "Brick Round 1 x 1 Open Stud",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 5,
+              "element_id": "306226"
+            },
+            {
+              "part": "3700",
+              "name": "Technic Brick 1 x 2 [1 Pin Hole]",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 4,
+              "element_id": "370026"
+            },
+            {
+              "part": "3941",
+              "name": "Brick Round 2 x 2 with Axle Hole",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 4,
+              "element_id": "614376"
+            },
+            {
+              "part": "3023",
+              "name": "Plate 1 x 2",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 2,
+              "element_id": "302326"
+            },
+            {
+              "part": "3700",
+              "name": "Technic Brick 1 x 2 [1 Pin Hole]",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 2,
+              "element_id": "4157133"
+            },
+            {
+              "part": "3937",
+              "name": "Hinge Brick 1 x 2 Base",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 2,
+              "element_id": "4541232"
+            },
+            {
+              "part": "4740",
+              "name": "Dish 2 x 2 Inverted [Radar]",
+              "color": "Trans-Clear",
+              "hex": "#FCFCFC",
+              "qty": 2,
+              "element_id": "6514246"
+            },
+            {
+              "part": "87087",
+              "name": "Brick Special 1 x 1 with Stud on 1 Side",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 2,
+              "element_id": "4558954"
+            },
+            {
+              "part": "3022",
+              "name": "Plate 2 x 2",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 1,
+              "element_id": "302226"
+            },
+            {
+              "part": "3023",
+              "name": "Plate 1 x 2",
+              "color": "Dark Bluish Gray",
+              "hex": "#6C6E68",
+              "qty": 1,
+              "element_id": "4211063"
+            },
+            {
+              "part": "3957a",
+              "name": "Antenna 1 x 4 with Flat Top",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 1,
+              "element_id": "395726"
+            },
+            {
+              "part": "3957b",
+              "name": "Antenna 1 x 4 with Flat Top",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 1,
+              "element_id": "4211473"
+            },
+            {
+              "part": "4599b",
+              "name": "Tap 1 x 1 without Hole in Spout",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 1,
+              "element_id": "459926"
+            },
+            {
+              "part": "6141",
+              "name": "Plate Round 1 x 1 with Solid Stud",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 1,
+              "element_id": "614121"
+            },
+            {
+              "part": "6141",
+              "name": "Plate Round 1 x 1 with Solid Stud",
+              "color": "White",
+              "hex": "#FFFFFF",
+              "qty": 1,
+              "element_id": "614101"
+            }
+          ]
+        },
+        {
+          "step_num": 12,
+          "step_id": "tractor_s12",
+          "title": "High-Perched Sprung Medium Nougat Bucket Pan Seat",
+          "note": "Pin the seat crossbeam bridge across the upper rails, stack the stepped Black leaf-spring stalk, and top it with the sculpted Medium Nougat pan seat & Black backrest edge trim.",
+          "image": "img/steps/tractor_s12.png",
+          "pieces_added": 18,
+          "pieces_cumulative": 359,
+          "parts": [
+            {
+              "part": "3004",
+              "name": "Brick 1 x 2",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 3,
+              "element_id": "300426"
+            },
+            {
+              "part": "11477",
+              "name": "Brick Curved 2 x 1 No Studs [1/2 Bow]",
+              "color": "Medium Nougat",
+              "hex": "#AA7D55",
+              "qty": 2,
+              "element_id": "6356566"
+            },
+            {
+              "part": "15068",
+              "name": "Brick Curved 2 x 2 x 2/3",
+              "color": "Medium Nougat",
+              "hex": "#AA7D55",
+              "qty": 2,
+              "element_id": "6312473"
+            },
+            {
+              "part": "2780",
+              "name": "Technic Pin with Friction Ridges Lengthwise and Center Slots",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 2,
+              "element_id": "4121715"
+            },
+            {
+              "part": "3700",
+              "name": "Technic Brick 1 x 2 [1 Pin Hole]",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 2,
+              "element_id": "370026"
+            },
+            {
+              "part": "2431",
+              "name": "Tile 1 x 4 with Groove",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 1,
+              "element_id": "243126"
+            },
+            {
+              "part": "3003",
+              "name": "Brick 2 x 2",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 1,
+              "element_id": "4103587"
+            },
+            {
+              "part": "3010",
+              "name": "Brick 1 x 4",
+              "color": "Medium Nougat",
+              "hex": "#AA7D55",
+              "qty": 1,
+              "element_id": "6047565"
+            },
+            {
+              "part": "3020",
+              "name": "Plate 2 x 4",
+              "color": "Medium Nougat",
+              "hex": "#AA7D55",
+              "qty": 1,
+              "element_id": "6093494"
+            },
+            {
+              "part": "3022",
+              "name": "Plate 2 x 2",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 1,
+              "element_id": "302226"
+            },
+            {
+              "part": "3068b",
+              "name": "Tile 2 x 2 with Groove",
+              "color": "Medium Nougat",
+              "hex": "#AA7D55",
+              "qty": 1,
+              "element_id": "6102990"
+            },
+            {
+              "part": "3795",
+              "name": "Plate 2 x 6",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 1,
+              "element_id": "3200126"
+            }
+          ]
+        },
+        {
+          "step_num": 13,
+          "step_id": "tractor_s13",
+          "title": "Left Hinged Arched Green Rear Fender & Tubular Handrail",
+          "note": "Pin the slim vertical Green fender stay onto the left rear axle trumpet, mount the tiled 4\u00d76 crown, attach front & rear arched wings via 2540/61252 bar-clip hinges, build the tubular Green handrail with 11090 bar-holders, and snap on the vintage marker lights.",
+          "image": "img/steps/tractor_s13.png",
+          "pieces_added": 47,
+          "pieces_cumulative": 406,
+          "parts": [
+            {
+              "part": "3068b",
+              "name": "Tile 2 x 2 with Groove",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 12,
+              "element_id": "306828"
+            },
+            {
+              "part": "30374",
+              "name": "Bar 4L (Lightsaber Blade / Wand)",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 5,
+              "element_id": "4566177"
+            },
+            {
+              "part": "2431",
+              "name": "Tile 1 x 4 with Groove",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 4,
+              "element_id": "243128"
+            },
+            {
+              "part": "61252",
+              "name": "Plate Special 1 x 1 with Clip Horizontal [Thick Open O Clip]",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 4,
+              "element_id": "601928"
+            },
+            {
+              "part": "11090",
+              "name": "Bar Holder with Clip",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 3,
+              "element_id": "6015891"
+            },
+            {
+              "part": "3032",
+              "name": "Plate 4 x 6",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 3,
+              "element_id": "4116671"
+            },
+            {
+              "part": "6141",
+              "name": "Plate Round 1 x 1 with Open Stud",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 3,
+              "element_id": "4218588"
+            },
+            {
+              "part": "2540",
+              "name": "Plate Special 1 x 2 Side Handle [Free Ends]",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 2,
+              "element_id": "4176649"
+            },
+            {
+              "part": "2780",
+              "name": "Technic Pin with Friction Ridges Lengthwise and Center Slots",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 2,
+              "element_id": "4121715"
+            },
+            {
+              "part": "3023",
+              "name": "Plate 1 x 2",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 2,
+              "element_id": "302326"
+            },
+            {
+              "part": "3069b",
+              "name": "Tile 1 x 2 with Groove",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 2,
+              "element_id": "306928"
+            },
+            {
+              "part": "6141",
+              "name": "Plate Round 1 x 1 with Solid Stud",
+              "color": "Trans-Orange",
+              "hex": "#F08F1C",
+              "qty": 2,
+              "element_id": "4222960"
+            },
+            {
+              "part": "32524",
+              "name": "Technic Beam 1 x 7 Thick",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 1,
+              "element_id": "6038628"
+            },
+            {
+              "part": "3700",
+              "name": "Technic Brick 1 x 2 [1 Pin Hole]",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 1,
+              "element_id": "4157133"
+            },
+            {
+              "part": "6141",
+              "name": "Plate Round 1 x 1 with Solid Stud",
+              "color": "Trans-Red",
+              "hex": "#C91A09",
+              "qty": 1,
+              "element_id": "3005741"
+            }
+          ]
+        },
+        {
+          "step_num": 14,
+          "step_id": "tractor_s14",
+          "title": "Right Hinged Arched Green Rear Fender & Tubular Handrail",
+          "note": "Build and attach the mirror-symmetric right arched clamshell rear fender, tubular Green handrail (Kotfl\u00fcgel-B\u00fcgel), and rear taillight cluster.",
+          "image": "img/steps/tractor_s14.png",
+          "pieces_added": 47,
+          "pieces_cumulative": 453,
+          "parts": [
+            {
+              "part": "3068b",
+              "name": "Tile 2 x 2 with Groove",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 12,
+              "element_id": "306828"
+            },
+            {
+              "part": "30374",
+              "name": "Bar 4L (Lightsaber Blade / Wand)",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 5,
+              "element_id": "4566177"
+            },
+            {
+              "part": "2431",
+              "name": "Tile 1 x 4 with Groove",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 4,
+              "element_id": "243128"
+            },
+            {
+              "part": "61252",
+              "name": "Plate Special 1 x 1 with Clip Horizontal [Thick Open O Clip]",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 4,
+              "element_id": "601928"
+            },
+            {
+              "part": "11090",
+              "name": "Bar Holder with Clip",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 3,
+              "element_id": "6015891"
+            },
+            {
+              "part": "3032",
+              "name": "Plate 4 x 6",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 3,
+              "element_id": "4116671"
+            },
+            {
+              "part": "6141",
+              "name": "Plate Round 1 x 1 with Open Stud",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 3,
+              "element_id": "4218588"
+            },
+            {
+              "part": "2540",
+              "name": "Plate Special 1 x 2 Side Handle [Free Ends]",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 2,
+              "element_id": "4176649"
+            },
+            {
+              "part": "2780",
+              "name": "Technic Pin with Friction Ridges Lengthwise and Center Slots",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 2,
+              "element_id": "4121715"
+            },
+            {
+              "part": "3023",
+              "name": "Plate 1 x 2",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 2,
+              "element_id": "302326"
+            },
+            {
+              "part": "3069b",
+              "name": "Tile 1 x 2 with Groove",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 2,
+              "element_id": "306928"
+            },
+            {
+              "part": "6141",
+              "name": "Plate Round 1 x 1 with Solid Stud",
+              "color": "Trans-Orange",
+              "hex": "#F08F1C",
+              "qty": 2,
+              "element_id": "4222960"
+            },
+            {
+              "part": "32524",
+              "name": "Technic Beam 1 x 7 Thick",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 1,
+              "element_id": "6038628"
+            },
+            {
+              "part": "3700",
+              "name": "Technic Brick 1 x 2 [1 Pin Hole]",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 1,
+              "element_id": "4157133"
+            },
+            {
+              "part": "6141",
+              "name": "Plate Round 1 x 1 with Solid Stud",
+              "color": "Trans-Red",
+              "hex": "#C91A09",
+              "qty": 1,
+              "element_id": "3005741"
+            }
+          ]
+        },
+        {
+          "step_num": 15,
+          "step_id": "tractor_s15",
+          "title": "Stepped-Side Hinged Green Bonnet Frame & Yellow Stripes",
+          "note": "Build the hinged Green bonnet shell with real 3938 hinge top plates, high-cut engine waist sides featuring the bright Yellow Dieselross stripe, deep radiator cheeks, and structural 4\u00d76 top bridge plates.",
+          "image": "img/steps/tractor_s15.png",
+          "pieces_added": 52,
+          "pieces_cumulative": 505,
+          "parts": [
+            {
+              "part": "3005",
+              "name": "Brick 1 x 1",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 8,
+              "element_id": "300528"
+            },
+            {
+              "part": "3024",
+              "name": "Plate 1 x 1",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 8,
+              "element_id": "302428"
+            },
+            {
+              "part": "3710",
+              "name": "Plate 1 x 4",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 8,
+              "element_id": "371028"
+            },
+            {
+              "part": "3010",
+              "name": "Brick 1 x 4",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 6,
+              "element_id": "301028"
+            },
+            {
+              "part": "3024",
+              "name": "Plate 1 x 1",
+              "color": "Yellow",
+              "hex": "#F2CD37",
+              "qty": 6,
+              "element_id": "302424"
+            },
+            {
+              "part": "3710",
+              "name": "Plate 1 x 4",
+              "color": "Yellow",
+              "hex": "#F2CD37",
+              "qty": 4,
+              "element_id": "371024"
+            },
+            {
+              "part": "3032",
+              "name": "Plate 4 x 6",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 3,
+              "element_id": "4116671"
+            },
+            {
+              "part": "3008",
+              "name": "Brick 1 x 8",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 2,
+              "element_id": "300828"
+            },
+            {
+              "part": "3460",
+              "name": "Plate 1 x 8",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 2,
+              "element_id": "346028"
+            },
+            {
+              "part": "3460",
+              "name": "Plate 1 x 8",
+              "color": "Yellow",
+              "hex": "#F2CD37",
+              "qty": 2,
+              "element_id": "346024"
+            },
+            {
+              "part": "3938",
+              "name": "Hinge Brick 1 x 2 Top Plate Thin",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 2,
+              "element_id": "393826"
+            },
+            {
+              "part": "3795",
+              "name": "Plate 2 x 6",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 1,
+              "element_id": "6382502"
+            }
+          ]
+        },
+        {
+          "step_num": 16,
+          "step_id": "tractor_s16",
+          "title": "Rounded Bonnet Crown & Exact-Pitch White Radiator Grille",
+          "note": "Finish the bonnet with smooth curved 15068 green shoulders, tiled crown spine, chrome filler cap, exact 40-LDU SNOT grille backing, Yellow FENDT nose emblem, and tall White vertical radiator slats. Tractor complete!",
+          "image": "img/steps/tractor_s16.png",
+          "pieces_added": 53,
+          "pieces_cumulative": 558,
+          "parts": [
+            {
+              "part": "15068",
+              "name": "Brick Curved 2 x 2 x 2/3",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 14,
+              "element_id": "6116259"
+            },
+            {
+              "part": "87087",
+              "name": "Brick Special 1 x 1 with Stud on 1 Side",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 12,
+              "element_id": "4558954"
+            },
+            {
+              "part": "2412b",
+              "name": "Tile Special 1 x 2 Grille with Bottom Groove",
+              "color": "White",
+              "hex": "#FFFFFF",
+              "qty": 8,
+              "element_id": "6601902"
+            },
+            {
+              "part": "3068b",
+              "name": "Tile 2 x 2 with Groove",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 5,
+              "element_id": "306828"
+            },
+            {
+              "part": "3710",
+              "name": "Plate 1 x 4",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 4,
+              "element_id": "371026"
+            },
+            {
+              "part": "11477",
+              "name": "Brick Curved 2 x 1 No Studs [1/2 Bow]",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 2,
+              "element_id": "6047426"
+            },
+            {
+              "part": "2431",
+              "name": "Tile 1 x 4 with Groove",
+              "color": "Yellow",
+              "hex": "#F2CD37",
+              "qty": 1,
+              "element_id": "243124"
+            },
+            {
+              "part": "3020",
+              "name": "Plate 2 x 4",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 1,
+              "element_id": "302028"
+            },
+            {
+              "part": "3022",
+              "name": "Plate 2 x 2",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 1,
+              "element_id": "302228"
+            },
+            {
+              "part": "3034",
+              "name": "Plate 2 x 8",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 1,
+              "element_id": "303428"
+            },
+            {
+              "part": "3069b",
+              "name": "Tile 1 x 2 with Groove",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 1,
+              "element_id": "306928"
+            },
+            {
+              "part": "3710",
+              "name": "Plate 1 x 4",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 1,
+              "element_id": "371028"
+            },
+            {
+              "part": "3710",
+              "name": "Plate 1 x 4",
+              "color": "Yellow",
+              "hex": "#F2CD37",
+              "qty": 1,
+              "element_id": "371024"
+            },
+            {
+              "part": "6141",
+              "name": "Plate Round 1 x 1 with Solid Stud",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 1,
+              "element_id": "4211525"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "book_id": "kreiselheuer",
+      "book_num": 2,
+      "title": "Kreiselheuer (Rotary Hay Tedder)",
+      "subtitle": "PTO-Driven Twin-Rotor Fahr Red & Yellow Hay Tedder with Counter-Rotating Clipped Tine Arms",
+      "hero_img": "img/hero/impl_kreiselheuer_work.png",
+      "bom_stem": "impl_kreiselheuer",
+      "total_pieces": 133,
+      "step_count": 3,
+      "steps": [
+        {
+          "step_num": 1,
+          "step_id": "tedder_s01",
+          "title": "Quick-Hitch 3-Point Headstock & Twin 15L Main Booms",
+          "note": "Assemble the Red 7L lower/upper headstock bars with three 15100 quick-hitch couplers, vertical side posts, boom braces, twin 15L Red main booms, and the Yellow 9L top warning cap.",
+          "image": "img/steps/tedder_s01.png",
+          "pieces_added": 49,
+          "pieces_cumulative": 49,
+          "parts": [
+            {
+              "part": "2780",
+              "name": "Technic Pin with Friction Ridges Lengthwise and Center Slots",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 23,
+              "element_id": "4121715"
+            },
+            {
+              "part": "15100",
+              "name": "Technic Pin Connector Hub with 1 Pin with Friction Ridges Lengthwise",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 11,
+              "element_id": "6073231"
+            },
+            {
+              "part": "32523",
+              "name": "Technic Beam 1 x 3 Thick",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 10,
+              "element_id": "4153718"
+            },
+            {
+              "part": "32278",
+              "name": "Technic Beam 1 x 15 Thick",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 2,
+              "element_id": "4163147"
+            },
+            {
+              "part": "32524",
+              "name": "Technic Beam 1 x 7 Thick",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 2,
+              "element_id": "4162098"
+            },
+            {
+              "part": "40490",
+              "name": "Technic Beam 1 x 9 Thick",
+              "color": "Yellow",
+              "hex": "#F2CD37",
+              "qty": 1,
+              "element_id": "4187136"
+            }
+          ]
+        },
+        {
+          "step_num": 2,
+          "step_id": "tedder_s02",
+          "title": "Yellow Guards, Caster Gauge Wheels & PTO Bevel Gearbox",
+          "note": "Pin the vertical rotor bearings, outboard Yellow 7L safety guards, rear caster gauge wheels (61254 matte rubber), PTO U-joint shaft with Yellow 62462 sleeve, and transverse 12T bevel shaft.",
+          "image": "img/steps/tedder_s02.png",
+          "pieces_added": 34,
+          "pieces_cumulative": 83,
+          "parts": [
+            {
+              "part": "2780",
+              "name": "Technic Pin with Friction Ridges Lengthwise and Center Slots",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 8,
+              "element_id": "4121715"
+            },
+            {
+              "part": "15100",
+              "name": "Technic Pin Connector Hub with 1 Pin with Friction Ridges Lengthwise",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 6,
+              "element_id": "6073231"
+            },
+            {
+              "part": "32270",
+              "name": "Technic Gear 12 Tooth Double Bevel",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 4,
+              "element_id": "4177431"
+            },
+            {
+              "part": "32062",
+              "name": "Technic Axle 2 Notched",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 2,
+              "element_id": "3206226"
+            },
+            {
+              "part": "32523",
+              "name": "Technic Beam 1 x 3 Thick",
+              "color": "Dark Bluish Gray",
+              "hex": "#6C6E68",
+              "qty": 2,
+              "element_id": "32523199"
+            },
+            {
+              "part": "32524",
+              "name": "Technic Beam 1 x 7 Thick",
+              "color": "Dark Bluish Gray",
+              "hex": "#6C6E68",
+              "qty": 2,
+              "element_id": "4210752"
+            },
+            {
+              "part": "32524",
+              "name": "Technic Beam 1 x 7 Thick",
+              "color": "Yellow",
+              "hex": "#F2CD37",
+              "qty": 2,
+              "element_id": "4495934"
+            },
+            {
+              "part": "3483",
+              "name": "Tyre Offset Tread with Center Band 23 x 7",
+              "color": "Black",
+              "hex": "#212121",
+              "qty": 2,
+              "element_id": "348326"
+            },
+            {
+              "part": "42610",
+              "name": "Wheel 11 x 8 with Center Groove",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 2,
+              "element_id": "6467942"
+            },
+            {
+              "part": "3737",
+              "name": "Technic Axle 10",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 1,
+              "element_id": "373726"
+            },
+            {
+              "part": "44294",
+              "name": "Technic Axle 7",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 1,
+              "element_id": "44294194"
+            },
+            {
+              "part": "61903",
+              "name": "Technic Universal Joint 3L [Complete Assembly]",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 1,
+              "element_id": "6321309"
+            },
+            {
+              "part": "62462",
+              "name": "Technic Pin Connector Round [Slotted]",
+              "color": "Yellow",
+              "hex": "#F2CD37",
+              "qty": 1,
+              "element_id": "4526983"
+            }
+          ]
+        },
+        {
+          "step_num": 3,
+          "step_id": "tedder_s03",
+          "title": "Twin Counter-Rotating 4-Arm Hay Rotors (45\u00b0 Phased)",
+          "note": "Assemble both spinning rotors with 12T driven bevels, Yellow 4185 hub pulleys, Red 4032 plates, four 61252 clipped Red 4L tine arms each, and silver spring hay forks\u2014phased 45\u00b0 apart so tines interleave smoothly.",
+          "image": "img/steps/tedder_s03.png",
+          "pieces_added": 50,
+          "pieces_cumulative": 133,
+          "parts": [
+            {
+              "part": "61252",
+              "name": "Plate Special 1 x 1 with Clip Horizontal [Thick Open O Clip]",
+              "color": "Yellow",
+              "hex": "#F2CD37",
+              "qty": 16,
+              "element_id": "4107445"
+            },
+            {
+              "part": "30374",
+              "name": "Bar 4L (Lightsaber Blade / Wand)",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 8,
+              "element_id": "4648251"
+            },
+            {
+              "part": "48729b",
+              "name": "Bar 1L with Clip [Cut Edges and One Side Hole] [Gap in Clip]",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 8,
+              "element_id": "4222045"
+            },
+            {
+              "part": "49668",
+              "name": "Plate Special 1 x 1 with Tooth",
+              "color": "Flat Silver",
+              "hex": "#898788",
+              "qty": 8,
+              "element_id": "4625146"
+            },
+            {
+              "part": "32270",
+              "name": "Technic Gear 12 Tooth Double Bevel",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 2,
+              "element_id": "4177431"
+            },
+            {
+              "part": "3705",
+              "name": "Technic Axle 4",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 2,
+              "element_id": "370526"
+            },
+            {
+              "part": "4032a",
+              "name": "Plate Round 2 x 2 with Axle Hole Type 2 (X Opening)",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 2,
+              "element_id": "403221"
+            },
+            {
+              "part": "4185",
+              "name": "Technic Wedge Belt Wheel [aka Pulley]",
+              "color": "Yellow",
+              "hex": "#F2CD37",
+              "qty": 2,
+              "element_id": "4494224"
+            },
+            {
+              "part": "4740",
+              "name": "Dish 2 x 2 Inverted [Radar]",
+              "color": "Yellow",
+              "hex": "#F2CD37",
+              "qty": 2,
+              "element_id": "474024"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "book_id": "kartoffelroder",
+      "book_num": 3,
+      "title": "Kartoffelroder (Schleuderradroder)",
+      "subtitle": "PTO-Driven Vintage Red & Silver Spinner Potato Digger with Curved Share & Barred Fangkorb",
+      "hero_img": "img/hero/impl_kartoffelroder_work.png",
+      "bom_stem": "impl_kartoffelroder",
+      "total_pieces": 107,
+      "step_count": 3,
+      "steps": [
+        {
+          "step_num": 1,
+          "step_id": "roder_s01",
+          "title": "Quick-Hitch Headstock & Twin Red Gearbox Spines",
+          "note": "Build the Red 3-point headstock with three 15100 quick-hitch couplers, twin 7L Red upper & lower gearbox spines at X=\u00b140, vertical tie posts, and pinned 3L shaft bearing plates.",
+          "image": "img/steps/roder_s01.png",
+          "pieces_added": 54,
+          "pieces_cumulative": 54,
+          "parts": [
+            {
+              "part": "2780",
+              "name": "Technic Pin with Friction Ridges Lengthwise and Center Slots",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 25,
+              "element_id": "4121715"
+            },
+            {
+              "part": "15100",
+              "name": "Technic Pin Connector Hub with 1 Pin with Friction Ridges Lengthwise",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 13,
+              "element_id": "6073231"
+            },
+            {
+              "part": "32523",
+              "name": "Technic Beam 1 x 3 Thick",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 10,
+              "element_id": "4153718"
+            },
+            {
+              "part": "32524",
+              "name": "Technic Beam 1 x 7 Thick",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 6,
+              "element_id": "4162098"
+            }
+          ]
+        },
+        {
+          "step_num": 2,
+          "step_id": "roder_s02",
+          "title": "Digging Share (Rodeschar), Fangkorb Screen & Depth Wheel",
+          "note": "Pin the 5L DBG digging share shank & 3700 curved steel share beneath the spine, mount the right-side barred Fangkorb catch screen on its drop hanger, and pin the left depth gauge wheel.",
+          "image": "img/steps/roder_s02.png",
+          "pieces_added": 28,
+          "pieces_cumulative": 82,
+          "parts": [
+            {
+              "part": "2780",
+              "name": "Technic Pin with Friction Ridges Lengthwise and Center Slots",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 7,
+              "element_id": "4121715"
+            },
+            {
+              "part": "30374",
+              "name": "Bar 4L (Lightsaber Blade / Wand)",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 6,
+              "element_id": "6116608"
+            },
+            {
+              "part": "15068",
+              "name": "Brick Curved 2 x 2 x 2/3",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 2,
+              "element_id": "6102357"
+            },
+            {
+              "part": "32316",
+              "name": "Technic Beam 1 x 5 Thick",
+              "color": "Dark Bluish Gray",
+              "hex": "#6C6E68",
+              "qty": 2,
+              "element_id": "32316199"
+            },
+            {
+              "part": "32523",
+              "name": "Technic Beam 1 x 3 Thick",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 2,
+              "element_id": "4153718"
+            },
+            {
+              "part": "32524",
+              "name": "Technic Beam 1 x 7 Thick",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 2,
+              "element_id": "4162098"
+            },
+            {
+              "part": "11477",
+              "name": "Brick Curved 2 x 1 No Studs [1/2 Bow]",
+              "color": "Dark Bluish Gray",
+              "hex": "#6C6E68",
+              "qty": 1,
+              "element_id": "6029948"
+            },
+            {
+              "part": "15100",
+              "name": "Technic Pin Connector Hub with 1 Pin with Friction Ridges Lengthwise",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 1,
+              "element_id": "6073231"
+            },
+            {
+              "part": "32062",
+              "name": "Technic Axle 2 Notched",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 1,
+              "element_id": "3206226"
+            },
+            {
+              "part": "32316",
+              "name": "Technic Beam 1 x 5 Thick",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 1,
+              "element_id": "4142132"
+            },
+            {
+              "part": "3483",
+              "name": "Tyre Offset Tread with Center Band 23 x 7",
+              "color": "Black",
+              "hex": "#212121",
+              "qty": 1,
+              "element_id": "348326"
+            },
+            {
+              "part": "3700",
+              "name": "Technic Brick 1 x 2 [1 Pin Hole]",
+              "color": "Dark Bluish Gray",
+              "hex": "#6C6E68",
+              "qty": 1,
+              "element_id": "4211111"
+            },
+            {
+              "part": "42610",
+              "name": "Wheel 11 x 8 with Center Groove",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 1,
+              "element_id": "6467942"
+            }
+          ]
+        },
+        {
+          "step_num": 3,
+          "step_id": "roder_s03",
+          "title": "PTO 16T Step-Down Drive & 8-Spoked Radial Spinner Wheel",
+          "note": "Install the PTO U-joint shaft with Yellow 62462 sleeve and upper 16T gear, then mesh the lower 16T gear carrying the Yellow hub and 8-spoked Red/Silver radial flinging wheel with tangential Flat Silver claws.",
+          "image": "img/steps/roder_s03.png",
+          "pieces_added": 25,
+          "pieces_cumulative": 107,
+          "parts": [
+            {
+              "part": "49668",
+              "name": "Plate Special 1 x 1 with Tooth",
+              "color": "Flat Silver",
+              "hex": "#898788",
+              "qty": 8,
+              "element_id": "4625146"
+            },
+            {
+              "part": "87994",
+              "name": "Bar 3L",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 4,
+              "element_id": "6064033"
+            },
+            {
+              "part": "87994",
+              "name": "Bar 3L",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 4,
+              "element_id": "6275080"
+            },
+            {
+              "part": "94925",
+              "name": "Technic Gear 16 Tooth Reinforced [New Style]",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 2,
+              "element_id": "4211563"
+            },
+            {
+              "part": "3705",
+              "name": "Technic Axle 4",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 1,
+              "element_id": "370526"
+            },
+            {
+              "part": "3707",
+              "name": "Technic Axle 8",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 1,
+              "element_id": "370726"
+            },
+            {
+              "part": "4032a",
+              "name": "Plate Round 2 x 2 with Axle Hole Type 2 (X Opening)",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 1,
+              "element_id": "403221"
+            },
+            {
+              "part": "4185",
+              "name": "Technic Wedge Belt Wheel [aka Pulley]",
+              "color": "Yellow",
+              "hex": "#F2CD37",
+              "qty": 1,
+              "element_id": "4494224"
+            },
+            {
+              "part": "4740",
+              "name": "Dish 2 x 2 Inverted [Radar]",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 1,
+              "element_id": "4107619"
+            },
+            {
+              "part": "61903",
+              "name": "Technic Universal Joint 3L [Complete Assembly]",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 1,
+              "element_id": "6321309"
+            },
+            {
+              "part": "62462",
+              "name": "Technic Pin Connector Round [Slotted]",
+              "color": "Yellow",
+              "hex": "#F2CD37",
+              "qty": 1,
+              "element_id": "4526983"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "book_id": "drehpflug",
+      "book_num": 4,
+      "title": "Zweischar-Volldrehpflug (Reversible Plow)",
+      "subtitle": "Lemken Blue & Silver 2-Furrow Reversible Moldboard Plow with Rigid 22.5\u00b0 Spine & 180\u00b0 Turnover",
+      "hero_img": "img/hero/impl_drehpflug_work.png",
+      "bom_stem": "impl_drehpflug",
+      "total_pieces": 65,
+      "step_count": 2,
+      "steps": [
+        {
+          "step_num": 1,
+          "step_id": "plow_s01",
+          "title": "Lemken Blue Headstock & Turnover Bearing Housing",
+          "note": "Build the Lemken Blue 3-point headstock with three 15100 quick-hitch couplers, vertical struts, turnover side rails, rear DBG bearing bar, and Red manual release lever.",
+          "image": "img/steps/plow_s01.png",
+          "pieces_added": 24,
+          "pieces_cumulative": 24,
+          "parts": [
+            {
+              "part": "2780",
+              "name": "Technic Pin with Friction Ridges Lengthwise and Center Slots",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 11,
+              "element_id": "4121715"
+            },
+            {
+              "part": "15100",
+              "name": "Technic Pin Connector Hub with 1 Pin with Friction Ridges Lengthwise",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 5,
+              "element_id": "6073231"
+            },
+            {
+              "part": "32523",
+              "name": "Technic Beam 1 x 3 Thick",
+              "color": "Blue",
+              "hex": "#0055BF",
+              "qty": 4,
+              "element_id": "4144284"
+            },
+            {
+              "part": "30374",
+              "name": "Bar 4L (Lightsaber Blade / Wand)",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 1,
+              "element_id": "4648251"
+            },
+            {
+              "part": "32316",
+              "name": "Technic Beam 1 x 5 Thick",
+              "color": "Blue",
+              "hex": "#0055BF",
+              "qty": 1,
+              "element_id": "3231623"
+            },
+            {
+              "part": "32316",
+              "name": "Technic Beam 1 x 5 Thick",
+              "color": "Dark Bluish Gray",
+              "hex": "#6C6E68",
+              "qty": 1,
+              "element_id": "32316199"
+            },
+            {
+              "part": "32524",
+              "name": "Technic Beam 1 x 7 Thick",
+              "color": "Blue",
+              "hex": "#0055BF",
+              "qty": 1,
+              "element_id": "4144285"
+            }
+          ]
+        },
+        {
+          "step_num": 2,
+          "step_id": "plow_s02",
+          "title": "Rigid 22.5\u00b0 Spine, Mirror Moldboards, Disc Coulter & Wheel",
+          "note": "Insert the 4L turnover pivot axle with Red retainer bush and rigid Blue 32016 (22.5\u00b0) angle connector, attach the 13L diagonal spine, pin both unbroken 9L vertical shanks with mirror-symmetric lower (41747) & upper (41748) curved steel moldboards, add the spinning disc coulter and rear depth wheel.",
+          "image": "img/steps/plow_s02.png",
+          "pieces_added": 41,
+          "pieces_cumulative": 65,
+          "parts": [
+            {
+              "part": "2780",
+              "name": "Technic Pin with Friction Ridges Lengthwise and Center Slots",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 12,
+              "element_id": "4121715"
+            },
+            {
+              "part": "32523",
+              "name": "Technic Beam 1 x 3 Thick",
+              "color": "Dark Bluish Gray",
+              "hex": "#6C6E68",
+              "qty": 5,
+              "element_id": "32523199"
+            },
+            {
+              "part": "11477",
+              "name": "Brick Curved 2 x 1 No Studs [1/2 Bow]",
+              "color": "Dark Bluish Gray",
+              "hex": "#6C6E68",
+              "qty": 4,
+              "element_id": "6029948"
+            },
+            {
+              "part": "15068",
+              "name": "Brick Curved 2 x 2 x 2/3",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 4,
+              "element_id": "6102357"
+            },
+            {
+              "part": "32062",
+              "name": "Technic Axle 2 Notched",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 2,
+              "element_id": "3206226"
+            },
+            {
+              "part": "40490",
+              "name": "Technic Beam 1 x 9 Thick",
+              "color": "Blue",
+              "hex": "#0055BF",
+              "qty": 2,
+              "element_id": "4239749"
+            },
+            {
+              "part": "41747",
+              "name": "Brick Wedged, Curved 6 x 2 Right, Inner Ridges",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 2,
+              "element_id": "4212007"
+            },
+            {
+              "part": "41748",
+              "name": "Brick Wedged, Curved 6 x 2 Left, Inner Ridges",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 2,
+              "element_id": "4212008"
+            },
+            {
+              "part": "32016",
+              "name": "Technic Axle and Pin Connector Angled #3 - 157.5\u00b0",
+              "color": "Blue",
+              "hex": "#0055BF",
+              "qty": 1,
+              "element_id": "6177396"
+            },
+            {
+              "part": "32316",
+              "name": "Technic Beam 1 x 5 Thick",
+              "color": "Blue",
+              "hex": "#0055BF",
+              "qty": 1,
+              "element_id": "3231623"
+            },
+            {
+              "part": "3483",
+              "name": "Tyre Offset Tread with Center Band 23 x 7",
+              "color": "Black",
+              "hex": "#212121",
+              "qty": 1,
+              "element_id": "348326"
+            },
+            {
+              "part": "3705",
+              "name": "Technic Axle 4",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 1,
+              "element_id": "370526"
+            },
+            {
+              "part": "3713",
+              "name": "Technic Bush",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 1,
+              "element_id": "4227155"
+            },
+            {
+              "part": "41239",
+              "name": "Technic Beam 1 x 13 Thick",
+              "color": "Blue",
+              "hex": "#0055BF",
+              "qty": 1,
+              "element_id": "6173125"
+            },
+            {
+              "part": "42610",
+              "name": "Wheel 11 x 8 with Center Groove",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 1,
+              "element_id": "6467942"
+            },
+            {
+              "part": "4740",
+              "name": "Dish 2 x 2 Inverted [Radar]",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 1,
+              "element_id": "4211512"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "book_id": "kipper",
+      "book_num": 5,
+      "title": "Einachs-Kipper (Tipping Wooden Trailer)",
+      "subtitle": "Fendt Green Undercarriage, Ackerschiene Drawbar, 12\u00d716 Striped Wooden Bed, Hydraulic Ram & Firewood",
+      "hero_img": "img/hero/impl_kipper_haul.png",
+      "bom_stem": "impl_kipper",
+      "total_pieces": 198,
+      "step_count": 4,
+      "steps": [
+        {
+          "step_num": 1,
+          "step_id": "kipper_s01",
+          "title": "Ackerschiene Drawbar, Green Undercarriage & Hydraulic Ram",
+          "note": "Assemble the perforated Ackerschiene drawbar with 15100 tractor couplers, Red hitch ring, Green tongue & stepped spreader tie, twin 15L Green chassis rails, pinned crossbeams, parking jack, anchored hydraulic cylinder + chrome ram, rear hinge axle, and taillights.",
+          "image": "img/steps/kipper_s01.png",
+          "pieces_added": 58,
+          "pieces_cumulative": 58,
+          "parts": [
+            {
+              "part": "2780",
+              "name": "Technic Pin with Friction Ridges Lengthwise and Center Slots",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 19,
+              "element_id": "4121715"
+            },
+            {
+              "part": "15100",
+              "name": "Technic Pin Connector Hub with 1 Pin with Friction Ridges Lengthwise",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 11,
+              "element_id": "6073231"
+            },
+            {
+              "part": "32523",
+              "name": "Technic Beam 1 x 3 Thick",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 7,
+              "element_id": "6007973"
+            },
+            {
+              "part": "32278",
+              "name": "Technic Beam 1 x 15 Thick",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 2,
+              "element_id": "4163802"
+            },
+            {
+              "part": "32316",
+              "name": "Technic Beam 1 x 5 Thick",
+              "color": "Green",
+              "hex": "#237841",
+              "qty": 2,
+              "element_id": "6036569"
+            },
+            {
+              "part": "3700",
+              "name": "Technic Brick 1 x 2 [1 Pin Hole]",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 2,
+              "element_id": "370026"
+            },
+            {
+              "part": "6141",
+              "name": "Plate Round 1 x 1 with Solid Stud",
+              "color": "Trans-Orange",
+              "hex": "#F08F1C",
+              "qty": 2,
+              "element_id": "4222960"
+            },
+            {
+              "part": "6141",
+              "name": "Plate Round 1 x 1 with Solid Stud",
+              "color": "Trans-Red",
+              "hex": "#C91A09",
+              "qty": 2,
+              "element_id": "3005741"
+            },
+            {
+              "part": "3022",
+              "name": "Plate 2 x 2",
+              "color": "Dark Bluish Gray",
+              "hex": "#6C6E68",
+              "qty": 1,
+              "element_id": "4211094"
+            },
+            {
+              "part": "30374",
+              "name": "Bar 4L (Lightsaber Blade / Wand)",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 1,
+              "element_id": "6116608"
+            },
+            {
+              "part": "3062b",
+              "name": "Brick Round 1 x 1 Open Stud",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 1,
+              "element_id": "4211412"
+            },
+            {
+              "part": "32013",
+              "name": "Technic Axle and Pin Connector Angled #1",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 1,
+              "element_id": "4119033"
+            },
+            {
+              "part": "32062",
+              "name": "Technic Axle 2 Notched",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 1,
+              "element_id": "3206226"
+            },
+            {
+              "part": "32523",
+              "name": "Technic Beam 1 x 3 Thick",
+              "color": "Dark Bluish Gray",
+              "hex": "#6C6E68",
+              "qty": 1,
+              "element_id": "32523199"
+            },
+            {
+              "part": "32524",
+              "name": "Technic Beam 1 x 7 Thick",
+              "color": "Dark Bluish Gray",
+              "hex": "#6C6E68",
+              "qty": 1,
+              "element_id": "4210752"
+            },
+            {
+              "part": "3700",
+              "name": "Technic Brick 1 x 2 [1 Pin Hole]",
+              "color": "Dark Bluish Gray",
+              "hex": "#6C6E68",
+              "qty": 1,
+              "element_id": "4211111"
+            },
+            {
+              "part": "3713",
+              "name": "Technic Bush",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 1,
+              "element_id": "4227155"
+            },
+            {
+              "part": "3941",
+              "name": "Brick Round 2 x 2 with Axle Hole",
+              "color": "Dark Bluish Gray",
+              "hex": "#6C6E68",
+              "qty": 1,
+              "element_id": "4249139"
+            },
+            {
+              "part": "44294",
+              "name": "Technic Axle 7",
+              "color": "Light Bluish Gray",
+              "hex": "#A0A5A9",
+              "qty": 1,
+              "element_id": "44294194"
+            }
+          ]
+        },
+        {
+          "step_num": 2,
+          "step_id": "kipper_s02",
+          "title": "Matching Bright-Red Trailer Wheels & 3895 Tipping Floor",
+          "note": "Slide the 12L main axle through the Green drop hangers with bright Red 56145 rims & 70695 matte rubber tires, slip both 3895 (1\u00d712 DBG) Technic brick rails onto the rear hinge axle, and snap on all six 4\u00d78 Reddish Brown floor planks.",
+          "image": "img/steps/kipper_s02.png",
+          "pieces_added": 17,
+          "pieces_cumulative": 75,
+          "parts": [
+            {
+              "part": "3035",
+              "name": "Plate 4 x 8",
+              "color": "Reddish Brown",
+              "hex": "#582A12",
+              "qty": 6,
+              "element_id": "4211207"
+            },
+            {
+              "part": "3700",
+              "name": "Technic Brick 1 x 2 [1 Pin Hole]",
+              "color": "Dark Bluish Gray",
+              "hex": "#6C6E68",
+              "qty": 2,
+              "element_id": "4211111"
+            },
+            {
+              "part": "3713",
+              "name": "Technic Bush",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 2,
+              "element_id": "4227155"
+            },
+            {
+              "part": "3895",
+              "name": "Technic Brick 1 x 12 [11 Pin Holes]",
+              "color": "Dark Bluish Gray",
+              "hex": "#6C6E68",
+              "qty": 2,
+              "element_id": "4210963"
+            },
+            {
+              "part": "56145",
+              "name": "Wheel 30.4 x 20 without Pinholes, with Reinforced Rim",
+              "color": "Red",
+              "hex": "#C91A09",
+              "qty": 2,
+              "element_id": "4621948"
+            },
+            {
+              "part": "70695",
+              "name": "Tyre 56 x 26 Tractor",
+              "color": "Black",
+              "hex": "#212121",
+              "qty": 2,
+              "element_id": "6325260"
+            },
+            {
+              "part": "3708",
+              "name": "Technic Axle 12",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 1,
+              "element_id": "370826"
+            }
+          ]
+        },
+        {
+          "step_num": 3,
+          "step_id": "kipper_s03",
+          "title": "3-Plank Slatted Wooden Sideboards, Iron Straps & Headboard",
+          "note": "Build the staggered Medium Nougat & Tan wooden sideboards incorporating six outward-facing Tan 87087 side-stud bricks, click on all six Black vertical 1\u00d73 iron stake straps, cap the rails in Reddish Brown tiles with Black 2540 rear tailgate hinge bars, and build the interlocked front headboard.",
+          "image": "img/steps/kipper_s03.png",
+          "pieces_added": 44,
+          "pieces_cumulative": 119,
+          "parts": [
+            {
+              "part": "3008",
+              "name": "Brick 1 x 8",
+              "color": "Medium Nougat",
+              "hex": "#AA7D55",
+              "qty": 8,
+              "element_id": "4569383"
+            },
+            {
+              "part": "3623",
+              "name": "Plate 1 x 3",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 6,
+              "element_id": "362326"
+            },
+            {
+              "part": "87087",
+              "name": "Brick Special 1 x 1 with Stud on 1 Side",
+              "color": "Tan",
+              "hex": "#E4CD9E",
+              "qty": 6,
+              "element_id": "4579260"
+            },
+            {
+              "part": "3010",
+              "name": "Brick 1 x 4",
+              "color": "Tan",
+              "hex": "#E4CD9E",
+              "qty": 5,
+              "element_id": "301005"
+            },
+            {
+              "part": "3004",
+              "name": "Brick 1 x 2",
+              "color": "Tan",
+              "hex": "#E4CD9E",
+              "qty": 4,
+              "element_id": "300405"
+            },
+            {
+              "part": "6636",
+              "name": "Tile 1 x 6 with Groove",
+              "color": "Reddish Brown",
+              "hex": "#582A12",
+              "qty": 3,
+              "element_id": "4211204"
+            },
+            {
+              "part": "2540",
+              "name": "Plate Special 1 x 2 Side Handle [Free Ends]",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 2,
+              "element_id": "254026"
+            },
+            {
+              "part": "3005",
+              "name": "Brick 1 x 1",
+              "color": "Tan",
+              "hex": "#E4CD9E",
+              "qty": 2,
+              "element_id": "300505"
+            },
+            {
+              "part": "3009",
+              "name": "Brick 1 x 6",
+              "color": "Medium Nougat",
+              "hex": "#AA7D55",
+              "qty": 2,
+              "element_id": "4569381"
+            },
+            {
+              "part": "3010",
+              "name": "Brick 1 x 4",
+              "color": "Medium Nougat",
+              "hex": "#AA7D55",
+              "qty": 2,
+              "element_id": "6047565"
+            },
+            {
+              "part": "4162",
+              "name": "Tile 1 x 8 with Groove",
+              "color": "Reddish Brown",
+              "hex": "#582A12",
+              "qty": 2,
+              "element_id": "4501848"
+            },
+            {
+              "part": "2431",
+              "name": "Tile 1 x 4 with Groove",
+              "color": "Reddish Brown",
+              "hex": "#582A12",
+              "qty": 1,
+              "element_id": "4211194"
+            },
+            {
+              "part": "3009",
+              "name": "Brick 1 x 6",
+              "color": "Tan",
+              "hex": "#E4CD9E",
+              "qty": 1,
+              "element_id": "4112982"
+            }
+          ]
+        },
+        {
+          "step_num": 4,
+          "step_id": "kipper_s04",
+          "title": "Swinging Rear Wooden Tailgate & 7 Axle-Cored Firewood Logs",
+          "note": "Assemble the wooden rear tailgate with twin Black 61252 top hinge clips so it hangs freely when tipping, thread seven continuous firewood logs onto 10L Black core axles (3737), and stack the pyramid cleanly inside the trailer bed.",
+          "image": "img/steps/kipper_s04.png",
+          "pieces_added": 79,
+          "pieces_cumulative": 198,
+          "parts": [
+            {
+              "part": "92947",
+              "name": "Brick Round 2 x 2 with Axle Hole",
+              "color": "Dark Brown",
+              "hex": "#352100",
+              "qty": 36,
+              "element_id": "6097432"
+            },
+            {
+              "part": "3941",
+              "name": "Brick Round 2 x 2 with Axle Hole",
+              "color": "Reddish Brown",
+              "hex": "#582A12",
+              "qty": 27,
+              "element_id": "4211166"
+            },
+            {
+              "part": "3737",
+              "name": "Technic Axle 10",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 7,
+              "element_id": "373726"
+            },
+            {
+              "part": "3009",
+              "name": "Brick 1 x 6",
+              "color": "Medium Nougat",
+              "hex": "#AA7D55",
+              "qty": 2,
+              "element_id": "4569381"
+            },
+            {
+              "part": "3010",
+              "name": "Brick 1 x 4",
+              "color": "Medium Nougat",
+              "hex": "#AA7D55",
+              "qty": 2,
+              "element_id": "6047565"
+            },
+            {
+              "part": "61252",
+              "name": "Plate Special 1 x 1 with Clip Horizontal [Thick Open O Clip]",
+              "color": "Black",
+              "hex": "#05131D",
+              "qty": 2,
+              "element_id": "601926"
+            },
+            {
+              "part": "3009",
+              "name": "Brick 1 x 6",
+              "color": "Tan",
+              "hex": "#E4CD9E",
+              "qty": 1,
+              "element_id": "4112982"
+            },
+            {
+              "part": "3010",
+              "name": "Brick 1 x 4",
+              "color": "Tan",
+              "hex": "#E4CD9E",
+              "qty": 1,
+              "element_id": "301005"
+            },
+            {
+              "part": "4162",
+              "name": "Tile 1 x 8 with Groove",
+              "color": "Reddish Brown",
+              "hex": "#582A12",
+              "qty": 1,
+              "element_id": "4501848"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
