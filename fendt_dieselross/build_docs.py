@@ -81,6 +81,59 @@ FENDT_SITE = ModelSiteConfig(
         "spinning rear PTO, worm-gear 3-point hitch, clutched & folding 14-stud Mähbalken, and four classic interchangeable "
         "rear farm implements (Kreiselheuer, Kartoffelroder, Volldrehpflug, Einachs-Kipper)."
     ),
+    # Pure German localized configuration
+    brand_title_de="Dieselross LEGO-Kollektion",
+    page_title_de="Fendt Dieselross F24 — LEGO Technic Kollektion & Bauanleitung",
+    hero_heading_de="Klassischer 1950er Fendt Dieselross F24 + Vier Anbaugeräte",
+    hero_description_html_de=(
+        "Programmatisch in LDraw konstruiert und kinematisch über jeden Freiheitsgrad geprüft. "
+        "Mit freiliegender Lenkstange, laufendem 2-Zylinder-Kolbenmotor, angetriebener Heckzapfwelle, "
+        "selbsthemmendem Schneckengetriebe-Dreipunkt-Kraftheber, kuppel- und klappbarem Mähbalken "
+        "sowie vier klassischen 1950er-Anbaugeräten."
+    ),
+    scale_badge_de="Maßstab ~1:11 Funktionsmodell",
+    checks_badge_de="15/15 Physik-Prüfungen bestanden",
+    video_title_de="Funktions- & Kinematik-Vorschau",
+    video_subtitle_html_de=(
+        "360°-Studioansicht mit Lenkeinschlag über die Lenkstange, laufendem Antriebsstrang &amp; Zapfwelle, "
+        "klappbarem Mähbalken, aufklappbarer Stufenhaube und Dreipunkt-Kraftheber."
+    ),
+    collection_heading_de="Komplette 5-Hefte-Kollektion",
+    collection_subtitle_html_de=(
+        "Jedes Anbaugerät koppelt mechanisch exakt an den Dreipunkt-Kraftheber oder die Ackerschiene des Traktors — "
+        "vollständig kollisionsfrei."
+    ),
+    pdf_filename_de="fendt_dieselross_bauanleitung_de.pdf",
+    pdf_cover_badge_de="OFFIZIELLE MOC-BAUANLEITUNG · MASSSTAB ~1:11",
+    pdf_cover_title_de="Fendt Dieselross F24",
+    pdf_cover_subtitle_html_de="+ Seiten-Mähbalken &amp; vier klassische 1950er-Anbaugeräte",
+    parts_footer_html_de=(
+        "Hinweis: Die schmale Vorderradfelge <code>86652</code> in Rot (Element-ID <code>6613799</code>, 2×) ist ein "
+        "neues 2026er LEGO-Element; alle übrigen Positionen sind weit verbreitete Standardteile."
+    ),
+    site_footer_text_de="Fendt Dieselross F24 LEGO MOC · Programmatische LDraw- & Blender-Pipeline",
+    model_filter_labels_de=(
+        ("tractor", "Traktor"),
+        ("kreiselheuer", "Kreiselheuer"),
+        ("kartoffelroder", "Kartoffelroder"),
+        ("drehpflug", "Volldrehpflug"),
+        ("kipper", "Einachs-Kipper"),
+    ),
+    gallery_items_de=(
+        ("img/hero/fendt_v2_ref_front_left.png", "Fendt Dieselross F24 — Vorderansicht links (3/4)"),
+        ("img/hero/fendt_v2_front_right_mower.png", "Roter Seiten-Mähbalken in Arbeitsstellung"),
+        ("img/hero/fendt_v2_action_hood_hitch.png", "Fendt Dieselross F24 im Gespann mit angekoppeltem Einachs-Kipper"),
+        ("img/hero/fendt_v2_rear_open.png", "Offenes Heck — Kotflügel, Haltebügel, Zapfwelle & Dreipunkt-Kraftheber"),
+        ("img/hero/impl_kreiselheuer_lifted.png", "Kreiselheuer — am Dreipunkt-Kraftheber mit Gelenkwelle gekoppelt"),
+        ("img/hero/impl_kartoffelroder_lifted.png", "Kartoffelroder (Schleuderradroder) — 6-armiges Schleuderrad & Fangkorb"),
+        ("img/hero/impl_drehpflug_flip.png", "Zweischar-Volldrehpflug — 180°-Wendemechanik am Dreipunkt-Kraftheber"),
+        ("img/hero/impl_kipper_tipping.png", "Einachs-Kipper — Holzkippbrücke mit Hydraulikzylinder & schwenkbarer Heckklappe"),
+    ),
+    hub_summary_de=(
+        "Klassischer 1950er Fendt Dieselross F24 in offener Rahmenbauweise mit freiliegender Lenkstange, "
+        "2-Zylinder-Kolbenmotor, Heckzapfwelle, Schneckengetriebe-Dreipunkt-Kraftheber, kuppel- und klappbarem Mähbalken "
+        "sowie vier austauschbaren Anbaugeräten (Kreiselheuer, Kartoffelroder, Volldrehpflug, Einachs-Kipper)."
+    ),
 )
 
 

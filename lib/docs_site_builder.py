@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""Reusable static GitHub Pages documentation site, A4-landscape PDF manual,
-and multi-model Collection Hub builder.
+"""Reusable static GitHub Pages documentation site, bilingual (EN + DE) multi-step
+A4-landscape PDF manual, and multi-model Collection Hub builder.
 
 Shared across every LEGO model project in this repository:
   - Writes shared `<docs_root>/style.css` and `<docs_root>/.nojekyll`
-  - Builds `<docs_root>/<slug>/{index,instructions,parts,print_manual}.html`
-  - Compiles `<docs_root>/<slug>/<pdf_filename>` via headless Google Chrome
-  - Writes `<docs_root>/<slug>/model_meta.json` and auto-builds the multi-model
-    Collection Hub at `<docs_root>/index.html`
+  - Builds pure English (`index.html`, `instructions.html`, `parts.html`, `print_manual.html`)
+    and pure German (`index_de.html`, `instructions_de.html`, `parts_de.html`, `print_manual_de.html`)
+  - Official-LEGO-style manuals: pure #FFFFFF renders, image-only step parts boxes (no descriptions
+    or serial numbers inside steps), sub-assembly isolation frames, multi-step pages (2-up & 2x2),
+    and a full visual Parts Glossary / Teileglossar at the end
+  - Compiles BOTH English & German A4-landscape PDFs via headless Google Chrome
+  - Writes `<docs_root>/<slug>/model_meta.json` and auto-builds both `<docs_root>/index.html`
+    and `<docs_root>/index_de.html`
 """
 
 from __future__ import annotations
@@ -19,6 +23,8 @@ import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
+from lib.instruction_webgpu_renderer import COLOR_DE
+
 
 def esc(val: object) -> str:
     return html.escape(str(val), quote=True)
@@ -29,6 +35,11 @@ def short_name(text: str, limit: int) -> str:
         return text
     cut = text[: limit - 1].rstrip(" ([-")
     return cut + "…"
+
+
+def fmt_num(n: int, lang: str) -> str:
+    s = f"{n:,}"
+    return s.replace(",", ".") if lang == "de" else s
 
 
 @dataclass(frozen=True)
@@ -58,6 +69,46 @@ class ModelSiteConfig:
     model_filter_labels: tuple[tuple[str, str], ...]
     gallery_items: tuple[tuple[str, str], ...]
     hub_summary: str
+    # Pure German localized fields
+    brand_title_de: str = ""
+    page_title_de: str = ""
+    hero_heading_de: str = ""
+    hero_description_html_de: str = ""
+    scale_badge_de: str = ""
+    checks_badge_de: str = ""
+    video_title_de: str = ""
+    video_subtitle_html_de: str = ""
+    collection_heading_de: str = ""
+    collection_subtitle_html_de: str = ""
+    pdf_filename_de: str = ""
+    pdf_cover_badge_de: str = ""
+    pdf_cover_title_de: str = ""
+    pdf_cover_subtitle_html_de: str = ""
+    parts_footer_html_de: str = ""
+    site_footer_text_de: str = ""
+    model_filter_labels_de: tuple[tuple[str, str], ...] = ()
+    gallery_items_de: tuple[tuple[str, str], ...] = ()
+    hub_summary_de: str = ""
+
+
+def _cfg_field(cfg: ModelSiteConfig, name: str, lang: str):
+    if lang == "de":
+        val = getattr(cfg, f"{name}_de", None)
+        if val:
+            return val
+    return getattr(cfg, name)
+
+
+def _pdf_name(cfg: ModelSiteConfig, lang: str) -> str:
+    if lang == "de":
+        if cfg.pdf_filename_de:
+            return cfg.pdf_filename_de
+        return cfg.pdf_filename.replace(".pdf", "_de.pdf")
+    return cfg.pdf_filename
+
+
+def _page_href(base: str, lang: str) -> str:
+    return f"{base}_de.html" if lang == "de" else f"{base}.html"
 
 
 SHARED_CSS = """\
@@ -74,6 +125,8 @@ SHARED_CSS = """\
   --accent: #2c6e49;
   --accent-hover: #215739;
   --accent-soft: #eaf3ee;
+  --crimson: #c93326;
+  --crimson-soft: #fdf0ee;
   --cta-bg: #161a17;
   --cta-hover: #2d342f;
   --warn-bg: #fef7e0;
@@ -112,14 +165,14 @@ code {
 /* Minimal Frosted Navigation */
 .topbar {
   position: sticky; top: 0; z-index: 100;
-  background: rgba(248, 249, 247, 0.86);
+  background: rgba(248, 249, 247, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
   color: var(--ink);
 }
 .topbar-inner {
-  max-width: 1200px; margin: 0 auto; padding: 0.85rem 1.5rem;
+  max-width: 1240px; margin: 0 auto; padding: 0.85rem 1.5rem;
   display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
 }
 .brand-group { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
@@ -146,19 +199,33 @@ code {
   padding: 0.16rem 0.52rem; border-radius: 999px;
   font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.03em;
 }
-.nav-links { display: flex; gap: 0.3rem; flex-wrap: wrap; align-items: center; }
+.nav-links { display: flex; gap: 0.28rem; flex-wrap: wrap; align-items: center; }
 .nav-links a {
-  color: var(--ink-secondary); font-weight: 500; font-size: 0.88rem;
-  padding: 0.42rem 0.8rem; border-radius: 999px; transition: background 0.15s ease, color 0.15s ease;
+  color: var(--ink-secondary); font-weight: 500; font-size: 0.87rem;
+  padding: 0.42rem 0.78rem; border-radius: 999px; transition: background 0.15s ease, color 0.15s ease;
 }
 .nav-links a:hover { background: var(--surface-alt); color: var(--ink); }
 .nav-links a.active { background: var(--surface-alt); color: var(--ink); font-weight: 600; }
 .nav-links a.cta-pdf {
-  background: var(--cta-bg); color: #fff; font-weight: 600; margin-left: 0.25rem;
+  background: var(--cta-bg); color: #fff; font-weight: 600; margin-left: 0.2rem;
 }
 .nav-links a.cta-pdf:hover { background: var(--cta-hover); color: #fff; }
 
-.container { max-width: 1200px; margin: 0 auto; padding: 2.5rem 1.5rem 4.5rem; }
+/* Language Switcher Pill */
+.lang-switch {
+  display: inline-flex; align-items: center;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 999px; padding: 2px; margin-left: 0.35rem;
+}
+.lang-switch a, .lang-switch span {
+  font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600;
+  padding: 0.22rem 0.52rem; border-radius: 999px; line-height: 1.2;
+}
+.lang-switch a { color: var(--muted); }
+.lang-switch a:hover { color: var(--ink); background: var(--surface-alt); }
+.lang-switch span.lang-cur { background: var(--ink); color: #fff; }
+
+.container { max-width: 1240px; margin: 0 auto; padding: 2.5rem 1.5rem 4.5rem; }
 
 /* Hub Editorial Intro */
 .hub-intro {
@@ -200,24 +267,22 @@ code {
   transition: box-shadow 0.22s ease, border-color 0.22s ease;
   margin-bottom: 1.5rem;
 }
-.hub-feature:hover {
-  box-shadow: var(--shadow-lg);
-  border-color: var(--border-strong);
-}
+.hub-feature:hover { box-shadow: var(--shadow-lg); border-color: var(--border-strong); }
 .hub-feature-media {
-  background: #eff1ee;
+  background: #ffffff;
   overflow: hidden;
   display: flex; align-items: center; justify-content: center;
-  min-height: 320px;
+  min-height: 320px; padding: 1rem;
 }
 .hub-feature-media img {
-  width: 100%; height: 100%; object-fit: cover; display: block;
+  width: 100%; height: 100%; object-fit: contain; display: block;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .hub-feature:hover .hub-feature-media img { transform: scale(1.025); }
 .hub-feature-body {
   padding: 2.25rem 2.25rem 2rem;
   display: flex; flex-direction: column; justify-content: center; gap: 0.9rem;
+  border-left: 1px solid var(--border);
 }
 .hub-feature-body h2 {
   margin: 0; font-size: 1.55rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.024em;
@@ -228,9 +293,7 @@ code {
 .hub-feature-body p {
   margin: 0; color: var(--ink-secondary); font-size: 0.94rem; line-height: 1.65;
 }
-.meta-row {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;
-}
+.meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 .meta-tag {
   font-family: var(--font-mono); font-size: 0.74rem; font-weight: 500;
   color: var(--ink-secondary); background: var(--surface-alt);
@@ -253,7 +316,7 @@ code {
 .upcoming-note strong { color: var(--ink); font-weight: 600; margin-right: 0.35rem; }
 .upcoming-note .meta-tag { flex-shrink: 0; }
 
-/* Model Page Hero (Airy Light Editorial Card) */
+/* Model Page Hero (Airy Pure-White Editorial Card) */
 .hero {
   background: var(--surface);
   color: var(--ink);
@@ -269,15 +332,6 @@ code {
   font-weight: 700; line-height: 1.14; letter-spacing: -0.028em; color: var(--ink);
 }
 .hero p { margin: 0 0 1.4rem; color: var(--ink-secondary); font-size: 0.98rem; line-height: 1.65; }
-.pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.15rem; }
-.pill {
-  background: var(--surface-alt); border: 1px solid var(--border); color: var(--ink-secondary);
-  padding: 0.24rem 0.65rem; border-radius: 999px;
-  font-family: var(--font-mono); font-size: 0.74rem; font-weight: 500;
-}
-.pill.gold {
-  background: var(--accent-soft); color: var(--accent); border-color: transparent; font-weight: 600;
-}
 .btn-row { display: flex; flex-wrap: wrap; gap: 0.55rem; }
 .btn {
   display: inline-flex; align-items: center; gap: 0.45rem;
@@ -295,17 +349,13 @@ code {
   background: var(--surface); color: var(--ink); border-color: var(--border-strong);
 }
 .btn-secondary:hover { background: var(--surface-alt); color: var(--ink); border-color: #b4bdb3; }
-.btn-green {
-  background: var(--accent); color: #fff;
-}
-.btn-green:hover { background: var(--accent-hover); color: #fff; }
 .btn-outline {
   background: var(--surface); color: var(--ink-secondary); border-color: var(--border);
 }
 .btn-outline:hover { background: var(--surface-alt); color: var(--ink); border-color: var(--border-strong); }
 .hero-media img, .hero-media video {
   width: 100%; border-radius: var(--radius); display: block;
-  border: 1px solid var(--border); background: #eff1ee;
+  border: 1px solid var(--border); background: #ffffff;
 }
 
 /* Section Headings & Grids */
@@ -327,12 +377,11 @@ code {
   box-shadow: var(--shadow-sm); overflow: hidden; display: flex; flex-direction: column;
   transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
-.card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow);
-  border-color: var(--border-strong);
+.card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--border-strong); }
+.card img {
+  width: 100%; aspect-ratio: 4 / 3; object-fit: contain; display: block;
+  background: #ffffff; padding: 0.5rem; border-bottom: 1px solid var(--surface-alt);
 }
-.card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: #eff1ee; }
 .card-body { padding: 1.25rem 1.35rem; flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
 .card-body h3 { margin: 0; font-size: 1.06rem; font-weight: 700; letter-spacing: -0.015em; color: var(--ink); }
 .card-body h3 a { color: inherit; }
@@ -350,8 +399,8 @@ code {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
   padding: 1rem; box-shadow: var(--shadow-sm); overflow: hidden;
 }
-.video-box video {
-  width: 100%; max-height: 540px; border-radius: var(--radius); display: block; background: #eff1ee;
+.video-box img, .video-box video {
+  width: 100%; max-height: 520px; object-fit: contain; border-radius: var(--radius); display: block; background: #ffffff;
 }
 .video-caption {
   margin-top: 0.85rem; padding: 0.85rem 1.15rem; border-radius: var(--radius-sm);
@@ -375,79 +424,155 @@ code {
 .dl-card span { color: var(--muted); font-size: 0.84rem; line-height: 1.5; }
 .dl-card a { margin-top: auto; padding-top: 0.6rem; font-weight: 600; font-size: 0.86rem; color: var(--accent); }
 
-/* Instructions Layout */
-.book-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.5rem; }
+/* Instructions Multi-Step Layout (Official LEGO Style) */
+.book-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.5rem; align-items: center; }
 .book-tab {
   background: var(--surface); border: 1px solid var(--border); color: var(--ink-secondary);
-  padding: 0.5rem 0.95rem; border-radius: 999px; font-weight: 600; font-size: 0.86rem;
+  padding: 0.5rem 0.95rem; border-radius: 999px; font-weight: 600; font-size: 0.85rem;
   cursor: pointer; transition: all 0.15s ease; font-family: inherit;
 }
 .book-tab:hover { border-color: var(--border-strong); color: var(--ink); background: var(--surface-alt); }
 .book-tab.active { background: var(--cta-bg); color: #fff; border-color: var(--cta-bg); }
+.book-tab-link {
+  margin-left: auto; font-size: 0.84rem; font-weight: 600; color: var(--accent);
+  padding: 0.45rem 0.85rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface);
+}
+.book-tab-link:hover { background: var(--accent-soft); border-color: transparent; }
 
 .book-banner {
   background: var(--surface); color: var(--ink);
   border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 1.35rem 1.5rem; margin-bottom: 1.5rem; box-shadow: var(--shadow-sm);
+  padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; box-shadow: var(--shadow-sm);
   display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
 }
-.book-banner h2 { margin: 0 0 0.25rem; font-size: 1.3rem; letter-spacing: -0.02em; color: var(--ink); }
+.book-banner h2 { margin: 0 0 0.25rem; font-size: 1.28rem; letter-spacing: -0.02em; color: var(--ink); }
 .book-banner p { margin: 0; color: var(--muted); font-size: 0.9rem; }
 .book-banner p strong { color: var(--ink); }
 
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2.25rem;
+}
 .step-card {
-  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-  box-shadow: var(--shadow-sm); margin-bottom: 1.5rem; overflow: hidden;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.step-card.span-2 { grid-column: 1 / -1; }
+.step-card.is-subassembly {
+  border: 1.5px solid #c5d6cc;
+  box-shadow: 0 1px 2px rgba(44, 110, 73, 0.06);
+}
+.step-card.is-combine {
+  border: 1.5px solid #2c6e49;
 }
 .step-header {
-  background: var(--surface-alt); border-bottom: 1px solid var(--border);
-  padding: 0.85rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap;
+  background: #ffffff;
+  border-bottom: 1px solid var(--surface-alt);
+  padding: 0.72rem 1rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; flex-wrap: wrap;
 }
-.step-num-badge {
-  background: var(--surface); color: var(--ink); border: 1px solid var(--border-strong);
-  font-family: var(--font-mono); font-weight: 700; font-size: 0.82rem;
-  padding: 0.24rem 0.65rem; border-radius: 999px;
+.step-card.is-subassembly .step-header { background: #f7faf8; }
+.step-head-left { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; min-width: 0; flex: 1; }
+.step-num-big {
+  font-family: var(--font-sans); font-weight: 800; font-size: 1.35rem; line-height: 1;
+  letter-spacing: -0.03em; color: var(--ink); min-width: 1.7rem;
 }
-.step-title { font-size: 1.04rem; font-weight: 700; color: var(--ink); margin: 0; flex: 1; letter-spacing: -0.01em; }
+.step-badge-sub {
+  font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.04em; background: var(--accent-soft); color: var(--accent);
+  padding: 0.16rem 0.52rem; border-radius: 999px;
+}
+.step-badge-combine {
+  font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.04em; background: var(--crimson-soft); color: var(--crimson);
+  padding: 0.16rem 0.52rem; border-radius: 999px;
+}
+.step-title {
+  font-size: 0.94rem; font-weight: 600; color: var(--ink-secondary);
+  margin: 0; letter-spacing: -0.01em;
+}
 .step-done-toggle {
-  display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.84rem; font-weight: 600;
-  color: var(--muted); cursor: pointer; user-select: none;
+  display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.78rem; font-weight: 600;
+  color: var(--muted); cursor: pointer; user-select: none; white-space: nowrap;
 }
-.step-body { display: grid; grid-template-columns: 330px 1fr; gap: 0; }
-.step-callout {
-  background: #fafbf9; border-right: 1px solid var(--border); padding: 1rem;
-  display: flex; flex-direction: column; gap: 0.6rem;
-}
-.callout-title {
-  font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;
-  color: var(--muted); display: flex; justify-content: space-between;
-}
-.callout-list { display: flex; flex-direction: column; gap: 0.35rem; max-height: 440px; overflow-y: auto; }
-.part-chip {
-  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
-  padding: 0.38rem 0.55rem; display: grid; grid-template-columns: 16px 34px 1fr;
-  align-items: center; gap: 0.45rem; font-size: 0.82rem;
-}
-.swatch {
-  width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.2); display: inline-block;
-}
-.part-qty { font-family: var(--font-mono); font-weight: 700; color: var(--ink); font-size: 0.84rem; }
-.part-desc { line-height: 1.28; }
-.part-desc code { font-size: 0.76rem; }
-.part-desc small { display: block; color: var(--muted); font-size: 0.75rem; }
 
-.step-visual { padding: 1.15rem 1.25rem; display: flex; flex-direction: column; gap: 0.8rem; }
+/* Official-LEGO Image-Only Parts Callout Box (NO text descriptions or serial numbers!) */
+.step-parts-bar {
+  background: #fafbf9;
+  border-bottom: 1px solid var(--surface-alt);
+  padding: 0.6rem 0.95rem;
+  display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center;
+}
+.part-tile {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 0.25rem 0.42rem 0.25rem 0.3rem;
+  display: inline-flex; align-items: center; gap: 0.32rem;
+}
+.part-tile img {
+  width: 44px; height: 44px; object-fit: contain; display: block; background: #ffffff;
+}
+.part-tile-qty {
+  font-family: var(--font-sans); font-weight: 800; font-size: 0.88rem; color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.step-visual {
+  padding: 0.75rem 1rem 0.95rem;
+  display: flex; flex-direction: column; gap: 0.65rem;
+  background: #ffffff; flex: 1; justify-content: space-between;
+}
 .step-visual img {
-  width: 100%; border-radius: 10px; border: 1px solid var(--border);
-  cursor: zoom-in; background: #eff1ee; display: block;
+  width: 100%; max-height: 410px; object-fit: contain;
+  cursor: zoom-in; background: #ffffff; display: block; margin: 0 auto;
 }
+.step-card.span-2 .step-visual img { max-height: 500px; }
 .step-note {
-  margin: 0; font-size: 0.9rem; color: var(--ink-secondary);
+  margin: 0; font-size: 0.84rem; color: var(--ink-secondary); line-height: 1.48;
   background: var(--surface-alt); border-left: 3px solid var(--accent);
-  padding: 0.7rem 0.95rem; border-radius: 0 8px 8px 0;
+  padding: 0.55rem 0.8rem; border-radius: 0 7px 7px 0;
 }
+
+/* Visual Parts Glossary Section (at End of Manual) */
+.glossary-section {
+  margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border);
+}
+.glossary-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 0.8rem;
+}
+.glossary-card {
+  background: #ffffff; border: 1px solid var(--border); border-radius: 12px;
+  padding: 0.65rem 0.8rem; display: grid; grid-template-columns: 60px 1fr; gap: 0.75rem;
+  align-items: center;
+}
+.glossary-thumb {
+  width: 58px; height: 58px; object-fit: contain; background: #ffffff;
+  border: 1px solid var(--surface-alt); border-radius: 8px; padding: 3px; display: block;
+}
+.glossary-meta { min-width: 0; }
+.glossary-top {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 0.4rem; margin-bottom: 0.15rem;
+}
+.glossary-qty { font-family: var(--font-mono); font-weight: 700; font-size: 0.86rem; color: var(--ink); }
+.glossary-ids { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
+.glossary-name { font-size: 0.82rem; font-weight: 600; color: var(--ink); line-height: 1.3; margin-bottom: 0.2rem; }
+.glossary-color { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.76rem; color: var(--muted); }
 
 /* Parts Table */
+.swatch {
+  width: 13px; height: 13px; border-radius: 3.5px; border: 1px solid rgba(0,0,0,0.22); display: inline-block; flex-shrink: 0;
+}
+.parts-thumb {
+  width: 40px; height: 40px; object-fit: contain; background: #ffffff;
+  border: 1px solid var(--border); border-radius: 6px; padding: 2px; display: block;
+}
 .controls-bar {
   display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; justify-content: space-between;
   margin-bottom: 1rem; background: var(--surface); padding: 0.85rem 1rem;
@@ -488,7 +613,7 @@ th {
   padding: 0.72rem 0.85rem; font-family: var(--font-mono); font-size: 0.73rem;
   font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
 }
-td { padding: 0.62rem 0.85rem; border-bottom: 1px solid var(--surface-alt); vertical-align: middle; color: var(--ink-secondary); }
+td { padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--surface-alt); vertical-align: middle; color: var(--ink-secondary); }
 tbody tr:hover { background: #fafbf9; }
 tr.checked { opacity: 0.45; background: var(--surface-alt); }
 .tag-warn {
@@ -507,23 +632,21 @@ tr.checked { opacity: 0.45; background: var(--surface-alt); }
   z-index: 999; align-items: center; justify-content: center; padding: 1.5rem; cursor: zoom-out;
 }
 .lightbox.open { display: flex; }
-.lightbox img { max-width: 95vw; max-height: 92vh; border-radius: 14px; box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
+.lightbox img { max-width: 95vw; max-height: 92vh; border-radius: 14px; background: #ffffff; box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
 
 footer {
-  max-width: 1200px; margin: 3rem auto 0;
+  max-width: 1240px; margin: 3rem auto 0;
   color: var(--muted); font-size: 0.82rem;
   border-top: 1px solid var(--border); padding: 1.75rem 1.5rem 2.5rem;
   display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .hub-feature { grid-template-columns: 1fr; }
   .hub-feature-media { min-height: 240px; }
-  .hub-feature-body { padding: 1.5rem; }
+  .hub-feature-body { padding: 1.5rem; border-left: none; border-top: 1px solid var(--border); }
   .hero { grid-template-columns: 1fr; padding: 1.5rem; gap: 1.5rem; }
-  .step-body { grid-template-columns: 1fr; }
-  .step-callout { border-right: none; border-bottom: 1px solid var(--border); }
-  .callout-list { max-height: 240px; }
+  .steps-grid { grid-template-columns: 1fr; }
   .grid-2 { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
@@ -537,7 +660,7 @@ footer {
 FONTS_HEAD = """\
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">"""
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">"""
 
 BRAND_MARK_SVG = (
     '<span class="brand-mark" aria-hidden="true">'
@@ -549,121 +672,207 @@ BRAND_MARK_SVG = (
 )
 
 
-def _nav_html(cfg: ModelSiteConfig, inst: dict, bom: dict, active: str) -> str:
+def _lang_switch_html(en_href: str, de_href: str, lang: str) -> str:
+    if lang == "de":
+        return (
+            f'<span class="lang-switch" aria-label="Sprache">'
+            f'<a href="{esc(en_href)}">EN</a>'
+            f'<span class="lang-cur">DE</span>'
+            f'</span>'
+        )
+    return (
+        f'<span class="lang-switch" aria-label="Language">'
+        f'<span class="lang-cur">EN</span>'
+        f'<a href="{esc(de_href)}">DE</a>'
+        f'</span>'
+    )
+
+
+def _nav_html(cfg: ModelSiteConfig, inst: dict, bom: dict, active: str, lang: str) -> str:
     def cls(name: str) -> str:
         return ' class="active"' if active == name else ""
+
+    is_de = lang == "de"
+    hub_href = "../index_de.html" if is_de else "../index.html"
+    idx_href = _page_href("index", lang)
+    ins_href = _page_href("instructions", lang)
+    pts_href = _page_href("parts", lang)
+    pdf_href = _pdf_name(cfg, lang)
+    brand_title = _cfg_field(cfg, "brand_title", lang)
+
+    en_self = f"{active}.html"
+    de_self = f"{active}_de.html"
+
+    lbl_back = "← Alle Modelle" if is_de else "← All Models"
+    lbl_overview = "Übersicht" if is_de else "Overview"
+    lbl_3d = "3D-Ansicht" if is_de else "3D Viewer"
+    lbl_inst = f"Bauanleitung ({inst['total_steps']})" if is_de else f"Instructions ({inst['total_steps']})"
+    lbl_parts = f"Teileliste ({fmt_num(bom['total_pieces'], lang)})" if is_de else f"Parts ({fmt_num(bom['total_pieces'], lang)})"
+    lbl_pdf = "PDF-Anleitung" if is_de else "PDF Manual"
 
     return f"""\
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand-group">
-      <a class="hub-back" href="../index.html">← All Models</a>
-      <a class="brand" href="index.html">
+      <a class="hub-back" href="{hub_href}">{lbl_back}</a>
+      <a class="brand" href="{idx_href}">
         {BRAND_MARK_SVG}
-        <span>{esc(cfg.brand_title)}</span>
+        <span>{esc(brand_title)}</span>
         <span class="brand-badge">{esc(cfg.brand_badge)}</span>
       </a>
     </div>
     <nav class="nav-links">
-      <a href="index.html"{cls("index")}>Overview</a>
-      <a href="../viewer/index.html?model={esc(cfg.slug)}">3D Viewer</a>
-      <a href="instructions.html"{cls("instructions")}>Instructions ({inst['total_steps']})</a>
-      <a href="parts.html"{cls("parts")}>Parts ({bom['total_pieces']:,})</a>
-      <a href="{esc(cfg.pdf_filename)}" class="cta-pdf" download>PDF Manual</a>
+      <a href="{idx_href}"{cls("index")}>{lbl_overview}</a>
+      <a href="../viewer/index.html?model={esc(cfg.slug)}">{lbl_3d}</a>
+      <a href="{ins_href}"{cls("instructions")}>{lbl_inst}</a>
+      <a href="{pts_href}"{cls("parts")}>{lbl_parts}</a>
+      <a href="{esc(pdf_href)}" class="cta-pdf" download>{lbl_pdf}</a>
+      {_lang_switch_html(en_self, de_self, lang)}
     </nav>
   </div>
 </header>"""
 
 
-def _build_index_html(cfg: ModelSiteConfig, inst: dict, bom: dict, youtube_id: str = "") -> str:
+def _book_title(b: dict, lang: str) -> str:
+    return b.get("title_de", b["title"]) if lang == "de" else b["title"]
+
+
+def _book_subtitle(b: dict, lang: str) -> str:
+    return b.get("subtitle_de", b["subtitle"]) if lang == "de" else b["subtitle"]
+
+
+def _step_title(s: dict, lang: str) -> str:
+    return s.get("title_de", s["title"]) if lang == "de" else s["title"]
+
+
+def _step_note(s: dict, lang: str) -> str:
+    return s.get("note_de", s["note"]) if lang == "de" else s["note"]
+
+
+def _sub_label(s: dict, lang: str) -> str:
+    if lang == "de":
+        return s.get("subassembly_label_de") or s.get("subassembly_label") or s.get("subassembly", "")
+    return s.get("subassembly_label") or s.get("subassembly", "")
+
+
+def _build_index_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lang: str, youtube_id: str = "") -> str:
+    is_de = lang == "de"
+    ins_href = _page_href("instructions", lang)
+    pts_href = _page_href("parts", lang)
+    pdf_href = _pdf_name(cfg, lang)
+
     books_cards = []
     for b in inst["books"]:
+        btitle = _book_title(b, lang)
+        bsub = _book_subtitle(b, lang)
+        b_meta = (
+            f"{fmt_num(b['total_pieces'], lang)} Teile · {b['step_count']} Bauschritte · "
+            f"<a href=\"{ins_href}#{esc(b['book_id'])}\">Heft {b['book_num']} öffnen →</a>"
+            if is_de
+            else f"{fmt_num(b['total_pieces'], lang)} pieces · {b['step_count']} build steps · "
+            f"<a href=\"{ins_href}#{esc(b['book_id'])}\">Open Book {b['book_num']} →</a>"
+        )
+        book_prefix = f"Heft {b['book_num']}" if is_de else f"Book {b['book_num']}"
         books_cards.append(
             f"""\
     <div class="card">
-      <img src="{esc(b['hero_img'])}" alt="{esc(b['title'])}" loading="lazy">
+      <img src="{esc(b['hero_img'])}" alt="{esc(btitle)}" loading="lazy">
       <div class="card-body">
-        <h3>Book {b['book_num']}: {esc(b['title'])}</h3>
-        <p>{esc(b['subtitle'])}</p>
-        <div class="card-meta">{b['total_pieces']} pieces · {b['step_count']} build steps · <a href="instructions.html#{esc(b['book_id'])}">Open Book {b['book_num']} →</a></div>
+        <h3>{book_prefix}: {esc(btitle)}</h3>
+        <p>{esc(bsub)}</p>
+        <div class="card-meta">{b_meta}</div>
       </div>
     </div>"""
         )
 
+    gal_items = _cfg_field(cfg, "gallery_items", lang)
     gal_html = "\n".join(
         f"""\
     <div class="card">
       <img src="{esc(src)}" alt="{esc(cap)}" loading="lazy" onclick="openLightbox(this.src)">
       <div class="card-body"><p>{esc(cap)}</p></div>
     </div>"""
-        for src, cap in cfg.gallery_items
+        for src, cap in gal_items
     )
 
+    vid_title = _cfg_field(cfg, "video_title", lang)
+    vid_sub = _cfg_field(cfg, "video_subtitle_html", lang)
     if youtube_id:
         video_section = f"""\
-  <h2 class="section-title">{esc(cfg.video_title)}</h2>
-  <p class="section-sub">{cfg.video_subtitle_html}</p>
+  <h2 class="section-title">{esc(vid_title)}</h2>
+  <p class="section-sub">{vid_sub}</p>
   <div class="video-box" style="aspect-ratio:16/9;">
-    <iframe src="https://www.youtube-nocookie.com/embed/{esc(youtube_id)}" title="{esc(cfg.video_title)}" style="width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    <iframe src="https://www.youtube-nocookie.com/embed/{esc(youtube_id)}" title="{esc(vid_title)}" style="width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
   </div>"""
     else:
+        vid_cap = (
+            "<strong>HD-Funktionsvideo</strong> — Lokal in Blender 5.3 gerendert (YouTube-Einbettung folgt)."
+            if is_de
+            else "<strong>HD Showcase Video</strong> — Rendered locally in Blender 5.3 (YouTube embed coming soon)."
+        )
         video_section = f"""\
-  <!-- Showcase Video: Once uploaded to YouTube, re-run `{esc(cfg.build_docs_cmd)} --youtube-id YOUR_ID --skip-pdf` -->
-  <h2 class="section-title">{esc(cfg.video_title)}</h2>
-  <p class="section-sub">{cfg.video_subtitle_html}</p>
-  <div class="video-box" style="position:relative;">
-    <img src="{esc(cfg.video_preview_img)}" alt="{esc(cfg.video_title)} Preview" style="width:100%;display:block;border-radius:10px;cursor:zoom-in;" onclick="openLightbox(this.src)">
+  <h2 class="section-title">{esc(vid_title)}</h2>
+  <p class="section-sub">{vid_sub}</p>
+  <div class="video-box">
+    <img src="{esc(cfg.video_preview_img)}" alt="{esc(vid_title)}" style="cursor:zoom-in;" onclick="openLightbox(this.src)">
     <div class="video-caption">
-      <span><strong>HD Showcase Video</strong> — Rendered locally in Blender 5.3 (YouTube embed coming soon).</span>
-      <span style="font-size:0.8rem;">Run <code>{esc(cfg.build_docs_cmd)} --youtube-id &lt;ID&gt; --skip-pdf</code> to embed</span>
+      <span>{vid_cap}</span>
     </div>
   </div>"""
 
-    return f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="{esc(cfg.hub_summary)}">
-  <title>{esc(cfg.page_title)}</title>
-{FONTS_HEAD}
-  <link rel="stylesheet" href="../style.css">
-</head>
-<body>
-{_nav_html(cfg, inst, bom, "index")}
-<main class="container">
-  <section class="hero">
-    <div>
-      <p class="eyebrow">{esc(cfg.scale_badge)} · {bom['errors']} BOM Errors</p>
-      <h1>{esc(cfg.hero_heading)}</h1>
-      <p>{cfg.hero_description_html}</p>
-      <div class="meta-row" style="margin-bottom:1.35rem;">
-        <span class="meta-tag accent">{bom['total_pieces']:,} pieces · {bom['unique_lots']} lots</span>
-        <span class="meta-tag">{esc(cfg.checks_badge)}</span>
-      </div>
-      <div class="btn-row">
-        <a class="btn btn-primary" href="../viewer/index.html?model={esc(cfg.slug)}">Interactive 3D Viewer</a>
-        <a class="btn btn-secondary" href="instructions.html">Instructions ({inst['total_steps']} Steps)</a>
-        <a class="btn btn-outline" href="{esc(cfg.pdf_filename)}" download>PDF Manual</a>
-        <a class="btn btn-outline" href="parts.html">Parts List</a>
-      </div>
+    eyebrow = (
+        f"{esc(_cfg_field(cfg, 'scale_badge', lang))} · {bom['errors']} Stücklistenfehler"
+        if is_de
+        else f"{esc(_cfg_field(cfg, 'scale_badge', lang))} · {bom['errors']} BOM Errors"
+    )
+    pieces_pill = (
+        f"{fmt_num(bom['total_pieces'], lang)} Teile · {bom['unique_lots']} Positionen"
+        if is_de
+        else f"{fmt_num(bom['total_pieces'], lang)} pieces · {bom['unique_lots']} lots"
+    )
+
+    btn_3d = "Interaktive 3D-Ansicht" if is_de else "Interactive 3D Viewer"
+    btn_inst = f"Bauanleitung ({inst['total_steps']} Schritte)" if is_de else f"Instructions ({inst['total_steps']} Steps)"
+    btn_pdf = "PDF-Bauanleitung (DE)" if is_de else "PDF Manual (EN)"
+    btn_parts = "Teileliste" if is_de else "Parts List"
+
+    bom_h2 = (
+        f"Gesamt-Bestellstückliste ({fmt_num(bom['total_pieces'], lang)} Teile · {bom['unique_lots']} Positionen)"
+        if is_de
+        else f"Single Unified Ordering BOM ({fmt_num(bom['total_pieces'], lang)} Pieces · {bom['unique_lots']} Lots)"
+    )
+    bom_sub = (
+        f"Gegen den offiziellen Rebrickable-Katalog geprüft ({bom['errors']} Fehler). Direkt für BrickLink, Rebrickable oder LEGO Pick a Brick."
+        if is_de
+        else f"Validated against the official Rebrickable catalog ({bom['errors']} errors). Upload directly to BrickLink, Rebrickable, or LEGO Pick a Brick."
+    )
+
+    if is_de:
+        dl_cards = f"""\
+    <div class="dl-card">
+      <strong>BrickLink Wanted List XML</strong>
+      <span>Direkter 1-Klick-Import über BrickLink → Wanted List → Upload XML.</span>
+      <a href="bom/{esc(cfg.bom_stem)}_bricklink.xml" download>XML herunterladen →</a>
     </div>
-    <div class="hero-media">
-      <img src="{esc(cfg.hero_img)}" alt="{esc(cfg.hero_heading)}">
+    <div class="dl-card">
+      <strong>LEGO Pick a Brick CSV</strong>
+      <span>Offizielle LEGO Element-IDs &amp; Stückzahlen für den direkten PaB-Import.</span>
+      <a href="bom/{esc(cfg.bom_stem)}_pab.csv" download>PaB-CSV herunterladen →</a>
     </div>
-  </section>
-
-{video_section}
-
-  <h2 class="section-title">{esc(cfg.collection_heading)}</h2>
-  <p class="section-sub">{cfg.collection_subtitle_html}</p>
-  <div class="grid-3">
-{chr(10).join(books_cards)}
-  </div>
-
-  <h2 class="section-title">Single Unified Ordering BOM ({bom['total_pieces']:,} Pieces · {bom['unique_lots']} Lots)</h2>
-  <p class="section-sub">Validated against the official Rebrickable catalog ({bom['errors']} errors). Upload directly to BrickLink, Rebrickable, or LEGO Pick a Brick.</p>
-  <div class="download-grid">
+    <div class="dl-card">
+      <strong>Rebrickable Custom List CSV</strong>
+      <span>Teilenummern, Rebrickable-Farbcodes &amp; Stückzahlen.</span>
+      <a href="bom/{esc(cfg.bom_stem)}_rebrickable.csv" download>CSV herunterladen →</a>
+    </div>
+    <div class="dl-card">
+      <strong>Druckbare PDF-Bauanleitung (Deutsch)</strong>
+      <span>Komplette Bauanleitung in {inst['total_books']} Heften mit {inst['total_steps']} Schritten &amp; Teileglossar (A4 Querformat).</span>
+      <a href="{esc(pdf_href)}" download>PDF herunterladen →</a>
+    </div>"""
+        gal_h2 = "Studio- &amp; Funktionsgalerie"
+        gal_sub = "Klicke auf ein Bild für die Vollbildansicht."
+    else:
+        dl_cards = f"""\
     <div class="dl-card">
       <strong>BrickLink Wanted List XML</strong>
       <span>Direct 1-click upload via BrickLink → Wanted List → Upload XML.</span>
@@ -680,20 +889,69 @@ def _build_index_html(cfg: ModelSiteConfig, inst: dict, bom: dict, youtube_id: s
       <a href="bom/{esc(cfg.bom_stem)}_rebrickable.csv" download>Download CSV →</a>
     </div>
     <div class="dl-card">
-      <strong>Printable PDF Build Manual</strong>
-      <span>Complete {inst['total_books']}-book, {inst['total_steps']}-step illustrated instruction manual (A4 landscape).</span>
-      <a href="{esc(cfg.pdf_filename)}" download>Download PDF →</a>
+      <strong>Printable PDF Build Manual (English)</strong>
+      <span>Complete {inst['total_books']}-book, {inst['total_steps']}-step illustrated instruction manual with Parts Glossary (A4 landscape).</span>
+      <a href="{esc(pdf_href)}" download>Download PDF →</a>
+    </div>"""
+        gal_h2 = "Studio &amp; Mechanical Action Gallery"
+        gal_sub = "Click any image to view full resolution."
+
+    return f"""<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{esc(_cfg_field(cfg, 'hub_summary', lang))}">
+  <title>{esc(_cfg_field(cfg, 'page_title', lang))}</title>
+{FONTS_HEAD}
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+{_nav_html(cfg, inst, bom, "index", lang)}
+<main class="container">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>{esc(_cfg_field(cfg, 'hero_heading', lang))}</h1>
+      <p>{_cfg_field(cfg, 'hero_description_html', lang)}</p>
+      <div class="meta-row" style="margin-bottom:1.35rem;">
+        <span class="meta-tag accent">{pieces_pill}</span>
+        <span class="meta-tag">{esc(_cfg_field(cfg, 'checks_badge', lang))}</span>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="../viewer/index.html?model={esc(cfg.slug)}">{btn_3d}</a>
+        <a class="btn btn-secondary" href="{ins_href}">{btn_inst}</a>
+        <a class="btn btn-outline" href="{esc(pdf_href)}" download>{btn_pdf}</a>
+        <a class="btn btn-outline" href="{pts_href}">{btn_parts}</a>
+      </div>
     </div>
+    <div class="hero-media">
+      <img src="{esc(cfg.hero_img)}" alt="{esc(_cfg_field(cfg, 'hero_heading', lang))}">
+    </div>
+  </section>
+
+{video_section}
+
+  <h2 class="section-title">{esc(_cfg_field(cfg, 'collection_heading', lang))}</h2>
+  <p class="section-sub">{_cfg_field(cfg, 'collection_subtitle_html', lang)}</p>
+  <div class="grid-3">
+{chr(10).join(books_cards)}
   </div>
 
-  <h2 class="section-title">Studio &amp; Mechanical Action Gallery</h2>
-  <p class="section-sub">Click any image to view full resolution.</p>
+  <h2 class="section-title">{bom_h2}</h2>
+  <p class="section-sub">{bom_sub}</p>
+  <div class="download-grid">
+{dl_cards}
+  </div>
+
+  <h2 class="section-title">{gal_h2}</h2>
+  <p class="section-sub">{gal_sub}</p>
   <div class="grid-2">
 {gal_html}
   </div>
 </main>
 <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')"><img id="lbImg" alt=""></div>
-<footer>{esc(cfg.site_footer_text)}</footer>
+<footer>{esc(_cfg_field(cfg, 'site_footer_text', lang))}</footer>
 <script>
 function openLightbox(src) {{
   document.getElementById('lbImg').src = src;
@@ -705,101 +963,220 @@ function openLightbox(src) {{
 """
 
 
-def _build_instructions_html(cfg: ModelSiteConfig, inst: dict, bom: dict) -> str:
+def _build_instructions_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lang: str) -> str:
+    is_de = lang == "de"
+    pdf_href = _pdf_name(cfg, lang)
+    brand_title = _cfg_field(cfg, "brand_title", lang)
+
+    # Map subassembly id -> localized label across all steps
+    sub_labels_map: dict[str, str] = {}
+    for b in inst["books"]:
+        for s in b["steps"]:
+            if s.get("subassembly"):
+                sub_labels_map[s["subassembly"]] = _sub_label(s, lang)
+
     tabs = []
     sections = []
     for i, b in enumerate(inst["books"]):
         act = " active" if i == 0 else ""
+        btitle = _book_title(b, lang)
+        bsub = _book_subtitle(b, lang)
+        short_btitle = btitle.split(" (")[0]
+        book_lbl = f"Heft {b['book_num']}" if is_de else f"Book {b['book_num']}"
+        steps_word = "Schritte" if is_de else "steps"
         tabs.append(
             f'<button class="book-tab{act}" data-book="{esc(b["book_id"])}" onclick="selectBook(\'{esc(b["book_id"])}\')">'
-            f'Book {b["book_num"]}: {esc(b["title"].split(" (")[0])} ({b["step_count"]} steps)</button>'
+            f'{book_lbl}: {esc(short_btitle)} ({b["step_count"]} {steps_word})</button>'
         )
+
         step_cards = []
         for s in b["steps"]:
-            chips = []
+            stitle = _step_title(s, lang)
+            snote = _step_note(s, lang)
+            sub_id = s.get("subassembly", "")
+            combines = s.get("combines", [])
+            page_span = int(s.get("page_span", 1))
+
+            card_classes = ["step-card"]
+            if page_span >= 2:
+                card_classes.append("span-2")
+            if sub_id:
+                card_classes.append("is-subassembly")
+            elif combines:
+                card_classes.append("is-combine")
+
+            badge_html = ""
+            if sub_id:
+                slbl = _sub_label(s, lang)
+                snum = s.get("subassembly_step", 1)
+                badge_html = (
+                    f'<span class="step-badge-sub">Baugruppe: {esc(slbl)} · {snum}</span>'
+                    if is_de
+                    else f'<span class="step-badge-sub">Sub-Assembly: {esc(slbl)} · {snum}</span>'
+                )
+            elif combines:
+                clbls = ", ".join(sub_labels_map.get(c, c) for c in combines)
+                badge_html = (
+                    f'<span class="step-badge-combine">Einsetzen: {esc(clbls)}</span>'
+                    if is_de
+                    else f'<span class="step-badge-combine">Combine: {esc(clbls)}</span>'
+                )
+
+            # Official LEGO style: ONLY official part picture + bold quantity (NO text description or serial number!)
+            tiles = []
             for p in s["parts"]:
-                chips.append(
+                img_src = p.get("img") or f"img/parts/{p['part']}_{p['rb_color']}.png"
+                tiles.append(
                     f"""\
-          <div class="part-chip">
-            <span class="swatch" style="background:{esc(p['hex'])}" title="{esc(p['color'])}"></span>
-            <span class="part-qty">{p['qty']}×</span>
-            <div class="part-desc"><code>{esc(p['part'])}</code> {esc(p['color'])}<small>{esc(p['name'])}</small></div>
+          <div class="part-tile">
+            <img src="{esc(img_src)}" alt="" loading="lazy">
+            <span class="part-tile-qty">{p['qty']}×</span>
           </div>"""
                 )
+
+            parts_bar_html = (
+                f"""\
+        <div class="step-parts-bar">
+{chr(10).join(tiles)}
+        </div>"""
+                if tiles
+                else ""
+            )
+
+            done_lbl = "Fertig ✓" if is_de else "Built ✓"
             step_cards.append(
                 f"""\
-      <article class="step-card" id="{esc(s['step_id'])}">
+      <article class="{' '.join(card_classes)}" id="{esc(s['step_id'])}">
         <div class="step-header">
-          <span class="step-num-badge">Step {s['step_num']} / {b['step_count']}</span>
-          <h3 class="step-title">{esc(s['title'])}</h3>
+          <div class="step-head-left">
+            <span class="step-num-big">{s['step_num']}</span>
+            {badge_html}
+            <h3 class="step-title">{esc(stitle)}</h3>
+          </div>
           <label class="step-done-toggle">
             <input type="checkbox" data-step-done="{esc(s['step_id'])}" onchange="toggleStepDone(this)">
-            Built ✓
+            {done_lbl}
           </label>
         </div>
-        <div class="step-body">
-          <aside class="step-callout">
-            <div class="callout-title">
-              <span>Parts for this step</span>
-              <span>+{s['pieces_added']} pcs ({s['pieces_cumulative']}/{b['total_pieces']})</span>
-            </div>
-            <div class="callout-list">
-{chr(10).join(chips)}
-            </div>
-          </aside>
-          <div class="step-visual">
-            <img src="{esc(s['image'])}" alt="Book {b['book_num']} Step {s['step_num']}: {esc(s['title'])}" loading="lazy" onclick="openLightbox(this.src)">
-            <p class="step-note">{esc(s['note'])}</p>
-          </div>
+{parts_bar_html}
+        <div class="step-visual">
+          <img src="{esc(s['image'])}" alt="{book_lbl} {s['step_num']}: {esc(stitle)}" loading="lazy" onclick="openLightbox(this.src)">
+          <p class="step-note">{esc(snote)}</p>
         </div>
       </article>"""
             )
 
         disp = "" if i == 0 else ' style="display:none"'
+        banner_meta = (
+            f"{esc(bsub)} · <strong>{fmt_num(b['total_pieces'], lang)} Teile</strong> in <strong>{b['step_count']} Bauschritten</strong>"
+            if is_de
+            else f"{esc(bsub)} · <strong>{fmt_num(b['total_pieces'], lang)} pieces</strong> across <strong>{b['step_count']} steps</strong>"
+        )
+        btn_bl = f"Heft {b['book_num']} BrickLink XML" if is_de else f"Book {b['book_num']} BrickLink XML"
+        btn_pdf = "Komplette PDF-Anleitung" if is_de else "Full PDF Manual"
         sections.append(
             f"""\
   <section class="book-section" id="book-{esc(b['book_id'])}" data-book="{esc(b['book_id'])}"{disp}>
     <div class="book-banner">
       <div>
-        <h2>Book {b['book_num']}: {esc(b['title'])}</h2>
-        <p>{esc(b['subtitle'])} · <strong>{b['total_pieces']} pieces</strong> across <strong>{b['step_count']} steps</strong></p>
+        <h2>{book_lbl}: {esc(btitle)}</h2>
+        <p>{banner_meta}</p>
       </div>
       <div class="btn-row">
-        <a class="btn btn-secondary" href="bom/{esc(b['bom_stem'])}_bricklink.xml" download>Book {b['book_num']} BrickLink XML</a>
-        <a class="btn btn-primary" href="{esc(cfg.pdf_filename)}" download>Full PDF Manual</a>
+        <a class="btn btn-secondary" href="bom/{esc(b['bom_stem'])}_bricklink.xml" download>{btn_bl}</a>
+        <a class="btn btn-primary" href="{esc(pdf_href)}" download>{btn_pdf}</a>
       </div>
     </div>
+    <div class="steps-grid">
 {chr(10).join(step_cards)}
+    </div>
   </section>"""
         )
 
+    # End-of-manual Visual Parts Glossary (Official Picture + Qty + Description + Part ID + Element ID + Color)
+    glossary_cards = []
+    for lot in bom["lots"]:
+        img_src = lot.get("img") or f"img/parts/{lot['part']}_{lot['rb_color']}.png"
+        cname = lot.get("color_de", lot["color"]) if is_de else lot["color"]
+        el_str = f" · ID {lot['element_id']}" if lot.get("element_id") else ""
+        glossary_cards.append(
+            f"""\
+      <div class="glossary-card">
+        <img class="glossary-thumb" src="{esc(img_src)}" alt="{esc(lot['name'])}" loading="lazy">
+        <div class="glossary-meta">
+          <div class="glossary-top">
+            <span class="glossary-qty">{lot['qty']}×</span>
+            <span class="glossary-ids">#{esc(lot['part'])}{esc(el_str)}</span>
+          </div>
+          <div class="glossary-name">{esc(lot['name'])}</div>
+          <div class="glossary-color"><span class="swatch" style="background:{esc(lot['hex'])}"></span>{esc(cname)}</div>
+        </div>
+      </div>"""
+        )
+
+    if is_de:
+        page_title = f"Bauanleitung — {brand_title}"
+        meta_desc = f"Schritt-für-Schritt-Bauanleitung für {brand_title} ({inst['total_steps']} Schritte, {fmt_num(inst['total_pieces'], lang)} Teile) mit offiziellen Teilebildern und Teileglossar."
+        h1_txt = "Schritt-für-Schritt-Bauanleitung"
+        sub_txt = (
+            f"{inst['total_steps']} kompakte Bauschritte in {inst['total_books']} Heften ({fmt_num(inst['total_pieces'], lang)} Teile) "
+            f"mit separaten Baugruppen, gestrichelten Hilfslinien und offiziellen Teilebildern. "
+            f"Alle Teilenamen und Seriennummern findest du im <a href=\"#glossary\">Teileglossar am Ende</a>."
+        )
+        show_all_lbl = f"Alle {inst['total_books']} Hefte anzeigen"
+        gloss_jump = "Teileglossar ↓"
+        gloss_h2 = f"Teileglossar ({fmt_num(bom['total_pieces'], lang)} Teile · {bom['unique_lots']} Positionen)"
+        gloss_sub = "Vollständige Übersicht aller benötigten LEGO-Elemente mit offiziellem Teilebild, Bezeichnung, Teilenummer, Element-ID und Farbe."
+        foot_txt = f"{esc(_cfg_field(cfg, 'site_footer_text', lang))} · {inst['total_steps']} geprüfte Bauschritte · <a href=\"{esc(pdf_href)}\" download>Druckbare PDF herunterladen</a>"
+    else:
+        page_title = f"Building Instructions — {brand_title}"
+        meta_desc = f"Step-by-step illustrated LEGO building instructions for {brand_title} ({inst['total_steps']} steps, {fmt_num(inst['total_pieces'], lang)} pieces) with official part photos and Parts Glossary."
+        h1_txt = "Step-by-Step Building Instructions"
+        sub_txt = (
+            f"{inst['total_steps']} compact steps across {inst['total_books']} build books ({fmt_num(inst['total_pieces'], lang)} total pieces) "
+            f"with isolated sub-assemblies, dotted helper arrows, and official part photos. "
+            f"Full part descriptions &amp; serial numbers are listed in the <a href=\"#glossary\">Parts Glossary below</a>."
+        )
+        show_all_lbl = f"Show All {inst['total_books']} Books"
+        gloss_jump = "Parts Glossary ↓"
+        gloss_h2 = f"Parts Glossary ({fmt_num(bom['total_pieces'], lang)} Pieces · {bom['unique_lots']} Unique Lots)"
+        gloss_sub = "Complete reference of every LEGO element used in this collection with official catalog photo, description, Part ID, LEGO Element ID, and color."
+        foot_txt = f"{esc(_cfg_field(cfg, 'site_footer_text', lang))} · {inst['total_steps']} Verified Steps · <a href=\"{esc(pdf_href)}\" download>Download Printable PDF</a>"
+
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="{lang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Step-by-step illustrated LEGO building instructions for {esc(cfg.brand_title)} ({inst['total_steps']} steps, {inst['total_pieces']:,} pieces).">
-  <title>Building Instructions — {esc(cfg.brand_title)}</title>
+  <meta name="description" content="{esc(meta_desc)}">
+  <title>{esc(page_title)}</title>
 {FONTS_HEAD}
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-{_nav_html(cfg, inst, bom, "instructions")}
+{_nav_html(cfg, inst, bom, "instructions", lang)}
 <main class="container">
-  <h1 class="section-title" style="margin-top:0.2rem">Step-by-Step Building Instructions</h1>
-  <p class="section-sub">{inst['total_steps']} progressive illustrated steps across {inst['total_books']} build books ({inst['total_pieces']:,} total pieces). Click any render to zoom; check off completed steps as you build.</p>
+  <h1 class="section-title" style="margin-top:0.2rem">{h1_txt}</h1>
+  <p class="section-sub">{sub_txt}</p>
 
   <div class="book-tabs">
-    <button class="book-tab" data-book="all" onclick="selectBook('all')">Show All {inst['total_books']} Books</button>
+    <button class="book-tab" data-book="all" onclick="selectBook('all')">{show_all_lbl}</button>
     {chr(10).join(tabs)}
+    <a class="book-tab-link" href="#glossary">{gloss_jump}</a>
   </div>
 
 {chr(10).join(sections)}
+
+  <section class="glossary-section" id="glossary">
+    <h2 class="section-title" style="margin-top:0">{gloss_h2}</h2>
+    <p class="section-sub">{gloss_sub}</p>
+    <div class="glossary-grid">
+{chr(10).join(glossary_cards)}
+    </div>
+  </section>
 </main>
 <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')"><img id="lbImg" alt=""></div>
-<footer>
-  {esc(cfg.site_footer_text)} · {inst['total_steps']} Verified Steps · <a href="{esc(cfg.pdf_filename)}" download>Download Printable PDF</a>
-</footer>
+<footer>{foot_txt}</footer>
 <script>
 const STORAGE_PREFIX = {json.dumps(cfg.slug + "_step_")};
 function selectBook(id) {{
@@ -829,36 +1206,70 @@ window.addEventListener('DOMContentLoaded', () => {{
 """
 
 
-def _build_parts_html(cfg: ModelSiteConfig, inst: dict, bom: dict) -> str:
+def _build_parts_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lang: str) -> str:
+    is_de = lang == "de"
     bom_json_inline = json.dumps(bom)
+    brand_title = _cfg_field(cfg, "brand_title", lang)
+    filter_labels = _cfg_field(cfg, "model_filter_labels", lang)
+
+    all_lbl = f"Alle {len(filter_labels)} Modelle" if is_de else f"All {len(filter_labels)} Models"
     filter_buttons = [
-        f'<button class="filter-pill active" data-model="all" onclick="setModel(\'all\')">All {len(cfg.model_filter_labels)} Models</button>'
+        f'<button class="filter-pill active" data-model="all" onclick="setModel(\'all\')">{all_lbl}</button>'
     ]
-    for mkey, mlabel in cfg.model_filter_labels:
+    for mkey, mlabel in filter_labels:
         filter_buttons.append(
             f'<button class="filter-pill" data-model="{esc(mkey)}" onclick="setModel(\'{esc(mkey)}\')">{esc(mlabel)}</button>'
         )
 
-    return f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Unified BrickLink, Pick a Brick, and Rebrickable ordering parts list for {esc(cfg.brand_title)} ({bom['total_pieces']:,} pieces, {bom['unique_lots']} lots).">
-  <title>Unified Parts List ({bom['total_pieces']:,} pcs) — {esc(cfg.brand_title)}</title>
-{FONTS_HEAD}
-  <link rel="stylesheet" href="../style.css">
-</head>
-<body>
-{_nav_html(cfg, inst, bom, "parts")}
-<main class="container">
-  <h1 class="section-title" style="margin-top:0.2rem">Unified Ordering Parts List &amp; Sorting Checklist</h1>
-  <p class="section-sub">
-    Single merged BOM for {esc(cfg.brand_title)}:
-    <strong>{bom['total_pieces']:,} pieces</strong> across <strong>{bom['unique_lots']} unique lots</strong> ({bom['errors']} unavailable parts).
-  </p>
-
-  <div class="download-grid" style="margin-bottom:1.25rem">
+    if is_de:
+        page_title = f"Teileliste ({fmt_num(bom['total_pieces'], lang)} Teile) — {brand_title}"
+        meta_desc = f"Einheitliche Bestell-Teileliste für BrickLink, LEGO Pick a Brick und Rebrickable ({fmt_num(bom['total_pieces'], lang)} Teile, {bom['unique_lots']} Positionen)."
+        h1_txt = "Gesamt-Teileliste &amp; Sortier-Checkliste"
+        sub_txt = (
+            f"Komplette Stückliste für {esc(brand_title)}: "
+            f"<strong>{fmt_num(bom['total_pieces'], lang)} Teile</strong> in <strong>{bom['unique_lots']} Positionen</strong> "
+            f"({bom['errors']} nicht verfügbare Teile)."
+        )
+        dl_cards = f"""\
+    <div class="dl-card">
+      <strong>BrickLink Wanted List XML</strong>
+      <span>Komplette Sammlung ({bom['unique_lots']} Positionen)</span>
+      <a href="bom/{esc(cfg.bom_stem)}_bricklink.xml" download>XML herunterladen →</a>
+    </div>
+    <div class="dl-card">
+      <strong>LEGO Pick a Brick CSV</strong>
+      <span>Offizielle LEGO Element-IDs + Stückzahlen</span>
+      <a href="bom/{esc(cfg.bom_stem)}_pab.csv" download>PaB-CSV herunterladen →</a>
+    </div>
+    <div class="dl-card">
+      <strong>Rebrickable CSV</strong>
+      <span>Direkter Import als Rebrickable Custom List</span>
+      <a href="bom/{esc(cfg.bom_stem)}_rebrickable.csv" download>CSV herunterladen →</a>
+    </div>
+    <div class="dl-card">
+      <strong>Markdown-Stückliste</strong>
+      <span>Textübersicht mit Set-Häufigkeit &amp; Hinweisen</span>
+      <a href="bom/{esc(cfg.bom_stem)}_bom.md" download>MD herunterladen →</a>
+    </div>"""
+        prog_init = f"Sortiert: 0 / {bom['total_pieces']} Teile (0%)"
+        reset_lbl = "Häkchen zurücksetzen"
+        search_ph = "Filtern nach Teilenummer, Element-ID, Farbe oder Beschreibung..."
+        th_img, th_qty, th_part, th_col, th_name, th_el, th_st = "Bild", "Anz.", "Teil-Nr.", "Farbe", "Bezeichnung", "Element-ID", "Status"
+        js_sorted_word = "Sortiert"
+        js_pcs_word = "Teile"
+        js_rare = "Selten / Neu"
+        js_common = "Gängig"
+        js_set_sg, js_set_pl = "Set", "Sets"
+    else:
+        page_title = f"Unified Parts List ({fmt_num(bom['total_pieces'], lang)} pcs) — {brand_title}"
+        meta_desc = f"Unified BrickLink, Pick a Brick, and Rebrickable ordering parts list for {brand_title} ({fmt_num(bom['total_pieces'], lang)} pieces, {bom['unique_lots']} lots)."
+        h1_txt = "Unified Ordering Parts List &amp; Sorting Checklist"
+        sub_txt = (
+            f"Single merged BOM for {esc(brand_title)}: "
+            f"<strong>{fmt_num(bom['total_pieces'], lang)} pieces</strong> across <strong>{bom['unique_lots']} unique lots</strong> "
+            f"({bom['errors']} unavailable parts)."
+        )
+        dl_cards = f"""\
     <div class="dl-card">
       <strong>BrickLink Wanted List XML</strong>
       <span>Complete collection ({bom['unique_lots']} lots)</span>
@@ -878,19 +1289,47 @@ def _build_parts_html(cfg: ModelSiteConfig, inst: dict, bom: dict) -> str:
       <strong>Markdown BOM Table</strong>
       <span>Plain-text reference with set counts &amp; notes</span>
       <a href="bom/{esc(cfg.bom_stem)}_bom.md" download>Download MD →</a>
-    </div>
+    </div>"""
+        prog_init = f"Sorted: 0 / {bom['total_pieces']} pieces (0%)"
+        reset_lbl = "Reset Checkboxes"
+        search_ph = "Filter by part ID, Element ID, color, or part name..."
+        th_img, th_qty, th_part, th_col, th_name, th_el, th_st = "Photo", "Qty", "Part ID", "Color", "Part Name", "Element ID", "Status"
+        js_sorted_word = "Sorted"
+        js_pcs_word = "pieces"
+        js_rare = "Rare / New"
+        js_common = "Common"
+        js_set_sg, js_set_pl = "set", "sets"
+
+    return f"""<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{esc(meta_desc)}">
+  <title>{esc(page_title)}</title>
+{FONTS_HEAD}
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+{_nav_html(cfg, inst, bom, "parts", lang)}
+<main class="container">
+  <h1 class="section-title" style="margin-top:0.2rem">{h1_txt}</h1>
+  <p class="section-sub">{sub_txt}</p>
+
+  <div class="download-grid" style="margin-bottom:1.25rem">
+{dl_cards}
   </div>
 
   <div class="progress-wrap">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem">
-      <strong id="progressLabel">Sorted: 0 / {bom['total_pieces']} pieces (0%)</strong>
-      <button class="filter-pill" onclick="clearChecklist()">Reset Checkboxes</button>
+      <strong id="progressLabel">{prog_init}</strong>
+      <button class="filter-pill" onclick="clearChecklist()">{reset_lbl}</button>
     </div>
     <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
   </div>
 
   <div class="controls-bar">
-    <input class="search-input" id="searchInput" type="search" placeholder="Filter by part ID, Element ID, color, or part name..." oninput="renderTable()">
+    <input class="search-input" id="searchInput" type="search" placeholder="{esc(search_ph)}" oninput="renderTable()">
     <div class="filter-pills">
       {chr(10).join(filter_buttons)}
     </div>
@@ -901,22 +1340,24 @@ def _build_parts_html(cfg: ModelSiteConfig, inst: dict, bom: dict) -> str:
       <thead>
         <tr>
           <th style="width:36px">✓</th>
-          <th style="width:62px">Qty</th>
-          <th style="width:92px">Part ID</th>
-          <th style="width:170px">Color</th>
-          <th>Part Name</th>
-          <th style="width:105px">Element ID</th>
-          <th style="width:140px">Status</th>
+          <th style="width:54px">{th_img}</th>
+          <th style="width:62px">{th_qty}</th>
+          <th style="width:90px">{th_part}</th>
+          <th style="width:165px">{th_col}</th>
+          <th>{th_name}</th>
+          <th style="width:105px">{th_el}</th>
+          <th style="width:145px">{th_st}</th>
         </tr>
       </thead>
       <tbody id="bomTbody"></tbody>
     </table>
   </div>
 </main>
-<footer>{cfg.parts_footer_html}</footer>
+<footer>{_cfg_field(cfg, 'parts_footer_html', lang)}</footer>
 <script>
 const BOM = {bom_json_inline};
 const BOM_PREFIX = {json.dumps(cfg.slug + "_bom_")};
+const IS_DE = {json.dumps(is_de)};
 let currentModel = 'all';
 
 function lotKey(lot) {{ return BOM_PREFIX + lot.part + '_' + lot.rb_color; }}
@@ -951,7 +1392,7 @@ function updateProgress() {{
     if (localStorage.getItem(lotKey(lot)) === '1') done += q;
   }}
   const pct = total ? Math.round((done / total) * 100) : 0;
-  document.getElementById('progressLabel').textContent = `Sorted: ${{done}} / ${{total}} pieces (${{pct}}%)`;
+  document.getElementById('progressLabel').textContent = `{js_sorted_word}: ${{done}} / ${{total}} {js_pcs_word} (${{pct}}%)`;
   document.getElementById('progressFill').style.width = pct + '%';
 }}
 
@@ -962,21 +1403,25 @@ function renderTable() {{
   for (const lot of BOM.lots) {{
     const qty = activeQty(lot);
     if (!qty) continue;
+    const cname = IS_DE ? (lot.color_de || lot.color) : lot.color;
     if (q) {{
-      const hay = `${{lot.part}} ${{lot.name}} ${{lot.color}} ${{lot.element_id || ''}}`.toLowerCase();
+      const hay = `${{lot.part}} ${{lot.name}} ${{cname}} ${{lot.color}} ${{lot.element_id || ''}}`.toLowerCase();
       if (!hay.includes(q)) continue;
     }}
     const k = lotKey(lot);
     const checked = localStorage.getItem(k) === '1';
+    const setWord = lot.set_count === 1 ? {json.dumps(js_set_sg)} : {json.dumps(js_set_pl)};
     const badge = lot.status === 'WARN'
-      ? `<span class="tag-warn">Rare / New (${{lot.set_count}} set)</span>`
-      : `<span class="tag-ok">Common (${{lot.set_count}} sets)</span>`;
+      ? `<span class="tag-warn">{js_rare} (${{lot.set_count}} ${{setWord}})</span>`
+      : `<span class="tag-ok">{js_common} (${{lot.set_count}} ${{setWord}})</span>`;
+    const imgSrc = lot.img || `img/parts/${{lot.part}}_${{lot.rb_color}}.png`;
     rows.push(`
       <tr class="${{checked ? 'checked' : ''}}">
         <td><input type="checkbox" ${{checked ? 'checked' : ''}} onchange="toggleLot('${{k}}', this)"></td>
+        <td><img class="parts-thumb" src="${{imgSrc}}" alt="" loading="lazy"></td>
         <td><strong>${{qty}}×</strong></td>
         <td><code>${{lot.part}}</code></td>
-        <td><span class="swatch" style="background:${{lot.hex}};vertical-align:middle;margin-right:6px"></span>${{lot.color}}</td>
+        <td><span class="swatch" style="background:${{lot.hex}};vertical-align:middle;margin-right:6px"></span>${{cname}}</td>
         <td>${{lot.name}}</td>
         <td><code>${{lot.element_id || '—'}}</code></td>
         <td>${{badge}}</td>
@@ -993,220 +1438,462 @@ window.addEventListener('DOMContentLoaded', renderTable);
 """
 
 
-def _build_print_manual_html(cfg: ModelSiteConfig, inst: dict, bom: dict) -> str:
-    """Clean A4-landscape printable LEGO manual HTML -> compiled to PDF via headless Chrome."""
+def _pack_steps_into_pages(steps: list[dict]) -> list[tuple[str, list[dict]]]:
+    """Pack book steps into official-LEGO multi-step A4 landscape spreads.
+
+    Returns list of `(layout, chunk)` where `layout` is:
+      - `"grid1"`: full-page 1-up showcase (for `page_span >= 2` finale / major combine steps)
+      - `"grid4"`: 2x2 quad page (4 compact steps with <= 6 unique parts & no combine)
+      - `"grid2"`: 2-up side-by-side page (2 standard steps)
+    """
+    pages: list[tuple[str, list[dict]]] = []
+    n = len(steps)
+    i = 0
+
+    def is_compact(s: dict) -> bool:
+        return int(s.get("page_span", 1)) == 1 and len(s.get("parts", [])) <= 6 and not s.get("combines")
+
+    while i < n:
+        s = steps[i]
+        if int(s.get("page_span", 1)) >= 2:
+            pages.append(("grid1", [s]))
+            i += 1
+            continue
+        # Try 2x2 quad when 4 consecutive compact steps exist (leaves no ugly 1-step orphan if n-(i+4)==1 -> do 2+3? Wait, check!)
+        if i + 3 < n and all(is_compact(steps[k]) for k in range(i, i + 4)):
+            pages.append(("grid4", steps[i : i + 4]))
+            i += 4
+            continue
+        # Otherwise pair 2 steps side-by-side when next step is also page_span == 1
+        if i + 1 < n and int(steps[i + 1].get("page_span", 1)) == 1:
+            pages.append(("grid2", steps[i : i + 2]))
+            i += 2
+            continue
+        # Single remaining step gets clean full-page 1-up layout
+        pages.append(("grid1", [s]))
+        i += 1
+    return pages
+
+
+def _build_print_manual_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lang: str) -> str:
+    """Modern minimal pure-white A4-landscape multi-step LEGO manual HTML -> compiled to PDF via headless Chrome.
+
+    Features:
+      - Pure #FFFFFF white canvas (zero heavy dark-green slabs)
+      - Multi-step packing: 2-up side-by-side & 2x2 quad pages, plus full-page 1-up major showcases
+      - Official-LEGO image-only step parts boxes (ONLY official part photo + bold quantity)
+      - Isolated sub-assembly framing & combine callout badges
+      - Full visual Parts Glossary / Teileglossar at the end (official photo + Qty + description + Part ID + Element ID + Color)
+    """
+    is_de = lang == "de"
     pages: list[str] = []
 
+    sub_labels_map: dict[str, str] = {}
+    for b in inst["books"]:
+        for s in b["steps"]:
+            if s.get("subassembly"):
+                sub_labels_map[s["subassembly"]] = _sub_label(s, lang)
+
+    cover_badge = _cfg_field(cfg, "pdf_cover_badge", lang)
+    cover_title = _cfg_field(cfg, "pdf_cover_title", lang)
+    cover_sub = _cfg_field(cfg, "pdf_cover_subtitle_html", lang)
+    checks_lbl = _cfg_field(cfg, "checks_badge", lang)
+
+    if is_de:
+        cf1, cf2, cf3_a, cf3_b, cf4 = (
+            "Teile gesamt",
+            "Einzelpositionen",
+            f"{inst['total_books']} Hefte",
+            f"{inst['total_steps']} Bauschritte",
+            "Kollisionsfrei geprüft",
+        )
+    else:
+        cf1, cf2, cf3_a, cf3_b, cf4 = (
+            "Total Pieces",
+            "Unique Lots",
+            f"{inst['total_books']} Books",
+            f"{inst['total_steps']} Build Steps",
+            "Zero-Clash Validated",
+        )
+
+    # 1. Clean Minimal Pure-White Cover Page
     pages.append(
         f"""\
 <section class="page cover-page">
   <div class="cover-top">
-    <div class="cover-badge">{esc(cfg.pdf_cover_badge)}</div>
-    <h1>{esc(cfg.pdf_cover_title)}</h1>
-    <h2>{cfg.pdf_cover_subtitle_html}</h2>
+    <div class="cover-badge">{esc(cover_badge)}</div>
+    <h1>{esc(cover_title)}</h1>
+    <h2>{cover_sub}</h2>
   </div>
   <div class="cover-hero">
-    <img src="{esc(cfg.hero_img)}" alt="{esc(cfg.pdf_cover_title)} Cover">
+    <img src="{esc(cfg.hero_img)}" alt="{esc(cover_title)}">
   </div>
   <div class="cover-footer">
-    <div><strong>{bom['total_pieces']}</strong><span>Total Pieces</span></div>
-    <div><strong>{bom['unique_lots']}</strong><span>Unique Lots</span></div>
-    <div><strong>{inst['total_books']} Books</strong><span>{inst['total_steps']} Build Steps</span></div>
-    <div><strong>{esc(cfg.checks_badge)}</strong><span>Zero-Clash Validated</span></div>
+    <div><strong>{fmt_num(bom['total_pieces'], lang)}</strong><span>{cf1}</span></div>
+    <div><strong>{bom['unique_lots']}</strong><span>{cf2}</span></div>
+    <div><strong>{cf3_a}</strong><span>{cf3_b}</span></div>
+    <div><strong>{esc(checks_lbl)}</strong><span>{cf4}</span></div>
   </div>
 </section>"""
     )
 
+    page_counter = 1
     for b in inst["books"]:
+        btitle = _book_title(b, lang)
+        bsub = _book_subtitle(b, lang)
+        page_counter += 1
+        book_tag = (
+            f"HEFT {b['book_num']} VON {inst['total_books']}"
+            if is_de
+            else f"BOOK {b['book_num']} OF {inst['total_books']}"
+        )
+        stat_pcs = f"<strong>{fmt_num(b['total_pieces'], lang)}</strong> {'Teile' if is_de else 'pieces'}"
+        stat_stp = f"<strong>{b['step_count']}</strong> {'Bauschritte' if is_de else 'build steps'}"
+
         pages.append(
             f"""\
 <section class="page book-cover">
   <div class="bc-left">
-    <div class="cover-badge">BOOK {b['book_num']} OF {inst['total_books']}</div>
-    <h1>{esc(b['title'])}</h1>
-    <p>{esc(b['subtitle'])}</p>
+    <div class="cover-badge">{book_tag}</div>
+    <h1>{esc(btitle)}</h1>
+    <p>{esc(bsub)}</p>
     <div class="bc-stats">
-      <span><strong>{b['total_pieces']}</strong> pieces</span>
-      <span><strong>{b['step_count']}</strong> assembly steps</span>
+      <span>{stat_pcs}</span>
+      <span>{stat_stp}</span>
     </div>
   </div>
   <div class="bc-right">
-    <img src="{esc(b['hero_img'])}" alt="{esc(b['title'])}">
+    <img src="{esc(b['hero_img'])}" alt="{esc(btitle)}">
   </div>
 </section>"""
         )
 
-        for s in b["steps"]:
-            chips = []
-            for p in s["parts"]:
-                chips.append(
+        packed = _pack_steps_into_pages(b["steps"])
+        book_short = f"{'Heft' if is_de else 'Book'} {b['book_num']}: {btitle.split(' (')[0]}"
+
+        for layout, chunk in packed:
+            page_counter += 1
+            cells_html = []
+            for s in chunk:
+                stitle = _step_title(s, lang)
+                snote = _step_note(s, lang)
+                sub_id = s.get("subassembly", "")
+                combines = s.get("combines", [])
+
+                cell_cls = ["step-cell"]
+                if sub_id:
+                    cell_cls.append("cell-sub")
+                elif combines:
+                    cell_cls.append("cell-combine")
+
+                badge = ""
+                if sub_id:
+                    slbl = _sub_label(s, lang)
+                    snum = s.get("subassembly_step", 1)
+                    badge = (
+                        f'<span class="c-badge sub">Baugruppe: {esc(slbl)} · {snum}</span>'
+                        if is_de
+                        else f'<span class="c-badge sub">Sub-Assembly: {esc(slbl)} · {snum}</span>'
+                    )
+                elif combines:
+                    clbls = ", ".join(sub_labels_map.get(c, c) for c in combines)
+                    badge = (
+                        f'<span class="c-badge comb">Einsetzen: {esc(clbls)}</span>'
+                        if is_de
+                        else f'<span class="c-badge comb">Combine: {esc(clbls)}</span>'
+                    )
+
+                # Image-ONLY step parts callout (official photo + bold qty; ZERO text descriptions or serial numbers!)
+                ptiles = []
+                for p in s["parts"]:
+                    img_src = p.get("img") or f"img/parts/{p['part']}_{p['rb_color']}.png"
+                    ptiles.append(
+                        f'<div class="pt"><img src="{esc(img_src)}" alt=""><span>{p["qty"]}×</span></div>'
+                    )
+                parts_box = f'<div class="c-parts">{"".join(ptiles)}</div>' if ptiles else ""
+
+                note_html = f'<div class="c-note">{esc(snote)}</div>' if layout != "grid4" else ""
+
+                cells_html.append(
                     f"""\
-      <div class="p-item">
-        <span class="sw" style="background:{esc(p['hex'])}"></span>
-        <span class="pq">{p['qty']}×</span>
-        <span class="pn"><code>{esc(p['part'])}</code> {esc(p['color'])} — {esc(short_name(p['name'], 36))}</span>
-      </div>"""
+    <div class="{' '.join(cell_cls)}">
+      <div class="c-top">
+        <span class="c-num">{s['step_num']}</span>
+        <div class="c-meta">
+          {badge}
+          <span class="c-title">{esc(stitle)}</span>
+        </div>
+      </div>
+      <div class="c-body">
+        {parts_box}
+        <div class="c-img-wrap">
+          <img src="{esc(s['image'])}" alt="">
+        </div>
+      </div>
+      {note_html}
+    </div>"""
                 )
+
+            s_first = chunk[0]["step_num"]
+            s_last = chunk[-1]["step_num"]
+            step_range = (
+                f"{'Schritt' if is_de else 'Step'} {s_first}"
+                if s_first == s_last
+                else f"{'Schritte' if is_de else 'Steps'} {s_first}–{s_last}"
+            )
             pages.append(
                 f"""\
-<section class="page step-page">
-  <div class="sp-head">
-    <span class="sp-book">Book {b['book_num']}: {esc(b['title'])}</span>
-    <span class="sp-num">STEP {s['step_num']} / {b['step_count']}</span>
-    <span class="sp-title">{esc(s['title'])}</span>
-    <span class="sp-count">+{s['pieces_added']} pcs ({s['pieces_cumulative']}/{b['total_pieces']})</span>
+<section class="page steps-page">
+  <div class="pg-bar">
+    <span class="pg-book">{esc(book_short)}</span>
+    <span class="pg-range">{step_range} / {b['step_count']}</span>
+    <span class="pg-num">{page_counter}</span>
   </div>
-  <div class="sp-main">
-    <div class="sp-parts">
-      <div class="sp-parts-hdr">PARTS REQUIRED</div>
-      <div class="sp-parts-grid">
-{chr(10).join(chips)}
-      </div>
-    </div>
-    <div class="sp-img-col">
-      <img src="{esc(s['image'])}" alt="Step {s['step_num']}">
-      <div class="sp-note">{esc(s['note'])}</div>
-    </div>
+  <div class="steps-canvas {layout}">
+{chr(10).join(cells_html)}
   </div>
 </section>"""
             )
 
+    # Visual Parts Glossary Pages at End of Manual (Official Photo + Qty + Description + Part ID + Element ID + Color)
     lots = bom["lots"]
-    per_page = 48
+    per_page = 27  # 3 columns x 9 rows -> spacious official part thumbnails + crisp readable metadata
+    gloss_total_pages = (len(lots) + per_page - 1) // per_page
+    gloss_hdr = "TEILEGLOSSAR · VOLLSTÄNDIGE STÜCKLISTE" if is_de else "PARTS GLOSSARY · COMPLETE REFERENCE"
+
     for start in range(0, len(lots), per_page):
+        page_counter += 1
         chunk = lots[start : start + per_page]
-        mid = (len(chunk) + 1) // 2
-        cols_html = []
-        for sub in (chunk[:mid], chunk[mid:]):
-            rlist = []
-            for l in sub:
-                rlist.append(
-                    f"<tr><td><strong>{l['qty']}×</strong></td>"
-                    f"<td><code>{esc(l['part'])}</code></td>"
-                    f"<td><span class='sw' style='background:{esc(l['hex'])}'></span> {esc(l['color'])}</td>"
-                    f"<td>{esc(short_name(l['name'], 32))}</td>"
-                    f"<td><code>{esc(l['element_id'] or '-')}</code></td></tr>"
-                )
-            cols_html.append(
-                f"<table class='bom-tbl'><thead><tr><th>Qty</th><th>Part</th><th>Color</th><th>Name</th><th>ElemID</th></tr></thead>"
-                f"<tbody>{''.join(rlist)}</tbody></table>"
-            )
         pg_idx = start // per_page + 1
-        pg_tot = (len(lots) + per_page - 1) // per_page
+        g_items = []
+        for l in chunk:
+            img_src = l.get("img") or f"img/parts/{l['part']}_{l['rb_color']}.png"
+            cname = l.get("color_de", l["color"]) if is_de else l["color"]
+            el_str = f" · ID {l['element_id']}" if l.get("element_id") else ""
+            g_items.append(
+                f"""\
+    <div class="gl-item">
+      <img src="{esc(img_src)}" alt="">
+      <div class="gl-info">
+        <div class="gl-row1">
+          <strong>{l['qty']}×</strong>
+          <code>#{esc(l['part'])}{esc(el_str)}</code>
+        </div>
+        <div class="gl-name">{esc(short_name(l['name'], 44))}</div>
+        <div class="gl-col"><span class="sw" style="background:{esc(l['hex'])}"></span>{esc(cname)}</div>
+      </div>
+    </div>"""
+            )
+        gloss_summary = (
+            f"{fmt_num(bom['total_pieces'], lang)} Teile · {bom['unique_lots']} Positionen · Seite {pg_idx}/{gloss_total_pages}"
+            if is_de
+            else f"{fmt_num(bom['total_pieces'], lang)} Pieces · {bom['unique_lots']} Unique Lots · Page {pg_idx}/{gloss_total_pages}"
+        )
         pages.append(
             f"""\
-<section class="page bom-page">
-  <div class="sp-head">
-    <span class="sp-book">UNIFIED COMPLETE COLLECTION BOM</span>
-    <span class="sp-num">PAGE {pg_idx} / {pg_tot}</span>
-    <span class="sp-title">{bom['total_pieces']} Total Pieces · {bom['unique_lots']} Unique Lots ({bom['errors']} Errors)</span>
+<section class="page glossary-page">
+  <div class="pg-bar">
+    <span class="pg-book">{gloss_hdr}</span>
+    <span class="pg-range">{gloss_summary}</span>
+    <span class="pg-num">{page_counter}</span>
   </div>
-  <div class="bom-cols">
-    {''.join(cols_html)}
+  <div class="gl-grid">
+{chr(10).join(g_items)}
   </div>
 </section>"""
         )
 
+    doc_title = (
+        f"{cover_title} — Druckbare LEGO Bauanleitung (Deutsch)"
+        if is_de
+        else f"{cover_title} — Printable LEGO Building Instructions"
+    )
+
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="{lang}">
 <head>
   <meta charset="utf-8">
-  <title>{esc(cfg.pdf_cover_title)} — Printable LEGO Building Instructions</title>
+  <title>{esc(doc_title)}</title>
   <style>
-    @page {{ size: A4 landscape; margin: 8mm; }}
+    @page {{ size: A4 landscape; margin: 7mm; }}
     * {{ box-sizing: border-box; }}
     body {{
-      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      color: #1a241d; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #161a17; background: #ffffff;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
     }}
     .page {{
-      width: 281mm; height: 194mm; page-break-after: always; break-after: page;
+      width: 283mm; height: 196mm;
+      page-break-after: always; break-after: page;
       display: flex; flex-direction: column; overflow: hidden;
-      border: 1px solid #d9e2da; border-radius: 6px;
+      background: #ffffff;
+      border: 0.35mm solid #e2e6e1; border-radius: 3mm;
     }}
     .page:last-child {{ page-break-after: auto; break-after: auto; }}
+
+    /* Pure-White Minimal Cover Page */
     .cover-page {{
-      background: linear-gradient(135deg, #134726 0%, #1e6b3a 65%, #277c46 100%);
-      color: #fff; border: none; padding: 10mm 14mm; justify-content: space-between;
+      padding: 10mm 13mm 9mm; justify-content: space-between; background: #ffffff;
     }}
     .cover-badge {{
-      display: inline-block; background: #f2cd37; color: #134726;
-      font-weight: 900; font-size: 9pt; letter-spacing: 0.08em; padding: 2mm 4mm; border-radius: 4px;
+      display: inline-block; background: #eaf3ee; color: #2c6e49;
+      font-weight: 800; font-size: 8.5pt; letter-spacing: 0.09em;
+      padding: 1.5mm 3.8mm; border-radius: 99px;
     }}
-    .cover-top h1 {{ margin: 3mm 0 1mm; font-size: 32pt; line-height: 1.05; }}
-    .cover-top h2 {{ margin: 0; font-size: 14pt; font-weight: 500; opacity: 0.92; }}
-    .cover-hero {{ flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; margin: 4mm 0; }}
-    .cover-hero img {{ max-height: 100%; max-width: 78%; border-radius: 8px; box-shadow: 0 6mm 14mm rgba(0,0,0,0.35); }}
+    .cover-top h1 {{
+      margin: 3mm 0 1.2mm; font-size: 30pt; font-weight: 800;
+      line-height: 1.04; letter-spacing: -0.03em; color: #161a17;
+    }}
+    .cover-top h2 {{
+      margin: 0; font-size: 13pt; font-weight: 500; color: #4a554e;
+    }}
+    .cover-hero {{
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      min-height: 0; margin: 3mm 0; background: #ffffff;
+    }}
+    .cover-hero img {{
+      max-height: 100%; max-width: 82%; object-fit: contain;
+    }}
     .cover-footer {{
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm;
-      border-top: 1px solid rgba(255,255,255,0.28); padding-top: 4mm;
+      border-top: 0.4mm solid #e2e6e1; padding-top: 4mm;
     }}
-    .cover-footer strong {{ display: block; font-size: 16pt; color: #f2cd37; }}
-    .cover-footer span {{ font-size: 8.5pt; opacity: 0.88; }}
+    .cover-footer strong {{ display: block; font-size: 14.5pt; font-weight: 800; color: #161a17; }}
+    .cover-footer span {{ font-size: 8.2pt; color: #6c7670; }}
+
+    /* Book Divider Page */
     .book-cover {{
-      flex-direction: row; background: #f4f7f4; padding: 12mm; gap: 10mm; align-items: center;
+      flex-direction: row; background: #ffffff; padding: 12mm 14mm; gap: 10mm; align-items: center;
     }}
     .bc-left {{ flex: 1; }}
-    .bc-left h1 {{ margin: 4mm 0 3mm; font-size: 24pt; color: #134726; line-height: 1.12; }}
-    .bc-left p {{ margin: 0 0 6mm; font-size: 11pt; color: #4a5a4f; line-height: 1.5; }}
-    .bc-stats {{ display: flex; gap: 6mm; font-size: 11pt; color: #1e6b3a; }}
-    .bc-right {{ flex: 1.25; height: 100%; display: flex; align-items: center; justify-content: center; }}
-    .bc-right img {{ max-width: 100%; max-height: 100%; border-radius: 8px; border: 1px solid #d0dad2; }}
-    .sp-head {{
-      background: #134726; color: #fff; padding: 3mm 5mm;
-      display: flex; align-items: center; gap: 4mm; border-bottom: 2.5px solid #f2cd37;
+    .bc-left h1 {{
+      margin: 4mm 0 3mm; font-size: 24pt; font-weight: 800;
+      color: #161a17; line-height: 1.1; letter-spacing: -0.025em;
     }}
-    .sp-book {{ font-size: 8.5pt; opacity: 0.85; font-weight: 600; }}
-    .sp-num {{
-      background: #f2cd37; color: #134726; font-weight: 900; font-size: 10pt;
-      padding: 1mm 3mm; border-radius: 4px;
+    .bc-left p {{ margin: 0 0 6mm; font-size: 10.5pt; color: #4a554e; line-height: 1.5; }}
+    .bc-stats {{ display: flex; gap: 6mm; font-size: 10.5pt; color: #2c6e49; }}
+    .bc-right {{ flex: 1.25; height: 100%; display: flex; align-items: center; justify-content: center; background: #ffffff; }}
+    .bc-right img {{ max-width: 100%; max-height: 100%; object-fit: contain; }}
+
+    /* Running Top Header Bar */
+    .pg-bar {{
+      height: 8.5mm; padding: 0 5mm;
+      display: flex; align-items: center; justify-content: space-between; gap: 4mm;
+      border-bottom: 0.35mm solid #e5e8e3; background: #fafbf9; flex-shrink: 0;
     }}
-    .sp-title {{ font-size: 11.5pt; font-weight: 800; flex: 1; }}
-    .sp-count {{ font-size: 8.5pt; font-weight: 700; opacity: 0.9; }}
-    .sp-main {{ flex: 1; display: grid; grid-template-columns: 84mm 1fr; min-height: 0; }}
-    .sp-parts {{
-      background: #f2f6f2; border-right: 1px solid #d5dfd7; padding: 3mm 3.5mm;
-      display: flex; flex-direction: column; overflow: hidden;
+    .pg-book {{ font-size: 8pt; font-weight: 700; color: #434d47; letter-spacing: 0.02em; }}
+    .pg-range {{ font-size: 7.8pt; font-weight: 600; color: #6c7670; }}
+    .pg-num {{
+      font-size: 8pt; font-weight: 800; color: #161a17;
+      background: #ecefe9; padding: 0.6mm 2.4mm; border-radius: 99px;
     }}
-    .sp-parts-hdr {{
-      font-size: 7.5pt; font-weight: 900; letter-spacing: 0.08em; color: #134726;
-      margin-bottom: 2mm; border-bottom: 1px solid #c9d5cb; padding-bottom: 1mm;
+
+    /* Multi-Step Spreads (1-up, 2-up, 2x2 quad) */
+    .steps-canvas {{
+      flex: 1; min-height: 0; display: grid; padding: 3mm; gap: 3mm; background: #ffffff;
     }}
-    .sp-parts-grid {{ display: flex; flex-direction: column; gap: 1.1mm; }}
-    .p-item {{
-      background: #fff; border: 0.6px solid #d8e1da; border-radius: 3px;
-      padding: 1mm 1.6mm; display: grid; grid-template-columns: 3.5mm 7mm 1fr;
-      align-items: center; gap: 1.5mm; font-size: 7pt; line-height: 1.2;
+    .steps-canvas.grid1 {{ grid-template-columns: 1fr; grid-template-rows: 1fr; }}
+    .steps-canvas.grid2 {{ grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; }}
+    .steps-canvas.grid4 {{ grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }}
+
+    .step-cell {{
+      border: 0.3mm solid #e5e8e3; border-radius: 2.5mm;
+      padding: 2.5mm 3mm; display: flex; flex-direction: column; min-height: 0;
+      background: #ffffff; overflow: hidden;
     }}
+    .step-cell.cell-sub {{
+      border: 0.45mm solid #b9d2c3; background: #ffffff;
+    }}
+    .step-cell.cell-combine {{
+      border: 0.45mm solid #2c6e49; background: #ffffff;
+    }}
+
+    .c-top {{
+      display: flex; align-items: center; gap: 2.2mm; margin-bottom: 1.5mm; flex-shrink: 0;
+    }}
+    .c-num {{
+      font-size: 16pt; font-weight: 900; line-height: 1; color: #161a17;
+      letter-spacing: -0.03em; min-width: 7mm;
+    }}
+    .grid4 .c-num {{ font-size: 13pt; min-width: 5.5mm; }}
+    .c-meta {{ display: flex; align-items: center; gap: 1.8mm; flex-wrap: wrap; min-width: 0; flex: 1; }}
+    .c-badge {{
+      font-size: 6.2pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+      padding: 0.5mm 1.8mm; border-radius: 99px; white-space: nowrap;
+    }}
+    .c-badge.sub {{ background: #eaf3ee; color: #2c6e49; }}
+    .c-badge.comb {{ background: #fdf0ee; color: #c93326; }}
+    .c-title {{
+      font-size: 8.2pt; font-weight: 600; color: #434d47;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }}
+    .grid4 .c-title {{ font-size: 7.2pt; }}
+
+    /* Step Content: Image-only parts box + seamless pure-white step render */
+    .c-body {{
+      flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 1.5mm;
+    }}
+    .grid1 .c-body {{ flex-direction: row; align-items: stretch; gap: 4mm; }}
+    .c-parts {{
+      display: flex; flex-wrap: wrap; gap: 1.4mm; align-content: flex-start;
+      background: #fafbf9; border: 0.25mm solid #e5e8e3; border-radius: 2mm;
+      padding: 1.4mm 1.8mm; flex-shrink: 0;
+    }}
+    .grid1 .c-parts {{
+      width: 56mm; flex-direction: row; align-content: flex-start; gap: 2mm; padding: 2.5mm;
+    }}
+    .pt {{
+      background: #ffffff; border: 0.25mm solid #e5e8e3; border-radius: 1.5mm;
+      padding: 0.6mm 1.4mm 0.6mm 0.8mm;
+      display: inline-flex; align-items: center; gap: 1mm;
+    }}
+    .pt img {{ width: 9.5mm; height: 9.5mm; object-fit: contain; display: block; }}
+    .pt span {{ font-size: 7.8pt; font-weight: 800; color: #161a17; }}
+    .grid4 .pt img {{ width: 7.2mm; height: 7.2mm; }}
+    .grid4 .pt span {{ font-size: 6.8pt; }}
+    .grid1 .pt img {{ width: 11.5mm; height: 11.5mm; }}
+    .grid1 .pt span {{ font-size: 8.8pt; }}
+
+    .c-img-wrap {{
+      flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
+      background: #ffffff; overflow: hidden;
+    }}
+    .c-img-wrap img {{
+      max-width: 100%; max-height: 100%; object-fit: contain; display: block;
+    }}
+    .c-note {{
+      margin-top: 1.5mm; font-size: 7.2pt; line-height: 1.32; color: #434d47;
+      background: #f5f7f5; border-left: 0.9mm solid #2c6e49;
+      padding: 1.2mm 2.2mm; border-radius: 0 1.2mm 1.2mm 0; flex-shrink: 0;
+    }}
+
+    /* Visual Parts Glossary at End of Manual */
+    .gl-grid {{
+      flex: 1; min-height: 0; padding: 3.5mm 4mm;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(9, 1fr); gap: 2mm 2.8mm;
+      background: #ffffff;
+    }}
+    .gl-item {{
+      border: 0.25mm solid #e5e8e3; border-radius: 1.8mm;
+      padding: 1mm 1.8mm; display: grid; grid-template-columns: 14mm 1fr;
+      gap: 2mm; align-items: center; overflow: hidden; background: #ffffff;
+    }}
+    .gl-item img {{ width: 13.5mm; height: 13.5mm; object-fit: contain; display: block; }}
+    .gl-info {{ min-width: 0; }}
+    .gl-row1 {{ display: flex; justify-content: space-between; align-items: baseline; gap: 1.5mm; }}
+    .gl-row1 strong {{ font-size: 8pt; font-weight: 800; color: #161a17; }}
+    .gl-row1 code {{ font-size: 6.3pt; color: #6c7670; background: #f2f4f1; padding: 0.2mm 1mm; border-radius: 1mm; }}
+    .gl-name {{
+      font-size: 6.7pt; font-weight: 600; color: #161a17; line-height: 1.2;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0.5mm 0;
+    }}
+    .gl-col {{ font-size: 6.4pt; color: #6c7670; display: flex; align-items: center; gap: 1.2mm; }}
     .sw {{
-      width: 3.2mm; height: 3.2mm; border-radius: 1.5px; border: 0.5px solid rgba(0,0,0,0.35);
-      display: inline-block; vertical-align: middle;
+      width: 2.6mm; height: 2.6mm; border-radius: 0.8mm;
+      border: 0.25mm solid rgba(0,0,0,0.28); display: inline-block; flex-shrink: 0;
     }}
-    .pq {{ font-weight: 900; color: #134726; font-size: 7.5pt; }}
-    .pn code {{ background: #eef2ee; padding: 0 1mm; border-radius: 2px; font-weight: 700; }}
-    .sp-img-col {{
-      padding: 3.5mm 5mm; display: flex; flex-direction: column; justify-content: space-between;
-      align-items: center; min-height: 0; background: #fff;
-    }}
-    .sp-img-col img {{
-      max-width: 100%; max-height: 152mm; object-fit: contain;
-      border-radius: 6px; border: 1px solid #e1e7e2;
-    }}
-    .sp-note {{
-      width: 100%; margin-top: 2.5mm; font-size: 8.5pt; line-height: 1.35;
-      background: #fdfae8; border-left: 3px solid #f2cd37; padding: 2mm 3mm; border-radius: 3px;
-    }}
-    .bom-cols {{
-      flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; padding: 3.5mm 4mm;
-      align-items: start;
-    }}
-    .bom-tbl {{ width: 100%; border-collapse: collapse; font-size: 6.7pt; }}
-    .bom-tbl th {{
-      background: #e9f0ea; color: #134726; text-align: left; padding: 1.1mm 1.5mm;
-      border-bottom: 1px solid #c5d3c8; font-size: 6.6pt;
-    }}
-    .bom-tbl td {{ padding: 0.9mm 1.5mm; border-bottom: 0.5px solid #ebefec; }}
-    .bom-tbl code {{ font-size: 6.5pt; }}
   </style>
 </head>
 <body>
@@ -1216,108 +1903,169 @@ def _build_print_manual_html(cfg: ModelSiteConfig, inst: dict, bom: dict) -> str
 """
 
 
-def rebuild_hub_index(docs_root: Path) -> None:
-    """Auto-discover every `docs/<slug>/model_meta.json` and build the root GitHub Pages Collection Hub."""
-    entries = []
-    for meta_path in sorted(docs_root.glob("*/model_meta.json")):
-        entries.append(json.loads(meta_path.read_text(encoding="utf-8")))
+def _build_hub_html(entries: list[dict], *, lang: str) -> str:
+    is_de = lang == "de"
+    idx_file = "index_de.html" if is_de else "index.html"
+    ins_file = "instructions_de.html" if is_de else "instructions.html"
+
+    def m_field(m: dict, key: str) -> str:
+        if is_de and m.get(f"{key}_de"):
+            return str(m[f"{key}_de"])
+        return str(m[key])
 
     if len(entries) <= 2:
-        models_html_items = []
+        items = []
         for m in entries:
             slug = m["slug"]
-            models_html_items.append(
+            mtitle = m_field(m, "title")
+            msum = m_field(m, "summary")
+            mscale = m_field(m, "scale_badge")
+            mpdf = m.get("pdf_filename_de", m["pdf_filename"]) if is_de else m["pdf_filename"]
+            meta_txt = (
+                f"{fmt_num(m['total_pieces'], lang)} Teile · {m['total_books']} Hefte · {m['total_steps']} Schritte"
+                if is_de
+                else f"{fmt_num(m['total_pieces'], lang)} pieces · {m['total_books']} books · {m['total_steps']} steps"
+            )
+            btn_exp = "Modell ansehen →" if is_de else "Explore Model →"
+            btn_3d = "3D-Ansicht" if is_de else "3D Viewer"
+            btn_ins = "Bauanleitung" if is_de else "Instructions"
+            btn_pdf = "PDF (DE)" if is_de else "PDF (EN)"
+            items.append(
                 f"""\
   <article class="hub-feature">
-    <a class="hub-feature-media" href="{esc(slug)}/index.html">
-      <img src="{esc(slug)}/{esc(m['hero_img'])}" alt="{esc(m['title'])}">
+    <a class="hub-feature-media" href="{esc(slug)}/{idx_file}">
+      <img src="{esc(slug)}/{esc(m['hero_img'])}" alt="{esc(mtitle)}">
     </a>
     <div class="hub-feature-body">
       <div class="meta-row">
-        <span class="meta-tag accent">{esc(m['scale_badge'])}</span>
-        <span class="meta-tag">{m['total_pieces']:,} pieces · {m['total_books']} books · {m['total_steps']} steps</span>
+        <span class="meta-tag accent">{esc(mscale)}</span>
+        <span class="meta-tag">{meta_txt}</span>
       </div>
-      <h2><a href="{esc(slug)}/index.html">{esc(m['title'])}</a></h2>
-      <p>{esc(m['summary'])}</p>
+      <h2><a href="{esc(slug)}/{idx_file}">{esc(mtitle)}</a></h2>
+      <p>{esc(msum)}</p>
       <div class="btn-row" style="margin-top:0.4rem;">
-        <a class="btn btn-primary" href="{esc(slug)}/index.html">Explore Model →</a>
-        <a class="btn btn-secondary" href="viewer/index.html?model={esc(slug)}">3D Viewer</a>
-        <a class="btn btn-outline" href="{esc(slug)}/instructions.html">Instructions</a>
-        <a class="btn btn-outline" href="{esc(slug)}/{esc(m['pdf_filename'])}" download>PDF</a>
+        <a class="btn btn-primary" href="{esc(slug)}/{idx_file}">{btn_exp}</a>
+        <a class="btn btn-secondary" href="viewer/index.html?model={esc(slug)}">{btn_3d}</a>
+        <a class="btn btn-outline" href="{esc(slug)}/{ins_file}">{btn_ins}</a>
+        <a class="btn btn-outline" href="{esc(slug)}/{esc(mpdf)}" download>{btn_pdf}</a>
       </div>
     </div>
   </article>"""
             )
-        models_section = "\n".join(models_html_items)
+        models_section = "\n".join(items)
     else:
         cards = []
         for m in entries:
             slug = m["slug"]
+            mtitle = m_field(m, "title")
+            msum = m_field(m, "summary")
+            mscale = m_field(m, "scale_badge")
+            mpdf = m.get("pdf_filename_de", m["pdf_filename"]) if is_de else m["pdf_filename"]
+            meta_txt = (
+                f"{fmt_num(m['total_pieces'], lang)} Teile · {m['total_steps']} Schritte"
+                if is_de
+                else f"{fmt_num(m['total_pieces'], lang)} pcs · {m['total_steps']} steps"
+            )
             cards.append(
                 f"""\
     <article class="card">
-      <a href="{esc(slug)}/index.html">
-        <img src="{esc(slug)}/{esc(m['hero_img'])}" alt="{esc(m['title'])}">
+      <a href="{esc(slug)}/{idx_file}">
+        <img src="{esc(slug)}/{esc(m['hero_img'])}" alt="{esc(mtitle)}">
       </a>
       <div class="card-body">
         <div class="meta-row">
-          <span class="meta-tag accent">{esc(m['scale_badge'])}</span>
-          <span class="meta-tag">{m['total_pieces']:,} pcs · {m['total_steps']} steps</span>
+          <span class="meta-tag accent">{esc(mscale)}</span>
+          <span class="meta-tag">{meta_txt}</span>
         </div>
-        <h3><a href="{esc(slug)}/index.html">{esc(m['title'])}</a></h3>
-        <p>{esc(m['summary'])}</p>
+        <h3><a href="{esc(slug)}/{idx_file}">{esc(mtitle)}</a></h3>
+        <p>{esc(msum)}</p>
         <div class="btn-row" style="margin-top:auto;padding-top:0.75rem;">
-          <a class="btn btn-primary" href="{esc(slug)}/index.html" style="padding:0.44rem 0.9rem;font-size:0.84rem;">Explore →</a>
-          <a class="btn btn-secondary" href="viewer/index.html?model={esc(slug)}" style="padding:0.44rem 0.85rem;font-size:0.84rem;">3D Viewer</a>
-          <a class="btn btn-outline" href="{esc(slug)}/instructions.html" style="padding:0.44rem 0.85rem;font-size:0.84rem;">Steps</a>
-          <a class="btn btn-outline" href="{esc(slug)}/{esc(m['pdf_filename'])}" download style="padding:0.44rem 0.85rem;font-size:0.84rem;">PDF</a>
+          <a class="btn btn-primary" href="{esc(slug)}/{idx_file}" style="padding:0.44rem 0.9rem;font-size:0.84rem;">{'Ansehen →' if is_de else 'Explore →'}</a>
+          <a class="btn btn-secondary" href="viewer/index.html?model={esc(slug)}" style="padding:0.44rem 0.85rem;font-size:0.84rem;">{'3D-Ansicht' if is_de else '3D Viewer'}</a>
+          <a class="btn btn-outline" href="{esc(slug)}/{ins_file}" style="padding:0.44rem 0.85rem;font-size:0.84rem;">{'Anleitung' if is_de else 'Steps'}</a>
+          <a class="btn btn-outline" href="{esc(slug)}/{esc(mpdf)}" download style="padding:0.44rem 0.85rem;font-size:0.84rem;">PDF</a>
         </div>
       </div>
     </article>"""
             )
         models_section = f'  <div class="grid-2">\n{chr(10).join(cards)}\n  </div>'
 
-    count_label = f"{len(entries)} {'model' if len(entries) == 1 else 'models'}"
-    hub_html = f"""<!DOCTYPE html>
-<html lang="en">
+    if is_de:
+        count_label = f"{len(entries)} {'Modell' if len(entries) == 1 else 'Modelle'}"
+        page_title = "Funktionale LEGO-Maschinen — LDraw &amp; Blender MOC-Sammlung"
+        meta_desc = "Mechanische LEGO-MOCs in Python und LDraw konstruiert, kinematisch geprüft, mit interaktiver 3D-Ansicht, deutschen &amp; englischen Bauanleitungen, A4-PDFs und geprüften Stücklisten."
+        brand_lbl = "Funktionale LEGO-Maschinen"
+        nav_models = f"Modelle ({len(entries)})"
+        nav_3d = "3D-Ansicht"
+        intro_p = (
+            "Mechanische MOCs programmatisch in Python und LDraw konstruiert, über jeden Freiheitsgrad "
+            "kinematisch und kollisionsfrei geprüft und veröffentlicht mit interaktiver 3D-Ansicht, "
+            "bebilderten Bauanleitungen und bestellfertigen Stücklisten."
+        )
+        sp1, sp2, sp3 = "3D-kollisionsfrei geprüft", "Rebrickable- &amp; BrickLink-fertig", "Interaktive 3D-Ansicht &amp; A4-PDFs"
+        coll_h2 = "Sammlung"
+        up_strong = "Weitere Funktionsmodelle in Arbeit."
+        up_text = "Aufgebaut auf der gemeinsamen <code>lib/</code> LDraw- &amp; Blender-Pipeline — klassische Traktoren, Kräne und Baumaschinen erscheinen hier automatisch."
+        up_tag = "Offene Pipeline"
+        foot_l = "Funktionale LEGO-Maschinen · LDraw &amp; Blender Pipeline"
+        foot_r = "Interaktive 3D-Ansicht"
+    else:
+        count_label = f"{len(entries)} {'model' if len(entries) == 1 else 'models'}"
+        page_title = "Functional LEGO Machines — LDraw &amp; Blender MOC Collection"
+        meta_desc = "Custom mechanical LEGO MOCs engineered in Python and LDraw, simulated in Blender, with interactive 3D viewer, illustrated instructions, A4 PDFs, and verified ordering BOMs."
+        brand_lbl = "Functional LEGO Machines"
+        nav_models = f"Models ({len(entries)})"
+        nav_3d = "3D Viewer"
+        intro_p = (
+            "Mechanical MOCs engineered programmatically in Python and LDraw, kinematically verified across every "
+            "degree of freedom, and published with interactive 3D inspection, illustrated manuals, and ready-to-order BOMs."
+        )
+        sp1, sp2, sp3 = "Zero-clash 3D verified", "Rebrickable &amp; BrickLink ready", "Interactive 3D viewer &amp; A4 PDFs"
+        coll_h2 = "Collection"
+        up_strong = "More mechanical builds in progress."
+        up_text = "Built on the shared <code>lib/</code> LDraw + Blender pipeline — classic tractors, cranes, and construction machinery publish here automatically."
+        up_tag = "Open Pipeline"
+        foot_l = "Functional LEGO Machines · LDraw &amp; Blender Pipeline"
+        foot_r = "Interactive 3D Viewer"
+
+    return f"""<!DOCTYPE html>
+<html lang="{lang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Custom mechanical LEGO MOCs engineered in Python and LDraw, simulated in Blender, with interactive 3D viewer, illustrated instructions, A4 PDFs, and verified ordering BOMs.">
-  <title>Functional LEGO Machines — LDraw &amp; Blender MOC Collection</title>
+  <meta name="description" content="{meta_desc}">
+  <title>{page_title}</title>
 {FONTS_HEAD}
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="{idx_file}">
       {BRAND_MARK_SVG}
-      <span>Functional LEGO Machines</span>
+      <span>{brand_lbl}</span>
     </a>
     <nav class="nav-links">
-      <a href="index.html" class="active">Models ({len(entries)})</a>
-      <a href="viewer/index.html" class="cta-pdf">3D Viewer</a>
+      <a href="{idx_file}" class="active">{nav_models}</a>
+      <a href="viewer/index.html" class="cta-pdf">{nav_3d}</a>
+      {_lang_switch_html("index.html", "index_de.html", lang)}
     </nav>
   </div>
 </header>
 <main class="container">
   <section class="hub-intro">
     <p class="eyebrow">LDraw · Blender · WebGPU</p>
-    <h1>Functional LEGO Machines</h1>
-    <p>
-      Mechanical MOCs engineered programmatically in Python and LDraw, kinematically verified across every
-      degree of freedom, and published with interactive 3D inspection, illustrated manuals, and ready-to-order BOMs.
-    </p>
+    <h1>{brand_lbl}</h1>
+    <p>{intro_p}</p>
     <div class="spec-strip">
-      <span><i class="spec-dot"></i>Zero-clash 3D verified</span>
-      <span><i class="spec-dot"></i>Rebrickable &amp; BrickLink ready</span>
-      <span><i class="spec-dot"></i>Interactive 3D viewer &amp; A4 PDFs</span>
+      <span><i class="spec-dot"></i>{sp1}</span>
+      <span><i class="spec-dot"></i>{sp2}</span>
+      <span><i class="spec-dot"></i>{sp3}</span>
     </div>
   </section>
 
   <div class="section-head">
-    <h2 class="section-title" style="margin:0;">Collection</h2>
+    <h2 class="section-title" style="margin:0;">{coll_h2}</h2>
     <span style="font-family:var(--font-mono);font-size:0.8rem;color:var(--muted);">{count_label}</span>
   </div>
 
@@ -1325,22 +2073,46 @@ def rebuild_hub_index(docs_root: Path) -> None:
 
   <aside class="upcoming-note">
     <div>
-      <strong>More mechanical builds in progress.</strong>
-      <span>Built on the shared <code>lib/</code> LDraw + Blender pipeline — classic tractors, cranes, and construction machinery publish here automatically.</span>
+      <strong>{up_strong}</strong>
+      <span>{up_text}</span>
     </div>
-    <span class="meta-tag">Open Pipeline</span>
+    <span class="meta-tag">{up_tag}</span>
   </aside>
 </main>
 <footer>
-  <span>Functional LEGO Machines · LDraw &amp; Blender Pipeline</span>
-  <span><a href="viewer/index.html">Interactive 3D Viewer</a></span>
+  <span>{foot_l}</span>
+  <span><a href="viewer/index.html">{foot_r}</a></span>
 </footer>
 </body>
 </html>
 """
+
+
+def rebuild_hub_index(docs_root: Path) -> None:
+    """Auto-discover every `docs/<slug>/model_meta.json` and build both EN & DE root Hubs."""
+    entries = []
+    for meta_path in sorted(docs_root.glob("*/model_meta.json")):
+        entries.append(json.loads(meta_path.read_text(encoding="utf-8")))
+
     (docs_root / ".nojekyll").write_text("", encoding="utf-8")
     (docs_root / "style.css").write_text(SHARED_CSS, encoding="utf-8")
-    (docs_root / "index.html").write_text(hub_html, encoding="utf-8")
+    (docs_root / "index.html").write_text(_build_hub_html(entries, lang="en"), encoding="utf-8")
+    (docs_root / "index_de.html").write_text(_build_hub_html(entries, lang="de"), encoding="utf-8")
+
+
+def _compile_pdf(print_html: Path, pdf_out: Path) -> None:
+    cmd = [
+        "google-chrome",
+        "--headless",
+        "--disable-gpu",
+        "--no-sandbox",
+        "--no-pdf-header-footer",
+        f"--print-to-pdf={pdf_out.resolve()}",
+        print_html.resolve().as_uri(),
+    ]
+    print(f"Generating print-ready PDF via headless Google Chrome -> {pdf_out} ...")
+    subprocess.run(cmd, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    print(f"Generated PDF manual: {pdf_out} ({pdf_out.stat().st_size / (1024 * 1024):.2f} MB)")
 
 
 def build_model_site(
@@ -1352,31 +2124,70 @@ def build_model_site(
     youtube_id: str = "",
     skip_pdf: bool = False,
 ) -> Path:
-    """Build `<docs_root>/<cfg.slug>/` static site + PDF, and refresh the root hub `docs/index.html`."""
+    """Build pure-EN & pure-DE `<docs_root>/<cfg.slug>/` static sites + PDFs, and refresh root hubs."""
     model_docs = docs_root / cfg.slug
     inst = json.loads((model_docs / "data" / "instructions.json").read_text(encoding="utf-8"))
     bom = json.loads((model_docs / "data" / "collection_bom.json").read_text(encoding="utf-8"))
+
+    # Enrich BOM lots with local official part photo paths & German color names
+    parts_img_dir = model_docs / "img" / "parts"
+    for lot in bom.get("lots", []):
+        rel_img = f"img/parts/{lot['part']}_{lot['rb_color']}.png"
+        if (parts_img_dir / f"{lot['part']}_{lot['rb_color']}.png").exists():
+            lot["img"] = rel_img
+        lot["color_de"] = COLOR_DE.get(lot["color"], lot["color"])
 
     hero_dir = model_docs / "img" / "hero"
     hero_dir.mkdir(parents=True, exist_ok=True)
     if renders_dir.exists():
         for pattern in hero_globs:
             for p in renders_dir.glob(pattern):
-                shutil.copy2(p, hero_dir / p.name)
+                dest = hero_dir / p.name
+                # Only overwrite if destination doesn't exist or source is newer
+                if not dest.exists() or p.stat().st_mtime > dest.stat().st_mtime:
+                    shutil.copy2(p, dest)
 
-    (model_docs / "index.html").write_text(_build_index_html(cfg, inst, bom, youtube_id=youtube_id), encoding="utf-8")
-    (model_docs / "instructions.html").write_text(_build_instructions_html(cfg, inst, bom), encoding="utf-8")
-    (model_docs / "parts.html").write_text(_build_parts_html(cfg, inst, bom), encoding="utf-8")
-    print_html = model_docs / "print_manual.html"
-    print_html.write_text(_build_print_manual_html(cfg, inst, bom), encoding="utf-8")
+    # Pure English pages
+    (model_docs / "index.html").write_text(
+        _build_index_html(cfg, inst, bom, lang="en", youtube_id=youtube_id), encoding="utf-8"
+    )
+    (model_docs / "instructions.html").write_text(
+        _build_instructions_html(cfg, inst, bom, lang="en"), encoding="utf-8"
+    )
+    (model_docs / "parts.html").write_text(
+        _build_parts_html(cfg, inst, bom, lang="en"), encoding="utf-8"
+    )
+    print_html_en = model_docs / "print_manual.html"
+    print_html_en.write_text(
+        _build_print_manual_html(cfg, inst, bom, lang="en"), encoding="utf-8"
+    )
+
+    # Pure German pages
+    (model_docs / "index_de.html").write_text(
+        _build_index_html(cfg, inst, bom, lang="de", youtube_id=youtube_id), encoding="utf-8"
+    )
+    (model_docs / "instructions_de.html").write_text(
+        _build_instructions_html(cfg, inst, bom, lang="de"), encoding="utf-8"
+    )
+    (model_docs / "parts_de.html").write_text(
+        _build_parts_html(cfg, inst, bom, lang="de"), encoding="utf-8"
+    )
+    print_html_de = model_docs / "print_manual_de.html"
+    print_html_de.write_text(
+        _build_print_manual_html(cfg, inst, bom, lang="de"), encoding="utf-8"
+    )
 
     meta = {
         "slug": cfg.slug,
         "title": cfg.hero_heading,
+        "title_de": _cfg_field(cfg, "hero_heading", "de"),
         "summary": cfg.hub_summary,
+        "summary_de": _cfg_field(cfg, "hub_summary", "de"),
         "scale_badge": cfg.scale_badge,
+        "scale_badge_de": _cfg_field(cfg, "scale_badge", "de"),
         "hero_img": cfg.hero_img,
-        "pdf_filename": cfg.pdf_filename,
+        "pdf_filename": _pdf_name(cfg, "en"),
+        "pdf_filename_de": _pdf_name(cfg, "de"),
         "total_pieces": bom["total_pieces"],
         "unique_lots": bom["unique_lots"],
         "total_books": inst["total_books"],
@@ -1387,19 +2198,11 @@ def build_model_site(
     rebuild_hub_index(docs_root)
 
     if not skip_pdf:
-        pdf_out = model_docs / cfg.pdf_filename
-        cmd = [
-            "google-chrome",
-            "--headless",
-            "--disable-gpu",
-            "--no-sandbox",
-            "--no-pdf-header-footer",
-            f"--print-to-pdf={pdf_out.resolve()}",
-            print_html.resolve().as_uri(),
-        ]
-        print(f"Generating print-ready PDF via headless Google Chrome -> {pdf_out} ...")
-        subprocess.run(cmd, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-        print(f"Generated PDF manual: {pdf_out} ({pdf_out.stat().st_size / (1024 * 1024):.2f} MB)")
+        _compile_pdf(print_html_en, model_docs / _pdf_name(cfg, "en"))
+        _compile_pdf(print_html_de, model_docs / _pdf_name(cfg, "de"))
 
-    print(f"Generated GitHub Pages site: {model_docs}/ and updated hub {docs_root / 'index.html'}")
+    print(
+        f"Generated EN + DE GitHub Pages site: {model_docs}/ and updated hubs "
+        f"{docs_root / 'index.html'} & {docs_root / 'index_de.html'}"
+    )
     return model_docs

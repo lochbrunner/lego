@@ -16,8 +16,12 @@ from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
-import bpy
-from mathutils import Vector
+try:
+    import bpy  # type: ignore
+    from mathutils import Vector  # type: ignore
+except ImportError:  # Allow importing BookSpec/StepSpec outside Blender (e.g. WebGPU manual renderer & CI)
+    bpy = None  # type: ignore
+    Vector = None  # type: ignore
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
@@ -25,15 +29,6 @@ if str(ROOT) not in sys.path:
 
 from lib.bom_validator import DB_PATH, validate_bom
 from lib.colors import BY_LDRAW
-from lib.render_scene import (
-    clear_scene,
-    compute_world_bounds,
-    configure_render,
-    ensure_importldraw_enabled,
-    get_lego_meshes,
-    make_framed_camera,
-    setup_studio,
-)
 from lib.validate_buildability import parse_mpd_flattened
 
 
@@ -46,6 +41,20 @@ class StepSpec:
     slices: tuple[tuple[str, int | None, int | None], ...]
     cam_az: float
     cam_el: float
+    title_de: str = ""
+    note_de: str = ""
+    # Official LEGO sub-assembly workflow:
+    # - subassembly="front_axle": render ONLY this sub-assembly in isolation while building it
+    # - combines=("front_axle",): mount the finished sub-assembly(s) onto the main model in this step
+    subassembly: str = ""
+    subassembly_label: str = ""
+    subassembly_label_de: str = ""
+    combines: tuple[str, ...] = ()
+    focus_zoom: float = 1.0
+    # Optional explicit insertion arrow vector in LDraw coordinates (dx, dy, dz) from floating -> seated
+    arrow_dir: tuple[float, float, float] | None = None
+    # 1 = compact multi-step slot (2-up / 2x2 per A4 page), 2 = wide showcase slot
+    page_span: int = 1
 
 
 @dataclass(frozen=True)
@@ -58,6 +67,8 @@ class BookSpec:
     hero_img: str
     bom_stem: str
     steps: tuple[StepSpec, ...]
+    title_de: str = ""
+    subtitle_de: str = ""
 
 
 def hex_for_ldraw(ldraw_col: int) -> str:
@@ -74,6 +85,16 @@ def render_book(
     samples: int = 32,
 ) -> dict[str, object]:
     """Import one .mpd into Blender once, progressively unhide each step, render PNGs & return metadata."""
+    from lib.render_scene import (
+        clear_scene,
+        compute_world_bounds,
+        configure_render,
+        ensure_importldraw_enabled,
+        get_lego_meshes,
+        make_framed_camera,
+        setup_studio,
+    )
+
     print(f"\n================ RENDERING BOOK {book.book_num}: {book.title} ================")
     parsed = parse_mpd_flattened(book.mpd_path)
     by_sub_parsed: dict[str, list] = {}
