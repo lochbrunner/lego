@@ -1341,28 +1341,32 @@
 1 0 0 -236 10 1 0 0 0 1 0 0 0 1 3003.dat
 0 // Seat spring stalk mid 1x2
 1 0 0 -260 20 1 0 0 0 1 0 0 0 1 3004.dat
+0 // Seat spring stalk upper 1x2
+1 0 0 -284 20 1 0 0 0 1 0 0 0 1 3004.dat
+0 // Seat spring stalk riser plate 1x2
+1 0 0 -292 20 1 0 0 0 1 0 0 0 1 3023.dat
 0 // Seat spring stalk jumper L 1x2
-1 0 -10 -268 30 0 0 1 0 1 0 -1 0 0 15573.dat
+1 0 -10 -300 30 0 0 1 0 1 0 -1 0 0 15573.dat
 0 // Seat spring stalk jumper R 1x2
-1 0 10 -268 30 0 0 1 0 1 0 -1 0 0 15573.dat
+1 0 10 -300 30 0 0 1 0 1 0 -1 0 0 15573.dat
 0 // Seat mount plate 2x2
-1 0 0 -276 20 1 0 0 0 1 0 0 0 1 3022.dat
+1 0 0 -308 20 1 0 0 0 1 0 0 0 1 3022.dat
 0 // Pan seat cushion base L 2x3
-1 84 -20 -284 30 0 0 1 0 1 0 -1 0 0 3021.dat
+1 84 -20 -316 30 0 0 1 0 1 0 -1 0 0 3021.dat
 0 // Pan seat cushion base R 2x3
-1 84 20 -284 30 0 0 1 0 1 0 -1 0 0 3021.dat
+1 84 20 -316 30 0 0 1 0 1 0 -1 0 0 3021.dat
 0 // Pan seat center cushion
-1 84 0 -292 20 1 0 0 0 1 0 0 0 1 3068b.dat
+1 84 0 -324 20 1 0 0 0 1 0 0 0 1 3068b.dat
 0 // Pan seat curved left rim
-1 84 -30 -284 20 1 0 0 0 1 0 0 0 1 11477.dat
+1 84 -30 -316 20 1 0 0 0 1 0 0 0 1 11477.dat
 0 // Pan seat curved right rim
-1 84 30 -284 20 1 0 0 0 1 0 0 0 1 11477.dat
+1 84 30 -316 20 1 0 0 0 1 0 0 0 1 11477.dat
 0 // Pan seat high backrest wall
-1 84 0 -308 50 1 0 0 0 1 0 0 0 1 3010.dat
+1 84 0 -340 50 1 0 0 0 1 0 0 0 1 3010.dat
 0 // Pan seat backrest upper lip 1x4
-1 84 0 -316 50 1 0 0 0 1 0 0 0 1 3710.dat
+1 84 0 -348 50 1 0 0 0 1 0 0 0 1 3710.dat
 0 // Black seat top edge trim
-1 0 0 -324 50 1 0 0 0 1 0 0 0 1 2431.dat
+1 0 0 -356 50 1 0 0 0 1 0 0 0 1 2431.dat
 0 // Slim Green fender support stay 9L
 1 2 -80 -234 0 0 -1 0 0 0 -1 1 0 0 40490.dat
 0 // Fender stay trumpet pin
@@ -1375,14 +1379,12 @@
 1 2 -150 -312 0 1 0 0 0 1 0 0 0 1 3032.dat
 0 // Fender crown inner tile 1x4
 1 2 -100 -320 0 0 0 1 0 1 0 -1 0 0 2431.dat
+0 // Fender crown mid-inner tile 1x3
+1 2 -120 -320 -10 0 0 1 0 1 0 -1 0 0 63864.dat
 0 // Fender crown mid tile 1x4
-1 2 -120 -320 0 0 0 1 0 1 0 -1 0 0 2431.dat
-0 // Fender crown mid-outer front tile 1x2
-1 2 -140 -320 -20 0 0 1 0 1 0 -1 0 0 3069b.dat
-0 // Fender crown mid-outer filler tile 1x1
-1 2 -140 -320 10 1 0 0 0 1 0 0 0 1 3070b.dat
-0 // Fender crown outer-mid tile 1x4
-1 2 -160 -320 0 0 0 1 0 1 0 -1 0 0 2431.dat
+1 2 -140 -320 0 0 0 1 0 1 0 -1 0 0 2431.dat
+0 // Fender crown outer-mid tile 1x3
+1 2 -160 -320 -10 0 0 1 0 1 0 -1 0 0 63864.dat
 0 // Fender crown inner-rail tile 1x4
 1 2 -180 -320 0 0 0 1 0 1 0 -1 0 0 2431.dat
 0 // Fender crown outer edge tile 1x2
@@ -1439,28 +1441,26 @@
 1 36 -200 -278.8195 130.862 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 6141.dat
 0 // Rear amber turn signal
 1 57 -180 -278.8195 130.862 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 6141.dat
-0 // Handrail post base open stud
-1 2 -200 -320 -30 1 0 0 0 1 0 0 0 1 85861.dat
-0 // Tubular steel handrail vertical post 3L
-1 0 -200 -378 -30 1 0 0 0 1 0 0 0 1 87994.dat
-0 // Handrail bar-holder corner clip
-1 0 -200 -398 -30 1 0 0 0 1 0 0 0 1 11090.dat
-0 // Handrail post base open stud
-1 2 -200 -320 30 1 0 0 0 1 0 0 0 1 85861.dat
-0 // Tubular steel handrail vertical post 3L
-1 0 -200 -378 30 1 0 0 0 1 0 0 0 1 87994.dat
-0 // Handrail bar-holder corner clip
-1 0 -200 -398 30 1 0 0 0 1 0 0 0 1 11090.dat
-0 // Tubular steel top handrail bar 3L
-1 0 -200 -398 -30 1 0 0 0 0 -1 0 1 0 87994.dat
-0 // Handrail rear-inner post base
-1 2 -140 -320 30 1 0 0 0 1 0 0 0 1 85861.dat
-0 // Handrail rear-inner vertical post 3L
-1 0 -140 -378 30 1 0 0 0 1 0 0 0 1 87994.dat
-0 // Handrail inner corner clip
-1 0 -140 -398 30 0 0 1 0 1 0 -1 0 0 11090.dat
-0 // Tubular steel rear backrest rail 3L
-1 0 -130 -398 30 0 -1 0 1 0 0 0 0 1 87994.dat
+0 // Green handrail outer post 1x1
+1 2 -200 -336 -30 1 0 0 0 1 0 0 0 1 3062b.dat
+0 // Green handrail outer clip
+1 2 -200 -344 -30 1 0 0 0 1 0 0 0 1 15712.dat
+0 // Green handrail outer post 1x1
+1 2 -200 -336 30 1 0 0 0 1 0 0 0 1 3062b.dat
+0 // Green handrail outer clip
+1 2 -200 -344 30 1 0 0 0 1 0 0 0 1 15712.dat
+0 // Green outer handrail bar 4L
+1 2 -200 -350 -40 1 0 0 0 0 -1 0 1 0 30374.dat
+0 // Green handrail rear post 1x1
+1 2 -120 -336 30 1 0 0 0 1 0 0 0 1 3062b.dat
+0 // Green handrail rear clip
+1 2 -120 -344 30 0 0 1 0 1 0 -1 0 0 15712.dat
+0 // Green handrail rear post 1x1
+1 2 -160 -336 30 1 0 0 0 1 0 0 0 1 3062b.dat
+0 // Green handrail rear clip
+1 2 -160 -344 30 0 0 1 0 1 0 -1 0 0 15712.dat
+0 // Green rear backrest rail 4L
+1 2 -108 -350 30 0 -1 0 1 0 0 0 0 1 30374.dat
 0 // Slim Green fender support stay 9L
 1 2 80 -234 0 0 -1 0 0 0 -1 1 0 0 40490.dat
 0 // Fender stay trumpet pin
@@ -1473,14 +1473,12 @@
 1 2 150 -312 0 1 0 0 0 1 0 0 0 1 3032.dat
 0 // Fender crown inner tile 1x4
 1 2 100 -320 0 0 0 1 0 1 0 -1 0 0 2431.dat
+0 // Fender crown mid-inner tile 1x3
+1 2 120 -320 -10 0 0 1 0 1 0 -1 0 0 63864.dat
 0 // Fender crown mid tile 1x4
-1 2 120 -320 0 0 0 1 0 1 0 -1 0 0 2431.dat
-0 // Fender crown mid-outer front tile 1x2
-1 2 140 -320 -20 0 0 1 0 1 0 -1 0 0 3069b.dat
-0 // Fender crown mid-outer filler tile 1x1
-1 2 140 -320 10 1 0 0 0 1 0 0 0 1 3070b.dat
-0 // Fender crown outer-mid tile 1x4
-1 2 160 -320 0 0 0 1 0 1 0 -1 0 0 2431.dat
+1 2 140 -320 0 0 0 1 0 1 0 -1 0 0 2431.dat
+0 // Fender crown outer-mid tile 1x3
+1 2 160 -320 -10 0 0 1 0 1 0 -1 0 0 63864.dat
 0 // Fender crown inner-rail tile 1x4
 1 2 180 -320 0 0 0 1 0 1 0 -1 0 0 2431.dat
 0 // Fender crown outer edge tile 1x2
@@ -1537,28 +1535,26 @@
 1 36 200 -278.8195 130.862 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 6141.dat
 0 // Rear amber turn signal
 1 57 180 -278.8195 130.862 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 6141.dat
-0 // Handrail post base open stud
-1 2 200 -320 -30 1 0 0 0 1 0 0 0 1 85861.dat
-0 // Tubular steel handrail vertical post 3L
-1 0 200 -378 -30 1 0 0 0 1 0 0 0 1 87994.dat
-0 // Handrail bar-holder corner clip
-1 0 200 -398 -30 1 0 0 0 1 0 0 0 1 11090.dat
-0 // Handrail post base open stud
-1 2 200 -320 30 1 0 0 0 1 0 0 0 1 85861.dat
-0 // Tubular steel handrail vertical post 3L
-1 0 200 -378 30 1 0 0 0 1 0 0 0 1 87994.dat
-0 // Handrail bar-holder corner clip
-1 0 200 -398 30 1 0 0 0 1 0 0 0 1 11090.dat
-0 // Tubular steel top handrail bar 3L
-1 0 200 -398 -30 1 0 0 0 0 -1 0 1 0 87994.dat
-0 // Handrail rear-inner post base
-1 2 140 -320 30 1 0 0 0 1 0 0 0 1 85861.dat
-0 // Handrail rear-inner vertical post 3L
-1 0 140 -378 30 1 0 0 0 1 0 0 0 1 87994.dat
-0 // Handrail inner corner clip
-1 0 140 -398 30 0 0 1 0 1 0 -1 0 0 11090.dat
-0 // Tubular steel rear backrest rail 3L
-1 0 130 -398 30 0 1 0 -1 0 0 0 0 1 87994.dat
+0 // Green handrail outer post 1x1
+1 2 200 -336 -30 1 0 0 0 1 0 0 0 1 3062b.dat
+0 // Green handrail outer clip
+1 2 200 -344 -30 1 0 0 0 1 0 0 0 1 15712.dat
+0 // Green handrail outer post 1x1
+1 2 200 -336 30 1 0 0 0 1 0 0 0 1 3062b.dat
+0 // Green handrail outer clip
+1 2 200 -344 30 1 0 0 0 1 0 0 0 1 15712.dat
+0 // Green outer handrail bar 4L
+1 2 200 -350 -40 1 0 0 0 0 -1 0 1 0 30374.dat
+0 // Green handrail rear post 1x1
+1 2 120 -336 30 1 0 0 0 1 0 0 0 1 3062b.dat
+0 // Green handrail rear clip
+1 2 120 -344 30 0 0 1 0 1 0 -1 0 0 15712.dat
+0 // Green handrail rear post 1x1
+1 2 160 -336 30 1 0 0 0 1 0 0 0 1 3062b.dat
+0 // Green handrail rear clip
+1 2 160 -344 30 0 0 1 0 1 0 -1 0 0 15712.dat
+0 // Green rear backrest rail 4L
+1 2 108 -350 30 0 1 0 -1 0 0 0 0 1 30374.dat
 0 NOFILE
 
 0 FILE impl_plow_headstock.ldr

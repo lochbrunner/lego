@@ -1,6 +1,6 @@
 {
   "title": "Classic 1950s Fendt Dieselross F24 \u2014 Complete 5-Model LEGO Collection",
-  "total_pieces": 1213,
+  "total_pieces": 1211,
   "unique_lots": 214,
   "errors": 0,
   "warnings": 3,
@@ -8,7 +8,7 @@
     {
       "key": "tractor",
       "title": "Fendt Dieselross F24 + M\u00e4hbalken",
-      "pieces": 608,
+      "pieces": 606,
       "unique_lots": 154,
       "errors": 0,
       "warnings": 2
@@ -547,24 +547,6 @@
       }
     },
     {
-      "part": "87994",
-      "ldraw_part": "87994",
-      "name": "Bar 3L",
-      "color": "Black",
-      "rb_color": 0,
-      "bl_color": 11,
-      "hex": "#05131D",
-      "qty": 10,
-      "element_id": "6185316",
-      "set_count": 509,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 10
-      }
-    },
-    {
       "part": "3032",
       "ldraw_part": "3032",
       "name": "Plate 4 x 6",
@@ -575,24 +557,6 @@
       "qty": 9,
       "element_id": "4116671",
       "set_count": 177,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 9
-      }
-    },
-    {
-      "part": "3069b",
-      "ldraw_part": "3069b",
-      "name": "Tile 1 x 2 with Groove",
-      "color": "Green",
-      "rb_color": 2,
-      "bl_color": 6,
-      "hex": "#237841",
-      "qty": 9,
-      "element_id": "306928",
-      "set_count": 292,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
@@ -638,6 +602,24 @@
       }
     },
     {
+      "part": "15712",
+      "ldraw_part": "15712",
+      "name": "Tile Special 1 x 1 with Clip with Rounded Edges",
+      "color": "Green",
+      "rb_color": 2,
+      "bl_color": 6,
+      "hex": "#237841",
+      "qty": 8,
+      "element_id": "6494113",
+      "set_count": 31,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 8
+      }
+    },
+    {
       "part": "2412b",
       "ldraw_part": "2412b",
       "name": "Tile Special 1 x 2 Grille with Bottom Groove",
@@ -648,24 +630,6 @@
       "qty": 8,
       "element_id": "6601902",
       "set_count": 641,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 8
-      }
-    },
-    {
-      "part": "2431",
-      "ldraw_part": "2431",
-      "name": "Tile 1 x 4 with Groove",
-      "color": "Green",
-      "rb_color": 2,
-      "bl_color": 6,
-      "hex": "#237841",
-      "qty": 8,
-      "element_id": "243128",
-      "set_count": 173,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
@@ -725,6 +689,24 @@
       "note": "common",
       "models": {
         "kipper": 8
+      }
+    },
+    {
+      "part": "3062b",
+      "ldraw_part": "3062b",
+      "name": "Brick Round 1 x 1 Open Stud",
+      "color": "Green",
+      "rb_color": 2,
+      "bl_color": 6,
+      "hex": "#237841",
+      "qty": 8,
+      "element_id": "306228",
+      "set_count": 233,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 8
       }
     },
     {
@@ -880,6 +862,43 @@
       }
     },
     {
+      "part": "3023",
+      "ldraw_part": "3023",
+      "name": "Plate 1 x 2",
+      "color": "Black",
+      "rb_color": 0,
+      "bl_color": 11,
+      "hex": "#05131D",
+      "qty": 7,
+      "element_id": "302326",
+      "set_count": 3290,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 5,
+        "kipper": 2
+      }
+    },
+    {
+      "part": "3069b",
+      "ldraw_part": "3069b",
+      "name": "Tile 1 x 2 with Groove",
+      "color": "Green",
+      "rb_color": 2,
+      "bl_color": 6,
+      "hex": "#237841",
+      "qty": 7,
+      "element_id": "306928",
+      "set_count": 292,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 7
+      }
+    },
+    {
       "part": "32524",
       "ldraw_part": "32524",
       "name": "Technic Beam 1 x 7 Thick",
@@ -917,16 +936,16 @@
       }
     },
     {
-      "part": "11090",
-      "ldraw_part": "11090",
-      "name": "Bar Holder with Clip",
-      "color": "Black",
-      "rb_color": 0,
-      "bl_color": 11,
-      "hex": "#05131D",
+      "part": "2431",
+      "ldraw_part": "2431",
+      "name": "Tile 1 x 4 with Groove",
+      "color": "Green",
+      "rb_color": 2,
+      "bl_color": 6,
+      "hex": "#237841",
       "qty": 6,
-      "element_id": "6015891",
-      "set_count": 425,
+      "element_id": "243128",
+      "set_count": 173,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
@@ -971,25 +990,6 @@
       }
     },
     {
-      "part": "3023",
-      "ldraw_part": "3023",
-      "name": "Plate 1 x 2",
-      "color": "Black",
-      "rb_color": 0,
-      "bl_color": 11,
-      "hex": "#05131D",
-      "qty": 6,
-      "element_id": "302326",
-      "set_count": 3290,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 4,
-        "kipper": 2
-      }
-    },
-    {
       "part": "3673",
       "ldraw_part": "3673",
       "name": "Technic Pin without Friction Ridges Lengthwise",
@@ -1025,24 +1025,6 @@
         "tractor": 4,
         "kreiselheuer": 1,
         "kartoffelroder": 1
-      }
-    },
-    {
-      "part": "6141",
-      "ldraw_part": "85861",
-      "name": "Plate Round 1 x 1 with Open Stud",
-      "color": "Green",
-      "rb_color": 2,
-      "bl_color": 6,
-      "hex": "#237841",
-      "qty": 6,
-      "element_id": "4218588",
-      "set_count": 363,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "mapped\u21926141",
-      "models": {
-        "tractor": 6
       }
     },
     {
@@ -1276,6 +1258,24 @@
       "qty": 4,
       "element_id": "302424",
       "set_count": 673,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 4
+      }
+    },
+    {
+      "part": "30374",
+      "ldraw_part": "30374",
+      "name": "Bar 4L (Lightsaber Blade / Wand)",
+      "color": "Green",
+      "rb_color": 2,
+      "bl_color": 6,
+      "hex": "#237841",
+      "qty": 4,
+      "element_id": "4566177",
+      "set_count": 6,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
@@ -1528,6 +1528,24 @@
       }
     },
     {
+      "part": "63864",
+      "ldraw_part": "63864",
+      "name": "Tile 1 x 3",
+      "color": "Green",
+      "rb_color": 2,
+      "bl_color": 6,
+      "hex": "#237841",
+      "qty": 4,
+      "element_id": "6023083",
+      "set_count": 77,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 4
+      }
+    },
+    {
       "part": "6536",
       "ldraw_part": "6536",
       "name": "Technic Axle and Pin Connector Perpendicular",
@@ -1599,6 +1617,24 @@
       "models": {
         "tractor": 2,
         "kartoffelroder": 2
+      }
+    },
+    {
+      "part": "3004",
+      "ldraw_part": "3004",
+      "name": "Brick 1 x 2",
+      "color": "Black",
+      "rb_color": 0,
+      "bl_color": 11,
+      "hex": "#05131D",
+      "qty": 3,
+      "element_id": "300426",
+      "set_count": 2029,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 3
       }
     },
     {
@@ -2109,24 +2145,6 @@
       }
     },
     {
-      "part": "3004",
-      "ldraw_part": "3004",
-      "name": "Brick 1 x 2",
-      "color": "Black",
-      "rb_color": 0,
-      "bl_color": 11,
-      "hex": "#05131D",
-      "qty": 2,
-      "element_id": "300426",
-      "set_count": 2029,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 2
-      }
-    },
-    {
       "part": "3005",
       "ldraw_part": "3005",
       "name": "Brick 1 x 1",
@@ -2246,24 +2264,6 @@
       "qty": 2,
       "element_id": "307026",
       "set_count": 990,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 2
-      }
-    },
-    {
-      "part": "3070b",
-      "ldraw_part": "3070b",
-      "name": "Tile 1 x 1 with Groove",
-      "color": "Green",
-      "rb_color": 2,
-      "bl_color": 6,
-      "hex": "#237841",
-      "qty": 2,
-      "element_id": "4558593",
-      "set_count": 148,
       "max_year": 2026,
       "status": "OK",
       "note": "common",

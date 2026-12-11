@@ -213,23 +213,25 @@ def build_bodywork_submodels(
     body.add("3460", Color.BLACK, pos=(0, -180, -60), comment="Seat deck cross-bridge 1x8")
     body.add("3957b", Color.BLACK, pos=(30, -188, -60), rot=IDENTITY, comment="Classic tractor gear shifter")
     body.add("3020", Color.BLACK, pos=(0, -188, -30), rot=rot_y(90), comment="Seat deck longitudinal bridge 2x4")
-    # Legal 100%-stud-locked stepped Black curved leaf-spring stalk rising cleanly from -188 up to -276!
+    # Legal 100%-stud-locked stepped Black curved leaf-spring stalk rising cleanly from -188 up to -308 (+32 LDU higher perch!)
     body.add("3004", Color.BLACK, pos=(0, -212, 0), comment="Seat spring stalk base 1x2")
     body.add("3003", Color.BLACK, pos=(0, -236, 10), comment="Seat spring stalk step 2x2")
     body.add("3004", Color.BLACK, pos=(0, -260, 20), comment="Seat spring stalk mid 1x2")
-    # Twin 15573 jumpers bridge even-20 Z=20 of 3004 cleanly onto odd-10 Z={10,30} of 3022 & 3021 pan seat!
-    body.add("15573", Color.BLACK, pos=(-10, -268, 30), rot=rot_y(90), comment="Seat spring stalk jumper L 1x2")
-    body.add("15573", Color.BLACK, pos=(10, -268, 30), rot=rot_y(90), comment="Seat spring stalk jumper R 1x2")
-    body.add("3022", Color.BLACK, pos=(0, -276, 20), comment="Seat mount plate 2x2")
+    body.add("3004", Color.BLACK, pos=(0, -284, 20), comment="Seat spring stalk upper 1x2")
+    body.add("3023", Color.BLACK, pos=(0, -292, 20), comment="Seat spring stalk riser plate 1x2")
+    # Twin 15573 jumpers bridge even-20 Z=20 of 3023 cleanly onto odd-10 Z={10,30} of 3022 & 3021 pan seat!
+    body.add("15573", Color.BLACK, pos=(-10, -300, 30), rot=rot_y(90), comment="Seat spring stalk jumper L 1x2")
+    body.add("15573", Color.BLACK, pos=(10, -300, 30), rot=rot_y(90), comment="Seat spring stalk jumper R 1x2")
+    body.add("3022", Color.BLACK, pos=(0, -308, 20), comment="Seat mount plate 2x2")
     # High, sculpted Medium Nougat vintage bucket pan seat (twin 3021 2x3 bases support BOTH cushion AND Z=+50 backrest!)
-    body.add("3021", Color.MEDIUM_NOUGAT, pos=(-20, -284, 30), rot=rot_y(90), comment="Pan seat cushion base L 2x3")
-    body.add("3021", Color.MEDIUM_NOUGAT, pos=(20, -284, 30), rot=rot_y(90), comment="Pan seat cushion base R 2x3")
-    body.add("3068b", Color.MEDIUM_NOUGAT, pos=(0, -292, 20), comment="Pan seat center cushion")
-    body.add("11477", Color.MEDIUM_NOUGAT, pos=(-30, -284, 20), rot=IDENTITY, comment="Pan seat curved left rim")
-    body.add("11477", Color.MEDIUM_NOUGAT, pos=(30, -284, 20), rot=IDENTITY, comment="Pan seat curved right rim")
-    body.add("3010", Color.MEDIUM_NOUGAT, pos=(0, -308, 50), comment="Pan seat high backrest wall")
-    body.add("3710", Color.MEDIUM_NOUGAT, pos=(0, -316, 50), comment="Pan seat backrest upper lip 1x4")
-    body.add("2431", Color.BLACK, pos=(0, -324, 50), comment="Black seat top edge trim")
+    body.add("3021", Color.MEDIUM_NOUGAT, pos=(-20, -316, 30), rot=rot_y(90), comment="Pan seat cushion base L 2x3")
+    body.add("3021", Color.MEDIUM_NOUGAT, pos=(20, -316, 30), rot=rot_y(90), comment="Pan seat cushion base R 2x3")
+    body.add("3068b", Color.MEDIUM_NOUGAT, pos=(0, -324, 20), comment="Pan seat center cushion")
+    body.add("11477", Color.MEDIUM_NOUGAT, pos=(-30, -316, 20), rot=IDENTITY, comment="Pan seat curved left rim")
+    body.add("11477", Color.MEDIUM_NOUGAT, pos=(30, -316, 20), rot=IDENTITY, comment="Pan seat curved right rim")
+    body.add("3010", Color.MEDIUM_NOUGAT, pos=(0, -340, 50), comment="Pan seat high backrest wall")
+    body.add("3710", Color.MEDIUM_NOUGAT, pos=(0, -348, 50), comment="Pan seat backrest upper lip 1x4")
+    body.add("2431", Color.BLACK, pos=(0, -356, 50), comment="Black seat top edge trim")
 
     # --- E) AIRY, SLIM HINGED ARCHED GREEN REAR FENDERS + REAL BAR-HOLDER TUBULAR HANDRAILS! ---
     for sx in (-1, 1):
@@ -241,14 +243,13 @@ def build_bodywork_submodels(
         body.add("2780", Color.BLACK, pos=(sx * 90, -294, 0), rot=AXLE_X, comment="Fender crown stay lock pin")
 
         # 2) Gracefully Arched 3-Segment Slim Green Clamshell Fender (6 studs wide X = ±90..±210, centered at X = ±150!)
-        #    Studs at X = sx*{100, 120, 140, 160, 180, 200}, Z = {-30, -10, +10, +30} -> open studs at (sx*200, ±30) & (sx*140, +30)!
+        #    Studs at X = sx*{100, 120, 140, 160, 180, 200}, Z = {-30, -10, +10, +30} -> open studs at (sx*200, ±30) & (sx*{120,160}, +30)!
         y_crown = -312.0  # Bottom of 3032 crown sits at Y = -304 -> snaps DIRECTLY onto top studs of 3700 mount brick!
         body.add("3032", Color.GREEN, pos=(sx * 150, y_crown, 0), comment="Slim arched fender crown 4x6")
         body.add("2431", Color.GREEN, pos=(sx * 100, y_crown - 8, 0), rot=rot_y(90), comment="Fender crown inner tile 1x4")
-        body.add("2431", Color.GREEN, pos=(sx * 120, y_crown - 8, 0), rot=rot_y(90), comment="Fender crown mid tile 1x4")
-        body.add("3069b", Color.GREEN, pos=(sx * 140, y_crown - 8, -20), rot=rot_y(90), comment="Fender crown mid-outer front tile 1x2")
-        body.add("3070b", Color.GREEN, pos=(sx * 140, y_crown - 8, 10), comment="Fender crown mid-outer filler tile 1x1")
-        body.add("2431", Color.GREEN, pos=(sx * 160, y_crown - 8, 0), rot=rot_y(90), comment="Fender crown outer-mid tile 1x4")
+        body.add("63864", Color.GREEN, pos=(sx * 120, y_crown - 8, -10), rot=rot_y(90), comment="Fender crown mid-inner tile 1x3")
+        body.add("2431", Color.GREEN, pos=(sx * 140, y_crown - 8, 0), rot=rot_y(90), comment="Fender crown mid tile 1x4")
+        body.add("63864", Color.GREEN, pos=(sx * 160, y_crown - 8, -10), rot=rot_y(90), comment="Fender crown outer-mid tile 1x3")
         body.add("2431", Color.GREEN, pos=(sx * 180, y_crown - 8, 0), rot=rot_y(90), comment="Fender crown inner-rail tile 1x4")
         body.add("3069b", Color.GREEN, pos=(sx * 200, y_crown - 8, 0), rot=rot_y(90), comment="Fender crown outer edge tile 1x2")
 
@@ -303,17 +304,16 @@ def build_bodywork_submodels(
                 body.add("6141", Color.TRANS_RED, pos=(sx * 200, ly_lns, lz_lns), rot=rot_x(ang_deg), comment="Rear red taillight")
                 body.add("6141", Color.TRANS_ORANGE, pos=(sx * 180, ly_lns, lz_lns), rot=rot_x(ang_deg), comment="Rear amber turn signal")
 
-        # 3) AIRY SEE-THROUGH TUBULAR BLACK STEEL HANDRAILS ("Kotflügel-Bügel") — snapped onto REAL exposed crown studs (sx*200, ±30) & (sx*140, +30)!
-        #    Vertical 87994 posts (Y=-378..-318) seat 6 LDU into 85861 sockets (-324..-312) & 10 LDU into 11090 top sockets (-388..-368)!
+        # 3) LOW-PROFILE GREEN TUBULAR FENDER HANDRAILS ("Kotflügel-Bügel", Y=-350 -> 48 LDU lower, 100% real modern Green LEGO parts!)
+        #    3062b (1x1 Green round posts) + 15712 (1x1 Green clip tiles, jaw at Y=-350) + 30374 (Green 4L bars)!
         for zp in (-30, 30):
-            body.add("85861", Color.GREEN, pos=(sx * 200, y_crown - 8, zp), comment="Handrail post base open stud")
-            body.add("87994", Color.BLACK, pos=(sx * 200, y_crown - 66, zp), comment="Tubular steel handrail vertical post 3L")
-            body.add("11090", Color.BLACK, pos=(sx * 200, y_crown - 86, zp), rot=IDENTITY, comment="Handrail bar-holder corner clip")
-        body.add("87994", Color.BLACK, pos=(sx * 200, y_crown - 86, -30), rot=rot_x(90), comment="Tubular steel top handrail bar 3L")
-        body.add("85861", Color.GREEN, pos=(sx * 140, y_crown - 8, 30), comment="Handrail rear-inner post base")
-        body.add("87994", Color.BLACK, pos=(sx * 140, y_crown - 66, 30), comment="Handrail rear-inner vertical post 3L")
-        body.add("11090", Color.BLACK, pos=(sx * 140, y_crown - 86, 30), rot=rot_y(90), comment="Handrail inner corner clip")
-        body.add("87994", Color.BLACK, pos=(sx * 130, y_crown - 86, 30), rot=rot_z(-90 if sx > 0 else 90), comment="Tubular steel rear backrest rail 3L")
+            body.add("3062b", Color.GREEN, pos=(sx * 200, y_crown - 24, zp), comment="Green handrail outer post 1x1")
+            body.add("15712", Color.GREEN, pos=(sx * 200, y_crown - 32, zp), rot=IDENTITY, comment="Green handrail outer clip")
+        body.add("30374", Color.GREEN, pos=(sx * 200, y_crown - 38, -40), rot=rot_x(90), comment="Green outer handrail bar 4L")
+        for xp in (120, 160):
+            body.add("3062b", Color.GREEN, pos=(sx * xp, y_crown - 24, 30), comment="Green handrail rear post 1x1")
+            body.add("15712", Color.GREEN, pos=(sx * xp, y_crown - 32, 30), rot=rot_y(90), comment="Green handrail rear clip")
+        body.add("30374", Color.GREEN, pos=(sx * 108, y_crown - 38, 30), rot=rot_z(-90 if sx > 0 else 90), comment="Green rear backrest rail 4L")
 
     # =========================================================================
     # ASSEMBLE BODYWORK SUBMODELS INTO MAIN PROJECT

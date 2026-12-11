@@ -470,6 +470,7 @@ CLIP_JAWS: dict[str, list[tuple[Vec3, Vec3]]] = {
     "61252":  [((-5, 2, -20), (5, 2, -20))],
     "11090":  [((0, 0, -5), (0, 0, 5))],
     "48729b": [((0, 0, -5), (0, 0, 5))],
+    "15712":  [((0, -6, -4), (0, -6, 4))],
 }
 
 # Bar sockets (open studs / tubes that accept a 3.18mm bar coaxially)
@@ -538,7 +539,9 @@ def get_antistud_spec(pid: str) -> AntiStudSpec | None:
         "3957b": AntiStudSpec(8, [(0, 0)], 10, 10, True),
         # Tiles (y_bot = 8)
         "3070b": AntiStudSpec(8, [(0, 0)], 10, 10),
+        "15712": AntiStudSpec(8, [(0, 0)], 10, 10),
         "3069b": AntiStudSpec(8, [(-10, 0), (10, 0)], 20, 10),
+        "63864": AntiStudSpec(8, [(-20, 0), (0, 0), (20, 0)], 30, 10),
         "2431":  AntiStudSpec(8, [(-30, 0), (-10, 0), (10, 0), (30, 0)], 40, 10),
         "6636":  AntiStudSpec(8, [(-50, 0), (-30, 0), (-10, 0), (10, 0), (30, 0), (50, 0)], 60, 10),
         "4162":  AntiStudSpec(8, [(-70 + 20 * i, 0) for i in range(8)], 80, 10),
