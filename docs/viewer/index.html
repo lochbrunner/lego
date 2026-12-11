@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>3D LEGO Model Viewer — Functional LEGO Machines</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,15 +13,15 @@
 <div id="app">
   <header class="v-topbar">
     <div class="v-left">
-      <a id="backLink" class="v-back" href="../index.html">← All Models</a>
-      <span class="v-badge">WEBGPU 3D</span>
-      <select id="modelSelect" title="Switch LDraw .mpd Model"></select>
+      <a id="backLink" class="v-back" href="../index.html" aria-label="Back to All Models">← <span class="v-back-label">All Models</span></a>
+      <span class="v-badge hide-sm">WEBGPU 3D</span>
+      <select id="modelSelect" title="Switch LDraw .mpd Model" aria-label="Select 3D Model"></select>
     </div>
     <div class="v-right">
       <span id="gpuBadge" class="hud-pill hide-sm">Initializing WebGPU…</span>
-      <span id="fpsBadge" class="hud-pill">-- FPS</span>
-      <button id="screenshotBtn" class="v-btn" title="Save PNG Snapshot">Snapshot</button>
-      <button id="panelToggleBtn" class="v-btn primary">Inspector</button>
+      <span id="fpsBadge" class="hud-pill hide-sm">-- FPS</span>
+      <button id="screenshotBtn" class="v-btn hide-sm" title="Save PNG Snapshot">Snapshot</button>
+      <button id="panelToggleBtn" class="v-btn primary" aria-expanded="true">Inspector</button>
     </div>
   </header>
 
@@ -31,7 +31,7 @@
     <div class="part-card hidden" id="partCard" role="dialog" aria-label="Selected LEGO Part">
       <div class="part-card-head">
         <span class="part-card-tag">CATALOG PART</span>
-        <button class="part-card-close" id="partCardClose" title="Close (Esc)">×</button>
+        <button class="part-card-close" id="partCardClose" title="Close (Esc)" aria-label="Close part details">×</button>
       </div>
       <div class="part-card-body">
         <div class="part-img-box">
@@ -61,10 +61,25 @@
     <div class="v-hud-bottom" id="statsHud">
       <div><strong id="hudTitle">Loading model…</strong></div>
       <div id="hudStats">0 pieces · 0 triangles · WebGPU</div>
-      <div>Click part: Catalog Inspect · Left-Drag: Orbit · Middle/Right/Shift-Drag: Pan · Scroll: Cursor Zoom · Drop <code>.mpd</code>/<code>.ldr</code></div>
+      <div class="hint-desktop">Click part: Inspect · Left-Drag: Orbit · Middle/Right/Shift: Pan · Scroll: Cursor Zoom · Double-Click: Focus / Fit · Drop <code>.mpd</code>/<code>.ldr</code></div>
+      <div class="hint-touch">1 finger: Orbit · 2 fingers: Pan &amp; Zoom · Tap part: Inspect · Double-tap: Focus / Fit</div>
     </div>
 
+    <button id="fitViewBtn" class="v-fab-fit" title="Reset & Fit Camera (Double-tap background)" aria-label="Fit Model in View">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M2 5.5V2.5H5M11 2.5H14V5.5M14 10.5V13.5H11M5 13.5H2V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Fit</span>
+    </button>
+
     <aside class="v-panel" id="inspectorPanel">
+      <div class="v-panel-sheet-bar">
+        <span class="v-sheet-grip" aria-hidden="true"></span>
+        <div class="v-sheet-head">
+          <strong>Inspector &amp; Controls</strong>
+          <button id="panelCloseBtn" class="part-card-close" aria-label="Close Inspector">×</button>
+        </div>
+      </div>
       <div class="v-panel-scroll">
         <section class="v-sec">
           <h3 class="v-sec-title"><span>Camera Views</span><button id="autoSpinBtn" class="preset-btn" style="padding:2px 8px">Turntable</button></h3>
@@ -115,12 +130,15 @@
             <div class="slider-head"><span>Studio Exposure</span><span class="slider-val" id="expVal">1.08</span></div>
             <input type="range" id="expSlider" min="70" max="155" value="108">
           </div>
+          <div class="btn-row show-sm-only">
+            <button id="panelSnapshotBtn" class="v-btn">Save PNG Snapshot</button>
+          </div>
         </section>
 
         <section class="v-sec">
           <h3 class="v-sec-title"><span>Open Local LDraw File</span></h3>
           <label class="v-dropzone" for="localFileInput">
-            Click or drop any <code>.mpd</code> / <code>.ldr</code> file here to render in WebGPU
+            Tap or drop any <code>.mpd</code> / <code>.ldr</code> file here to render in WebGPU
           </label>
           <input type="file" id="localFileInput" accept=".mpd,.ldr,.dat" style="display:none">
         </section>

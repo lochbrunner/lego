@@ -56,6 +56,13 @@ const partFocusBtn = document.getElementById("partFocusBtn");
 const partRbLink = document.getElementById("partRbLink");
 const partBlLink = document.getElementById("partBlLink");
 
+const stageEl = document.getElementById("dropTarget");
+const inspectorPanel = document.getElementById("inspectorPanel");
+const panelToggleBtn = document.getElementById("panelToggleBtn");
+const panelCloseBtn = document.getElementById("panelCloseBtn");
+const fitViewBtn = document.getElementById("fitViewBtn");
+const panelSnapshotBtn = document.getElementById("panelSnapshotBtn");
+
 const state = {
   engine: null,
   colors: {},
@@ -67,6 +74,7 @@ const state = {
   rigDef: null,
   sliders: {},
   bounds: { min: [-1, 0, -1], max: [1, 1, 1], center: [0, 0.5, 0], radius: 1.2 },
+  defaultCam: [-38, 20],
   visiblePieces: 0,
   explode: 0,
   selectedPart: null,
@@ -82,6 +90,8 @@ const state = {
   dirtyTransforms: true,
   dirtyInstances: true,
   zoomCache: null,
+  camAnim: null,
+  camVel: { az: 0, el: 0 },
   // Orbit camera spherical coordinates around target
   cam: {
     azDeg: -38,
@@ -91,6 +101,42 @@ const state = {
     eye: [0, 1, 3],
   },
 };
+
+function isMobileViewport() {
+  return window.matchMedia("(max-width: 760px)").matches;
+}
+
+function setInspectorCollapsed(collapsed) {
+  inspectorPanel.classList.toggle("collapsed", collapsed);
+  stageEl.classList.toggle("panel-collapsed", collapsed);
+  panelToggleBtn.setAttribute("aria-expanded", String(!collapsed));
+  if (!collapsed && isMobileViewport()) {
+    clearSelection();
+  }
+}
+
+function cancelCamMotion() {
+  state.camAnim = null;
+  state.camVel.az = 0;
+  state.camVel.el = 0;
+}
+
+function clampTargetToBounds(target) {
+  const maxOffset = Math.max(4.0, state.bounds.radius * 8);
+  const ox = target[0] - state.bounds.center[0];
+  const oy = target[1] - state.bounds.center[1];
+  const oz = target[2] - state.bounds.center[2];
+  const olen = Math.hypot(ox, oy, oz);
+  if (olen > maxOffset) {
+    const s = maxOffset / olen;
+    return [
+      state.bounds.center[0] + ox * s,
+      state.bounds.center[1] + oy * s,
+      state.bounds.center[2] + oz * s,
+    ];
+  }
+  return target;
+}
 
 function showOverlay(title, msg, isError = false) {
   overlayTitle.textContent = title;
@@ -119,13 +165,82 @@ function updateCameraEye() {
   ];
 }
 
-function fitCameraToBounds(azDeg = -38, elDeg = 20) {
+function computeFitDist() {
+  const baseDist = Math.max(state.bounds.radius * 2.85, 0.7);
+  const rect = canvas.getBoundingClientRect();
+  if (rect.width > 0 && rect.height > 0) {
+    const aspect = rect.width / rect.height;
+    if (aspect < 1.0) {
+      // Portrait smartphones have narrower horizontal FOV; pull back cleanly so full model fits inside margins
+      return baseDist / Math.max(0.56, aspect);
+    }
+  }
+  return baseDist;
+}
+
+function animateCameraTo(target, dist, azDeg, elDeg, durationMs = 260) {
   state.zoomCache = null;
+  state.camVel.az = 0;
+  state.camVel.el = 0;
+  const clampedEl = Math.max(-80, Math.min(84, elDeg));
+  const deltaAz = ((((azDeg - state.cam.azDeg) % 360) + 540) % 360) - 180;
+  state.camAnim = {
+    startTime: performance.now(),
+    duration: durationMs,
+    fromTarget: [...state.cam.target],
+    toTarget: clampTargetToBounds([...target]),
+    fromDist: state.cam.dist,
+    toDist: dist,
+    fromAz: state.cam.azDeg,
+    toAz: state.cam.azDeg + deltaAz,
+    fromEl: state.cam.elDeg,
+    toEl: clampedEl,
+  };
+}
+
+function fitCameraToBounds(azDeg = state.defaultCam[0], elDeg = state.defaultCam[1], animate = false) {
+  state.zoomCache = null;
+  const dist = computeFitDist();
+  if (animate) {
+    animateCameraTo(state.bounds.center, dist, azDeg, elDeg, 280);
+    return;
+  }
+  cancelCamMotion();
   state.cam.target = [...state.bounds.center];
   state.cam.azDeg = azDeg;
   state.cam.elDeg = elDeg;
-  state.cam.dist = Math.max(state.bounds.radius * 2.85, 0.7);
+  state.cam.dist = dist;
   updateCameraEye();
+}
+
+function focusPart(leafPart, animate = true) {
+  if (!leafPart) return;
+  state.autoSpin = false;
+  document.getElementById("autoSpinBtn").classList.remove("active");
+  const mesh = state.partCache.get(leafPart.partId);
+  const m = leafPart.worldMat;
+  let cx = 0, cy = 0, cz = 0;
+  if (mesh) {
+    cx = (mesh.bboxMin[0] + mesh.bboxMax[0]) * 0.5;
+    cy = (mesh.bboxMin[1] + mesh.bboxMax[1]) * 0.5;
+    cz = (mesh.bboxMin[2] + mesh.bboxMax[2]) * 0.5;
+  }
+  const worldCenter = [
+    m[0] * cx + m[4] * cy + m[8] * cz + m[12],
+    m[1] * cx + m[5] * cy + m[9] * cz + m[13],
+    m[2] * cx + m[6] * cy + m[10] * cz + m[14],
+  ];
+  const rect = canvas.getBoundingClientRect();
+  const aspectBoost = rect.width > 0 && rect.height > 0 && rect.width < rect.height ? 1 / Math.max(0.65, rect.width / rect.height) : 1;
+  const targetDist = Math.min(state.cam.dist, Math.max(0.55, state.bounds.radius * 0.85 * aspectBoost));
+  if (animate) {
+    animateCameraTo(worldCenter, targetDist, state.cam.azDeg, state.cam.elDeg, 260);
+  } else {
+    cancelCamMotion();
+    state.cam.target = clampTargetToBounds(worldCenter);
+    state.cam.dist = targetDist;
+    updateCameraEye();
+  }
 }
 
 async function ensurePartsLoaded(partIds) {
@@ -419,6 +534,11 @@ function selectPart(leafPart) {
   partBlLink.href = `https://www.bricklink.com/v2/catalog/catalogitem.page?P=${encodeURIComponent(meta.part)}`;
 
   loadPartCatalogImage(meta, leafPart.partId, cinfo.hex);
+  if (isMobileViewport() && !inspectorPanel.classList.contains("collapsed")) {
+    inspectorPanel.classList.add("collapsed");
+    stageEl.classList.add("panel-collapsed");
+    panelToggleBtn.setAttribute("aria-expanded", "false");
+  }
   partCard.classList.remove("hidden");
 }
 
@@ -488,15 +608,16 @@ function resolveCursorPlanePoint(clientX, clientY) {
 }
 
 function pickAtClientPos(clientX, clientY) {
-  if (!state.scene) return;
+  if (!state.scene) return null;
   const ray = computeClientRay(clientX, clientY);
-  if (!ray) return;
+  if (!ray) return null;
   const hit = pickLeafPart(state.scene, state.partCache, state.visiblePieces, ray.origin, ray.dir);
   if (hit) {
     selectPart(hit.part);
-  } else {
-    clearSelection();
+    return hit.part;
   }
+  clearSelection();
+  return null;
 }
 
 async function loadMPDText(mpdText, title, rigDef = null, defaultCam = [-38, 20]) {
@@ -510,6 +631,7 @@ async function loadMPDText(mpdText, title, rigDef = null, defaultCam = [-38, 20]
 
   state.scene = parsed;
   state.rigDef = rigDef;
+  state.defaultCam = [...defaultCam];
   buildRigUI(rigDef);
 
   state.visiblePieces = parsed.leafParts.length;
@@ -528,7 +650,7 @@ async function loadMPDText(mpdText, title, rigDef = null, defaultCam = [-38, 20]
   state.dirtyTransforms = false;
   state.dirtyInstances = false;
 
-  fitCameraToBounds(defaultCam[0], defaultCam[1]);
+  fitCameraToBounds(defaultCam[0], defaultCam[1], false);
   hudTitle.textContent = title;
   hudStats.textContent = `${state.engine.stats.pieces.toLocaleString()} pieces · ${state.engine.stats.triangles.toLocaleString()} triangles · ${state.engine.stats.drawCalls} instanced batches`;
   hideOverlay();
@@ -538,8 +660,10 @@ async function loadCatalogModel(modelId) {
   const entry = state.catalogFlat.get(modelId);
   if (!entry) return;
   modelSelect.value = modelId;
+  const backName = entry.slug.replace(/_/g, " ");
   backLink.href = `../${entry.slug}/index.html`;
-  backLink.textContent = `← Back to ${entry.slug.replace(/_/g, " ")}`;
+  backLink.setAttribute("aria-label", `Back to ${backName}`);
+  backLink.innerHTML = `← <span class="v-back-label">Back to ${backName}</span>`;
 
   const url = new URL(location.href);
   url.searchParams.set("model", modelId);
@@ -556,18 +680,34 @@ async function loadCatalogModel(modelId) {
 }
 
 function setupPointerControls() {
-  let mode = null;
-  let lastX = 0, lastY = 0;
-  let downX = 0, downY = 0, downButton = 0, movedDist = 0, wasMultiTouch = false;
-  let pinchDist = 0;
+  let mode = null; // "orbit" | "pan" | "two_finger" | "pinch_release"
+  let lastX = 0, lastY = 0, lastMoveTime = 0;
+  let downX = 0, downY = 0, downButton = 0, downPointerType = "mouse", movedDist = 0, wasMultiTouch = false;
   let panState = null;
+  let pinchState = null; // 2-finger simultaneous anchor-locked pan + zoom
+  let pinchFallback = null; // fallback if canvas has no rect/anchor
+  let releaseAnchor = null; // twitch-free 2 -> 1 finger release guard
+  let orbitVelAz = 0, orbitVelEl = 0, lastOrbitTime = 0;
+  let lastTap = null; // double-tap / double-click detector
   const activePointers = new Map();
 
   const clearCursorClasses = () => {
     canvas.classList.remove("orbiting", "panning");
   };
 
+  const getTwoPointerStats = () => {
+    const it = activePointers.values();
+    const p0 = it.next().value;
+    const p1 = it.next().value;
+    return {
+      midX: (p0.x + p1.x) * 0.5,
+      midY: (p0.y + p1.y) * 0.5,
+      sep: Math.hypot(p0.x - p1.x, p0.y - p1.y),
+    };
+  };
+
   const beginPanAt = (clientX, clientY) => {
+    cancelCamMotion();
     state.autoSpin = false;
     document.getElementById("autoSpinBtn").classList.remove("active");
     state.zoomCache = null;
@@ -585,7 +725,44 @@ function setupPointerControls() {
     };
   };
 
+  /**
+   * Lock onto the 3D point directly between the user's two fingers (exact hit on brick
+   * or camera-parallel plane through the nearest LEGO part to the midpoint).
+   * Throughout the 2-finger gesture, moving the midpoint pans 1:1 on that plane while
+   * spreading/pinching zooms smoothly around that exact anchored point simultaneously.
+   */
+  const beginTwoFingerGesture = () => {
+    cancelCamMotion();
+    state.autoSpin = false;
+    document.getElementById("autoSpinBtn").classList.remove("active");
+    state.zoomCache = null;
+    orbitVelAz = 0;
+    orbitVelEl = 0;
+    panState = null;
+    releaseAnchor = null;
+    wasMultiTouch = true;
+    mode = "two_finger";
+    clearCursorClasses();
+
+    const { midX, midY, sep } = getTwoPointerStats();
+    const anchor = resolveCursorPlanePoint(midX, midY);
+    if (anchor) {
+      pinchState = {
+        anchor: [...anchor.point],
+        depth0: anchor.depth,
+        forward0: [...anchor.ray.forward],
+        sep0: Math.max(sep, 18),
+        rawSep0: sep,
+      };
+      pinchFallback = null;
+    } else {
+      pinchState = null;
+      pinchFallback = { midX, midY, sep: Math.max(sep, 18) };
+    }
+  };
+
   const zoomAtClientPos = (clientX, clientY, factor, useCache = true) => {
+    cancelCamMotion();
     const now = performance.now();
     let anchorPoint = null;
 
@@ -642,25 +819,14 @@ function setupPointerControls() {
     const newDist = Math.max(minDist, Math.min(maxDist, dPlane * factor));
     const ratio = newDist / dPlane;
 
-    let ntx = anchorPoint[0] + ratio * (tx - anchorPoint[0]);
-    let nty = anchorPoint[1] + ratio * (ty - anchorPoint[1]);
-    let ntz = anchorPoint[2] + ratio * (tz - anchorPoint[2]);
-
-    // Prevent target from drifting infinitely far when repeatedly zooming out off-center
-    const maxOffset = Math.max(4.0, state.bounds.radius * 8);
-    const ox = ntx - state.bounds.center[0];
-    const oy = nty - state.bounds.center[1];
-    const oz = ntz - state.bounds.center[2];
-    const olen = Math.hypot(ox, oy, oz);
-    if (olen > maxOffset) {
-      const s = maxOffset / olen;
-      ntx = state.bounds.center[0] + ox * s;
-      nty = state.bounds.center[1] + oy * s;
-      ntz = state.bounds.center[2] + oz * s;
-    }
+    const nextTarget = clampTargetToBounds([
+      anchorPoint[0] + ratio * (tx - anchorPoint[0]),
+      anchorPoint[1] + ratio * (ty - anchorPoint[1]),
+      anchorPoint[2] + ratio * (tz - anchorPoint[2]),
+    ]);
 
     state.cam.dist = newDist;
-    state.cam.target = [ntx, nty, ntz];
+    state.cam.target = nextTarget;
     updateCameraEye();
   };
 
@@ -672,21 +838,40 @@ function setupPointerControls() {
   canvas.addEventListener("auxclick", (e) => {
     if (e.button === 1) e.preventDefault();
   });
+  // Prevent iOS Safari native page pinch-zoom / elastic bounce on the 3D canvas
+  for (const evName of ["gesturestart", "gesturechange", "gestureend"]) {
+    canvas.addEventListener(evName, (e) => e.preventDefault(), { passive: false });
+  }
+  canvas.addEventListener("touchstart", (e) => {
+    if (e.touches.length >= 2) e.preventDefault();
+  }, { passive: false });
+  canvas.addEventListener("touchmove", (e) => {
+    e.preventDefault();
+  }, { passive: false });
 
   canvas.addEventListener("pointerdown", (e) => {
     if (e.button === 1) e.preventDefault();
     try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
-    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY, pointerType: e.pointerType });
     state.zoomCache = null;
+    cancelCamMotion();
 
     if (activePointers.size === 1) {
       const isPan = e.button === 1 || e.button === 2 || e.shiftKey;
       mode = isPan ? "pan" : "orbit";
       lastX = downX = e.clientX;
       lastY = downY = e.clientY;
+      lastMoveTime = performance.now();
       downButton = e.button;
+      downPointerType = e.pointerType || "mouse";
       movedDist = 0;
       wasMultiTouch = false;
+      orbitVelAz = 0;
+      orbitVelEl = 0;
+      lastOrbitTime = 0;
+      pinchState = null;
+      pinchFallback = null;
+      releaseAnchor = null;
       clearCursorClasses();
       if (isPan) {
         canvas.classList.add("panning");
@@ -696,42 +881,114 @@ function setupPointerControls() {
         panState = null;
       }
     } else if (activePointers.size === 2) {
-      const pts = Array.from(activePointers.values());
-      pinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-      mode = "pinch";
-      panState = null;
-      wasMultiTouch = true;
-      clearCursorClasses();
+      beginTwoFingerGesture();
     }
   });
 
   canvas.addEventListener("pointermove", (e) => {
     if (!activePointers.has(e.pointerId)) return;
-    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY, pointerType: e.pointerType });
 
-    if (mode === "pinch" && activePointers.size === 2) {
-      const pts = Array.from(activePointers.values());
-      const nd = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-      if (pinchDist > 1 && nd > 1) {
-        const midX = (pts[0].x + pts[1].x) * 0.5;
-        const midY = (pts[0].y + pts[1].y) * 0.5;
-        zoomAtClientPos(midX, midY, pinchDist / nd, false);
+    if (mode === "two_finger" && activePointers.size >= 2) {
+      const { midX, midY, sep } = getTwoPointerStats();
+      const minDist = Math.max(0.08, state.bounds.radius * 0.08);
+      const maxDist = Math.max(6.0, state.bounds.radius * 12);
+
+      if (pinchState) {
+        if (pinchState.rawSep0 < 20 && sep >= 20) {
+          pinchState.sep0 = sep;
+          pinchState.rawSep0 = sep;
+        }
+        const scale = sep > 10 ? Math.max(0.08, Math.min(12, pinchState.sep0 / sep)) : 1;
+        const dNew = Math.max(minDist, Math.min(maxDist, pinchState.depth0 * scale));
+        const ray = computeClientRay(midX, midY);
+        if (ray) {
+          const f = pinchState.forward0;
+          const a = pinchState.anchor;
+          const denom = Math.max(0.2, ray.dir[0] * f[0] + ray.dir[1] * f[1] + ray.dir[2] * f[2]);
+          const t = dNew / denom;
+          // Exact closed-form lock: anchor projects to current (midX, midY) at depth dNew
+          const eyeX = a[0] - ray.dir[0] * t;
+          const eyeY = a[1] - ray.dir[1] * t;
+          const eyeZ = a[2] - ray.dir[2] * t;
+          const rawTarget = [
+            eyeX + f[0] * dNew,
+            eyeY + f[1] * dNew,
+            eyeZ + f[2] * dNew,
+          ];
+          state.cam.dist = dNew;
+          state.cam.target = clampTargetToBounds(rawTarget);
+          updateCameraEye();
+        }
+      } else if (pinchFallback) {
+        const dxMid = midX - pinchFallback.midX;
+        const dyMid = midY - pinchFallback.midY;
+        if (sep > 10 && pinchFallback.sep > 10) {
+          state.cam.dist = Math.max(minDist, Math.min(maxDist, state.cam.dist * (pinchFallback.sep / sep)));
+        }
+        const panScale = state.cam.dist * 0.0014;
+        const az = (state.cam.azDeg * Math.PI) / 180;
+        const rightX = Math.cos(az), rightZ = -Math.sin(az);
+        state.cam.target = clampTargetToBounds([
+          state.cam.target[0] - rightX * dxMid * panScale,
+          state.cam.target[1] + dyMid * panScale,
+          state.cam.target[2] - rightZ * dxMid * panScale,
+        ]);
+        updateCameraEye();
+        pinchFallback = { midX, midY, sep: Math.max(sep, 10) };
       }
-      pinchDist = nd;
       return;
     }
 
+    if (mode === "pinch_release" && activePointers.size === 1 && releaseAnchor) {
+      const now = performance.now();
+      const dragFromRelease = Math.hypot(e.clientX - releaseAnchor.x, e.clientY - releaseAnchor.y);
+      if (now - releaseAnchor.time < 140 || dragFromRelease < 14) {
+        return;
+      }
+      // User intentionally kept dragging with one remaining finger -> smoothly resume orbit
+      mode = "orbit";
+      lastX = e.clientX;
+      lastY = e.clientY;
+      lastMoveTime = now;
+      releaseAnchor = null;
+      return;
+    }
+
+    if (activePointers.size !== 1) return;
+
+    const now = performance.now();
     const dx = e.clientX - lastX;
     const dy = e.clientY - lastY;
-    lastX = e.clientX; lastY = e.clientY;
+    const dtSec = Math.max(0.004, Math.min(0.08, (now - lastMoveTime) / 1000));
+    lastX = e.clientX;
+    lastY = e.clientY;
+    lastMoveTime = now;
     movedDist += Math.hypot(dx, dy);
 
     if (mode === "orbit") {
       state.autoSpin = false;
       document.getElementById("autoSpinBtn").classList.remove("active");
-      state.cam.azDeg -= dx * 0.45;
-      state.cam.elDeg = Math.max(-80, Math.min(84, state.cam.elDeg + dy * 0.38));
+      let azScale = 0.45;
+      let elScale = 0.38;
+      if (e.pointerType === "touch") {
+        const w = Math.max(300, canvas.getBoundingClientRect().width || 390);
+        azScale = Math.max(0.46, Math.min(0.66, 220 / w));
+        elScale = azScale * 0.82;
+      }
+      const dAz = -dx * azScale;
+      const dEl = dy * elScale;
+      state.cam.azDeg += dAz;
+      state.cam.elDeg = Math.max(-80, Math.min(84, state.cam.elDeg + dEl));
       updateCameraEye();
+
+      if (e.pointerType === "touch") {
+        const instAz = Math.max(-420, Math.min(420, dAz / dtSec));
+        const instEl = Math.max(-320, Math.min(320, dEl / dtSec));
+        orbitVelAz = orbitVelAz * 0.38 + instAz * 0.62;
+        orbitVelEl = orbitVelEl * 0.38 + instEl * 0.62;
+        lastOrbitTime = now;
+      }
     } else if (mode === "pan") {
       if (panState) {
         const ray = computeClientRay(e.clientX, e.clientY, panState.eye0, panState.target0);
@@ -745,11 +1002,11 @@ function setupPointerControls() {
             const p1x = panState.eye0[0] + ray.dir[0] * t;
             const p1y = panState.eye0[1] + ray.dir[1] * t;
             const p1z = panState.eye0[2] + ray.dir[2] * t;
-            state.cam.target = [
+            state.cam.target = clampTargetToBounds([
               panState.target0[0] + (panState.point0[0] - p1x),
               panState.target0[1] + (panState.point0[1] - p1y),
               panState.target0[2] + (panState.point0[2] - p1z),
-            ];
+            ]);
             updateCameraEye();
           }
         }
@@ -757,29 +1014,91 @@ function setupPointerControls() {
         const panScale = state.cam.dist * 0.0014;
         const az = (state.cam.azDeg * Math.PI) / 180;
         const rightX = Math.cos(az), rightZ = -Math.sin(az);
-        state.cam.target[0] -= rightX * dx * panScale;
-        state.cam.target[2] -= rightZ * dx * panScale;
-        state.cam.target[1] += dy * panScale;
+        state.cam.target = clampTargetToBounds([
+          state.cam.target[0] - rightX * dx * panScale,
+          state.cam.target[1] + dy * panScale,
+          state.cam.target[2] - rightZ * dx * panScale,
+        ]);
         updateCameraEye();
       }
     }
   });
 
   const endPtr = (e) => {
+    const isTouch = (e.pointerType || downPointerType) === "touch";
+    const tapSlop = isTouch ? 12 : 6;
     const isClick =
       e.type === "pointerup" &&
       !wasMultiTouch &&
       activePointers.size === 1 &&
       downButton === 0 &&
-      movedDist < 6 &&
-      Math.hypot(e.clientX - downX, e.clientY - downY) < 6;
+      movedDist < tapSlop &&
+      Math.hypot(e.clientX - downX, e.clientY - downY) < tapSlop;
+
+    const wasTouchOrbit =
+      e.type === "pointerup" &&
+      isTouch &&
+      mode === "orbit" &&
+      !wasMultiTouch &&
+      !isClick;
+
     activePointers.delete(e.pointerId);
+
+    if (activePointers.size === 1 && mode === "two_finger") {
+      // Smooth twitch-free guard while lifting two fingers sequentially
+      const rem = activePointers.values().next().value;
+      mode = "pinch_release";
+      pinchState = null;
+      pinchFallback = null;
+      releaseAnchor = { x: rem.x, y: rem.y, time: performance.now() };
+      return;
+    }
+
+    if (activePointers.size === 2 && mode === "two_finger") {
+      // Re-anchor cleanly if a 3rd finger was lifted leaving 2 fingers
+      beginTwoFingerGesture();
+      return;
+    }
+
     if (activePointers.size === 0) {
+      if (wasTouchOrbit && performance.now() - lastOrbitTime < 90) {
+        if (Math.hypot(orbitVelAz, orbitVelEl) > 12) {
+          state.camVel.az = orbitVelAz;
+          state.camVel.el = orbitVelEl;
+        }
+      }
       mode = null;
       panState = null;
+      pinchState = null;
+      pinchFallback = null;
+      releaseAnchor = null;
+      orbitVelAz = 0;
+      orbitVelEl = 0;
       clearCursorClasses();
     }
-    if (isClick) pickAtClientPos(e.clientX, e.clientY);
+
+    if (isClick) {
+      const now = performance.now();
+      const maxDblDist = isTouch ? 34 : 14;
+      const isDoubleTap =
+        lastTap &&
+        now - lastTap.time <= 320 &&
+        Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) <= maxDblDist;
+
+      const picked = pickAtClientPos(e.clientX, e.clientY);
+      if (isDoubleTap) {
+        lastTap = null;
+        if (picked) {
+          focusPart(picked, true);
+        } else {
+          state.autoSpin = false;
+          document.getElementById("autoSpinBtn").classList.remove("active");
+          fitCameraToBounds(state.defaultCam[0], state.defaultCam[1], true);
+        }
+      } else {
+        lastTap = { time: now, x: e.clientX, y: e.clientY };
+      }
+    }
   };
   canvas.addEventListener("pointerup", endPtr);
   canvas.addEventListener("pointercancel", endPtr);
@@ -800,9 +1119,24 @@ function setupUIHandlers() {
     loadCatalogModel(modelSelect.value).catch((err) => showOverlay("Load Error", err.message, true));
   });
 
-  document.getElementById("panelToggleBtn").addEventListener("click", () => {
-    document.getElementById("inspectorPanel").classList.toggle("collapsed");
+  panelToggleBtn.addEventListener("click", () => {
+    setInspectorCollapsed(!inspectorPanel.classList.contains("collapsed"));
   });
+  if (panelCloseBtn) {
+    panelCloseBtn.addEventListener("click", () => setInspectorCollapsed(true));
+  }
+  if (fitViewBtn) {
+    fitViewBtn.addEventListener("click", () => {
+      state.autoSpin = false;
+      document.getElementById("autoSpinBtn").classList.remove("active");
+      fitCameraToBounds(state.defaultCam[0], state.defaultCam[1], true);
+    });
+  }
+  if (panelSnapshotBtn) {
+    panelSnapshotBtn.addEventListener("click", () => {
+      state.takeScreenshot = true;
+    });
+  }
 
   partCardClose.addEventListener("click", clearSelection);
   partHighlightAllBtn.addEventListener("click", () => {
@@ -813,22 +1147,7 @@ function setupUIHandlers() {
   });
   partFocusBtn.addEventListener("click", () => {
     if (!state.selectedPart) return;
-    state.zoomCache = null;
-    const mesh = state.partCache.get(state.selectedPart.partId);
-    const m = state.selectedPart.worldMat;
-    let cx = 0, cy = 0, cz = 0;
-    if (mesh) {
-      cx = (mesh.bboxMin[0] + mesh.bboxMax[0]) * 0.5;
-      cy = (mesh.bboxMin[1] + mesh.bboxMax[1]) * 0.5;
-      cz = (mesh.bboxMin[2] + mesh.bboxMax[2]) * 0.5;
-    }
-    state.cam.target = [
-      m[0] * cx + m[4] * cy + m[8] * cz + m[12],
-      m[1] * cx + m[5] * cy + m[9] * cz + m[13],
-      m[2] * cx + m[6] * cy + m[10] * cz + m[14],
-    ];
-    state.cam.dist = Math.min(state.cam.dist, Math.max(0.65, state.bounds.radius * 0.85));
-    updateCameraEye();
+    focusPart(state.selectedPart, true);
   });
   window.addEventListener("keydown", (e) => {
     if (e.key === "Escape") clearSelection();
@@ -839,7 +1158,8 @@ function setupUIHandlers() {
       const [az, el] = btn.dataset.cam.split(",").map(Number);
       state.autoSpin = false;
       document.getElementById("autoSpinBtn").classList.remove("active");
-      fitCameraToBounds(az, el);
+      fitCameraToBounds(az, el, true);
+      if (isMobileViewport()) setInspectorCollapsed(true);
     });
   });
 
@@ -935,6 +1255,28 @@ function setupUIHandlers() {
     const f = e.dataTransfer.files && e.dataTransfer.files[0];
     if (f) handleFile(f).catch((err) => showOverlay("Parse Error", err.message, true));
   });
+
+  // Swipe down on the mobile Inspector sheet handle bar to close it smoothly
+  const sheetBar = inspectorPanel.querySelector(".v-panel-sheet-bar");
+  if (sheetBar) {
+    let sheetStartY = 0;
+    let sheetDragging = false;
+    sheetBar.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button")) return;
+      sheetStartY = e.clientY;
+      sheetDragging = true;
+    });
+    sheetBar.addEventListener("pointermove", (e) => {
+      if (!sheetDragging) return;
+      if (e.clientY - sheetStartY > 42) {
+        sheetDragging = false;
+        setInspectorCollapsed(true);
+      }
+    });
+    const endSheet = () => { sheetDragging = false; };
+    sheetBar.addEventListener("pointerup", endSheet);
+    sheetBar.addEventListener("pointercancel", endSheet);
+  }
 }
 
 function evalDemoKeyframe(keyframes, t) {
@@ -961,7 +1303,30 @@ function startRenderLoop() {
     const dt = Math.min(0.05, (now - prev) / 1000);
     prev = now;
 
-    if (state.autoSpin) {
+    if (state.camAnim) {
+      const a = state.camAnim;
+      const u = Math.min(1, (now - a.startTime) / Math.max(1, a.duration));
+      const e = 1 - Math.pow(1 - u, 3);
+      state.cam.target = [
+        a.fromTarget[0] + (a.toTarget[0] - a.fromTarget[0]) * e,
+        a.fromTarget[1] + (a.toTarget[1] - a.fromTarget[1]) * e,
+        a.fromTarget[2] + (a.toTarget[2] - a.fromTarget[2]) * e,
+      ];
+      state.cam.dist = a.fromDist + (a.toDist - a.fromDist) * e;
+      state.cam.azDeg = a.fromAz + (a.toAz - a.fromAz) * e;
+      state.cam.elDeg = a.fromEl + (a.toEl - a.fromEl) * e;
+      updateCameraEye();
+      if (u >= 1) state.camAnim = null;
+    } else if (Math.abs(state.camVel.az) > 0.35 || Math.abs(state.camVel.el) > 0.35) {
+      state.cam.azDeg += state.camVel.az * dt;
+      state.cam.elDeg = Math.max(-80, Math.min(84, state.cam.elDeg + state.camVel.el * dt));
+      const decay = Math.exp(-dt * 8.5);
+      state.camVel.az *= decay;
+      state.camVel.el *= decay;
+      if (Math.abs(state.camVel.az) < 0.35) state.camVel.az = 0;
+      if (Math.abs(state.camVel.el) < 0.35) state.camVel.el = 0;
+      updateCameraEye();
+    } else if (state.autoSpin) {
       state.cam.azDeg = (state.cam.azDeg + dt * 22) % 360;
       updateCameraEye();
     }
@@ -1030,6 +1395,9 @@ function startRenderLoop() {
 }
 
 async function boot() {
+  // Collapse the Inspector drawer by default on smartphones so 100% of the 3D canvas is open
+  setInspectorCollapsed(isMobileViewport());
+
   try {
     state.engine = new WebGPULegoEngine(canvas);
     await state.engine.init();
