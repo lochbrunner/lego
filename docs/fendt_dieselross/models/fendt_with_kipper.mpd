@@ -118,8 +118,8 @@
 1 2 -60 -134 -260 0 -1 0 1 0 0 0 0 1 32523.dat
 0 // Nose-rail-splice 3L lock pin
 1 0 -40 -134 -280 1 0 0 0 1 0 0 0 1 6558.dat
-0 // Lower rail splice & mower hanger 3L pin
-1 0 -40 -134 -260 1 0 0 0 1 0 0 0 1 6558.dat
+0 // Lower rail splice mid pin
+1 0 -50 -134 -260 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Lower rail splice pin
 1 0 -50 -134 -240 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Green lower 9L engine rail
@@ -140,8 +140,8 @@
 1 2 60 -134 -260 0 -1 0 1 0 0 0 0 1 32523.dat
 0 // Nose-rail-splice 3L lock pin
 1 0 40 -134 -280 1 0 0 0 1 0 0 0 1 6558.dat
-0 // Lower rail splice & mower hanger 3L pin
-1 0 40 -134 -260 1 0 0 0 1 0 0 0 1 6558.dat
+0 // Lower rail splice mid pin
+1 0 50 -134 -260 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Lower rail splice pin
 1 0 50 -134 -240 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Driveshaft rear bearing 3L
@@ -183,15 +183,15 @@
 0 // Engine cradle front lock pin
 1 0 50 -174 -300 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Steering box rear cross-tie 3L
-1 2 0 -154 -80 0 0 1 1 0 0 0 1 0 32523.dat
+1 2 0 -154 -60 0 0 1 1 0 0 0 1 0 32523.dat
 0 // Steering box rear cross-tie 3L perp connector
-1 0 -20 -154 -100 -1 0 0 0 0 -1 0 -1 0 15100.dat
+1 0 -20 -154 -80 -1 0 0 0 0 -1 0 -1 0 15100.dat
 0 // Steering box rear cross-tie 3L lock pin
-1 0 -20 -154 -90 0 0 1 0 1 0 -1 0 0 2780.dat
+1 0 -20 -154 -70 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Steering box rear cross-tie 3L perp connector
-1 0 20 -154 -100 1 0 0 0 0 -1 0 1 0 15100.dat
+1 0 20 -154 -80 1 0 0 0 0 -1 0 1 0 15100.dat
 0 // Steering box rear cross-tie 3L lock pin
-1 0 20 -154 -90 0 0 1 0 1 0 -1 0 0 2780.dat
+1 0 20 -154 -70 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Green rear axle trumpet inner 5L
 1 2 -60 -134 0 0 -1 0 1 0 0 0 0 1 32316.dat
 0 // Green rear axle trumpet outer 5L
@@ -749,34 +749,50 @@
 1 71 80 -34 -180 0 0 1 0 1 0 -1 0 0 4519.dat
 0 // Red mower hinge spacer bush
 1 4 80 -34 -180 1 0 0 0 1 0 0 0 1 3713.dat
-0 // Mower drive shaft bearing 5L
+0 // Mower drive shaft rear bearing 5L
 1 72 0 -94 -100 0 0 1 1 0 0 0 1 0 32316.dat
-0 // Mower bearing hanger 3L
+0 // Mower rear bearing hanger 3L
 1 72 -20 -114 -80 0 -1 0 0 0 -1 1 0 0 32523.dat
-0 // Mower bearing perp connector
+0 // Mower rear bearing perp connector
 1 0 -40 -94 -80 1 0 0 0 0 -1 0 1 0 15100.dat
-0 // Mower bearing lock pin
+0 // Mower rear bearing lock pin
 1 0 -40 -94 -90 0 0 1 0 1 0 -1 0 0 2780.dat
-0 // Mower bearing hanger 3L
+0 // Mower rear bearing hanger 3L
 1 72 20 -114 -80 0 -1 0 0 0 -1 1 0 0 32523.dat
-0 // Mower bearing perp connector
+0 // Mower rear bearing perp connector
 1 0 40 -94 -80 -1 0 0 0 0 -1 0 -1 0 15100.dat
-0 // Mower bearing lock pin
+0 // Mower rear bearing lock pin
 1 0 40 -94 -90 0 0 1 0 1 0 -1 0 0 2780.dat
-0 // Mower drive shaft bearing 5L
-1 72 0 -94 -280 0 0 1 1 0 0 0 1 0 32316.dat
-0 // Mower bearing hanger 3L
-1 72 -20 -114 -260 0 -1 0 0 0 -1 1 0 0 32523.dat
-0 // Mower bearing perp connector
-1 0 -40 -94 -260 1 0 0 0 0 -1 0 1 0 15100.dat
-0 // Mower bearing lock pin
-1 0 -40 -94 -270 0 0 1 0 1 0 -1 0 0 2780.dat
-0 // Mower bearing hanger 3L
-1 72 20 -114 -260 0 -1 0 0 0 -1 1 0 0 32523.dat
-0 // Mower bearing perp connector
-1 0 40 -94 -260 -1 0 0 0 0 -1 0 -1 0 15100.dat
-0 // Mower bearing lock pin
-1 0 40 -94 -270 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Mower drive shaft front bearing 5L
+1 72 0 -94 -200 0 0 1 1 0 0 0 1 0 32316.dat
+0 // Mower front bearing upper hanger 3L
+1 72 -20 -134 -200 0 -1 0 0 0 -1 1 0 0 32523.dat
+0 // Mower front hanger upper rail pin
+1 0 -30 -154 -200 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Mower front hanger lower rail pin
+1 0 -30 -134 -200 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Mower front bearing perp connector
+1 0 -40 -114 -200 1 0 0 0 0 -1 0 1 0 15100.dat
+0 // Mower front bearing drop strap 3L
+1 72 -40 -94 -220 1 0 0 0 0 -1 0 1 0 32523.dat
+0 // Mower front strap upper pin
+1 0 -40 -114 -210 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Mower front strap bearing pin
+1 0 -40 -94 -210 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Mower front bearing upper hanger 3L
+1 72 20 -134 -200 0 -1 0 0 0 -1 1 0 0 32523.dat
+0 // Mower front hanger upper rail pin
+1 0 30 -154 -200 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Mower front hanger lower rail pin
+1 0 30 -134 -200 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Mower front bearing perp connector
+1 0 40 -114 -200 -1 0 0 0 0 -1 0 -1 0 15100.dat
+0 // Mower front bearing drop strap 3L
+1 72 40 -94 -220 1 0 0 0 0 -1 0 1 0 32523.dat
+0 // Mower front strap upper pin
+1 0 40 -114 -210 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Mower front strap bearing pin
+1 0 40 -94 -210 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Clutch changeover vertical pivot bearing
 1 72 40 -74 -140 0 0 -1 1 0 0 0 -1 0 6536.dat
 0 // Clutch pivot bearing drop-arm pin
@@ -825,8 +841,8 @@
 0 Name: mower_eccentric.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
-0 // Mower eccentric 10L drive axle
-1 0 0 0 35 0 0 1 0 1 0 -1 0 0 3737.dat
+0 // Mower eccentric 7L cantilevered drive axle
+1 71 0 0 65 0 0 1 0 1 0 -1 0 0 44294.dat
 0 // White 3L driving ring connector hub
 1 15 0 0 80 1 0 0 0 1 0 0 0 1 18948.dat
 0 // Mower eccentric flywheel pulley
@@ -1187,31 +1203,29 @@
 0 // Trans-Clear bug-eye headlight lens
 1 47 80 -206 -320 1 0 0 0 0 -1 0 1 0 4740.dat
 0 // Exhaust chassis Technic mount
-1 0 -60 -184 -220 0 0 1 0 1 0 -1 0 0 3700.dat
+1 0 -60 -184 -200 0 0 1 0 1 0 -1 0 0 3700.dat
 0 // Exhaust mount lock pin
-1 0 -50 -174 -220 1 0 0 0 1 0 0 0 1 2780.dat
+1 0 -50 -174 -200 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Exhaust muffler mounting pad 2x3
-1 0 -80 -192 -220 1 0 0 0 1 0 0 0 1 3021.dat
+1 0 -80 -192 -200 1 0 0 0 1 0 0 0 1 3021.dat
 0 // Black cylindrical muffler lower
-1 0 -90 -216 -220 1 0 0 0 1 0 0 0 1 3941.dat
+1 0 -90 -216 -200 1 0 0 0 1 0 0 0 1 3941.dat
 0 // Black cylindrical muffler upper
-1 0 -90 -240 -220 1 0 0 0 1 0 0 0 1 3941.dat
+1 0 -90 -240 -200 1 0 0 0 1 0 0 0 1 3941.dat
 0 // Black muffler top cap jumper 2x2
-1 0 -90 -248 -220 1 0 0 0 1 0 0 0 1 18674.dat
-0 // Exhaust muffler-to-pipe 6L core axle
-1 0 -90 -262 -220 0 -1 0 1 0 0 0 0 1 3706.dat
+1 0 -90 -248 -200 1 0 0 0 1 0 0 0 1 18674.dat
 0 // Tall Black vertical exhaust pipe
-1 0 -90 -272 -220 1 0 0 0 1 0 0 0 1 3062b.dat
+1 0 -90 -272 -200 1 0 0 0 1 0 0 0 1 3062b.dat
 0 // Tall Black vertical exhaust pipe
-1 0 -90 -296 -220 1 0 0 0 1 0 0 0 1 3062b.dat
+1 0 -90 -296 -200 1 0 0 0 1 0 0 0 1 3062b.dat
 0 // Tall Black vertical exhaust pipe
-1 0 -90 -320 -220 1 0 0 0 1 0 0 0 1 3062b.dat
+1 0 -90 -320 -200 1 0 0 0 1 0 0 0 1 3062b.dat
 0 // Tall Black vertical exhaust pipe
-1 0 -90 -344 -220 1 0 0 0 1 0 0 0 1 3062b.dat
+1 0 -90 -344 -200 1 0 0 0 1 0 0 0 1 3062b.dat
 0 // Tall Black vertical exhaust pipe
-1 0 -90 -368 -220 1 0 0 0 1 0 0 0 1 3062b.dat
+1 0 -90 -368 -200 1 0 0 0 1 0 0 0 1 3062b.dat
 0 // Exhaust curved top spout
-1 0 -90 -392 -220 0 0 -1 0 1 0 1 0 0 4599b.dat
+1 0 -90 -392 -200 0 0 -1 0 1 0 1 0 0 4599b.dat
 0 // Cowl base Technic brick 1x1
 1 2 -60 -164 -100 0 0 1 0 1 0 -1 0 0 6541.dat
 0 // Cowl base rail pin
@@ -1583,16 +1597,16 @@
 1 0 20 -114 320 1 0 0 0 0 -1 0 1 0 15100.dat
 0 // Trailer front crossbeam 3L lock pin
 1 0 20 -114 330 0 0 1 0 1 0 -1 0 0 2780.dat
-0 // Trailer ram crossbeam 3L
-1 2 0 -114 420 0 0 1 1 0 0 0 1 0 32523.dat
-0 // Trailer ram crossbeam 3L perp connector
-1 0 -20 -114 440 -1 0 0 0 0 -1 0 -1 0 15100.dat
-0 // Trailer ram crossbeam 3L lock pin
-1 0 -20 -114 430 0 0 1 0 1 0 -1 0 0 2780.dat
-0 // Trailer ram crossbeam 3L perp connector
-1 0 20 -114 440 1 0 0 0 0 -1 0 1 0 15100.dat
-0 // Trailer ram crossbeam 3L lock pin
-1 0 20 -114 430 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Trailer mid crossbeam 3L
+1 2 0 -114 500 0 0 1 1 0 0 0 1 0 32523.dat
+0 // Trailer mid crossbeam 3L perp connector
+1 0 -20 -114 480 -1 0 0 0 0 -1 0 -1 0 15100.dat
+0 // Trailer mid crossbeam 3L lock pin
+1 0 -20 -114 490 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Trailer mid crossbeam 3L perp connector
+1 0 20 -114 480 1 0 0 0 0 -1 0 1 0 15100.dat
+0 // Trailer mid crossbeam 3L lock pin
+1 0 20 -114 490 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Trailer rear crossbeam 3L
 1 2 0 -114 540 0 0 1 1 0 0 0 1 0 32523.dat
 0 // Trailer rear crossbeam 3L perp connector
@@ -1840,7 +1854,7 @@
 0 // Front headboard cap right 1x4
 1 70 60 -106 -310 1 0 0 0 1 0 0 0 1 2431.dat
 0 // Firewood log core 10L axle
-1 0 -66 -50 -152 0 0 1 0 1 0 -1 0 0 3737.dat
+1 0 -66 -50 -164 0 0 1 0 1 0 -1 0 0 3737.dat
 0 // Rustic firewood log cargo
 1 70 -66 -50 -56 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
@@ -1860,7 +1874,7 @@
 0 // Rustic firewood log cargo
 1 70 -66 -50 -248 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Firewood log core 10L axle
-1 0 -22 -50 -152 0 0 1 0 1 0 -1 0 0 3737.dat
+1 0 -22 -50 -164 0 0 1 0 1 0 -1 0 0 3737.dat
 0 // Rustic firewood log cargo
 1 308 -22 -50 -56 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
@@ -1880,7 +1894,7 @@
 0 // Rustic firewood log cargo
 1 308 -22 -50 -248 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Firewood log core 10L axle
-1 0 22 -50 -152 0 0 1 0 1 0 -1 0 0 3737.dat
+1 0 22 -50 -164 0 0 1 0 1 0 -1 0 0 3737.dat
 0 // Rustic firewood log cargo
 1 70 22 -50 -56 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
@@ -1900,7 +1914,7 @@
 0 // Rustic firewood log cargo
 1 70 22 -50 -248 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Firewood log core 10L axle
-1 0 66 -50 -152 0 0 1 0 1 0 -1 0 0 3737.dat
+1 0 66 -50 -164 0 0 1 0 1 0 -1 0 0 3737.dat
 0 // Rustic firewood log cargo
 1 308 66 -50 -56 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
@@ -1920,7 +1934,7 @@
 0 // Rustic firewood log cargo
 1 308 66 -50 -248 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Firewood log core 10L axle
-1 0 -44 -90 -152 0 0 1 0 1 0 -1 0 0 3737.dat
+1 0 -44 -90 -164 0 0 1 0 1 0 -1 0 0 3737.dat
 0 // Rustic firewood log cargo
 1 308 -44 -90 -56 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
@@ -1940,7 +1954,7 @@
 0 // Rustic firewood log cargo
 1 308 -44 -90 -248 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Firewood log core 10L axle
-1 0 0 -90 -152 0 0 1 0 1 0 -1 0 0 3737.dat
+1 0 0 -90 -164 0 0 1 0 1 0 -1 0 0 3737.dat
 0 // Rustic firewood log cargo
 1 70 0 -90 -56 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
@@ -1960,7 +1974,7 @@
 0 // Rustic firewood log cargo
 1 70 0 -90 -248 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Firewood log core 10L axle
-1 0 44 -90 -152 0 0 1 0 1 0 -1 0 0 3737.dat
+1 0 44 -90 -164 0 0 1 0 1 0 -1 0 0 3737.dat
 0 // Rustic firewood log cargo
 1 308 44 -90 -56 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo

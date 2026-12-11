@@ -149,19 +149,18 @@ def build_bodywork_submodels(
         body.add("18674", Color.LIGHT_BLUISH_GRAY, pos=(sx * 80, -206, -312), rot=rot_x(90), comment="Headlight silver reflector bezel 2x2")
         body.add("4740", Color.TRANS_CLEAR, pos=(sx * 80, -206, -320), rot=rot_x(90), comment="Trans-Clear bug-eye headlight lens")
 
-    # --- B) Left-Side Black Cylindrical Muffler & Tall Vertical Exhaust Stack (Pinned to X=-40 cradle at Z=-220!) ---
-    body.add("3700", Color.BLACK, pos=(-60, -184, -220), rot=rot_y(90), comment="Exhaust chassis Technic mount")
-    body.add("2780", Color.BLACK, pos=(-50, -174, -220), rot=AXLE_X, comment="Exhaust mount lock pin")
-    # 3021 (2x3) clicks onto BOTH 3700 studs at X=-60 and provides ALL 4 studs ({-100,-80}x{-230,-210}) for 3941 muffler at X=-90!
-    body.add("3021", Color.BLACK, pos=(-80, -192, -220), comment="Exhaust muffler mounting pad 2x3")
-    body.add("3941", Color.BLACK, pos=(-90, -216, -220), comment="Black cylindrical muffler lower")
-    body.add("3941", Color.BLACK, pos=(-90, -240, -220), comment="Black cylindrical muffler upper")
-    # Black 18674 (2x2 round jumper cap) bridges muffler's 4 studs cleanly onto the centered 1x1 exhaust stack (0 stud clash!)
-    body.add("18674", Color.BLACK, pos=(-90, -248, -220), comment="Black muffler top cap jumper 2x2")
-    body.add("3706", Color.BLACK, pos=(-90, -262, -220), rot=AXLE_Y, comment="Exhaust muffler-to-pipe 6L core axle")
+    # --- B) Left-Side Black Cylindrical Muffler & Tall Vertical Exhaust Stack (Pinned to open X=-40 cradle hole at Z=-200!) ---
+    body.add("3700", Color.BLACK, pos=(-60, -184, -200), rot=rot_y(90), comment="Exhaust chassis Technic mount")
+    body.add("2780", Color.BLACK, pos=(-50, -174, -200), rot=AXLE_X, comment="Exhaust mount lock pin")
+    # 3021 (2x3) clicks onto BOTH 3700 studs at X=-60 and provides ALL 4 studs ({-100,-80}x{-210,-190}) for 3941 muffler at X=-90!
+    body.add("3021", Color.BLACK, pos=(-80, -192, -200), comment="Exhaust muffler mounting pad 2x3")
+    body.add("3941", Color.BLACK, pos=(-90, -216, -200), comment="Black cylindrical muffler lower")
+    body.add("3941", Color.BLACK, pos=(-90, -240, -200), comment="Black cylindrical muffler upper")
+    # Black 18674 (2x2 round jumper cap) bridges muffler's 4 studs cleanly onto the centered 1x1 stud-stacked exhaust pipe!
+    body.add("18674", Color.BLACK, pos=(-90, -248, -200), comment="Black muffler top cap jumper 2x2")
     for ye in (-272, -296, -320, -344, -368):
-        body.add("3062b", Color.BLACK, pos=(-90, ye, -220), comment="Tall Black vertical exhaust pipe")
-    body.add("4599b", Color.BLACK, pos=(-90, -392, -220), rot=rot_y(-90), comment="Exhaust curved top spout")
+        body.add("3062b", Color.BLACK, pos=(-90, ye, -200), comment="Tall Black vertical exhaust pipe")
+    body.add("4599b", Color.BLACK, pos=(-90, -392, -200), rot=rot_y(-90), comment="Exhaust curved top spout")
 
     # --- C) Solidly Anchored Open Green Instrument Cowl & Real Bonnet Hinge Bases (Z = -150, 20+ LDU clear ahead of steering column!) ---
     # 6541 at even-20 (X=±60, Z=-100) -> 15573 (Z=-110) -> 15573 (X=±50, Z=-110) shifts cleanly onto odd-10 X=±50 & Z=-110 for 3020!

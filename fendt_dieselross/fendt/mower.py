@@ -21,6 +21,7 @@ from lib.ldraw_builder import (
     AXLE_Z,
     BEAM_X_HOLES_Z,
     BEAM_Y_HOLES_X,
+    BEAM_Y_HOLES_Z,
     BEAM_Z_HOLES_X,
     GEAR_Y,
     GEAR_Z,
@@ -63,18 +64,31 @@ def build_mower_submodels(
     mount.add("4519", Color.LIGHT_BLUISH_GRAY, pos=(S.X_MOWER_HINGE, S.Y_MOWER_HINGE, S.Z_MOWER + 20), rot=AXLE_Z, comment="Mower fold hinge 3L axle")
     mount.add("3713", Color.RED, pos=(S.X_MOWER_HINGE, S.Y_MOWER_HINGE, S.Z_MOWER + 20), rot=GEAR_Z, comment="Red mower hinge spacer bush")
 
-    # Dual under-belly eccentric shaft bearings at Z = -100 (rear, hanger Z=-80) and Z = -280 (front, hanger Z=-260 -> 25 LDU clear of crank pin!)
-    # 5L DBG bearings (X=-40..+40) let outboard 15100s at X=±40 pin INWARD into X=±20 hanger bottom holes cleanly!
+    # Dual under-belly eccentric shaft bearings BOTH BEHIND the Z=-220 flywheel (textbook cantilevered crank — ZERO Pitman clash!):
+    # 1) Rear bearing at Z = -100 (hanger Z=-80)
+    # 2) Front bearing at Z = -200 (6 LDU clear behind 4185 flywheel, 2 LDU clear ahead of Z=-180 red clutch gear!),
+    #    double-pinned to BOTH upper & lower Green chassis rails at (sx*20, -134, -200) and braced cleanly at X=±40, Z=-220 (11 LDU outside 4185)!
     PIN15100_PX_HZ = rot_x(90)
     PIN15100_NX_HZ = mat_mul(rot_y(180), rot_x(90))
-    for z_brg, z_hng in ((-100.0, -80.0), (-280.0, -260.0)):
-        mount.add("32316", Color.DARK_BLUISH_GRAY, pos=(0, S.Y_MOWER_DRIVE, z_brg), rot=BEAM_X_HOLES_Z, comment="Mower drive shaft bearing 5L")
-        z_pin = (z_brg + z_hng) * 0.5
-        for sx in (-1, 1):
-            mount.add("32523", Color.DARK_BLUISH_GRAY, pos=(sx * 20, -114, z_hng), rot=BEAM_Y_HOLES_X, comment="Mower bearing hanger 3L")
-            rot_in = PIN15100_NX_HZ if sx > 0 else PIN15100_PX_HZ
-            mount.add("15100", Color.BLACK, pos=(sx * 40, S.Y_MOWER_DRIVE, z_hng), rot=rot_in, comment="Mower bearing perp connector")
-            mount.add("2780", Color.BLACK, pos=(sx * 40, S.Y_MOWER_DRIVE, z_pin), rot=AXLE_Z, comment="Mower bearing lock pin")
+    # Rear bearing (Z = -100, hanger Z = -80)
+    mount.add("32316", Color.DARK_BLUISH_GRAY, pos=(0, S.Y_MOWER_DRIVE, -100.0), rot=BEAM_X_HOLES_Z, comment="Mower drive shaft rear bearing 5L")
+    for sx in (-1, 1):
+        mount.add("32523", Color.DARK_BLUISH_GRAY, pos=(sx * 20, -114, -80.0), rot=BEAM_Y_HOLES_X, comment="Mower rear bearing hanger 3L")
+        rot_in = PIN15100_NX_HZ if sx > 0 else PIN15100_PX_HZ
+        mount.add("15100", Color.BLACK, pos=(sx * 40, S.Y_MOWER_DRIVE, -80.0), rot=rot_in, comment="Mower rear bearing perp connector")
+        mount.add("2780", Color.BLACK, pos=(sx * 40, S.Y_MOWER_DRIVE, -90.0), rot=AXLE_Z, comment="Mower rear bearing lock pin")
+
+    # Front cantilevered bearing (Z = -200, directly behind Z = -220 eccentric flywheel!)
+    mount.add("32316", Color.DARK_BLUISH_GRAY, pos=(0, S.Y_MOWER_DRIVE, -200.0), rot=BEAM_X_HOLES_Z, comment="Mower drive shaft front bearing 5L")
+    for sx in (-1, 1):
+        mount.add("32523", Color.DARK_BLUISH_GRAY, pos=(sx * 20, S.Y_RAIL_LOW, -200.0), rot=BEAM_Y_HOLES_X, comment="Mower front bearing upper hanger 3L")
+        mount.add("2780", Color.BLACK, pos=(sx * 30, S.Y_RAIL_HIGH, -200.0), rot=AXLE_X, comment="Mower front hanger upper rail pin")
+        mount.add("2780", Color.BLACK, pos=(sx * 30, S.Y_RAIL_LOW, -200.0), rot=AXLE_X, comment="Mower front hanger lower rail pin")
+        rot_in = PIN15100_NX_HZ if sx > 0 else PIN15100_PX_HZ
+        mount.add("15100", Color.BLACK, pos=(sx * 40, -114.0, -200.0), rot=rot_in, comment="Mower front bearing perp connector")
+        mount.add("32523", Color.DARK_BLUISH_GRAY, pos=(sx * 40, S.Y_MOWER_DRIVE, -220.0), rot=BEAM_Y_HOLES_Z, comment="Mower front bearing drop strap 3L")
+        mount.add("2780", Color.BLACK, pos=(sx * 40, -114.0, -210.0), rot=AXLE_Z, comment="Mower front strap upper pin")
+        mount.add("2780", Color.BLACK, pos=(sx * 40, S.Y_MOWER_DRIVE, -210.0), rot=AXLE_Z, comment="Mower front strap bearing pin")
 
     # Right-side clutch pivot bearing 1 stud BELOW 6641 (Y=-74, Z=-140 -> 40 LDU clear below Y=-114 main rail!):
     # 6536 vertical AXLE hole at (40, -74, -140), PIN hole at (40, -74, -160) along X pinned DIRECTLY into Green 7L drop arm (60, -74, -160)!
@@ -112,8 +126,9 @@ def build_mower_submodels(
     ecc = proj.submodel("mower_eccentric", "Mähbalken Eccentric Shaft, Driving Ring Hub & Crank Pulley")
     subs["mower_eccentric"] = ecc
     # Origin at world (0, -94, -220) — coplanar with 6541 knife head at world Z=-220!
-    # 10L Black axle (3737) centered at local Z=+35 -> spans global Z = -285 .. -85 through BOTH bearings (-100 & -280)!
-    ecc.add("3737", Color.BLACK, pos=(0, 0, 35), rot=AXLE_Z, comment="Mower eccentric 10L drive axle")
+    # 7L LBG axle (44294) centered at local Z=+65 -> spans global Z = -225 .. -85 through BOTH bearings (-100 & -200),
+    # ending FLUSH at the front face of 4185 (Z=-225) so the entire Z=-240 Pitman rod 360° orbit is 100% clear!
+    ecc.add("44294", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 65), rot=AXLE_Z, comment="Mower eccentric 7L cantilevered drive axle")
     ecc.add("18948", Color.WHITE, pos=(0, 0, 80), rot=GEAR_Z, comment="White 3L driving ring connector hub")
     # 4185 rotated rot_z(90) places a REAL circular pin hole dead-on local (+20, 0, 0) while keeping cross axle hole aligned!
     ecc.add("4185", Color.DARK_BLUISH_GRAY, pos=(0, 0, 0), rot=rot_z(90), comment="Mower eccentric flywheel pulley")

@@ -17,9 +17,9 @@
 0 // Kreiselheuer transverse shaft
 1 16 0 -134 300 1 0 0 0 1 0 0 0 1 impl_tedder_cross_shaft.ldr
 0 // Left hay rotor
-1 16 -100 -54 300 1 0 0 0 1 0 0 0 1 impl_tedder_rotor_left.ldr
+1 16 -100 -58 300 1 0 0 0 1 0 0 0 1 impl_tedder_rotor_left.ldr
 0 // Right hay rotor
-1 16 100 -54 300 1 0 0 0 1 0 0 0 1 impl_tedder_rotor_right.ldr
+1 16 100 -58 300 1 0 0 0 1 0 0 0 1 impl_tedder_rotor_right.ldr
 0 NOFILE
 
 0 FILE impl_tedder_frame.ldr
@@ -58,9 +58,9 @@
 0 // Headstock-to-rail lock pin
 1 0 -20 -114 230 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Rail-to-rear-boom perp connector
-1 0 -20 -114 320 -1 0 0 0 0 -1 0 -1 0 15100.dat
+1 0 -60 -114 320 1 0 0 0 0 -1 0 1 0 15100.dat
 0 // Rail-to-rear-boom lock pin
-1 0 -20 -114 330 0 0 1 0 1 0 -1 0 0 2780.dat
+1 0 -60 -114 330 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Tedder gearbox side rail 5L
 1 4 -40 -154 280 0 -1 0 1 0 0 0 0 1 32316.dat
 0 // Upper rail-to-post perp connector
@@ -68,9 +68,9 @@
 0 // Upper rail-to-post Z-lock pin
 1 0 -60 -154 250 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Rail-to-rear-boom perp connector
-1 0 -20 -154 320 -1 0 0 0 0 -1 0 -1 0 15100.dat
+1 0 -60 -154 320 1 0 0 0 0 -1 0 1 0 15100.dat
 0 // Rail-to-rear-boom lock pin
-1 0 -20 -154 330 0 0 1 0 1 0 -1 0 0 2780.dat
+1 0 -60 -154 330 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Cross-shaft bearing plate 3L
 1 4 -60 -134 300 0 -1 0 0 0 -1 1 0 0 32523.dat
 0 // Bearing plate lower rail pin
@@ -100,9 +100,9 @@
 0 // Headstock-to-rail lock pin
 1 0 20 -114 230 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Rail-to-rear-boom perp connector
-1 0 20 -114 320 1 0 0 0 0 -1 0 1 0 15100.dat
+1 0 60 -114 320 -1 0 0 0 0 -1 0 -1 0 15100.dat
 0 // Rail-to-rear-boom lock pin
-1 0 20 -114 330 0 0 1 0 1 0 -1 0 0 2780.dat
+1 0 60 -114 330 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Tedder gearbox side rail 5L
 1 4 40 -154 280 0 -1 0 1 0 0 0 0 1 32316.dat
 0 // Upper rail-to-post perp connector
@@ -110,9 +110,9 @@
 0 // Upper rail-to-post Z-lock pin
 1 0 60 -154 250 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Rail-to-rear-boom perp connector
-1 0 20 -154 320 1 0 0 0 0 -1 0 1 0 15100.dat
+1 0 60 -154 320 -1 0 0 0 0 -1 0 -1 0 15100.dat
 0 // Rail-to-rear-boom lock pin
-1 0 20 -154 330 0 0 1 0 1 0 -1 0 0 2780.dat
+1 0 60 -154 330 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Cross-shaft bearing plate 3L
 1 4 60 -134 300 0 -1 0 0 0 -1 1 0 0 32523.dat
 0 // Bearing plate lower rail pin
@@ -276,9 +276,9 @@
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
 0 // PTO gearbox input 3L shaft
-1 71 0 0 -40 0 0 1 0 1 0 -1 0 0 4519.dat
+1 71 0 0 -41 0 0 1 0 1 0 -1 0 0 4519.dat
 0 // PTO input 12T bevel gear
-1 0 0 0 -14 1 0 0 0 1 0 0 0 1 32270.dat
+1 0 0 0 -15.5 1 0 0 0 1 0 0 0 1 32270.dat
 0 NOFILE
 
 0 FILE impl_tedder_cross_shaft.ldr
@@ -286,14 +286,14 @@
 0 Name: impl_tedder_cross_shaft.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
-0 // Transverse 12L rotor drive shaft
-1 0 0 0 0 1 0 0 0 1 0 0 0 1 3708.dat
+0 // Transverse 9L rotor drive shaft
+1 71 0 0 0 1 0 0 0 1 0 0 0 1 60485.dat
 0 // Center driven 12T bevel
-1 0 14 0 0 0 0 1 0 1 0 -1 0 0 32270.dat
+1 0 15.5 0 0 0 0 1 0 1 0 -1 0 0 32270.dat
 0 // Left rotor drive 12T bevel
-1 0 -86 0 0 0 0 1 0 1 0 -1 0 0 32270.dat
+1 0 -84.5 0 0 0 0 1 0 1 0 -1 0 0 32270.dat
 0 // Right rotor drive 12T bevel
-1 0 86 0 0 0 0 1 0 1 0 -1 0 0 32270.dat
+1 0 84.5 0 0 0 0 1 0 1 0 -1 0 0 32270.dat
 0 NOFILE
 
 0 FILE impl_tedder_rotor_left.ldr
@@ -301,14 +301,12 @@
 0 Name: impl_tedder_rotor_left.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
-0 // Rotor vertical 4L drive shaft
-1 0 0 -36 0 0 -1 0 1 0 0 0 0 1 3705.dat
+0 // Rotor vertical 3L drive shaft
+1 71 0 -27.5 0 0 -1 0 1 0 0 0 0 1 4519.dat
 0 // Rotor top driven 12T bevel
-1 0 0 -66 0 1 0 0 0 0 -1 0 1 0 32270.dat
-0 // Yellow rotor hub cap 2x2 round
-1 14 0 -24 0 1 0 0 0 1 0 0 0 1 4032.dat
+1 0 0 -60.5 0 1 0 0 0 0 -1 0 1 0 32270.dat
 0 // Yellow rotor hub wheel
-1 14 0 -10 0 1 0 0 0 0 -1 0 1 0 4185.dat
+1 14 0 -12 0 1 0 0 0 0 -1 0 1 0 4185.dat
 0 // Red rotor hub plate
 1 4 0 -2 0 1 0 0 0 1 0 0 0 1 4032.dat
 0 // Hub arm clip #1
@@ -342,14 +340,12 @@
 0 Name: impl_tedder_rotor_right.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
-0 // Rotor vertical 4L drive shaft
-1 0 0 -36 0 0 -1 0 1 0 0 0 0 1 3705.dat
+0 // Rotor vertical 3L drive shaft
+1 71 0 -27.5 0 0 -1 0 1 0 0 0 0 1 4519.dat
 0 // Rotor top driven 12T bevel
-1 0 0 -66 0 1 0 0 0 0 -1 0 1 0 32270.dat
-0 // Yellow rotor hub cap 2x2 round
-1 14 0 -24 0 1 0 0 0 1 0 0 0 1 4032.dat
+1 0 0 -60.5 0 1 0 0 0 0 -1 0 1 0 32270.dat
 0 // Yellow rotor hub wheel
-1 14 0 -10 0 1 0 0 0 0 -1 0 1 0 4185.dat
+1 14 0 -12 0 1 0 0 0 0 -1 0 1 0 4185.dat
 0 // Red rotor hub plate
 1 4 0 -2 0 0.7071 0 0.7071 0 1 0 -0.7071 0 0.7071 4032.dat
 0 // Hub arm clip #1

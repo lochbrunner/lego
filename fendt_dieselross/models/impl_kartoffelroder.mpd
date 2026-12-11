@@ -56,11 +56,11 @@
 0 // Roder main lower spine 9L
 1 4 -40 -94 300 0 -1 0 1 0 0 0 0 1 40490.dat
 0 // Roder spine tie post 3L
-1 4 -60 -114 260 0 -1 0 0 0 -1 1 0 0 32523.dat
+1 4 -60 -114 320 0 -1 0 0 0 -1 1 0 0 32523.dat
 0 // Upper spine tie pin
-1 0 -50 -134 260 1 0 0 0 1 0 0 0 1 2780.dat
+1 0 -50 -134 320 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Lower spine tie pin
-1 0 -50 -94 260 1 0 0 0 1 0 0 0 1 2780.dat
+1 0 -50 -94 320 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Roder spine tie post 3L
 1 4 -60 -114 340 0 -1 0 0 0 -1 1 0 0 32523.dat
 0 // Upper spine tie pin
@@ -80,11 +80,11 @@
 0 // Roder main lower spine 9L
 1 4 40 -94 300 0 -1 0 1 0 0 0 0 1 40490.dat
 0 // Roder spine tie post 3L
-1 4 60 -114 260 0 -1 0 0 0 -1 1 0 0 32523.dat
+1 4 60 -114 320 0 -1 0 0 0 -1 1 0 0 32523.dat
 0 // Upper spine tie pin
-1 0 50 -134 260 1 0 0 0 1 0 0 0 1 2780.dat
+1 0 50 -134 320 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Lower spine tie pin
-1 0 50 -94 260 1 0 0 0 1 0 0 0 1 2780.dat
+1 0 50 -94 320 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Roder spine tie post 3L
 1 4 60 -114 340 0 -1 0 0 0 -1 1 0 0 32523.dat
 0 // Upper spine tie pin
@@ -178,15 +178,9 @@
 0 // Catch screen bottom frame rail 7L
 1 4 140 -34 360 1 0 0 0 1 0 0 0 1 32524.dat
 0 // Catch screen top rail hanger coupler
-1 0 140 -134 300 0 0 1 1 0 0 0 1 0 15100.dat
+1 0 140 -134 320 0 0 1 1 0 0 0 1 0 15100.dat
 0 // Catch screen boom-to-coupler pin
-1 0 140 -134 300 0 0 1 0 1 0 -1 0 0 2780.dat
-0 // Grill rod upper socket pin
-1 71 140 -104 320 0 -1 0 1 0 0 0 0 1 4274.dat
-0 // Grill rod lower socket pin
-1 71 140 -44 320 0 1 0 -1 0 0 0 0 1 4274.dat
-0 // Catch screen vertical steel grill rod 3L
-1 71 140 -104 320 1 0 0 0 1 0 0 0 1 87994.dat
+1 0 140 -134 310 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Grill rod upper socket pin
 1 71 140 -104 340 0 -1 0 1 0 0 0 0 1 4274.dat
 0 // Grill rod lower socket pin
@@ -272,7 +266,7 @@
 0 NOFILE
 
 0 FILE impl_roder_spinner.ldr
-0 Schleuderradroder 8-Spoked Radial Tined Spinner Wheel
+0 Schleuderradroder 6-Spoked Radial Tined Spinner Wheel
 0 Name: impl_roder_spinner.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
@@ -280,60 +274,58 @@
 1 0 0 0 -44 0 0 1 0 1 0 -1 0 0 3737.dat
 0 // Lower 16T driven gear
 1 71 0 0 -90 0.9808 -0.1951 0 0.1951 0.9808 0 0 0 1 94925.dat
-0 // Yellow spinner hub flywheel
-1 14 0 0 -14 1 0 0 0 1 0 0 0 1 4185.dat
-0 // Spinner spoke hub plate A (0 deg)
-1 4 0 0 0 1 0 0 0 0 -1 0 1 0 4032.dat
-0 // Spinner spoke hub plate B (45 deg)
-1 14 0 0 20 0.7071 0 0.7071 0.7071 0 -0.7071 0 1 0 4032.dat
+0 // Spinner Red front spoke hub wheel
+1 4 0 0 0 1 0 0 0 1 0 0 0 1 4185.dat
+0 // Spinner Yellow rear spoke hub wheel
+1 14 0 0 28 1 0 0 0 1 0 0 0 1 4185.dat
 0 // Red spinner hub rear retainer bush
-1 4 0 0 46 1 0 0 0 1 0 0 0 1 3713.dat
+1 4 0 0 44 1 0 0 0 1 0 0 0 1 3713.dat
+0 // Spinner hub stud-pin #1
+1 71 0 20 6 0 0 -1 0 1 0 1 0 0 4274.dat
 0 // Spinner hub clip #1
-1 4 10 -10 8 -1 0 0 0 0 1 0 1 0 61252.dat
+1 4 0 20 14 0 0 -1 1 0 0 0 -1 0 61252.dat
 0 // Spinner radial tine spoke #1
-1 4 6 -30 10 0 1 0 0 0 1 1 0 0 87994.dat
+1 4 20 16 12 0 0 -1 0 1 0 1 0 0 87994.dat
 0 // Spinner digging fork clip #1
-1 71 60 -30 10 0 0 -1 -1 0 0 0 1 0 48729b.dat
+1 71 20 70 12 1 0 0 0 0 1 0 -1 0 48729b.dat
+0 // Spinner hub stud-pin #2
+1 71 -17.3205 -10 6 0 0 -1 0 1 0 1 0 0 4274.dat
 0 // Spinner hub clip #2
-1 4 10 10 8 0 0 -1 -1 0 0 0 1 0 61252.dat
+1 4 -17.3205 -10 14 -0.866 0 0.5 -0.5 0 -0.866 0 -1 0 61252.dat
 0 // Spinner radial tine spoke #2
-1 4 30 6 10 0 0 -1 0 1 0 1 0 0 87994.dat
+1 4 -23.8564 9.3205 12 0 -0.866 0.5 0 -0.5 -0.866 1 0 0 87994.dat
 0 // Spinner digging fork clip #2
-1 71 30 60 10 1 0 0 0 0 -1 0 1 0 48729b.dat
+1 71 -70.6218 -17.6795 12 -0.5 0 -0.866 0.866 0 -0.5 0 -1 0 48729b.dat
+0 // Spinner hub stud-pin #3
+1 71 17.3205 -10 6 0 0 -1 0 1 0 1 0 0 4274.dat
 0 // Spinner hub clip #3
-1 4 -10 10 8 1 0 0 0 0 -1 0 1 0 61252.dat
+1 4 17.3205 -10 14 0.866 0 0.5 -0.5 0 0.866 0 -1 0 61252.dat
 0 // Spinner radial tine spoke #3
-1 4 -6 30 10 0 -1 0 0 0 -1 1 0 0 87994.dat
+1 4 3.8564 -25.3205 12 0 0.866 0.5 0 -0.5 0.866 1 0 0 87994.dat
 0 // Spinner digging fork clip #3
-1 71 -60 30 10 0 0 1 1 0 0 0 1 0 48729b.dat
+1 71 50.6218 -52.3205 12 -0.5 0 0.866 -0.866 0 -0.5 0 -1 0 48729b.dat
+0 // Spinner hub stud-pin #4
+1 71 17.3205 10 34 0 0 -1 0 1 0 1 0 0 4274.dat
 0 // Spinner hub clip #4
-1 4 -10 -10 8 0 0 1 1 0 0 0 1 0 61252.dat
+1 71 17.3205 10 42 0.866 0 -0.5 0.5 0 0.866 0 -1 0 61252.dat
 0 // Spinner radial tine spoke #4
-1 4 -30 -6 10 0 0 1 0 -1 0 1 0 0 87994.dat
+1 71 23.8564 -9.3205 40 0 0.866 -0.5 0 0.5 0.866 1 0 0 87994.dat
 0 // Spinner digging fork clip #4
-1 71 -30 -60 10 -1 0 0 0 0 1 0 1 0 48729b.dat
+1 71 70.6218 17.6795 40 0.5 0 0.866 -0.866 0 0.5 0 -1 0 48729b.dat
+0 // Spinner hub stud-pin #5
+1 71 -17.3205 10 34 0 0 -1 0 1 0 1 0 0 4274.dat
 0 // Spinner hub clip #5
-1 71 14.1421 0 28 -0.7071 0 -0.7071 -0.7071 0 0.7071 0 1 0 61252.dat
+1 71 -17.3205 10 42 -0.866 0 -0.5 0.5 0 -0.866 0 -1 0 61252.dat
 0 // Spinner radial tine spoke #5
-1 71 25.4558 -16.9706 30 0 0.7071 -0.7071 0 0.7071 0.7071 1 0 0 87994.dat
+1 71 -3.8564 25.3205 40 0 -0.866 -0.5 0 0.5 -0.866 1 0 0 87994.dat
 0 // Spinner digging fork clip #5
-1 71 63.6396 21.2132 30 0.7071 0 -0.7071 -0.7071 0 -0.7071 0 1 0 48729b.dat
+1 71 -50.6218 52.3205 40 0.5 0 -0.866 0.866 0 0.5 0 -1 0 48729b.dat
+0 // Spinner hub stud-pin #6
+1 71 0 -20 34 0 0 -1 0 1 0 1 0 0 4274.dat
 0 // Spinner hub clip #6
-1 71 0 14.1421 28 0.7071 0 -0.7071 -0.7071 0 -0.7071 0 1 0 61252.dat
+1 71 0 -20 42 0 0 1 -1 0 0 0 -1 0 61252.dat
 0 // Spinner radial tine spoke #6
-1 71 16.9706 25.4558 30 0 -0.7071 -0.7071 0 0.7071 -0.7071 1 0 0 87994.dat
+1 71 -20 -16 40 0 0 1 0 -1 0 1 0 0 87994.dat
 0 // Spinner digging fork clip #6
-1 71 -21.2132 63.6396 30 0.7071 0 0.7071 0.7071 0 -0.7071 0 1 0 48729b.dat
-0 // Spinner hub clip #7
-1 71 -14.1421 0 28 0.7071 0 0.7071 0.7071 0 -0.7071 0 1 0 61252.dat
-0 // Spinner radial tine spoke #7
-1 71 -25.4558 16.9706 30 0 -0.7071 0.7071 0 -0.7071 -0.7071 1 0 0 87994.dat
-0 // Spinner digging fork clip #7
-1 71 -63.6396 -21.2132 30 -0.7071 0 0.7071 0.7071 0 0.7071 0 1 0 48729b.dat
-0 // Spinner hub clip #8
-1 71 0 -14.1421 28 -0.7071 0 0.7071 0.7071 0 0.7071 0 1 0 61252.dat
-0 // Spinner radial tine spoke #8
-1 71 -16.9706 -25.4558 30 0 0.7071 0.7071 0 -0.7071 0.7071 1 0 0 87994.dat
-0 // Spinner digging fork clip #8
-1 71 21.2132 -63.6396 30 -0.7071 0 -0.7071 -0.7071 0 0.7071 0 1 0 48729b.dat
+1 71 -20 -70 40 -1 0 0 0 0 -1 0 -1 0 48729b.dat
 0 NOFILE

@@ -116,7 +116,7 @@ def build_kipper(
         chassis.add("15100", Color.BLACK, pos=(sx * 20, Y_COUPLER, 300), rot=rot_z(90), comment="Drawbar spreader vertical pin coupler")
     # Clean 3L Green crossbars between X=±40 rails: Z=+340 faces FORWARD (15100 at Z=320 -> 40 LDU clear ahead of 3941 ram barrel!)
     _add_kipper_crossbar(chassis, Y_COUPLER, 340.0, z_pin_dir=-1, comment="Trailer front crossbeam 3L")
-    _add_kipper_crossbar(chassis, Y_COUPLER, 420.0, z_pin_dir=1, comment="Trailer ram crossbeam 3L")
+    _add_kipper_crossbar(chassis, Y_COUPLER, 500.0, z_pin_dir=-1, comment="Trailer mid crossbeam 3L")
     _add_kipper_crossbar(chassis, Y_COUPLER, 540.0, z_pin_dir=-1, comment="Trailer rear crossbeam 3L")
 
     # Compact retracted front parking jack leg (top hole shares 6558 3L pin at Z=+260; side hand crank in lower X-hole clear of rails!)
@@ -232,7 +232,7 @@ def build_kipper(
         (0, y_floor - 64, Color.REDDISH_BROWN),
         (44, y_floor - 64, Color.DARK_BROWN),
     ):
-        bed.add("3737", Color.BLACK, pos=(lx, ly, -152), rot=AXLE_Z, comment="Firewood log core 10L axle")
+        bed.add("3737", Color.BLACK, pos=(lx, ly, -164), rot=AXLE_Z, comment="Firewood log core 10L axle")
         for lz in (-56, -80, -104, -128, -152, -176, -200, -224, -248):
             bed.add("3941", col, pos=(lx, ly, lz), rot=rot_x(90), comment="Rustic firewood log cargo")
 

@@ -50,7 +50,7 @@ Z_FRONT_BOOM = 260.0
 Z_BOOM = 300.0       # Transverse cross-shaft & rotor axis (62 LDU open bay between Z=260 and Z=340!)
 Z_REAR_BOOM = 340.0
 X_ROTOR = 100.0      # Twin counter-rotating rotor centers at X = ±100 (34 LDU clear between spinning arms!)
-Y_ROTOR_HUB = -54.0  # Rotor hub height (4740/4185 clear below Y=-94 bearing; 48729b tines skim cleanly above Y=0!)
+Y_ROTOR_HUB = -58.0  # Rotor hub height (Yellow 4032 studs 2 LDU clear below Y=-86 bearing; 4519 engages bevel & hub cleanly!)
 
 PIN15100_PX_HZ = rot_x(90)
 PIN15100_NX_HZ = mat_mul(rot_y(180), rot_x(90))
@@ -94,15 +94,15 @@ def build_kreiselheuer(
         rot_c = PIN15100_PX_HZ if sx > 0 else PIN15100_NX_HZ
         for y_br in (Y_LOWER, Y_TOP):
             frame.add("32316", Color.RED, pos=(sx * 40, y_br, 280), rot=BEAM_Z_HOLES_X, comment="Tedder gearbox side rail 5L")
+            rot_in = PIN15100_NX_HZ if sx > 0 else PIN15100_PX_HZ
             if y_br == Y_LOWER:
                 frame.add("15100", Color.BLACK, pos=(sx * 20, y_br, Z_HITCH + 20), rot=rot_c, comment="Headstock-to-rail perp connector")
                 frame.add("2780", Color.BLACK, pos=(sx * 20, y_br, Z_HITCH + 10), rot=AXLE_Z, comment="Headstock-to-rail lock pin")
             else:
-                rot_in = PIN15100_NX_HZ if sx > 0 else PIN15100_PX_HZ
                 frame.add("15100", Color.BLACK, pos=(sx * 60, y_br, Z_HITCH + 40), rot=rot_in, comment="Upper rail-to-post perp connector")
                 frame.add("2780", Color.BLACK, pos=(sx * 60, y_br, Z_HITCH + 30), rot=AXLE_Z, comment="Upper rail-to-post Z-lock pin")
-            frame.add("15100", Color.BLACK, pos=(sx * 20, y_br, Z_REAR_BOOM - 20), rot=rot_c, comment="Rail-to-rear-boom perp connector")
-            frame.add("2780", Color.BLACK, pos=(sx * 20, y_br, Z_REAR_BOOM - 10), rot=AXLE_Z, comment="Rail-to-rear-boom lock pin")
+            frame.add("15100", Color.BLACK, pos=(sx * 60, y_br, Z_REAR_BOOM - 20), rot=rot_in, comment="Rail-to-rear-boom perp connector")
+            frame.add("2780", Color.BLACK, pos=(sx * 60, y_br, Z_REAR_BOOM - 10), rot=AXLE_Z, comment="Rail-to-rear-boom lock pin")
 
         # Vertical 3L Red cross-shaft bearing plates at X = ±60, Z = +300 (7 LDU clear of outer bevels X=±86 & 27 LDU clear of center!)
         frame.add("32523", Color.RED, pos=(sx * 60, Y_PTO, Z_BOOM), rot=BEAM_Y_HOLES_X, comment="Cross-shaft bearing plate 3L")
@@ -174,16 +174,17 @@ def build_kreiselheuer(
 
     pto = proj.submodel("impl_tedder_pto", "Kreiselheuer PTO Gearbox Input Shaft & Center Bevel")
     subs["impl_tedder_pto"] = pto
-    # 3L LBG axle (4519: global Z=230..290) enters rear 61903 socket (228..246), front boom bearing (260), & 32270 bevel (286)!
-    pto.add("4519", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, -40), rot=AXLE_Z, comment="PTO gearbox input 3L shaft")
-    pto.add("32270", Color.BLACK, pos=(0, 0, -14), rot=GEAR_Z, comment="PTO input 12T bevel gear")
+    # 3L LBG axle (4519: global Z=229..289) enters rear 61903 socket (228..246), front boom bearing (260), & 32270 bevel (284.5)!
+    pto.add("4519", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, -41), rot=AXLE_Z, comment="PTO gearbox input 3L shaft")
+    pto.add("32270", Color.BLACK, pos=(0, 0, -15.5), rot=GEAR_Z, comment="PTO input 12T bevel gear")
 
     cross = proj.submodel("impl_tedder_cross_shaft", "Kreiselheuer Transverse Rotor Drive Shaft")
     subs["impl_tedder_cross_shaft"] = cross
-    cross.add("3708", Color.BLACK, pos=(0, 0, 0), rot=AXLE_X, comment="Transverse 12L rotor drive shaft")
-    cross.add("32270", Color.BLACK, pos=(14, 0, 0), rot=GEAR_X, comment="Center driven 12T bevel")
-    cross.add("32270", Color.BLACK, pos=(-X_ROTOR + 14, 0, 0), rot=GEAR_X, comment="Left rotor drive 12T bevel")
-    cross.add("32270", Color.BLACK, pos=(X_ROTOR - 14, 0, 0), rot=GEAR_X, comment="Right rotor drive 12T bevel")
+    # Single real 9L LBG Technic axle (60485: X=-90..+90) engages both X=±60 bearings & all three bevels, stopping FLUSH at X=±90!
+    cross.add("60485", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 0), rot=AXLE_X, comment="Transverse 9L rotor drive shaft")
+    cross.add("32270", Color.BLACK, pos=(15.5, 0, 0), rot=GEAR_X, comment="Center driven 12T bevel")
+    cross.add("32270", Color.BLACK, pos=(-X_ROTOR + 15.5, 0, 0), rot=GEAR_X, comment="Left rotor drive 12T bevel")
+    cross.add("32270", Color.BLACK, pos=(X_ROTOR - 15.5, 0, 0), rot=GEAR_X, comment="Right rotor drive 12T bevel")
 
     # =========================================================================
     # 3. TWIN COUNTER-ROTATING HAY-TEDDER ROTORS (4 REAL ON-STUD 61252 CLIPS, ZERO OVERLAP!)
@@ -191,11 +192,11 @@ def build_kreiselheuer(
     for side, sx, phase in (("left", -1, 0.0), ("right", 1, 45.0)):
         rot_sub = proj.submodel(f"impl_tedder_rotor_{side}", f"Kreiselheuer Spinning Rotor ({side.title()})")
         subs[f"impl_tedder_rotor_{side}"] = rot_sub
-        rot_sub.add("3705", Color.BLACK, pos=(0, -36, 0), rot=AXLE_Y, comment="Rotor vertical 4L drive shaft")
-        rot_sub.add("32270", Color.BLACK, pos=(0, -66, 0), rot=GEAR_Y, comment="Rotor top driven 12T bevel")
-        # Yellow 4032 (2x2 round plate with real axle hole!) threads directly onto 3705 vertical axle flush above 4185 hub!
-        rot_sub.add("4032", Color.YELLOW, pos=(0, -24, 0), comment="Yellow rotor hub cap 2x2 round")
-        rot_sub.add("4185", Color.YELLOW, pos=(0, -10, 0), rot=GEAR_Y, comment="Yellow rotor hub wheel")
+        # 3L LBG vertical shaft (4519: local Y=-57..+2) engages bevel (-60.5) by 6.5 LDU & Red 4032 (-2..+6) by 4.0 LDU, 4 LDU above clips!
+        rot_sub.add("4519", Color.LIGHT_BLUISH_GRAY, pos=(0, -27.5, 0), rot=AXLE_Y, comment="Rotor vertical 3L drive shaft")
+        rot_sub.add("32270", Color.BLACK, pos=(0, -60.5, 0), rot=GEAR_Y, comment="Rotor top driven 12T bevel")
+        # Yellow 4185 (-18..-6, 8 LDU clear below -26 bearing!) directly above Red 4032 (-6..-2 studs, -2..+6 plate)!
+        rot_sub.add("4185", Color.YELLOW, pos=(0, -12, 0), rot=GEAR_Y, comment="Yellow rotor hub wheel")
         rot_sub.add("4032", Color.RED, pos=(0, -2, 0), rot=rot_y(phase), comment="Red rotor hub plate")
 
         # Four axis-aligned 61252 Yellow clips snapped cleanly onto the 4 REAL (±10, ±10) studs of 4032 (ZERO clip overlap!)

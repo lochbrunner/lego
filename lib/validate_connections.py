@@ -361,8 +361,9 @@ EXPLICIT_HOLES: dict[str, list[tuple[Vec3, Vec3, str]]] = {
     "32072": [((0, 0, -10), (0, 0, 10), "axle")],
     "4185":  [
         ((0, 0, -10), (0, 0, 10), "axle"),
-        ((20, 0, -10), (20, 0, 10), "pin"), ((-20, 0, -10), (-20, 0, 10), "pin"),
         ((0, 20, -10), (0, 20, 10), "pin"), ((0, -20, -10), (0, -20, 10), "pin"),
+        ((17.3205, 10, -10), (17.3205, 10, 10), "pin"), ((-17.3205, 10, -10), (-17.3205, 10, 10), "pin"),
+        ((17.3205, -10, -10), (17.3205, -10, 10), "pin"), ((-17.3205, -10, -10), (-17.3205, -10, 10), "pin"),
     ],
     "3941":  [((0, 0, 0), (0, 24, 0), "axle")],
     "4032":  [((0, 0, 0), (0, 8, 0), "axle")],
@@ -437,6 +438,7 @@ AXLE_SEGMENTS: dict[str, tuple[Vec3, Vec3]] = {
     "3706":  ((-59.5, 0, 0), (59.5, 0, 0)),
     "44294": ((-69.5, 0, 0), (69.5, 0, 0)),
     "3707":  ((-79.5, 0, 0), (79.5, 0, 0)),
+    "60485": ((-89.5, 0, 0), (89.5, 0, 0)),
     "3737":  ((-99.5, 0, 0), (99.5, 0, 0)),
     "3708":  ((-119.5, 0, 0), (119.5, 0, 0)),
     "2736":  ((0.0, 0, 0), (17.5, 0, 0)),
@@ -1373,7 +1375,8 @@ def build_dof_sweep_poses(rig_def: dict) -> list[tuple[str, dict[str, float]]]:
     for sid, s in sliders.items():
         mn, mx = float(s["min"]), float(s["max"])
         if sid == "drive_deg":
-            samples = [45.0, 90.0, 135.0, 180.0, 270.0]
+            # Full 360° Pitman crank sweep (1.4x ratio -> covers 45°, 90°, 135°, 180°, 200°, 225°, 270°, 315°!)
+            samples = [32.0, 64.0, 96.0, 128.6, 142.9, 161.0, 193.0, 225.0, 270.0]
         elif sid == "steer_deg":
             samples = [mn, mn * 0.5, mx * 0.5, mx]
         elif sid == "mower_clutch":
@@ -1408,7 +1411,7 @@ def build_dof_sweep_poses(rig_def: dict) -> list[tuple[str, dict[str, float]]]:
     if "steer_deg" in sliders:
         combo["steer_deg"] = float(sliders["steer_deg"]["max"])
     if "drive_deg" in sliders:
-        combo["drive_deg"] = 120.0
+        combo["drive_deg"] = 128.6
     if "mower_fold_deg" in sliders:
         combo["mower_fold_deg"] = float(sliders["mower_fold_deg"]["max"])
     if "hitch_deg" in sliders:
@@ -1427,38 +1430,25 @@ def build_dof_sweep_poses(rig_def: dict) -> list[tuple[str, dict[str, float]]]:
         if "mower_fold_deg" in sliders and "mower_clutch" in sliders:
             combo_left["mower_fold_deg"] = 0.0
             combo_left["mower_clutch"] = 1.0
-            combo_left["drive_deg"] = 65.0
+            combo_left["drive_deg"] = 128.6
         poses.append(("combo_cut_left", combo_left))
 
     return poses
 
 
-_MATE_AXLES = {"32062", "4519", "3705", "32073", "3706", "44294", "3707", "3737", "3708"}
-_MATE_PINS = {"2780", "3673", "4274", "32054", "6558"}
 _MATE_TIRES_RIMS = {("23798", "15038"), ("32019", "86652"), ("70695", "56145"), ("61254", "42610"), ("3483", "42610")}
 _MATE_GEARS = {"32270", "32269", "62821", "6589", "94925", "18946", "3648b", "27938"}
-_MATE_CLIPS = {"61252", "11090", "48729b"}
-_MATE_BARS = {"2540", "87994", "30374"}
-_MATE_BEAMS = {"32523", "32316", "32524", "40490", "32525", "41239", "32278", "32140", "3700", "3701", "6541", "32017", "6632"}
 
 
 def _is_expected_mech_mate(a_sub: str, a_part: str, b_sub: str, b_part: str) -> bool:
+    """Only allow truly intentional sliding/meshing mates not already in verified_pairs (vp).
+    Never blindly ignore axles, pins, clips, or 15100 connectors — those must be verified in vp!"""
     pair = tuple(sorted((a_part, b_part)))
     if pair in _MATE_TIRES_RIMS and a_sub == b_sub:
         return True
-    if (a_part in _MATE_PINS or b_part in _MATE_PINS) and not (a_part in _MATE_PINS and b_part in _MATE_PINS):
-        return True
-    if (a_part in _MATE_AXLES or b_part in _MATE_AXLES) and not (a_part in _MATE_AXLES and b_part in _MATE_AXLES):
-        return True
     if pair in {("18947", "18948"), ("18946", "18947"), ("18947", "6641"), ("18946", "18948")}:
         return True
-    if pair == ("2736", "31794") or pair == ("3937", "3938") or pair == ("85861", "87994"):
-        return True
     if pair in {("2850b", "2851"), ("2851", "2852"), ("2852", "2853a")}:
-        return True
-    if (a_part == "15100" and b_part in _MATE_BEAMS) or (b_part == "15100" and a_part in _MATE_BEAMS):
-        return True
-    if (a_part in _MATE_CLIPS and b_part in _MATE_BARS) or (b_part in _MATE_CLIPS and a_part in _MATE_BARS):
         return True
     if a_part in _MATE_GEARS and b_part in _MATE_GEARS:
         return True

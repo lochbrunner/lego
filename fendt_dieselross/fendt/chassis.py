@@ -108,10 +108,9 @@ def build_chassis_submodels(
         frame.add("6558", Color.BLACK, pos=(sx * 40, S.Y_RAIL_LOW, -300), rot=AXLE_X, comment="Nose-rail-post 3L lock pin")
 
         # 3L Green side splice beam at X = ±60, Y = -134, Z = -260 (spans -280..-240 -> 20 LDU clear ahead of folded mower teeth!)
-        # Single 6558 3L pins lock nose+rail+splice at Z=-280 and mower hanger+rail+splice at Z=-260 (ZERO double pins!)
         frame.add("32523", Color.GREEN, pos=(sx * 60, S.Y_RAIL_LOW, -260), rot=BEAM_Z_HOLES_X, comment="Green lower rail splice 3L")
         frame.add("6558", Color.BLACK, pos=(sx * 40, S.Y_RAIL_LOW, -280), rot=AXLE_X, comment="Nose-rail-splice 3L lock pin")
-        frame.add("6558", Color.BLACK, pos=(sx * 40, S.Y_RAIL_LOW, -260), rot=AXLE_X, comment="Lower rail splice & mower hanger 3L pin")
+        frame.add("2780", Color.BLACK, pos=(sx * 50, S.Y_RAIL_LOW, -260), rot=AXLE_X, comment="Lower rail splice mid pin")
         frame.add("2780", Color.BLACK, pos=(sx * 50, S.Y_RAIL_LOW, -240), rot=AXLE_X, comment="Lower rail splice pin")
 
     # Inner cross-bearings along the 3-stud channel (100% clear of gears & throws!)
@@ -128,8 +127,8 @@ def build_chassis_submodels(
         frame.add("40490", Color.GREEN, pos=(sx * S.X_FRAME_RAIL, S.Y_CRANK, -260), rot=BEAM_Z_HOLES_X, comment="Green engine cradle rail 9L")
         frame.add("2780", Color.BLACK, pos=(sx * 50, S.Y_CRANK, -300), rot=AXLE_X, comment="Engine cradle front lock pin")
 
-    # Compact Steering Box Rear Cross-Tie at Z = -80 (15100 forward at Z=-100 -> zero conflict with rear pins!)
-    _add_perp_crossbar_z(frame, Color.GREEN, S.Y_PITMAN, -80.0, z_pin_dir=-1, comment="Steering box rear cross-tie 3L")
+    # Compact Steering Box Rear Cross-Tie at Z = -60 (15100 forward at Z=-80 -> 100% clear of Z=-140 bevel, Z=-100 cowl & Z=-60 seat pins!)
+    _add_perp_crossbar_z(frame, Color.GREEN, S.Y_PITMAN, -60.0, z_pin_dir=-1, comment="Steering box rear cross-tie 3L")
 
     # Green Cast-Iron Rear Axle Trumpets ("Achstrichter") — 5L 32316 beams pinned into 64179's REAL horizontal X-holes at Z = ±40!
     for sx in (-1, 1):

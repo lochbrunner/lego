@@ -97,16 +97,16 @@
 1 0 20 -114 320 1 0 0 0 0 -1 0 1 0 15100.dat
 0 // Trailer front crossbeam 3L lock pin
 1 0 20 -114 330 0 0 1 0 1 0 -1 0 0 2780.dat
-0 // Trailer ram crossbeam 3L
-1 2 0 -114 420 0 0 1 1 0 0 0 1 0 32523.dat
-0 // Trailer ram crossbeam 3L perp connector
-1 0 -20 -114 440 -1 0 0 0 0 -1 0 -1 0 15100.dat
-0 // Trailer ram crossbeam 3L lock pin
-1 0 -20 -114 430 0 0 1 0 1 0 -1 0 0 2780.dat
-0 // Trailer ram crossbeam 3L perp connector
-1 0 20 -114 440 1 0 0 0 0 -1 0 1 0 15100.dat
-0 // Trailer ram crossbeam 3L lock pin
-1 0 20 -114 430 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Trailer mid crossbeam 3L
+1 2 0 -114 500 0 0 1 1 0 0 0 1 0 32523.dat
+0 // Trailer mid crossbeam 3L perp connector
+1 0 -20 -114 480 -1 0 0 0 0 -1 0 -1 0 15100.dat
+0 // Trailer mid crossbeam 3L lock pin
+1 0 -20 -114 490 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Trailer mid crossbeam 3L perp connector
+1 0 20 -114 480 1 0 0 0 0 -1 0 1 0 15100.dat
+0 // Trailer mid crossbeam 3L lock pin
+1 0 20 -114 490 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Trailer rear crossbeam 3L
 1 2 0 -114 540 0 0 1 1 0 0 0 1 0 32523.dat
 0 // Trailer rear crossbeam 3L perp connector
@@ -354,7 +354,7 @@
 0 // Front headboard cap right 1x4
 1 70 60 -106 -310 1 0 0 0 1 0 0 0 1 2431.dat
 0 // Firewood log core 10L axle
-1 0 -66 -50 -152 0 0 1 0 1 0 -1 0 0 3737.dat
+1 0 -66 -50 -164 0 0 1 0 1 0 -1 0 0 3737.dat
 0 // Rustic firewood log cargo
 1 70 -66 -50 -56 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
@@ -374,7 +374,7 @@
 0 // Rustic firewood log cargo
 1 70 -66 -50 -248 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Firewood log core 10L axle
-1 0 -22 -50 -152 0 0 1 0 1 0 -1 0 0 3737.dat
+1 0 -22 -50 -164 0 0 1 0 1 0 -1 0 0 3737.dat
 0 // Rustic firewood log cargo
 1 308 -22 -50 -56 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
@@ -394,7 +394,7 @@
 0 // Rustic firewood log cargo
 1 308 -22 -50 -248 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Firewood log core 10L axle
-1 0 22 -50 -152 0 0 1 0 1 0 -1 0 0 3737.dat
+1 0 22 -50 -164 0 0 1 0 1 0 -1 0 0 3737.dat
 0 // Rustic firewood log cargo
 1 70 22 -50 -56 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
@@ -414,7 +414,7 @@
 0 // Rustic firewood log cargo
 1 70 22 -50 -248 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Firewood log core 10L axle
-1 0 66 -50 -152 0 0 1 0 1 0 -1 0 0 3737.dat
+1 0 66 -50 -164 0 0 1 0 1 0 -1 0 0 3737.dat
 0 // Rustic firewood log cargo
 1 308 66 -50 -56 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
@@ -434,7 +434,7 @@
 0 // Rustic firewood log cargo
 1 308 66 -50 -248 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Firewood log core 10L axle
-1 0 -44 -90 -152 0 0 1 0 1 0 -1 0 0 3737.dat
+1 0 -44 -90 -164 0 0 1 0 1 0 -1 0 0 3737.dat
 0 // Rustic firewood log cargo
 1 308 -44 -90 -56 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
@@ -454,7 +454,7 @@
 0 // Rustic firewood log cargo
 1 308 -44 -90 -248 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Firewood log core 10L axle
-1 0 0 -90 -152 0 0 1 0 1 0 -1 0 0 3737.dat
+1 0 0 -90 -164 0 0 1 0 1 0 -1 0 0 3737.dat
 0 // Rustic firewood log cargo
 1 70 0 -90 -56 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
@@ -474,7 +474,7 @@
 0 // Rustic firewood log cargo
 1 70 0 -90 -248 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Firewood log core 10L axle
-1 0 44 -90 -152 0 0 1 0 1 0 -1 0 0 3737.dat
+1 0 44 -90 -164 0 0 1 0 1 0 -1 0 0 3737.dat
 0 // Rustic firewood log cargo
 1 308 44 -90 -56 1 0 0 0 0 -1 0 1 0 3941.dat
 0 // Rustic firewood log cargo
