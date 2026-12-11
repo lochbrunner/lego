@@ -12,11 +12,14 @@ Multi-model repository for designing realistic, functional LEGO Technic & System
   - `bom_validator.py` — Single-model BOM validator & exporter (BrickLink XML, Pick a Brick CSV, Rebrickable CSV, Markdown)
   - `unified_bom.py` — Multi-model unified BOM merger & interactive checklist JSON generator
   - `validate_buildability.py` — Physical buildability auditor (3D OBB SAT beam clash, connectivity, ground clearance, solid overlap)
+  - `validate_connections.py` — Port-level LEGO realism & DRC verifier (stud/pin/axle/clip/U-joint physics, `DOUBLE_PIN_HOLE`, ground clearance, PTO continuity, multi-DOF sweeps)
   - `render_scene.py` — Blender 5.3 studio lighting, ImportLDraw loader, camera framing, and BVH collision check
   - `blender_rig_utils.py` — Shared Blender ZYX kinematic driver, control slider, orbiting camera, and H.264 MP4 helpers
   - `instruction_renderer.py` — Progressive step-by-step Blender 5.3 Cycles instruction renderer
   - `webgpu_exporter.py` — Reusable LDraw-to-WebGPU binary mesh compiler (`LMSH` v1), PBR color table & model catalog publisher
   - `docs_site_builder.py` — Shared GitHub Pages static site, A4-landscape PDF manual, and multi-model hub builder
+- **`tools/`** — Native C++ developer utilities (auto-compiled into `tools/bin/`, gitignored):
+  - `lego_inspector.cpp` — Fast C++17 triangle-exact 3D mesh collision checker & CPU cel-shaded software renderer (no Blender required)
 - **`data/rebrickable/`** — Shared local Rebrickable CSV dump & SQLite catalog index (`catalog.sqlite`, gitignored)
 - **`docs/`** — GitHub Pages root (deploy from `master` / `/docs`):
   - `index.html` — Auto-generated multi-model Collection Hub
@@ -24,9 +27,10 @@ Multi-model repository for designing realistic, functional LEGO Technic & System
   - `viewer/` — Reusable pure native **WebGPU** 3D LDraw visualizer (4× MSAA PBR GGX, 2048×2048 PCF shadows, live kinematic rig sliders, assembly scrubber, exploded view, drag-and-drop `.mpd`/`.ldr`)
   - `<model_slug>/` — Per-model landing page, interactive step viewer, parts checklist, `.mpd` models, downloadable BOMs, and printable PDF
 - **`scripts/`** — Automation scripts:
+  - `verify_all.py` — Unified local dev & CI verification suite (strict BOM, DRC, 128-pose parallel 3D mesh collision sweep, 9-panel visual audit contact sheet)
   - `render_on_g2.sh` — Turnkey GCP Spot `g2-standard-4` (1× NVIDIA L4) Blender Cycles OptiX render runner with 3-layer guaranteed immediate VM deletion
 - **Model Folders (one dedicated root folder per machine):**
-  - **`fendt_dieselross/`** — Classic 1950s Fendt Dieselross F24 + clutched *Mähbalken* & 4 interchangeable rear implements (1,184 pcs, 5 books, 28 steps)
+  - **`fendt_dieselross/`** — Classic 1950s Fendt Dieselross F24 + clutched *Mähbalken* & 4 interchangeable rear implements (1,194 pcs, 5 books, 28 steps)
     - `fendt/`, `implements/` — Tractor & implement Python LDraw generators
     - `models/` — Tracked LDraw `.mpd` source models
     - `bom/` — Tracked validated BOMs (individual + unified collection)
@@ -46,6 +50,25 @@ Multi-model repository for designing realistic, functional LEGO Technic & System
   - `-Y`: up (`+Y` is down)
   - `-Z`: front (maps to Blender `-Y`)
 
+## Local Development & Automated Verification
+
+`scripts/verify_all.py` runs the full physical & kinematic validation loop locally (auto-compiling `tools/lego_inspector.cpp` on first run) and is also enforced automatically on every push/PR via `.github/workflows/verify.yml`:
+
+```bash
+# Fast inner-loop check (~20s): rebuild + strict BOM + rest 3D collisions + DRC + coverage
+python3 scripts/verify_all.py --fast
+
+# Targeted mechanism sweep: check just one model & slider (e.g. Pitman crank or Zapfwelle lift)
+python3 scripts/verify_all.py --no-build --model fendt_dieselross --dof drive_deg
+python3 scripts/verify_all.py --no-build --model fendt_with_kreiselheuer --dof hitch_deg
+
+# Generate a 9-panel labeled visual audit contact sheet in ~3.5s (CPU renderer, no Blender needed!)
+python3 scripts/verify_all.py --no-build --no-dof --render-sheet audit_sheet.png
+
+# Full pre-push verification (parallel 128-pose strict 3D collision & connection sweep across all 5 rigs)
+python3 scripts/verify_all.py
+```
+
 ## Quick Commands
 
 ```bash
@@ -56,8 +79,9 @@ python3 lib/part_lookup.py info 70695
 # Rebuild all 9 Fendt Dieselross + Implement LDraw .mpd models
 python3 fendt_dieselross/build.py --all
 
-# Audit physical buildability (zero-clash, connectivity, ground clearance)
+# Audit physical buildability & port-level realism (zero-clash, connectivity, DRC, ground clearance)
 python3 lib/validate_buildability.py fendt_dieselross/models/*.mpd
+python3 lib/validate_connections.py --collide fendt_dieselross/models/*.mpd
 
 # Rebuild unified ordering BOM + GitHub Pages site + A4-landscape PDF manual
 python3 fendt_dieselross/build_bom.py

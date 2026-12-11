@@ -20,3 +20,8 @@ data/downloads/
 *.mp4
 *.mov
 *.webm
+
+# Compiled local dev binaries & temporary visual audit sheets
+tools/bin/
+audit_sheet*.png
+tmp_*.png

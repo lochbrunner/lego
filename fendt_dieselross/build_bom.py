@@ -7,6 +7,7 @@ Usage:
 
 from __future__ import annotations
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -26,8 +27,12 @@ MODELS = (
 )
 
 
-def main() -> None:
-    build_unified_bom(
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Build & validate unified Fendt Dieselross collection BOM.")
+    ap.add_argument("--strict", action="store_true", help="Exit non-zero if any BOM part/color ERROR is found")
+    args = ap.parse_args()
+
+    payload = build_unified_bom(
         MODELS,
         bom_dir=MODEL_DIR / "bom",
         docs_dir=ROOT / "docs" / "fendt_dieselross",
@@ -41,7 +46,12 @@ def main() -> None:
             "impl_kipper",
         ),
     )
+    err_count = int(payload.get("errors", 0))
+    if args.strict and err_count > 0:
+        print(f"ERROR: Unified BOM validation failed with {err_count} invalid part/color lot(s)!", file=sys.stderr)
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
