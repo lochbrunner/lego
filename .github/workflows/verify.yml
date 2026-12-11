@@ -24,6 +24,20 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Cache LDraw official parts library
+        id: cache-ldraw
+        uses: actions/cache@v4
+        with:
+          path: ~/ldraw
+          key: ldraw-complete-v1
+
+      - name: Download LDraw official parts library
+        if: steps.cache-ldraw.outputs.cache-hit != 'true'
+        run: |
+          curl -fsSL https://library.ldraw.org/library/updates/complete.zip -o /tmp/ldraw_complete.zip
+          unzip -q -o /tmp/ldraw_complete.zip -d ~
+          rm -f /tmp/ldraw_complete.zip
+
       - name: Verify generated LDraw models are up to date
         run: |
           python3 fendt_dieselross/build.py --all
