@@ -159,6 +159,7 @@ def _tractor_base_rig(default_mower: float = 0.0) -> dict:
                 ],
             },
             {"submodel": "steering_box_input", "terms": [{"slider": "steer_deg", "axis": "ry", "op": "scale", "k": 4}]},
+            {"submodel": "steering_uj_spider", "terms": [{"slider": "steer_deg", "axis": "ry", "op": "scale", "k": 4}]},
             {"submodel": "steering_column", "terms": [{"slider": "steer_deg", "axis": "ry", "op": "scale", "k": 4}]},
             # Mähbalken driving-ring clutch & unified closed-loop crank-slider-fold kinematics (0.00 LDU Pitman lock across 0..65°!):
             {"submodel": "mower_clutch_gear", "terms": [{"slider": "drive_deg", "axis": "rz", "op": "scale", "k": -1.4}]},

@@ -87,6 +87,21 @@ def parse_ldraw_bom(model_path: Path) -> Counter[tuple[str, int]]:
                     counts[(part_id, eff_col)] += 1
 
     walk(first_name, 16)
+
+    # Collapse articulated 3L U-joint LDraw subparts (2x 62520 ends + 1x 62519 center -> 1x 61903 complete assembly)
+    for col in list({c for p, c in counts if p in ("62520", "62519")}):
+        n_ends = counts.get(("62520", col), 0)
+        n_ctr = counts.get(("62519", col), 0)
+        n_complete = min(n_ends // 2, n_ctr)
+        if n_complete > 0:
+            counts[("61903", col)] += n_complete
+            counts[("62520", col)] -= n_complete * 2
+            counts[("62519", col)] -= n_complete
+            if counts[("62520", col)] == 0:
+                del counts[("62520", col)]
+            if counts[("62519", col)] == 0:
+                del counts[("62519", col)]
+
     return counts
 
 

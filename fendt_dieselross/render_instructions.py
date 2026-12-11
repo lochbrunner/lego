@@ -76,7 +76,7 @@ BOOKS: tuple[BookSpec, ...] = (
                 "tractor_s07",
                 "Towball Drag-Link Steering & Massive Rear Tractor Wheels",
                 "Connect the rigid 13L rear tie-rod, axle-locked Green Pitman arm with 2736 towball, exposed Green towball drag-link (31794 socket arms + 9L beam), vertical steering box bevel + U-joint column, and both 107×44 Red-rim rear tractor wheels.",
-                (("steering_tierod", None, None), ("steering_pitman", None, None), ("steering_draglink", None, None), ("steering_box_input", None, None), ("steering_column", None, None), ("rear_wheel_left", None, None), ("rear_wheel_right", None, None)),
+                (("steering_tierod", None, None), ("steering_pitman", None, None), ("steering_draglink", None, None), ("steering_box_input", None, None), ("steering_uj_spider", None, None), ("steering_column", None, None), ("rear_wheel_left", None, None), ("rear_wheel_right", None, None)),
                 -46.0, 22.0,
             ),
             StepSpec(

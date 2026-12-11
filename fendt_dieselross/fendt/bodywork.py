@@ -34,6 +34,7 @@ from lib.ldraw_builder import (
     rot_y,
     rot_z,
 )
+from . import specs as S
 
 HOOD_HINGE_POS = (0.0, -258.0, -150.0)
 
@@ -162,24 +163,44 @@ def build_bodywork_submodels(
         body.add("3062b", Color.BLACK, pos=(-90, ye, -200), comment="Tall Black vertical exhaust pipe")
     body.add("4599b", Color.BLACK, pos=(-90, -392, -200), rot=rot_y(-90), comment="Exhaust curved top spout")
 
-    # --- C) Solidly Anchored Open Green Instrument Cowl & Real Bonnet Hinge Bases (Z = -150, 20+ LDU clear ahead of steering column!) ---
-    # 6541 at even-20 (X=±60, Z=-100) -> 15573 (Z=-110) -> 15573 (X=±50, Z=-110) shifts cleanly onto odd-10 X=±50 & Z=-110 for 3020!
+    # --- C) Solidly Anchored Open Green Instrument Cowl, Steering Bearings & Real Bonnet Hinge Bases ---
+    # 6541 at even-20 (X=±60, Z=-100) -> 15573 (Z=-110) -> 15573 (X=±50, Z=-110) shifts cleanly onto odd-10 X=±50 & Z=-110!
     for sx in (-1, 1):
         body.add("6541", Color.GREEN, pos=(sx * 60, -164, -100), rot=rot_y(90), comment="Cowl base Technic brick 1x1")
         body.add("2780", Color.BLACK, pos=(sx * 50, -154, -100), rot=AXLE_X, comment="Cowl base rail pin")
         body.add("15573", Color.GREEN, pos=(sx * 60, -172, -110), rot=rot_y(90), comment="Cowl base Z half-stud jumper 1x2")
         body.add("15573", Color.GREEN, pos=(sx * 50, -180, -110), rot=IDENTITY, comment="Cowl base X half-stud jumper 1x2")
-        body.add("3020", Color.GREEN, pos=(sx * 40, -188, -120), rot=rot_y(90), comment="Cowl base bridge 2x4")
+        body.add("3023", Color.GREEN, pos=(sx * 50, -188, -140), rot=rot_y(90), comment="Cowl base front outer rail 1x2")
+        body.add("3023", Color.GREEN, pos=(sx * 50, -196, -120), rot=rot_y(90), comment="Cowl front-to-rear tie plate 1x2")
         for yd in (-212, -236):
             body.add("3004", Color.GREEN, pos=(sx * 40, yd, -150), comment="Slim open dashboard cowl")
         body.add("3024", Color.GREEN, pos=(sx * 50, -244, -150), comment="Cowl outer hinge base spacer 1x1")
         # Real LEGO Hinge Brick Base (3937 Green, rot_y(180) -> open hinge throat faces +Z opening direction -> 0 clash to 90°!)
         body.add("3937", Color.GREEN, pos=(sx * 40, -268, -150), rot=rot_y(180), comment="Real bonnet hinge base brick")
+    # Real vertical steering input bearing: 3709 (2x4 DBG Technic Plate with 3 Holes) centered at (0, -188, -140) -> center hole at X=0, Z=-140!
+    body.add("3709", Color.DARK_BLUISH_GRAY, pos=(0, -188, -140), comment="Vertical steering box bearing plate 2x4")
+    body.add("3795", Color.GREEN, pos=(0, -188, -100), comment="Rear steering column bearing deck 2x6")
+    # Real upper slanted steering column bearing: twin Green pillars at X=±20, Z=-120..-80 holding Black 87082 at (0, -274, -110) (+10.8 LDU clear of opening hood!)
+    for sx in (-1, 1):
+        body.add("15573", Color.GREEN, pos=(sx * 20, -196, -110), comment="Steering bearing mid jumper 1x2")
+        body.add("15573", Color.GREEN, pos=(sx * 20, -196, -90), comment="Steering bearing rear jumper 1x2")
+        body.add("3004", Color.GREEN, pos=(sx * 20, -220, -100), rot=rot_y(90), comment="Steering column pillar base 1x2")
+        body.add("3004", Color.GREEN, pos=(sx * 20, -244, -100), rot=rot_y(90), comment="Steering column pillar mid 1x2")
+        body.add("3023", Color.GREEN, pos=(sx * 20, -252, -100), rot=rot_y(90), comment="Steering column pillar spacer lower 1x2")
+        body.add("3023", Color.GREEN, pos=(sx * 20, -260, -100), rot=rot_y(90), comment="Steering column pillar spacer upper 1x2")
+        body.add("6541", Color.GREEN, pos=(sx * 20, -284, -110), rot=rot_y(90), comment="Steering column bearing Technic brick 1x1")
+    body.add(
+        "87082",
+        Color.BLACK,
+        pos=(0, -274, -110),
+        rot=rot_x(-S.STEER_COL_PITCH_DEG),
+        comment="Upper slanted steering column bearing hub",
+    )
     # 1x4 DBG bridge spans X=-40..+40 catching BOTH cowl inner studs (X=±30) AND carrying both vintage dials at X=±10!
     body.add("3710", Color.DARK_BLUISH_GRAY, pos=(0, -244, -150), comment="Slim instrument bridge 1x4")
     body.add("6141", Color.WHITE, pos=(-10, -252, -150), comment="Vintage dial gauge")
     body.add("6141", Color.RED, pos=(10, -252, -150), comment="Ignition warning lamp")
-    # Classic slender hand throttle mounted cleanly BEHIND cowl at (-60, -196, -90) clicking dead-on 3020 stud (-50, -188, -90)!
+    # Classic slender hand throttle mounted cleanly BEHIND cowl at (-60, -196, -90) clicking dead-on (-50, -188, -90) stud!
     body.add("3023", Color.DARK_BLUISH_GRAY, pos=(-60, -196, -90), comment="Throttle quadrant bracket 1x2")
     body.add("3957b", Color.LIGHT_BLUISH_GRAY, pos=(-70, -204, -90), rot=IDENTITY, comment="Hand throttle lever")
 

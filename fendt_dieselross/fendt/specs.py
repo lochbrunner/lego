@@ -43,8 +43,8 @@ Y_CYL_TOP = -240.0
 # Left front knuckle lateral inward 3L Green horn (6632, X=-120..-80) with vertical 2736 towball at (-80, -114, -400) ->
 # Exact 1:1 40-LDU lever ratio at both ends (Pitman rotates -steer_deg -> exact front/rear stroke match!)
 Z_STEER_BOX = -140.0
-Y_STEER_BOX = -212.0   # 18 LDU clear above vertical 12T steering bevel (-170) for 61903 U-joint!
-STEER_COL_PITCH_DEG = 26.0  # Classic upright tractor column reaching high to the driver!
+Y_STEER_BOX = -223.0        # Lower 62520 U-joint yoke sits 1 LDU clear above 3709 stud tops (Y=-192) and 5 LDU above deck (Y=-188)!
+STEER_COL_PITCH_DEG = 30.466  # Exact atan2(30, 51) slope passing dead-center through upper 87082 dashboard bearing at (0, -274, -110)!
 
 X_PITMAN = -62.0            # 6632 thin Green 3L arm 9 LDU clear outside X=-40 rail, 2736 collar flush at X=-67, ball at -79!
 Y_PITMAN = -154.0

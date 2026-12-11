@@ -7,7 +7,7 @@
       "slug": "fendt_dieselross",
       "title": "Fendt Dieselross F24 + M\u00e4hbalken",
       "subtitle": "589 pcs \u00b7 Working Steering, Engine, PTO, Hitch & Clutched Mower",
-      "pieces": 589,
+      "pieces": 610,
       "mpd": "../fendt_dieselross/models/fendt_dieselross.mpd",
       "rig": "../fendt_dieselross/data/rig_tractor.json",
       "default_cam": [
@@ -20,7 +20,7 @@
       "slug": "fendt_dieselross",
       "title": "Fendt + Kreiselheuer (Hay Tedder)",
       "subtitle": "737 pcs \u00b7 Coupled Articulating Zapfwelle Twin-Rotor Tedder",
-      "pieces": 737,
+      "pieces": 758,
       "mpd": "../fendt_dieselross/models/fendt_with_kreiselheuer.mpd",
       "rig": "../fendt_dieselross/data/rig_kreiselheuer.json",
       "default_cam": [
@@ -33,7 +33,7 @@
       "slug": "fendt_dieselross",
       "title": "Fendt + Kartoffelroder (Potato Digger)",
       "subtitle": "724 pcs \u00b7 Coupled Articulating Zapfwelle 6-Spoked Digger",
-      "pieces": 724,
+      "pieces": 745,
       "mpd": "../fendt_dieselross/models/fendt_with_kartoffelroder.mpd",
       "rig": "../fendt_dieselross/data/rig_kartoffelroder.json",
       "default_cam": [
@@ -46,7 +46,7 @@
       "slug": "fendt_dieselross",
       "title": "Fendt + Zweischar-Volldrehpflug",
       "subtitle": "671 pcs \u00b7 Coupled 180\u00b0 Reversible Moldboard Plow",
-      "pieces": 671,
+      "pieces": 692,
       "mpd": "../fendt_dieselross/models/fendt_with_drehpflug.mpd",
       "rig": "../fendt_dieselross/data/rig_drehpflug.json",
       "default_cam": [
@@ -59,7 +59,7 @@
       "slug": "fendt_dieselross",
       "title": "Fendt + Einachs-Kipper (Tipping Trailer)",
       "subtitle": "829 pcs \u00b7 Coupled Hydraulic Tipping Wooden Trailer",
-      "pieces": 829,
+      "pieces": 850,
       "mpd": "../fendt_dieselross/models/fendt_with_kipper.mpd",
       "rig": "../fendt_dieselross/data/rig_kipper.json",
       "default_cam": [

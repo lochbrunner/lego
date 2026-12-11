@@ -214,8 +214,8 @@ def render_visual_audit_sheet(out_png: Path, inspector_bin: Path) -> None:
     from PIL import Image, ImageDraw
 
     panels: list[tuple[str, str, dict[str, float], tuple[float, float, float], tuple[float, float, float], float, set[str]]] = [
-        ("Front Axle Clearance (steer=0°)", "fendt_dieselross", {"steer_deg": 0}, (0, -65, -680), (0, -68, -400), 32, set()),
-        ("Front Axle Lock (steer=+26°)", "fendt_dieselross", {"steer_deg": 26}, (0, -65, -680), (0, -68, -400), 32, set()),
+        ("Front Axle Clearance (steer=+26°)", "fendt_dieselross", {"steer_deg": 26}, (0, -65, -680), (0, -68, -400), 32, set()),
+        ("Steering U-Joint & Bearings (+26°)", "fendt_dieselross", {"steer_deg": 26, "hood_open_deg": 52}, (-42, -225, -245), (0, -215, -140), 40, set()),
         ("Mower Flywheel & Pitman (0°)", "fendt_dieselross", {"drive_deg": 0, "mower_fold_deg": 0, "mower_clutch": 1}, (-85, -40, -310), (15, -90, -220), 38, set()),
         ("Mower Flywheel & Pitman (180°)", "fendt_dieselross", {"drive_deg": 128.6, "mower_fold_deg": 0, "mower_clutch": 1}, (-85, -40, -310), (15, -90, -220), 38, set()),
         ("Zapfwelle (hitch=-12°)", "fendt_with_kreiselheuer", {"hitch_deg": -12}, (210, -215, 190), (0, -145, 165), 36, {"rear_wheel_right"}),

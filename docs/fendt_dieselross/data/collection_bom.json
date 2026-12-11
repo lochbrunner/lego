@@ -1,15 +1,15 @@
 {
   "title": "Classic 1950s Fendt Dieselross F24 \u2014 Complete 5-Model LEGO Collection",
-  "total_pieces": 1194,
-  "unique_lots": 213,
+  "total_pieces": 1213,
+  "unique_lots": 214,
   "errors": 0,
   "warnings": 3,
   "models": [
     {
       "key": "tractor",
       "title": "Fendt Dieselross F24 + M\u00e4hbalken",
-      "pieces": 589,
-      "unique_lots": 152,
+      "pieces": 608,
+      "unique_lots": 154,
       "errors": 0,
       "warnings": 2
     },
@@ -262,6 +262,24 @@
       }
     },
     {
+      "part": "3023",
+      "ldraw_part": "3023",
+      "name": "Plate 1 x 2",
+      "color": "Green",
+      "rb_color": 2,
+      "bl_color": 6,
+      "hex": "#237841",
+      "qty": 16,
+      "element_id": "302328",
+      "set_count": 766,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 16
+      }
+    },
+    {
       "part": "32062",
       "ldraw_part": "32062",
       "name": "Technic Axle 2 Notched",
@@ -433,6 +451,42 @@
       "models": {
         "kreiselheuer": 8,
         "kartoffelroder": 3
+      }
+    },
+    {
+      "part": "15573",
+      "ldraw_part": "15573",
+      "name": "Plate Special 1 x 2 with 1 Stud with Groove and Inside Stud Holder (Jumper)",
+      "color": "Green",
+      "rb_color": 2,
+      "bl_color": 6,
+      "hex": "#237841",
+      "qty": 10,
+      "element_id": "6092586",
+      "set_count": 278,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 10
+      }
+    },
+    {
+      "part": "3004",
+      "ldraw_part": "3004",
+      "name": "Brick 1 x 2",
+      "color": "Green",
+      "rb_color": 2,
+      "bl_color": 6,
+      "hex": "#237841",
+      "qty": 10,
+      "element_id": "300428",
+      "set_count": 496,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 10
       }
     },
     {
@@ -635,24 +689,6 @@
       "note": "common",
       "models": {
         "kipper": 8
-      }
-    },
-    {
-      "part": "3023",
-      "ldraw_part": "3023",
-      "name": "Plate 1 x 2",
-      "color": "Green",
-      "rb_color": 2,
-      "bl_color": 6,
-      "hex": "#237841",
-      "qty": 8,
-      "element_id": "302328",
-      "set_count": 766,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 8
       }
     },
     {
@@ -863,6 +899,24 @@
       }
     },
     {
+      "part": "6541",
+      "ldraw_part": "6541",
+      "name": "Technic Brick 1 x 1 with Pin Hole",
+      "color": "Green",
+      "rb_color": 2,
+      "bl_color": 6,
+      "hex": "#237841",
+      "qty": 7,
+      "element_id": "4542190",
+      "set_count": 56,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 7
+      }
+    },
+    {
       "part": "11090",
       "ldraw_part": "11090",
       "name": "Bar Holder with Clip",
@@ -881,24 +935,6 @@
       }
     },
     {
-      "part": "15573",
-      "ldraw_part": "15573",
-      "name": "Plate Special 1 x 2 with 1 Stud with Groove and Inside Stud Holder (Jumper)",
-      "color": "Green",
-      "rb_color": 2,
-      "bl_color": 6,
-      "hex": "#237841",
-      "qty": 6,
-      "element_id": "6092586",
-      "set_count": 278,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 6
-      }
-    },
-    {
       "part": "2540",
       "ldraw_part": "2540",
       "name": "Plate Special 1 x 2 Side Handle [Free Ends]",
@@ -909,24 +945,6 @@
       "qty": 6,
       "element_id": "4176649",
       "set_count": 49,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 6
-      }
-    },
-    {
-      "part": "3004",
-      "ldraw_part": "3004",
-      "name": "Brick 1 x 2",
-      "color": "Green",
-      "rb_color": 2,
-      "bl_color": 6,
-      "hex": "#237841",
-      "qty": 6,
-      "element_id": "300428",
-      "set_count": 496,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
@@ -1137,24 +1155,6 @@
         "tractor": 1,
         "kreiselheuer": 2,
         "kartoffelroder": 2
-      }
-    },
-    {
-      "part": "6541",
-      "ldraw_part": "6541",
-      "name": "Technic Brick 1 x 1 with Pin Hole",
-      "color": "Green",
-      "rb_color": 2,
-      "bl_color": 6,
-      "hex": "#237841",
-      "qty": 5,
-      "element_id": "4542190",
-      "set_count": 56,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 5
       }
     },
     {
@@ -1599,24 +1599,6 @@
       "models": {
         "tractor": 2,
         "kartoffelroder": 2
-      }
-    },
-    {
-      "part": "3020",
-      "ldraw_part": "3020",
-      "name": "Plate 2 x 4",
-      "color": "Green",
-      "rb_color": 2,
-      "bl_color": 6,
-      "hex": "#237841",
-      "qty": 3,
-      "element_id": "302028",
-      "set_count": 578,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 3
       }
     },
     {
@@ -2199,6 +2181,25 @@
       }
     },
     {
+      "part": "3020",
+      "ldraw_part": "3020",
+      "name": "Plate 2 x 4",
+      "color": "Dark Bluish Gray",
+      "rb_color": 72,
+      "bl_color": 85,
+      "hex": "#6C6E68",
+      "qty": 2,
+      "element_id": "4211065",
+      "set_count": 1740,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 1,
+        "kartoffelroder": 1
+      }
+    },
+    {
       "part": "3021",
       "ldraw_part": "3021",
       "name": "Plate 2 x 3",
@@ -2479,6 +2480,24 @@
       "qty": 2,
       "element_id": "4177421",
       "set_count": 202,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 2
+      }
+    },
+    {
+      "part": "3795",
+      "ldraw_part": "3795",
+      "name": "Plate 2 x 6",
+      "color": "Green",
+      "rb_color": 2,
+      "bl_color": 6,
+      "hex": "#237841",
+      "qty": 2,
+      "element_id": "6382502",
+      "set_count": 363,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
@@ -3049,18 +3068,18 @@
       "part": "3020",
       "ldraw_part": "3020",
       "name": "Plate 2 x 4",
-      "color": "Dark Bluish Gray",
-      "rb_color": 72,
-      "bl_color": 85,
-      "hex": "#6C6E68",
+      "color": "Green",
+      "rb_color": 2,
+      "bl_color": 6,
+      "hex": "#237841",
       "qty": 1,
-      "element_id": "4211065",
-      "set_count": 1740,
+      "element_id": "302028",
+      "set_count": 578,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
-        "kartoffelroder": 1
+        "tractor": 1
       }
     },
     {
@@ -3568,24 +3587,6 @@
       }
     },
     {
-      "part": "3795",
-      "ldraw_part": "3795",
-      "name": "Plate 2 x 6",
-      "color": "Green",
-      "rb_color": 2,
-      "bl_color": 6,
-      "hex": "#237841",
-      "qty": 1,
-      "element_id": "6382502",
-      "set_count": 363,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 1
-      }
-    },
-    {
       "part": "3941",
       "ldraw_part": "3941",
       "name": "Brick Round 2 x 2 with Axle Hole",
@@ -3938,6 +3939,24 @@
       "qty": 1,
       "element_id": "6313493",
       "set_count": 85,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 1
+      }
+    },
+    {
+      "part": "87082",
+      "ldraw_part": "87082",
+      "name": "Technic Pin Connector Hub with 2 Pins with Friction Ridges Lengthwise [Big Squared Pin Holes]",
+      "color": "Black",
+      "rb_color": 0,
+      "bl_color": 11,
+      "hex": "#05131D",
+      "qty": 1,
+      "element_id": "6366229",
+      "set_count": 153,
       "max_year": 2026,
       "status": "OK",
       "note": "common",

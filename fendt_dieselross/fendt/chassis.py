@@ -339,20 +339,32 @@ def build_chassis_submodels(
     for z_pin in (-60, -80, -100, -120, -140, -180, -200):
         draglink.add("2780", Color.BLACK, pos=(10, 0, z_pin), rot=AXLE_X, comment="Drag-link socket-to-beam lock pin")
 
-    # Vertical Steering Box Input Bevel (18 LDU clear below 61903 U-joint at (0, -212, -140), dead-on mesh at Y=-170!)
-    steer_input = proj.submodel("steering_box_input", "Vertical Steering Gearbox Input Bevel")
+    # Vertical Steering Box Input Bevel + Coaxial Lower U-Joint Yoke (pivoted at (0, -218, -140), supported by 3709 bearing at Y=-188!)
+    steer_input = proj.submodel("steering_box_input", "Vertical Steering Gearbox Input Bevel & Lower U-Joint Yoke")
     subs["steering_box_input"] = steer_input
-    steer_input.add("32062", Color.BLACK, pos=(0, 32, 0), rot=AXLE_Y, comment="Steering bevel vertical 2L axle")
-    steer_input.add("32270", Color.BLACK, pos=(0, 42, 0), rot=GEAR_Y, comment="Steering box vertical 12T input bevel")
+    steer_input.add("32062", Color.BLACK, pos=(0, 39, 0), rot=AXLE_Y, comment="Steering bevel vertical 2L axle")
+    steer_input.add("32270", Color.BLACK, pos=(0, 53, 0), rot=GEAR_Y, comment="Steering box vertical 12T input bevel")
+    steer_input.add(
+        "62520",
+        Color.LIGHT_BLUISH_GRAY,
+        pos=(0, 0, 0),
+        rot=mat_mul(GEAR_Y, ((0, -1, 0), (-1, 0, 0), (0, 0, -1))),
+        comment="Steering U-joint 3L lower yoke (vertical coaxial)",
+    )
 
-    # Slanted Tall Vintage Steering Column & 3-Spoke Steering Wheel (pivoted at U-joint (0, -212, -140))
+    # Center U-Joint Cross Spider (62519, bisecting vertical input shaft and slanted steering column!)
+    steer_uj_spider = proj.submodel("steering_uj_spider", "Steering Universal Joint Center Cross Spider")
+    subs["steering_uj_spider"] = steer_uj_spider
+    steer_uj_spider.add("62519", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 0), rot=GEAR_Y, comment="Steering U-joint 3L center spider")
+
+    # Slanted Tall Vintage Steering Column & 3-Spoke Steering Wheel (coaxial upper 62520 yoke + 8L axle passing through 87082 dashboard bearing!)
     steer_col = proj.submodel("steering_column", "Tall Classic Steering Column & 3-Spoke Wheel")
     subs["steering_column"] = steer_col
-    steer_col.add("61903", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 0), rot=GEAR_Y, comment="Steering U-joint 3L")
-    steer_col.add("3707", Color.BLACK, pos=(0, -90, 0), rot=AXLE_Y, comment="Tall steering column 8L axle")
-    steer_col.add("62462", Color.BLACK, pos=(0, -82, 0), rot=AXLE_Y, comment="Steering column tube lower")
-    steer_col.add("62462", Color.BLACK, pos=(0, -122, 0), rot=AXLE_Y, comment="Steering column tube upper")
-    steer_col.add("2819", Color.BLACK, pos=(0, -172, 0), comment="Classic 3-spoke steering wheel")
+    steer_col.add("62520", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 0), rot=GEAR_Y, comment="Steering U-joint 3L upper yoke (column coaxial)")
+    steer_col.add("3707", Color.BLACK, pos=(0, -94, 0), rot=AXLE_Y, comment="Tall steering column 8L axle")
+    steer_col.add("62462", Color.BLACK, pos=(0, -90, 0), rot=AXLE_Y, comment="Steering column tube lower")
+    steer_col.add("62462", Color.BLACK, pos=(0, -130, 0), rot=AXLE_Y, comment="Steering column tube upper")
+    steer_col.add("2819", Color.BLACK, pos=(0, -176, 0), comment="Classic 3-spoke steering wheel")
 
     # =========================================================================
     # 6. WORKING LEVER-OPERATED WORM-GEAR REAR 3-POINT HITCH (TRUE PARALLEL 4-BAR!)
@@ -455,12 +467,18 @@ def build_chassis_submodels(
         steer_input,
         pos=(0, S.Y_STEER_BOX, S.Z_STEER_BOX),
         rot=rot_y(steer_deg * 4.0),
-        comment="Vertical steering gearbox input bevel",
+        comment="Vertical steering gearbox input bevel & lower U-joint yoke",
+    )
+    proj.main.add_submodel(
+        steer_uj_spider,
+        pos=(0, S.Y_STEER_BOX, S.Z_STEER_BOX),
+        rot=mat_mul(rot_x(-S.STEER_COL_PITCH_DEG * 0.5), rot_y(steer_deg * 4.0)),
+        comment="Steering universal joint center cross spider (bisected)",
     )
     proj.main.add_submodel(
         steer_col,
         pos=(0, S.Y_STEER_BOX, S.Z_STEER_BOX),
-        rot=rot_x(-S.STEER_COL_PITCH_DEG),
+        rot=mat_mul(rot_x(-S.STEER_COL_PITCH_DEG), rot_y(steer_deg * 4.0)),
         comment="Tall vintage steering column & 3-spoke wheel",
     )
     proj.main.step()

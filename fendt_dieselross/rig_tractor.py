@@ -89,6 +89,7 @@ def build_kinematic_rig(studio_col: bpy.types.Collection, max_v: Vector) -> bpy.
     pitman = prep("steering_pitman")
     draglink = prep("steering_draglink")
     box_in = prep("steering_box_input")
+    uj_spider = prep("steering_uj_spider")
     col = prep("steering_column")
 
     # Front knuckles + front mini-mudguards steer smoothly around vertical kingpins
@@ -112,8 +113,9 @@ def build_kinematic_rig(studio_col: bpy.types.Collection, max_v: Vector) -> bpy.
     add_driver(draglink, "rotation_euler", 0, ctrl, "steer_deg", "-pi/2 + atan2(40.0 * (1.0 - cos(radians(v))), 260.0)")
     add_driver(draglink, "rotation_euler", 1, ctrl, "steer_deg", "atan2(1.0 + 40.0 * (1.0 - cos(radians(v))), 260.0)")
 
-    # Vertical steering box input bevel + slanted 3-spoke steering wheel spin cleanly on-axis!
+    # Vertical steering box input bevel + articulated U-joint spider + slanted 3-spoke steering wheel spin cleanly on-axis!
     add_driver(box_in, "rotation_euler", 1, ctrl, "steer_deg", "radians(v) * 4.0")
+    add_driver(uj_spider, "rotation_euler", 1, ctrl, "steer_deg", "radians(v) * 4.0")
     add_driver(col, "rotation_euler", 1, ctrl, "steer_deg", "radians(v) * 4.0")
 
     # 3. Right-Side Clutched, Folding & Reciprocating Mähbalken (Sickle-Bar Mower)

@@ -339,9 +339,13 @@ EXPLICIT_HOLES: dict[str, list[tuple[Vec3, Vec3, str]]] = {
     "6536":  [((-10, 0, 0), (10, 0, 0), "axle"), ((0, 20, -10), (0, 20, 10), "pin")],
     "59443": [((0, 0, -20), (0, 0, 20), "axle")],
     "61903": [((0, 0, -30), (0, 0, -10), "axle"), ((0, 0, 10), (0, 0, 30), "axle")],
+    "62520": [((0, 0, 10), (0, 0, 30), "axle")],
     "62462": [((-20, 0, 0), (20, 0, 0), "pin")],
     "6641":  [((-10, 0, -20), (10, 0, -20), "axle"), ((0, 0, -11), (0, 0, 6), "axle")],
     "15100": [((0, -10, 0), (0, 10, 0), "pin")],
+    "87082": [((0, -10, 0), (0, 10, 0), "pin")],
+    "3709":  [((-20, 0, 0), (-20, 8, 0), "pin"), ((0, 0, 0), (0, 8, 0), "pin"), ((20, 0, 0), (20, 8, 0), "pin")],
+    "3709b": [((-20, 0, 0), (-20, 8, 0), "pin"), ((0, 0, 0), (0, 8, 0), "pin"), ((20, 0, 0), (20, 8, 0), "pin")],
     "18948": [((0, 0, -30), (0, 0, 30), "axle")],
     "18946": [((0, 0, -10), (0, 0, 10), "pin")],   # Free-spinning clutch gear rides on 18948 / pin
     "3713":  [((0, 0, -10), (0, 0, 10), "axle")],
@@ -428,6 +432,7 @@ PIN_SEGMENTS: dict[str, list[tuple[Vec3, Vec3, float, str]]] = {
     ],
     "4274":  [((-10, 0, 0), (1, 0, 0), 9.0, "pin-1L")],
     "15100": [((20, 0, 0), (1, 0, 0), 9.0, "pin-1L")],
+    "87082": [((-20, 0, 0), (1, 0, 0), 9.0, "left-1L"), ((20, 0, 0), (1, 0, 0), 9.0, "right-1L")],
 }
 
 # Axle segments: (p0, p1) in local coords
@@ -516,6 +521,8 @@ def get_antistud_spec(pid: str) -> AntiStudSpec | None:
         "3022":  AntiStudSpec(8, [(-10, -10), (10, -10), (-10, 10), (10, 10), (0, 0)], 20, 20),
         "3021":  AntiStudSpec(8, [(x, z) for x in (-20, 0, 20) for z in (-10, 10)] + [(-10, 0), (10, 0)], 30, 20),
         "3020":  AntiStudSpec(8, [(x, z) for x in (-30, -10, 10, 30) for z in (-10, 10)] + [(-20, 0), (0, 0), (20, 0)], 40, 20),
+        "3709":  AntiStudSpec(8, [(x, z) for x in (-30, -10, 10, 30) for z in (-10, 10)], 40, 20),
+        "3709b": AntiStudSpec(8, [(x, z) for x in (-30, -10, 10, 30) for z in (-10, 10)], 40, 20),
         "3795":  AntiStudSpec(8, [(x, z) for x in (-50, -30, -10, 10, 30, 50) for z in (-10, 10)] + [(-40 + 20 * i, 0) for i in range(5)], 60, 20),
         "3034":  AntiStudSpec(8, [(x, z) for x in range(-70, 71, 20) for z in (-10, 10)] + [(x, 0) for x in range(-60, 61, 20)], 80, 20),
         "3032":  AntiStudSpec(8, [(x, z) for x in (-50, -30, -10, 10, 30, 50) for z in (-30, -10, 10, 30)] + [(x, z) for x in (-40, -20, 0, 20, 40) for z in (-20, 0, 20)], 60, 40),
@@ -540,6 +547,7 @@ def get_antistud_spec(pid: str) -> AntiStudSpec | None:
         # Bricks (y_bot = 24)
         "3005":  AntiStudSpec(24, [(0, 0)], 10, 10),
         "3004":  AntiStudSpec(24, [(-10, 0), (10, 0)], 20, 10),
+        "3622":  AntiStudSpec(24, [(-20, 0), (0, 0), (20, 0)], 30, 10),
         "3010":  AntiStudSpec(24, [(-30, 0), (-10, 0), (10, 0), (30, 0)], 40, 10),
         "3009":  AntiStudSpec(24, [(-50, 0), (-30, 0), (-10, 0), (10, 0), (30, 0), (50, 0)], 60, 10),
         "3008":  AntiStudSpec(24, [(-70 + 20 * i, 0) for i in range(8)], 80, 10),
@@ -1030,6 +1038,30 @@ def verify_parts_connections(
                     if ap.idx in axle_hits_map:
                         axle_hits_map[ap.idx].add(uj.idx)
 
+    # Articulated 3L Universal Joint subparts (62519 spider <-> twin 62520 yokes sharing exact pivot center!)
+    spiders = [p for p in parts if p.part == "62519"]
+    yokes = [p for p in parts if p.part == "62520"]
+    for sp in spiders:
+        sp_ax = v_norm(m_vec(sp.rot, (0.0, 0.0, 1.0)))
+        matched_yokes: list[PlacedPart] = []
+        for yk in yokes:
+            dist = v_len(v_sub(sp.pos, yk.pos))
+            yk_ax = v_norm(m_vec(yk.rot, (0.0, 0.0, 1.0)))
+            cos_ang = abs(v_dot(sp_ax, yk_ax))
+            if dist <= 1.2 and cos_ang >= 0.70:
+                bend_deg = math.degrees(math.acos(min(1.0, cos_ang)))
+                add_edge(sp.idx, yk.idx, "UJOINT", f"62519<->62520 bend={bend_deg:.1f}deg", dist)
+                matched_yokes.append(yk)
+        if len(matched_yokes) < 2:
+            report.findings.append(
+                Finding("ERROR", "UJOINT_INCOMPLETE", sp.idx, f"{_part_label(sp)} only connected to {len(matched_yokes)}/2 62520 yokes!")
+            )
+        else:
+            for i in range(len(matched_yokes)):
+                for j in range(i + 1, len(matched_yokes)):
+                    y1, y2 = matched_yokes[i], matched_yokes[j]
+                    add_edge(y1.idx, y2.idx, "UJOINT", "62520<->62520 shared-spider", v_len(v_sub(y1.pos, y2.pos)))
+
     # Emit axle engagement errors/warnings now that both straight holes AND bendable U-joint sockets are counted
     for p_idx, hits in axle_hits_map.items():
         p = parts[p_idx]
@@ -1333,18 +1365,18 @@ def verify_parts_connections(
                             )
                         )
 
-    # 13c. U-joint visual bisection threshold (warn if rigid 61903 mesh bends > 28° to either mating shaft)
+    # 13c. U-joint visual bisection threshold (warn if rigid 61903 mesh bends > 21° to either mating shaft)
     for e in edges:
         if e.kind == "UJOINT":
             m_bend = re.search(r"bend=([0-9.]+)deg", e.detail)
-            if m_bend and float(m_bend.group(1)) > 28.0:
+            if m_bend and float(m_bend.group(1)) > 21.0:
                 bend_deg = float(m_bend.group(1))
                 report.findings.append(
                     Finding(
                         "WARN",
                         "UJOINT_UNBISECTED",
                         e.a,
-                        f"High single-side U-joint angle ({bend_deg:.1f}° > 28°; consider bisecting 61903): {_part_label(parts[e.a])} <-> {_part_label(parts[e.b])}",
+                        f"High single-side U-joint angle ({bend_deg:.1f}° > 21°; bisect or articulate 61903): {_part_label(parts[e.a])} <-> {_part_label(parts[e.b])}",
                     )
                 )
 

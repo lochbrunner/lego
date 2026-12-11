@@ -482,6 +482,14 @@ def export_parts_catalog(docs_root: Path) -> None:
                     "part": lot.rebrickable_part,
                     "name": lot.part_name,
                 }
+        # Mirror complete 61903 U-joint catalog metadata onto articulated subparts (62520 yokes & 62519 spider)
+        for sub_part in ("62520", "62519"):
+            if "61903" in by_part and sub_part not in by_part:
+                by_part[sub_part] = dict(by_part["61903"])
+            for k, v in list(by_key.items()):
+                if k.startswith("61903:"):
+                    sub_key = f"{sub_part}:{k.split(':', 1)[1]}"
+                    by_key.setdefault(sub_key, dict(v))
 
     out_json.write_text(
         json.dumps({"byKey": by_key, "byPart": by_part}, indent=None, separators=(",", ":")),

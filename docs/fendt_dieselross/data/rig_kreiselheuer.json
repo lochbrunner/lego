@@ -331,6 +331,17 @@
       ]
     },
     {
+      "submodel": "steering_uj_spider",
+      "terms": [
+        {
+          "slider": "steer_deg",
+          "axis": "ry",
+          "op": "scale",
+          "k": 4
+        }
+      ]
+    },
+    {
       "submodel": "steering_column",
       "terms": [
         {
