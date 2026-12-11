@@ -150,9 +150,10 @@ struct VOut {
 fn vs_main(v : VIn) -> VOut {
   let model = mat4x4<f32>(v.m0, v.m1, v.m2, v.m3);
   let wp = model * vec4<f32>(v.pos, 1.0);
-  // Uniformly scaled rigid/mirrored LDraw submodels -> upper 3x3 normal transform (renormalized in FS)
+  // Uniformly scaled rigid/mirrored LDraw submodels -> upper 3x3 normal transform (renormalized safely in FS)
   let nMat = mat3x3<f32>(v.m0.xyz, v.m1.xyz, v.m2.xyz);
-  let wn = normalize(nMat * v.norm);
+  let rawN = nMat * v.norm;
+  let wn = select(vec3<f32>(0.0, 1.0, 0.0), normalize(rawN), dot(rawN, rawN) > 1e-10);
 
   let lp = frame.lightViewProj * wp;
   let lndc = lp.xyz / lp.w;
@@ -169,6 +170,12 @@ fn vs_main(v : VIn) -> VOut {
 }
 
 const PI : f32 = 3.14159265;
+
+fn fresnelSchlick5(cosTheta : f32) -> f32 {
+  let om = clamp(1.0 - cosTheta, 0.0, 1.0);
+  let om2 = om * om;
+  return om2 * om2 * om;
+}
 
 fn sampleShadowPCF(sc : vec3<f32>, ndotl : f32) -> f32 {
   if (frame.params.x < 0.5) { return 1.0; }
@@ -188,10 +195,11 @@ fn sampleShadowPCF(sc : vec3<f32>, ndotl : f32) -> f32 {
 fn evalLightGGX(N : vec3<f32>, V : vec3<f32>, L : vec3<f32>, radiance : vec3<f32>, albedo : vec3<f32>, rough : f32, metal : f32) -> vec3<f32> {
   let NdotL = max(dot(N, L), 0.0);
   if (NdotL <= 0.0) { return vec3<f32>(0.0); }
-  let H = normalize(V + L);
+  let hv = V + L;
+  let H = hv / max(length(hv), 1e-5);
   let NdotV = max(dot(N, V), 0.001);
   let NdotH = max(dot(N, H), 0.0);
-  let HdotV = max(dot(H, V), 0.0);
+  let HdotV = clamp(dot(H, V), 0.0, 1.0);
 
   let a = max(rough * rough, 0.004);
   let a2 = a * a;
@@ -204,7 +212,7 @@ fn evalLightGGX(N : vec3<f32>, V : vec3<f32>, L : vec3<f32>, radiance : vec3<f32
   let G = g1v * g1l;
 
   let F0 = mix(vec3<f32>(0.042), albedo, metal);
-  let F = F0 + (vec3<f32>(1.0) - F0) * pow(1.0 - HdotV, 5.0);
+  let F = F0 + (vec3<f32>(1.0) - F0) * fresnelSchlick5(HdotV);
 
   let spec = (D * G * F) / (4.0 * NdotV * NdotL + 0.001);
   let kD = (vec3<f32>(1.0) - F) * (1.0 - metal);
@@ -212,14 +220,17 @@ fn evalLightGGX(N : vec3<f32>, V : vec3<f32>, L : vec3<f32>, radiance : vec3<f32
 }
 
 fn acesToneMap(x : vec3<f32>) -> vec3<f32> {
+  let cx = max(x, vec3<f32>(0.0));
   let a = 2.51; let b = 0.03; let c = 2.43; let d = 0.59; let e = 0.14;
-  return clamp((x * (a * x + b)) / (x * (c * x + d) + e), vec3<f32>(0.0), vec3<f32>(1.0));
+  return clamp((cx * (a * cx + b)) / (cx * (c * cx + d) + e), vec3<f32>(0.0), vec3<f32>(1.0));
 }
 
 @fragment
 fn fs_main(in : VOut, @builtin(front_facing) isFront : bool) -> @location(0) vec4<f32> {
-  let N = normalize(select(-in.worldNorm, in.worldNorm, isFront));
-  let V = normalize(frame.camPos.xyz - in.worldPos);
+  let rawN = select(-in.worldNorm, in.worldNorm, isFront);
+  let N = select(vec3<f32>(0.0, 1.0, 0.0), normalize(rawN), dot(rawN, rawN) > 1e-10);
+  let vVec = frame.camPos.xyz - in.worldPos;
+  let V = vVec / max(length(vVec), 1e-5);
   let albedo = in.baseColor.rgb;
   let rough = clamp(in.roughMetalSel.x, 0.05, 0.96);
   let metal = clamp(in.roughMetalSel.y, 0.0, 1.0);
@@ -244,19 +255,20 @@ fn fs_main(in : VOut, @builtin(front_facing) isFront : bool) -> @location(0) vec
   let R = reflect(-V, N);
   let envSpecCol = mix(vec3<f32>(0.36, 0.38, 0.40), vec3<f32>(0.90, 0.93, 0.96), smoothstep(-0.15, 0.55, R.y));
   let F0 = mix(vec3<f32>(0.042), albedo, metal);
-  let fres = F0 + (vec3<f32>(1.0) - F0) * pow(1.0 - max(dot(N, V), 0.0), 5.0);
+  let fres = F0 + (vec3<f32>(1.0) - F0) * fresnelSchlick5(clamp(dot(N, V), 0.0, 1.0));
   color += albedo * (1.0 - metal) * envDiff * mix(0.76, 1.0, keyShadow);
   color += envSpecCol * fres * (1.0 - rough * 0.72) * 0.46;
 
   if (selected > 0.5) {
-    let selRim = pow(1.0 - max(dot(N, V), 0.0), 2.0);
+    let omSel = clamp(1.0 - max(dot(N, V), 0.0), 0.0, 1.0);
+    let selRim = omSel * omSel;
     let selGlow = vec3<f32>(2.6, 1.95, 0.18);
     color = mix(color, selGlow, 0.24 + 0.54 * selRim) + selGlow * 0.12;
   }
 
   let exposed = acesToneMap(color * frame.camPos.w);
-  let srgb = pow(exposed, vec3<f32>(1.0 / 2.2));
-  let alpha = in.baseColor.a * frame.params.y;
+  let srgb = pow(max(exposed, vec3<f32>(0.0)), vec3<f32>(1.0 / 2.2));
+  let alpha = select(in.baseColor.a * frame.params.y, 1.0, in.baseColor.a >= 0.99 && frame.params.y >= 0.99);
   return vec4<f32>(srgb, alpha);
 }
 `;
@@ -291,7 +303,8 @@ fn vs_main(v : VIn) -> VOut {
   let wp = model * vec4<f32>(v.pos, 1.0);
   // Nudge edge by 0.0012 world units (~0.3 LDU = 0.12 mm) toward camera: eliminates z-fighting
   // without ever pulling back-face or interior brick edges through opaque surfaces!
-  let toCam = normalize(frame.camPos.xyz - wp.xyz);
+  let vVec = frame.camPos.xyz - wp.xyz;
+  let toCam = vVec / max(length(vVec), 1e-5);
   let cp = frame.viewProj * vec4<f32>(wp.xyz + toCam * 0.0012, 1.0);
   var out : VOut;
   out.clipPos = cp;
@@ -325,13 +338,9 @@ struct VOut {
 };
 
 @vertex
-fn vs_main(@builtin(vertex_index) vid : u32) -> VOut {
-  var quad = array<vec2<f32>, 6>(
-    vec2<f32>(-1.0, -1.0), vec2<f32>( 1.0, -1.0), vec2<f32>( 1.0,  1.0),
-    vec2<f32>(-1.0, -1.0), vec2<f32>( 1.0,  1.0), vec2<f32>(-1.0,  1.0),
-  );
+fn vs_main(@location(0) quadPos : vec2<f32>) -> VOut {
   let ext = max(frame.params.w * 7.5, 4.0);
-  let p = quad[vid] * ext;
+  let p = quadPos * ext;
   let wp = vec4<f32>(frame.floorParams.x + p.x, frame.params.z - 0.001, frame.floorParams.z + p.y, 1.0);
   let lp = frame.lightViewProj * wp;
   let lndc = lp.xyz / lp.w;
@@ -344,10 +353,8 @@ fn vs_main(@builtin(vertex_index) vid : u32) -> VOut {
 
 @fragment
 fn fs_main(in : VOut) -> @location(0) vec4<f32> {
-  if (frame.floorParams.w < 0.5) { discard; }
   let d = length(in.worldPos.xz - frame.floorParams.xz) / max(frame.params.w * 3.8, 1.0);
-  let fade = 1.0 - smoothstep(0.65, 1.85, d);
-  if (fade <= 0.005) { discard; }
+  let fade = (1.0 - smoothstep(0.65, 1.85, d)) * step(0.5, frame.floorParams.w);
 
   var sh = 1.0;
   if (frame.params.x > 0.5) {
@@ -364,7 +371,7 @@ fn fs_main(in : VOut) -> @location(0) vec4<f32> {
     sh = select(1.0, acc / 9.0, inB);
   }
 
-  // Subtle studio radial floor + soft cast shadow + subtle stud grid lines
+  // Subtle studio radial floor + soft cast shadow (no discard; alpha=0 outside radius is a clean blend no-op)
   let baseFloor = mix(vec3<f32>(0.855, 0.870, 0.865), vec3<f32>(0.915, 0.925, 0.922), clamp(1.0 - d * 0.5, 0.0, 1.0));
   let shadowed = baseFloor * mix(0.64, 1.0, sh);
   return vec4<f32>(shadowed, fade);
@@ -419,7 +426,7 @@ export class WebGPULegoEngine {
     this.context.configure({
       device: this.device,
       format: this.format,
-      alphaMode: "premultiplied",
+      alphaMode: "opaque",
     });
 
     // Uniform buffer: 2 mat4 (128B) + 4 vec4 (64B) = 192 bytes (aligned 256B)
@@ -427,6 +434,17 @@ export class WebGPULegoEngine {
       size: 256,
       usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST,
     });
+
+    // Dedicated unit-quad vertex buffer for the Studio Floor (avoids 0-vertex-buffer pipeline transitions)
+    const floorQuad = new Float32Array([
+      -1, -1,  1, -1,  1,  1,
+      -1, -1,  1,  1, -1,  1,
+    ]);
+    this.floorVBuf = this.device.createBuffer({
+      size: floorQuad.byteLength,
+      usage: GPUBufferUsage.VERTEX | GPUBufferUsage.COPY_DST,
+    });
+    this.device.queue.writeBuffer(this.floorVBuf, 0, floorQuad);
 
     this.shadowTex = this.device.createTexture({
       size: [SHADOW_SIZE, SHADOW_SIZE],
@@ -495,6 +513,15 @@ export class WebGPULegoEngine {
       stepMode: "vertex",
       attributes: [{ shaderLocation: 0, offset: 0, format: "float32x3" }],
     };
+    const floorVertLayout = {
+      arrayStride: 8,
+      stepMode: "vertex",
+      attributes: [{ shaderLocation: 0, offset: 0, format: "float32x2" }],
+    };
+    const alphaBlendKeepDstAlpha = {
+      color: { srcFactor: "src-alpha", dstFactor: "one-minus-src-alpha", operation: "add" },
+      alpha: { srcFactor: "zero", dstFactor: "one", operation: "add" },
+    };
 
     // 1. Shadow depth pipeline
     this.shadowPipeline = dev.createRenderPipeline({
@@ -539,15 +566,7 @@ export class WebGPULegoEngine {
       fragment: {
         module: pbrMod,
         entryPoint: "fs_main",
-        targets: [
-          {
-            format: this.format,
-            blend: {
-              color: { srcFactor: "src-alpha", dstFactor: "one-minus-src-alpha", operation: "add" },
-              alpha: { srcFactor: "one", dstFactor: "one-minus-src-alpha", operation: "add" },
-            },
-          },
-        ],
+        targets: [{ format: this.format, blend: alphaBlendKeepDstAlpha }],
       },
       primitive: { topology: "triangle-list", cullMode: "none" },
       depthStencil: { format: "depth24plus", depthWriteEnabled: false, depthCompare: "less" },
@@ -579,41 +598,25 @@ export class WebGPULegoEngine {
       fragment: {
         module: edgeMod,
         entryPoint: "fs_main",
-        targets: [
-          {
-            format: this.format,
-            blend: {
-              color: { srcFactor: "src-alpha", dstFactor: "one-minus-src-alpha", operation: "add" },
-              alpha: { srcFactor: "one", dstFactor: "one-minus-src-alpha", operation: "add" },
-            },
-          },
-        ],
+        targets: [{ format: this.format, blend: alphaBlendKeepDstAlpha }],
       },
       primitive: { topology: "line-list" },
       depthStencil: { format: "depth24plus", depthWriteEnabled: false, depthCompare: "less-equal" },
       multisample: { count: 4 },
     });
 
-    // 5. Studio floor cyclorama pipeline
+    // 5. Studio floor cyclorama pipeline (drawn AFTER opaque geometry with depthWriteEnabled: false)
     const floorMod = dev.createShaderModule({ code: WGSL_FLOOR });
     this.floorPipeline = dev.createRenderPipeline({
       layout: mainLayout,
-      vertex: { module: floorMod, entryPoint: "vs_main" },
+      vertex: { module: floorMod, entryPoint: "vs_main", buffers: [floorVertLayout] },
       fragment: {
         module: floorMod,
         entryPoint: "fs_main",
-        targets: [
-          {
-            format: this.format,
-            blend: {
-              color: { srcFactor: "src-alpha", dstFactor: "one-minus-src-alpha", operation: "add" },
-              alpha: { srcFactor: "one", dstFactor: "one-minus-src-alpha", operation: "add" },
-            },
-          },
-        ],
+        targets: [{ format: this.format, blend: alphaBlendKeepDstAlpha }],
       },
-      primitive: { topology: "triangle-list" },
-      depthStencil: { format: "depth24plus", depthWriteEnabled: true, depthCompare: "less" },
+      primitive: { topology: "triangle-list", cullMode: "none" },
+      depthStencil: { format: "depth24plus", depthWriteEnabled: false, depthCompare: "less" },
       multisample: { count: 4 },
     });
   }
@@ -851,14 +854,22 @@ export class WebGPULegoEngine {
       },
     });
 
-    // 2a. Studio floor receiving real-time PCF shadows
-    if (this.options.floor) {
+    const drawFloor = () => {
+      if (!this.options.floor || camera.eye[1] < bounds.min[1] - 0.01) return;
       rp.setPipeline(this.floorPipeline);
       rp.setBindGroup(0, this.frameBG);
+      rp.setVertexBuffer(0, this.floorVBuf);
       rp.draw(6);
+    };
+
+    // In X-Ray mode all main bricks are translucent, so draw the floor first underneath them;
+    // in normal opaque mode draw opaque bricks + edges FIRST so the floor is hardware depth-rejected
+    // behind every brick pixel and cannot alter opaque pipeline state.
+    if (this.options.xray) {
+      drawFloor();
     }
 
-    // 2b. Opaque LEGO bricks/beams/rubber tires (or translucent if X-Ray enabled)
+    // 2a. Opaque LEGO bricks/beams/rubber tires (or translucent if X-Ray enabled)
     rp.setPipeline(this.options.xray ? this.transPipeline : this.opaquePipeline);
     rp.setBindGroup(0, this.frameBG);
     for (const b of this.batches.opaque) {
@@ -869,7 +880,7 @@ export class WebGPULegoEngine {
       rp.drawIndexed(b.gpuPart.indexCount, b.count);
     }
 
-    // 2c. Crisp LEGO Edge Lines
+    // 2b. Crisp LEGO Edge Lines
     if (this.options.edges) {
       rp.setPipeline(this.edgePipeline);
       rp.setBindGroup(0, this.frameBG);
@@ -879,6 +890,11 @@ export class WebGPULegoEngine {
         rp.setVertexBuffer(1, b.buf);
         rp.draw(b.gpuPart.edgeVerts, b.count);
       }
+    }
+
+    // 2c. Studio floor receiving real-time PCF shadows (depth-tested behind opaque bricks, before translucent bricks)
+    if (!this.options.xray) {
+      drawFloor();
     }
 
     // 2d. Translucent LEGO elements (Trans-Clear headlights, Trans-Orange/Red taillights)
