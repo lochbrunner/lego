@@ -1,8 +1,8 @@
 # BOM Report: fendt_complete_collection_with_spares
 
 - **Exact build pieces:** 1243
-- **Smart small-part spares:** +90 (pins, bushes, 1×1 lights/clips/slopes only)
-- **Total order pieces:** 1333
+- **Smart spares:** +106 (+10% pins/bushes, +1–2 on 1×1 parts, +5% on high-qty ≥10 lots)
+- **Total order pieces:** 1349
 - **Unique lots:** 228
 - **Errors (unavailable):** 0
 - **Warnings (rare/retired):** 2
@@ -11,26 +11,26 @@
 |---|---:|---:|---:|---|---|---:|---:|---|---|---|
 | OK | 196 | +20 | 216 | `2780` | Black | 4142 | 2026 | `4121715` | Technic Pin with Friction Ridges Lengthwise and Center Slots | common |
 | OK | 82 | +9 | 91 | `15100` | Black | 331 | 2026 | `6073231` | Technic Pin Connector Hub with 1 Pin with Friction Ridges Lengthwise | common |
-| OK | 36 | — | 36 | `92947` | Dark Brown | 32 | 2026 | `6109329` | Brick Round 2 x 2 [Grill] | mapped→92947 (alt) |
-| OK | 30 | — | 30 | `32523` | Green | 30 | 2026 | `6007973` | Technic Beam 1 x 3 Thick | common |
-| OK | 27 | — | 27 | `3941` | Reddish Brown | 481 | 2026 | `4211166` | Brick Round 2 x 2 with Axle Hole | common |
-| OK | 25 | — | 25 | `3068b` | Green | 184 | 2026 | `4107762` | Tile 2 x 2 with Groove | common |
+| OK | 36 | +2 | 38 | `92947` | Dark Brown | 32 | 2026 | `6109329` | Brick Round 2 x 2 [Grill] | mapped→92947 (alt) |
+| OK | 30 | +2 | 32 | `32523` | Green | 30 | 2026 | `6007973` | Technic Beam 1 x 3 Thick | common |
+| OK | 27 | +2 | 29 | `3941` | Reddish Brown | 481 | 2026 | `4211166` | Brick Round 2 x 2 with Axle Hole | common |
+| OK | 25 | +2 | 27 | `3068b` | Green | 184 | 2026 | `4107762` | Tile 2 x 2 with Groove | common |
 | WARN | 23 | +3 | 26 | `6558` | Black | 463 | 2013 | `655826` | Technic Pin Long with Friction Ridges Lengthwise, 2 Center Slots | old (last 2013) |
 | OK | 21 | +3 | 24 | `32123b` | Light Bluish Gray | 1187 | 2026 | `6271165` | Technic Bush 1/2 Smooth with Axle Hole Semi-Reduced | common |
-| OK | 18 | — | 18 | `15068` | Green | 100 | 2026 | `6116259` | Brick Curved 2 x 2 x 2/3 | common |
-| OK | 18 | — | 18 | `32523` | Red | 174 | 2026 | `4153718` | Technic Beam 1 x 3 Thick | common |
+| OK | 18 | +1 | 19 | `15068` | Green | 100 | 2026 | `6116259` | Brick Curved 2 x 2 x 2/3 | common |
+| OK | 18 | +1 | 19 | `32523` | Red | 174 | 2026 | `4153718` | Technic Beam 1 x 3 Thick | common |
 | OK | 18 | +2 | 20 | `87087` | Black | 505 | 2026 | `4558954` | Brick Special 1 x 1 with Stud on 1 Side | common |
-| OK | 16 | — | 16 | `3023` | Green | 766 | 2026 | `302328` | Plate 1 x 2 | common |
+| OK | 16 | +1 | 17 | `3023` | Green | 766 | 2026 | `302328` | Plate 1 x 2 | common |
 | OK | 13 | +2 | 15 | `49668` | Flat Silver | 102 | 2026 | `4625146` | Plate Special 1 x 1 with Tooth | common |
 | OK | 12 | +2 | 14 | `4274` | Light Bluish Gray | 1415 | 2026 | `4274194` | Technic Pin 1/2 without Friction Ridges | common |
 | OK | 12 | +2 | 14 | `61252` | Green | 8 | 2026 | `6535693` | Plate Special 1 x 1 with Clip Horizontal [Thick Open O Clip] | common |
-| OK | 12 | — | 12 | `6632` | Green | 11 | 2023 | `6374071` | Technic Beam 1 x 3 Thin | common |
-| OK | 11 | — | 11 | `3004` | Green | 495 | 2026 | `4107736` | Brick 1 x 2 | common |
-| OK | 11 | — | 11 | `32316` | Red | 145 | 2026 | `4142132` | Technic Beam 1 x 5 Thick | common |
+| OK | 12 | +1 | 13 | `6632` | Green | 11 | 2023 | `6374071` | Technic Beam 1 x 3 Thin | common |
+| OK | 11 | +1 | 12 | `3004` | Green | 495 | 2026 | `4107736` | Brick 1 x 2 | common |
+| OK | 11 | +1 | 12 | `32316` | Red | 145 | 2026 | `4142132` | Technic Beam 1 x 5 Thick | common |
 | OK | 11 | +2 | 13 | `3713` | Red | 704 | 2026 | `6271820` | Technic Bush | common |
-| OK | 10 | — | 10 | `15573` | Green | 278 | 2026 | `6092586` | Plate Special 1 x 2 with 1 Stud with Groove and Inside Stud Holder (Jumper) | common |
+| OK | 10 | +1 | 11 | `15573` | Green | 278 | 2026 | `6092586` | Plate Special 1 x 2 with 1 Stud with Groove and Inside Stud Holder (Jumper) | common |
 | OK | 10 | +2 | 12 | `3749` | Tan | 1595 | 2026 | `4666579` | Technic Axle Pin without Friction Ridges Lengthwise | common |
-| OK | 10 | — | 10 | `40490` | Green | 15 | 2026 | `6115618` | Technic Beam 1 x 9 Thick | common |
+| OK | 10 | +1 | 11 | `40490` | Green | 15 | 2026 | `6115618` | Technic Beam 1 x 9 Thick | common |
 | OK | 10 | +2 | 12 | `54200` | Light Bluish Gray | 872 | 2026 | `4521921` | Brick Sloped 30° 1 x 1 x 2/3 (Cheese Slope) | common |
 | OK | 9 | — | 9 | `3032` | Green | 177 | 2026 | `4116671` | Plate 4 x 6 | common |
 | OK | 9 | — | 9 | `32316` | Dark Bluish Gray | 219 | 2026 | `32316199` | Technic Beam 1 x 5 Thick | common |

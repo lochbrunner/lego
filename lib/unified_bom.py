@@ -202,7 +202,7 @@ def build_unified_bom(
 
     print(f"=== UNIFIED COLLECTION BOM: {collection_stem} ===")
     print(
-        f"Total pieces: {total_qty} (+{total_spares} smart small-part spares -> {total_qty + total_spares} pcs across {spare_lot_count} lots) | "
+        f"Total pieces: {total_qty} (+{total_spares} smart spares -> {total_qty + total_spares} pcs across {spare_lot_count} lots) | "
         f"Unique lots: {len(merged_lots)} | OK: {len(merged_lots) - len(errors) - len(warns)} | WARN: {len(warns)} | ERROR: {len(errors)}"
     )
     for m in model_summaries:

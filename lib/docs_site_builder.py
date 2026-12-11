@@ -976,7 +976,7 @@ def _build_index_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lang: str,
       <span>Direkter 1-Klick-Import über BrickLink → Wanted List → Upload XML.</span>
       <div class="dl-links">
         <a href="bom/{esc(cfg.bom_stem)}_bricklink.xml" download>Exakt →</a>
-        <a class="dl-alt" href="bom/{esc(cfg.bom_stem)}_with_spares_bricklink.xml" download>+ Kleinteile-Reserve →</a>
+        <a class="dl-alt" href="bom/{esc(cfg.bom_stem)}_with_spares_bricklink.xml" download>+ Reserve-Teile →</a>
       </div>
     </div>
     <div class="dl-card">
@@ -984,7 +984,7 @@ def _build_index_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lang: str,
       <span>Offizielle LEGO Element-IDs &amp; Stückzahlen für den direkten PaB-Import.</span>
       <div class="dl-links">
         <a href="bom/{esc(cfg.bom_stem)}_pab.csv" download>Exakt →</a>
-        <a class="dl-alt" href="bom/{esc(cfg.bom_stem)}_with_spares_pab.csv" download>+ Kleinteile-Reserve →</a>
+        <a class="dl-alt" href="bom/{esc(cfg.bom_stem)}_with_spares_pab.csv" download>+ Reserve-Teile →</a>
       </div>
     </div>
     <div class="dl-card">
@@ -992,7 +992,7 @@ def _build_index_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lang: str,
       <span>Teilenummern, Rebrickable-Farbcodes &amp; Stückzahlen.</span>
       <div class="dl-links">
         <a href="bom/{esc(cfg.bom_stem)}_rebrickable.csv" download>Exakt →</a>
-        <a class="dl-alt" href="bom/{esc(cfg.bom_stem)}_with_spares_rebrickable.csv" download>+ Kleinteile-Reserve →</a>
+        <a class="dl-alt" href="bom/{esc(cfg.bom_stem)}_with_spares_rebrickable.csv" download>+ Reserve-Teile →</a>
       </div>
     </div>
     <div class="dl-card">
@@ -1009,7 +1009,7 @@ def _build_index_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lang: str,
       <span>Direct 1-click upload via BrickLink → Wanted List → Upload XML.</span>
       <div class="dl-links">
         <a href="bom/{esc(cfg.bom_stem)}_bricklink.xml" download>Exact →</a>
-        <a class="dl-alt" href="bom/{esc(cfg.bom_stem)}_with_spares_bricklink.xml" download>+ Small-Part Spares →</a>
+        <a class="dl-alt" href="bom/{esc(cfg.bom_stem)}_with_spares_bricklink.xml" download>+ Smart Spares →</a>
       </div>
     </div>
     <div class="dl-card">
@@ -1017,7 +1017,7 @@ def _build_index_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lang: str,
       <span>Official LEGO Element IDs &amp; quantities for direct PaB import.</span>
       <div class="dl-links">
         <a href="bom/{esc(cfg.bom_stem)}_pab.csv" download>Exact →</a>
-        <a class="dl-alt" href="bom/{esc(cfg.bom_stem)}_with_spares_pab.csv" download>+ Small-Part Spares →</a>
+        <a class="dl-alt" href="bom/{esc(cfg.bom_stem)}_with_spares_pab.csv" download>+ Smart Spares →</a>
       </div>
     </div>
     <div class="dl-card">
@@ -1025,7 +1025,7 @@ def _build_index_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lang: str,
       <span>Part numbers, Rebrickable color IDs &amp; quantities.</span>
       <div class="dl-links">
         <a href="bom/{esc(cfg.bom_stem)}_rebrickable.csv" download>Exact →</a>
-        <a class="dl-alt" href="bom/{esc(cfg.bom_stem)}_with_spares_rebrickable.csv" download>+ Small-Part Spares →</a>
+        <a class="dl-alt" href="bom/{esc(cfg.bom_stem)}_with_spares_rebrickable.csv" download>+ Smart Spares →</a>
       </div>
     </div>
     <div class="dl-card">
@@ -1516,14 +1516,14 @@ def _build_parts_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lang: str)
         sub_txt = (
             f"Komplette Stückliste für {esc(brand_title)}: "
             f"<strong>{fmt_num(total_pcs, lang)} Teile</strong> in <strong>{bom['unique_lots']} Positionen</strong> "
-            f"({bom['errors']} nicht verfügbare Teile) — optional mit <strong>+{total_spares} Kleinteile-Reserve</strong> "
+            f"({bom['errors']} nicht verfügbare Teile) — optional mit <strong>+{total_spares} Reserve-Teilen</strong> "
             f"(<strong>{fmt_num(total_order, lang)} Teile</strong>)."
         )
         spares_exact_btn = f"Exakte Stückzahl ({fmt_num(total_pcs, lang)} Teile)"
-        spares_on_btn = f"+ Kleinteile-Reserve ({fmt_num(total_order, lang)} Teile · +{total_spares})"
+        spares_on_btn = f"+ Reserve-Teile ({fmt_num(total_order, lang)} Teile · +{total_spares})"
         spares_note = (
-            f"Die Kleinteile-Reserve ergänzt +10 % bei Technic-Pins, Buchsen &amp; Verbindern sowie +1–2 bei "
-            f"1×1-Lichtern, Clips, Zähnen &amp; Käseecken ({spare_lots} Kleinteile-Positionen; keine Extra-Reifen, Felgen, Zahnräder oder große Träger)."
+            f"Die Teile-Reserve ergänzt +10 % bei Technic-Pins &amp; Buchsen, +1–2 bei 1×1-Lichtern, Clips, Zähnen &amp; Käseecken "
+            f"sowie +5 % bei allen Großmengen ab 10 Stück ({spare_lots} Positionen; keine Extra-Reifen, Felgen, Zahnräder oder Einzelteile)."
         )
         dl_cards = f"""\
     <div class="dl-card">
@@ -1563,9 +1563,9 @@ def _build_parts_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lang: str)
                 "md": "Textübersicht mit Set-Häufigkeit & Hinweisen",
             },
             "spares": {
-                "bl": f"Inkl. +{total_spares} Kleinteile-Reserve ({fmt_num(total_order, lang)} Teile · {bom['unique_lots']} Positionen)",
-                "pab": f"Offizielle LEGO Element-IDs inkl. +{total_spares} Kleinteile-Reserve",
-                "rb": f"Rebrickable Custom List inkl. +{total_spares} Kleinteile-Reserve",
+                "bl": f"Inkl. +{total_spares} Reserve-Teile ({fmt_num(total_order, lang)} Teile · {bom['unique_lots']} Positionen)",
+                "pab": f"Offizielle LEGO Element-IDs inkl. +{total_spares} Reserve-Teile",
+                "rb": f"Rebrickable Custom List inkl. +{total_spares} Reserve-Teile",
                 "md": "Textübersicht mit Spalten Exakt / +Reserve / Bestellmenge",
             },
         }
@@ -1576,14 +1576,14 @@ def _build_parts_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lang: str)
         sub_txt = (
             f"Single merged BOM for {esc(brand_title)}: "
             f"<strong>{fmt_num(total_pcs, lang)} pieces</strong> across <strong>{bom['unique_lots']} unique lots</strong> "
-            f"({bom['errors']} unavailable parts) — or switch to <strong>+{total_spares} smart small-part spares</strong> "
+            f"({bom['errors']} unavailable parts) — or switch to <strong>+{total_spares} smart spares</strong> "
             f"(<strong>{fmt_num(total_order, lang)} pcs</strong>)."
         )
         spares_exact_btn = f"Exact Build ({fmt_num(total_pcs, lang)} pcs)"
-        spares_on_btn = f"+ Small-Part Spares ({fmt_num(total_order, lang)} pcs · +{total_spares})"
+        spares_on_btn = f"+ Smart Spares ({fmt_num(total_order, lang)} pcs · +{total_spares})"
         spares_note = (
-            f"Smart spares add +10% on Technic pins, bushes &amp; connectors and +1–2 on 1×1 lights, clips, slopes &amp; teeth "
-            f"({spare_lots} small-part lots; 0 extras on tires, rims, gears, or large beams)."
+            f"Smart spares add +10% on Technic pins &amp; bushes, +1–2 on 1×1 lights, clips, slopes &amp; teeth, "
+            f"plus +5% on all high-quantity lots ≥10 pcs ({spare_lots} lots; 0 extras on tires, rims, gears, or low-count parts)."
         )
         dl_cards = f"""\
     <div class="dl-card">
@@ -1623,9 +1623,9 @@ def _build_parts_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lang: str)
                 "md": "Plain-text reference with set counts & notes",
             },
             "spares": {
-                "bl": f"Includes +{total_spares} small-part spares ({fmt_num(total_order, lang)} pcs · {bom['unique_lots']} lots)",
-                "pab": f"Official LEGO Element IDs incl. +{total_spares} small-part spares",
-                "rb": f"Rebrickable Custom List incl. +{total_spares} small-part spares",
+                "bl": f"Includes +{total_spares} smart spares ({fmt_num(total_order, lang)} pcs · {bom['unique_lots']} lots)",
+                "pab": f"Official LEGO Element IDs incl. +{total_spares} smart spares",
+                "rb": f"Rebrickable Custom List incl. +{total_spares} smart spares",
                 "md": "Plain-text table with Exact / +Spare / Order columns",
             },
         }

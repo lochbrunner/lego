@@ -1,9 +1,9 @@
 {
   "title": "Classic 1950s Fendt Dieselross F24 \u2014 Complete 5-Model LEGO Collection",
   "total_pieces": 1243,
-  "total_spares": 90,
-  "total_order_pieces": 1333,
-  "spare_lots": 45,
+  "total_spares": 106,
+  "total_order_pieces": 1349,
+  "spare_lots": 57,
   "unique_lots": 228,
   "errors": 0,
   "warnings": 2,
@@ -12,7 +12,7 @@
       "key": "tractor",
       "title": "Fendt Dieselross F24 + M\u00e4hbalken",
       "pieces": 637,
-      "spares": 55,
+      "spares": 64,
       "unique_lots": 165,
       "errors": 0,
       "warnings": 2
@@ -48,7 +48,7 @@
       "key": "kipper",
       "title": "Einachs-Kipper (Tipping Wooden Trailer)",
       "pieces": 244,
-      "spares": 17,
+      "spares": 22,
       "unique_lots": 52,
       "errors": 0,
       "warnings": 1
@@ -126,8 +126,8 @@
       "bl_color": 120,
       "hex": "#352100",
       "qty": 36,
-      "spare_qty": 0,
-      "order_qty": 36,
+      "spare_qty": 2,
+      "order_qty": 38,
       "element_id": "6109329",
       "set_count": 32,
       "max_year": 2026,
@@ -136,7 +136,9 @@
       "models": {
         "kipper": 36
       },
-      "models_spares": {}
+      "models_spares": {
+        "kipper": 2
+      }
     },
     {
       "part": "32523",
@@ -147,8 +149,8 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 30,
-      "spare_qty": 0,
-      "order_qty": 30,
+      "spare_qty": 2,
+      "order_qty": 32,
       "element_id": "6007973",
       "set_count": 30,
       "max_year": 2026,
@@ -158,7 +160,10 @@
         "tractor": 17,
         "kipper": 13
       },
-      "models_spares": {}
+      "models_spares": {
+        "tractor": 1,
+        "kipper": 1
+      }
     },
     {
       "part": "3941",
@@ -169,8 +174,8 @@
       "bl_color": 88,
       "hex": "#582A12",
       "qty": 27,
-      "spare_qty": 0,
-      "order_qty": 27,
+      "spare_qty": 2,
+      "order_qty": 29,
       "element_id": "4211166",
       "set_count": 481,
       "max_year": 2026,
@@ -179,7 +184,9 @@
       "models": {
         "kipper": 27
       },
-      "models_spares": {}
+      "models_spares": {
+        "kipper": 2
+      }
     },
     {
       "part": "3068b",
@@ -190,8 +197,8 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 25,
-      "spare_qty": 0,
-      "order_qty": 25,
+      "spare_qty": 2,
+      "order_qty": 27,
       "element_id": "4107762",
       "set_count": 184,
       "max_year": 2026,
@@ -200,7 +207,9 @@
       "models": {
         "tractor": 25
       },
-      "models_spares": {}
+      "models_spares": {
+        "tractor": 2
+      }
     },
     {
       "part": "6558",
@@ -267,8 +276,8 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 18,
-      "spare_qty": 0,
-      "order_qty": 18,
+      "spare_qty": 1,
+      "order_qty": 19,
       "element_id": "6116259",
       "set_count": 100,
       "max_year": 2026,
@@ -277,7 +286,9 @@
       "models": {
         "tractor": 18
       },
-      "models_spares": {}
+      "models_spares": {
+        "tractor": 1
+      }
     },
     {
       "part": "32523",
@@ -288,8 +299,8 @@
       "bl_color": 5,
       "hex": "#C91A09",
       "qty": 18,
-      "spare_qty": 0,
-      "order_qty": 18,
+      "spare_qty": 1,
+      "order_qty": 19,
       "element_id": "4153718",
       "set_count": 174,
       "max_year": 2026,
@@ -337,8 +348,8 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 16,
-      "spare_qty": 0,
-      "order_qty": 16,
+      "spare_qty": 1,
+      "order_qty": 17,
       "element_id": "302328",
       "set_count": 766,
       "max_year": 2026,
@@ -347,7 +358,9 @@
       "models": {
         "tractor": 16
       },
-      "models_spares": {}
+      "models_spares": {
+        "tractor": 1
+      }
     },
     {
       "part": "49668",
@@ -429,8 +442,8 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 12,
-      "spare_qty": 0,
-      "order_qty": 12,
+      "spare_qty": 1,
+      "order_qty": 13,
       "element_id": "6374071",
       "set_count": 11,
       "max_year": 2023,
@@ -439,7 +452,9 @@
       "models": {
         "tractor": 12
       },
-      "models_spares": {}
+      "models_spares": {
+        "tractor": 1
+      }
     },
     {
       "part": "3004",
@@ -450,8 +465,8 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 11,
-      "spare_qty": 0,
-      "order_qty": 11,
+      "spare_qty": 1,
+      "order_qty": 12,
       "element_id": "4107736",
       "set_count": 495,
       "max_year": 2026,
@@ -460,7 +475,9 @@
       "models": {
         "tractor": 11
       },
-      "models_spares": {}
+      "models_spares": {
+        "tractor": 1
+      }
     },
     {
       "part": "32316",
@@ -471,8 +488,8 @@
       "bl_color": 5,
       "hex": "#C91A09",
       "qty": 11,
-      "spare_qty": 0,
-      "order_qty": 11,
+      "spare_qty": 1,
+      "order_qty": 12,
       "element_id": "4142132",
       "set_count": 145,
       "max_year": 2026,
@@ -522,8 +539,8 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 10,
-      "spare_qty": 0,
-      "order_qty": 10,
+      "spare_qty": 1,
+      "order_qty": 11,
       "element_id": "6092586",
       "set_count": 278,
       "max_year": 2026,
@@ -532,7 +549,9 @@
       "models": {
         "tractor": 10
       },
-      "models_spares": {}
+      "models_spares": {
+        "tractor": 1
+      }
     },
     {
       "part": "3749",
@@ -574,8 +593,8 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 10,
-      "spare_qty": 0,
-      "order_qty": 10,
+      "spare_qty": 1,
+      "order_qty": 11,
       "element_id": "6115618",
       "set_count": 15,
       "max_year": 2026,
@@ -584,7 +603,9 @@
       "models": {
         "tractor": 10
       },
-      "models_spares": {}
+      "models_spares": {
+        "tractor": 1
+      }
     },
     {
       "part": "54200",

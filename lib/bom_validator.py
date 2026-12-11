@@ -139,7 +139,13 @@ SPARE_SYSTEM_1X1: frozenset[str] = frozenset({
 
 
 def compute_spare_qty(ldraw_part: str, rebrickable_part: str, qty: int) -> int:
-    """Return recommended small-part spare quantity for a BOM lot (0 for large/expensive parts)."""
+    """Return recommended smart spare quantity for a BOM lot.
+
+    - Technic pins & bushes/2L axles: +10% rounded up (min +1..2)
+    - Small 1x1 System parts (lights, clips, slopes, teeth, 1x1 bricks/plates): +1..2
+    - Any high-quantity lot (qty >= 10): +5% rounded up (protects against seller hand-count errors)
+    - Low-quantity bulky/expensive parts (tires, rims, differentials, U-joints, frames): 0
+    """
     if qty <= 0:
         return 0
     ids = {ldraw_part.lower(), rebrickable_part.lower()}
@@ -150,6 +156,8 @@ def compute_spare_qty(ldraw_part: str, rebrickable_part: str, qty: int) -> int:
         return max(1, (qty + 9) // 10)  # +10% rounded up, min +1
     if ids & SPARE_SYSTEM_1X1:
         return 2 if qty >= 8 else 1
+    if qty >= 10:
+        return (qty + 19) // 20  # +5% rounded up on high-quantity lots
     return 0
 
 
@@ -474,7 +482,7 @@ def export_outputs(
         exact_qty = total_qty - total_spares
         lines.extend([
             f"- **Exact build pieces:** {exact_qty}",
-            f"- **Smart small-part spares:** +{total_spares} (pins, bushes, 1×1 lights/clips/slopes only)",
+            f"- **Smart spares:** +{total_spares} (+10% pins/bushes, +1–2 on 1×1 parts, +5% on high-qty ≥10 lots)",
             f"- **Total order pieces:** {total_qty}",
             f"- **Unique lots:** {len(lots)}",
             f"- **Errors (unavailable):** {len(errs)}",
