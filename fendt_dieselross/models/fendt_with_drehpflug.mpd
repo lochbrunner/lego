@@ -497,12 +497,12 @@
 0 Name: front_knuckle_left.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
-0 // Kingpin vertical 8L axle
-1 0 0 -20 0 0 -1 0 1 0 0 0 0 1 3707.dat
+0 // Kingpin vertical 6L axle
+1 0 0 -35 0 0 -1 0 1 0 0 0 0 1 3706.dat
 0 // Offset steering knuckle hub 32039
 1 72 -20 0 0 0 0 -1 1 0 0 0 -1 0 32039.dat
 0 // Axle-locked Green tie-rod steering arm 3L
-1 2 0 36 0 1 0 0 0 1 0 0 0 1 6632.dat
+1 2 0 -29 0 1 0 0 0 1 0 0 0 1 6632.dat
 0 // Left knuckle lateral inward steering horn 3L
 1 2 0 -54 0 0 0 1 0 1 0 -1 0 0 6632.dat
 0 // Front steering horn vertical towball
@@ -538,12 +538,12 @@
 0 Name: front_knuckle_right.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
-0 // Kingpin vertical 8L axle
-1 0 0 -20 0 0 -1 0 1 0 0 0 0 1 3707.dat
+0 // Kingpin vertical 6L axle
+1 0 0 -35 0 0 -1 0 1 0 0 0 0 1 3706.dat
 0 // Offset steering knuckle hub 32039
 1 72 20 0 0 0 0 1 1 0 0 0 1 0 32039.dat
 0 // Axle-locked Green tie-rod steering arm 3L
-1 2 0 36 0 1 0 0 0 1 0 0 0 1 6632.dat
+1 2 0 -29 0 1 0 0 0 1 0 0 0 1 6632.dat
 0 // Front wheel outboard 3L stub axle
 1 71 40 0 0 1 0 0 0 1 0 0 0 1 4519.dat
 0 // Bright Red 43.2x18 6-lug vintage front rim
@@ -571,16 +571,16 @@
 0 NOFILE
 
 0 FILE steering_tierod.ldr
-0 Rigid 13L Rear Steering Tie-Rod (Spurstange)
+0 Rigid 13L High-Clearance Rear Steering Tie-Rod (Spurstange)
 0 Name: steering_tierod.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
 0 // Rigid 13L steering tie-rod
-1 72 0 52 0 0 0 1 0 1 0 -1 0 0 41239.dat
+1 72 0 -14 0 0 0 1 0 1 0 -1 0 0 41239.dat
 0 // Tie-rod kingpin pivot axle 2L
-1 0 -120 44 0 0 -1 0 1 0 0 0 0 1 32062.dat
+1 0 -120 -19 0 0 -1 0 1 0 0 0 0 1 32062.dat
 0 // Tie-rod kingpin pivot axle 2L
-1 0 120 44 0 0 -1 0 1 0 0 0 0 1 32062.dat
+1 0 120 -19 0 0 -1 0 1 0 0 0 0 1 32062.dat
 0 NOFILE
 
 0 FILE steering_pitman.ldr

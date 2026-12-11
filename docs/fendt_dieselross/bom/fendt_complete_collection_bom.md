@@ -58,7 +58,6 @@
 | OK | 6 | `3023` | Black | 3290 | 2026 | `302326` | Plate 1 x 2 | common |
 | OK | 6 | `3673` | Light Bluish Gray | 1540 | 2026 | `3673194` | Technic Pin without Friction Ridges Lengthwise | common |
 | OK | 6 | `3705` | Black | 1922 | 2026 | `370526` | Technic Axle 4 | common |
-| OK | 6 | `3707` | Black | 953 | 2026 | `370726` | Technic Axle 8 | common |
 | OK | 6 | `6141` | Green | 363 | 2026 | `4218588` | Plate Round 1 x 1 with Open Stud | mapped→6141 |
 | OK | 6 | `6141` | Trans-Orange | 868 | 2026 | `4222960` | Plate Round 1 x 1 with Solid Stud | common |
 | OK | 6 | `87087` | Tan | 358 | 2026 | `4579260` | Brick Special 1 x 1 with Stud on 1 Side | common |
@@ -79,6 +78,8 @@
 | OK | 4 | `32278` | Green | 9 | 2026 | `4163802` | Technic Beam 1 x 15 Thick | common |
 | OK | 4 | `3483` | Black | 504 | 2026 | `348326` | Tyre Offset Tread with Center Band 23 x 7 | mapped→3483 |
 | OK | 4 | `3701` | Light Bluish Gray | 313 | 2026 | `4211441` | Technic Brick 1 x 4 [3 Pin Holes] | common |
+| OK | 4 | `3706` | Black | 1459 | 2026 | `370626` | Technic Axle 6 | common |
+| OK | 4 | `3707` | Black | 953 | 2026 | `370726` | Technic Axle 8 | common |
 | OK | 4 | `3710` | Black | 2437 | 2026 | `371026` | Plate 1 x 4 | common |
 | OK | 4 | `3941` | Black | 716 | 2026 | `614376` | Brick Round 2 x 2 with Axle Hole | common |
 | OK | 4 | `40490` | Red | 99 | 2026 | `4192225` | Technic Beam 1 x 9 Thick | common |
@@ -137,7 +138,6 @@
 | OK | 2 | `32524` | Yellow | 114 | 2026 | `4495934` | Technic Beam 1 x 7 Thick | common |
 | OK | 2 | `3666` | Green | 241 | 2026 | `366628` | Plate 1 x 6 | common |
 | OK | 2 | `3666` | Yellow | 507 | 2026 | `366624` | Plate 1 x 6 | common |
-| OK | 2 | `3706` | Black | 1459 | 2026 | `370626` | Technic Axle 6 | common |
 | OK | 2 | `3713` | Black | 202 | 2026 | `4177421` | Technic Bush | common |
 | OK | 2 | `3895` | Dark Bluish Gray | 138 | 2026 | `4210963` | Technic Brick 1 x 12 [11 Pin Holes] | common |
 | OK | 2 | `3937` | Green | 24 | 2026 | `4541232` | Hinge Brick 1 x 2 Base | common |

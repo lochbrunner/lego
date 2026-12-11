@@ -1010,24 +1010,6 @@
       }
     },
     {
-      "part": "3707",
-      "ldraw_part": "3707",
-      "name": "Technic Axle 8",
-      "color": "Black",
-      "rb_color": 0,
-      "bl_color": 11,
-      "hex": "#05131D",
-      "qty": 6,
-      "element_id": "370726",
-      "set_count": 953,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 6
-      }
-    },
-    {
       "part": "6141",
       "ldraw_part": "85861",
       "name": "Plate Round 1 x 1 with Open Stud",
@@ -1394,6 +1376,43 @@
       "note": "common",
       "models": {
         "drehpflug": 4
+      }
+    },
+    {
+      "part": "3706",
+      "ldraw_part": "3706",
+      "name": "Technic Axle 6",
+      "color": "Black",
+      "rb_color": 0,
+      "bl_color": 11,
+      "hex": "#05131D",
+      "qty": 4,
+      "element_id": "370626",
+      "set_count": 1459,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 3,
+        "kartoffelroder": 1
+      }
+    },
+    {
+      "part": "3707",
+      "ldraw_part": "3707",
+      "name": "Technic Axle 8",
+      "color": "Black",
+      "rb_color": 0,
+      "bl_color": 11,
+      "hex": "#05131D",
+      "qty": 4,
+      "element_id": "370726",
+      "set_count": 953,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 4
       }
     },
     {
@@ -2447,25 +2466,6 @@
       "note": "common",
       "models": {
         "tractor": 2
-      }
-    },
-    {
-      "part": "3706",
-      "ldraw_part": "3706",
-      "name": "Technic Axle 6",
-      "color": "Black",
-      "rb_color": 0,
-      "bl_color": 11,
-      "hex": "#05131D",
-      "qty": 2,
-      "element_id": "370626",
-      "set_count": 1459,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 1,
-        "kartoffelroder": 1
       }
     },
     {

@@ -277,14 +277,14 @@ def build_chassis_submodels(
     for side, sx in (("left", -1), ("right", 1)):
         ksub = proj.submodel(f"front_knuckle_{side}", f"Steerable Front Knuckle, Option B Wheel & Mudguard ({side.title()})")
         subs[f"front_knuckle_{side}"] = ksub
-        # Vertical 8L Black kingpin axle (3707: local Y = -100..+60) on exact kingpin axis X = ±120, Z = -400
-        ksub.add("3707", Color.BLACK, pos=(0, -20, 0), rot=AXLE_Y, comment="Kingpin vertical 8L axle")
+        # Vertical 6L Black kingpin axle (3706: local Y = -95..+25) ends flush inside lower clevis (+28) — ZERO hanging overhang!
+        ksub.add("3706", Color.BLACK, pos=(0, -35, 0), rot=AXLE_Y, comment="Kingpin vertical 6L axle")
         # 32039 at pos=(sx*20,0,0), rot=rot_y(90*sx)*rot_z(90):
         #   - Thru-bush ((0,0,-20), X-axis) maps to (0,0,0) axis Y -> vertical kingpin passes straight through!
         #   - Perpendicular socket ((0,0,0), Z-axis) sits at (sx*20,0,0) axis X -> outboard stub axle exits cleanly at X=sx*20!
         ksub.add("32039", Color.DARK_BLUISH_GRAY, pos=(sx * 20, 0, 0), rot=mat_mul(rot_y(90 * sx), rot_z(90)), comment="Offset steering knuckle hub 32039")
-        # Low rearward axle-locked Green tie-rod steering arm (6632 3L thin at local Y=+36, cleanly below lower clevis Y=+20!)
-        ksub.add("6632", Color.GREEN, pos=(0, 36, 0), rot=IDENTITY, comment="Axle-locked Green tie-rod steering arm 3L")
+        # High-clearance rearward axle-locked Green tie-rod steering arm (6632 3L thin at local Y=-29, 3 LDU clear above upper clevis Y=-18!)
+        ksub.add("6632", Color.GREEN, pos=(0, -29, 0), rot=IDENTITY, comment="Axle-locked Green tie-rod steering arm 3L")
 
         # On LEFT knuckle ONLY (sx = -1): lateral INWARD 3L Green 6632 steering horn (X=-120..-80) at local Y=-54 (world -132)
         # with vertical 2736 towball pointing DOWN to exact (-80, -114, -400) -> 6 LDU clear below 6632 AND 14 LDU above slim upper clevis!
@@ -313,12 +313,12 @@ def build_chassis_submodels(
             ksub.add("61252", Color.GREEN, pos=(sx * xm, -85.272, 55.556), rot=rot_x(-45), comment="Front mudguard rear hinge clip")
         ksub.add("15068", Color.GREEN, pos=(w_mud, -78.201, 62.627), rot=rot_x(-45), comment="Slim curved Green front mudguard rear lip")
 
-    # Single-Piece Rigid Rear Tie-Rod ("Spurstange", 13L DBG beam 41239 spanning exact X = -120..+120, 2 LDU clear below 6632!)
-    tie_sub = proj.submodel("steering_tierod", "Rigid 13L Rear Steering Tie-Rod (Spurstange)")
+    # High-Clearance Single-Piece Rigid Rear Tie-Rod ("Spurstange", 13L DBG beam 41239 tucked at world Y=-92 behind front axle!)
+    tie_sub = proj.submodel("steering_tierod", "Rigid 13L High-Clearance Rear Steering Tie-Rod (Spurstange)")
     subs["steering_tierod"] = tie_sub
-    tie_sub.add("41239", Color.DARK_BLUISH_GRAY, pos=(0, 52, 0), rot=BEAM_X_HOLES_Y, comment="Rigid 13L steering tie-rod")
+    tie_sub.add("41239", Color.DARK_BLUISH_GRAY, pos=(0, -14, 0), rot=BEAM_X_HOLES_Y, comment="Rigid 13L steering tie-rod")
     for sx in (-1, 1):
-        tie_sub.add("32062", Color.BLACK, pos=(sx * S.X_KINGPIN, 44, 0), rot=AXLE_Y, comment="Tie-rod kingpin pivot axle 2L")
+        tie_sub.add("32062", Color.BLACK, pos=(sx * S.X_KINGPIN, -19, 0), rot=AXLE_Y, comment="Tie-rod kingpin pivot axle 2L")
 
     # EXPOSED LEFT-SIDE AXLE-LOCKED STEERING PITMAN ARM ("Lenkhebel") — pivots around X at (-62, -154, -140), 9 LDU clear of rails!
     pitman = proj.submodel("steering_pitman", "Axle-Locked Left-Side Steering Pitman Arm (Lenkhebel)")
