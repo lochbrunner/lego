@@ -3,75 +3,77 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Custom mechanical LEGO MOCs engineered in Python and LDraw, simulated in Blender, with interactive 3D viewer, illustrated instructions, A4 PDFs, and verified ordering BOMs.">
   <title>Functional LEGO Machines — LDraw &amp; Blender MOC Collection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="index.html">
-      <span class="brand-badge">LEGO MOCs</span>
-      <span>Functional Mechanical Machines</span>
+      <span class="brand-mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1.5" y="4.5" width="11" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4"/><rect x="3.5" y="2" width="2.5" height="2.5" rx="0.6" fill="currentColor"/><rect x="8" y="2" width="2.5" height="2.5" rx="0.6" fill="currentColor"/></svg></span>
+      <span>Functional LEGO Machines</span>
     </a>
     <nav class="nav-links">
-      <a href="index.html" class="active">All Models (1)</a>
-      <a href="viewer/index.html" class="cta-pdf">3D WebGPU Viewer</a>
+      <a href="index.html" class="active">Models (1)</a>
+      <a href="viewer/index.html" class="cta-pdf">3D Viewer</a>
     </nav>
   </div>
 </header>
 <main class="container">
-  <section class="hero" style="grid-template-columns:1fr;padding:2rem 2.25rem;">
-    <div>
-      <div class="pill-row">
-        <span class="pill gold">Programmatic LDraw + Blender 5.3</span>
-        <span class="pill">Zero-Clash Validated</span>
-        <span class="pill">Rebrickable &amp; BrickLink Ready</span>
-      </div>
-      <h1>Realistic Functional LEGO Machines</h1>
-      <p style="max-width:780px;margin-bottom:0;">
-        Custom mechanical LEGO MOCs engineered in Python/LDraw, kinematically simulated in Blender 5.3,
-        and published with illustrated step-by-step instructions, printable A4 PDFs, and single-click ordering BOMs.
-      </p>
+  <section class="hub-intro">
+    <p class="eyebrow">LDraw · Blender · WebGPU</p>
+    <h1>Functional LEGO Machines</h1>
+    <p>
+      Mechanical MOCs engineered programmatically in Python and LDraw, kinematically verified across every
+      degree of freedom, and published with interactive 3D inspection, illustrated manuals, and ready-to-order BOMs.
+    </p>
+    <div class="spec-strip">
+      <span><i class="spec-dot"></i>Zero-clash 3D verified</span>
+      <span><i class="spec-dot"></i>Rebrickable &amp; BrickLink ready</span>
+      <span><i class="spec-dot"></i>Interactive 3D viewer &amp; A4 PDFs</span>
     </div>
   </section>
 
-  <h2 class="section-title">Available Models</h2>
-  <p class="section-sub">Select a model to browse its illustrated build manual, interactive parts list, and downloadable PDF.</p>
-  <div class="grid-2">
-    <div class="card">
-      <a href="fendt_dieselross/index.html">
-        <img src="fendt_dieselross/img/hero/fendt_v2_ref_front_left.png" alt="Classic 1950s Fendt Dieselross F24 + Four Rear Implements">
-      </a>
-      <div class="card-body">
-        <div class="pill-row" style="margin-bottom:0.4rem;">
-          <span class="pill gold" style="font-size:0.75rem">~1:11 Scale Functional MOC</span>
-          <span class="pill" style="background:#edf3ee;color:#134726;border-color:#d0ddd3;font-size:0.75rem">1,206 pcs · 28 steps</span>
-        </div>
-        <h3><a href="fendt_dieselross/index.html">Classic 1950s Fendt Dieselross F24 + Four Rear Implements</a></h3>
-        <p>Open-frame 1950s Fendt Dieselross F24 with exposed towball drag-link steering, 2-cylinder piston engine, spinning rear PTO, worm-gear 3-point hitch, clutched &amp; folding 12-stud Mähbalken, and four classic interchangeable rear farm implements (Kreiselheuer, Kartoffelroder, Volldrehpflug, Einachs-Kipper).</p>
-        <div class="btn-row" style="margin-top:auto;padding-top:0.75rem;">
-          <a class="btn btn-green" href="fendt_dieselross/index.html" style="padding:0.45rem 0.9rem;font-size:0.86rem;">Open Model →</a>
-          <a class="btn btn-primary" href="viewer/index.html?model=fendt_dieselross" style="padding:0.45rem 0.85rem;font-size:0.86rem;box-shadow:none;">3D WebGPU</a>
-          <a class="btn btn-outline" href="fendt_dieselross/instructions.html" style="padding:0.45rem 0.85rem;font-size:0.86rem;">Instructions</a>
-          <a class="btn btn-outline" href="fendt_dieselross/fendt_dieselross_instructions.pdf" download style="padding:0.45rem 0.85rem;font-size:0.86rem;">PDF</a>
-        </div>
+  <div class="section-head">
+    <h2 class="section-title" style="margin:0;">Collection</h2>
+    <span style="font-family:var(--font-mono);font-size:0.8rem;color:var(--muted);">1 model</span>
+  </div>
+
+  <article class="hub-feature">
+    <a class="hub-feature-media" href="fendt_dieselross/index.html">
+      <img src="fendt_dieselross/img/hero/fendt_v2_ref_front_left.png" alt="Classic 1950s Fendt Dieselross F24 + Four Rear Implements">
+    </a>
+    <div class="hub-feature-body">
+      <div class="meta-row">
+        <span class="meta-tag accent">~1:11 Scale Functional MOC</span>
+        <span class="meta-tag">1,206 pieces · 5 books · 28 steps</span>
+      </div>
+      <h2><a href="fendt_dieselross/index.html">Classic 1950s Fendt Dieselross F24 + Four Rear Implements</a></h2>
+      <p>Open-frame 1950s Fendt Dieselross F24 with exposed towball drag-link steering, 2-cylinder piston engine, spinning rear PTO, worm-gear 3-point hitch, clutched &amp; folding 12-stud Mähbalken, and four classic interchangeable rear farm implements (Kreiselheuer, Kartoffelroder, Volldrehpflug, Einachs-Kipper).</p>
+      <div class="btn-row" style="margin-top:0.4rem;">
+        <a class="btn btn-primary" href="fendt_dieselross/index.html">Explore Model →</a>
+        <a class="btn btn-secondary" href="viewer/index.html?model=fendt_dieselross">3D Viewer</a>
+        <a class="btn btn-outline" href="fendt_dieselross/instructions.html">Instructions</a>
+        <a class="btn btn-outline" href="fendt_dieselross/fendt_dieselross_instructions.pdf" download>PDF</a>
       </div>
     </div>
-    <div class="card-dashed">
-      <span class="pill" style="background:#e9f0ea;color:#134726;border-color:#c9d8cd;">UPCOMING BUILDS</span>
-      <h3>More Mechanical LEGO Machines Coming Soon</h3>
-      <p>
-        This repository uses a shared programmatic LDraw + Blender 5.3 pipeline (<code>lib/</code>) designed
-        for realistic, physically validated functional machines — classic tractors, cranes, and construction equipment.
-      </p>
-      <p style="font-size:0.84rem;">
-        Every new model lives in its own top-level folder and publishes automatically to this hub.
-      </p>
+  </article>
+
+  <aside class="upcoming-note">
+    <div>
+      <strong>More mechanical builds in progress.</strong>
+      <span>Built on the shared <code>lib/</code> LDraw + Blender pipeline — classic tractors, cranes, and construction machinery publish here automatically.</span>
     </div>
-  </div>
+    <span class="meta-tag">Open Pipeline</span>
+  </aside>
 </main>
 <footer>
-  Functional LEGO Mechanical MOC Collection · Shared LDraw + Blender 5.3 Pipeline
+  <span>Functional LEGO Machines · LDraw &amp; Blender Pipeline</span>
+  <span><a href="viewer/index.html">Interactive 3D Viewer</a></span>
 </footer>
 </body>
 </html>

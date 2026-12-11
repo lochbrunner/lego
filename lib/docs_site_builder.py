@@ -62,284 +62,491 @@ class ModelSiteConfig:
 
 SHARED_CSS = """\
 :root {
-  --fendt-green: #1e6b3a;
-  --fendt-dark: #134726;
-  --fendt-yellow: #f2cd37;
-  --rim-red: #c91a09;
-  --bg: #f4f6f4;
+  --bg: #f8f9f7;
   --surface: #ffffff;
-  --surface-alt: #f8faf8;
-  --border: #dce3dc;
-  --ink: #1a241d;
-  --muted: #526358;
-  --radius: 12px;
-  --shadow: 0 4px 18px rgba(19, 71, 38, 0.08);
+  --surface-alt: #f2f4f1;
+  --surface-hover: #ecefe9;
+  --border: #e5e8e3;
+  --border-strong: #cdd3cb;
+  --ink: #161a17;
+  --ink-secondary: #434d47;
+  --muted: #6c7670;
+  --accent: #2c6e49;
+  --accent-hover: #215739;
+  --accent-soft: #eaf3ee;
+  --cta-bg: #161a17;
+  --cta-hover: #2d342f;
+  --warn-bg: #fef7e0;
+  --warn-ink: #8a5a00;
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 18, 0.04);
+  --shadow: 0 1px 2px rgba(15, 23, 18, 0.04), 0 8px 24px rgba(15, 23, 18, 0.045);
+  --shadow-lg: 0 2px 6px rgba(15, 23, 18, 0.04), 0 18px 40px rgba(15, 23, 18, 0.065);
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
+
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-sans);
   color: var(--ink);
   background: var(--bg);
-  line-height: 1.55;
+  line-height: 1.6;
+  font-size: 15px;
 }
-a { color: var(--fendt-green); text-decoration: none; }
-a:hover { text-decoration: underline; }
+a { color: var(--accent); text-decoration: none; transition: color 0.15s ease; }
+a:hover { color: var(--accent-hover); }
+code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  background: var(--surface-alt);
+  color: var(--ink);
+  padding: 0.12rem 0.38rem;
+  border-radius: 5px;
+}
 
-/* Top Navigation */
+/* Minimal Frosted Navigation */
 .topbar {
   position: sticky; top: 0; z-index: 100;
-  background: var(--fendt-dark);
-  border-bottom: 4px solid var(--fendt-yellow);
-  color: #fff;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+  background: rgba(248, 249, 247, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
 }
 .topbar-inner {
-  max-width: 1280px; margin: 0 auto; padding: 0.75rem 1.25rem;
+  max-width: 1200px; margin: 0 auto; padding: 0.85rem 1.5rem;
   display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
 }
 .brand-group { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
 .hub-back {
-  color: rgba(255,255,255,0.78); font-size: 0.82rem; font-weight: 700;
-  padding: 0.25rem 0.6rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22);
+  color: var(--muted); font-size: 0.82rem; font-weight: 600;
+  padding: 0.3rem 0.65rem; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--surface); transition: all 0.15s ease;
 }
-.hub-back:hover { background: rgba(255,255,255,0.14); color: #fff; text-decoration: none; }
+.hub-back:hover { background: var(--surface-alt); color: var(--ink); border-color: var(--border-strong); }
 .brand {
-  display: flex; align-items: center; gap: 0.65rem;
-  color: #fff; font-weight: 800; font-size: 1.15rem; letter-spacing: 0.01em;
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  color: var(--ink); font-weight: 700; font-size: 1rem; letter-spacing: -0.015em;
 }
-.brand:hover { text-decoration: none; }
+.brand:hover { color: var(--ink); }
+.brand-mark {
+  width: 24px; height: 24px; border-radius: 7px;
+  background: var(--ink); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
 .brand-badge {
-  background: var(--fendt-yellow); color: var(--fendt-dark);
-  padding: 0.15rem 0.5rem; border-radius: 6px; font-size: 0.78rem; font-weight: 900; letter-spacing: 0.06em;
+  background: var(--surface-alt); color: var(--ink-secondary);
+  border: 1px solid var(--border);
+  padding: 0.16rem 0.52rem; border-radius: 999px;
+  font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.03em;
 }
-.nav-links { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; }
+.nav-links { display: flex; gap: 0.3rem; flex-wrap: wrap; align-items: center; }
 .nav-links a {
-  color: rgba(255,255,255,0.88); font-weight: 600; font-size: 0.92rem;
-  padding: 0.45rem 0.85rem; border-radius: 8px; transition: background 0.15s;
+  color: var(--ink-secondary); font-weight: 500; font-size: 0.88rem;
+  padding: 0.42rem 0.8rem; border-radius: 999px; transition: background 0.15s ease, color 0.15s ease;
 }
-.nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.16); color: #fff; text-decoration: none; }
+.nav-links a:hover { background: var(--surface-alt); color: var(--ink); }
+.nav-links a.active { background: var(--surface-alt); color: var(--ink); font-weight: 600; }
 .nav-links a.cta-pdf {
-  background: var(--fendt-yellow); color: var(--fendt-dark); font-weight: 800;
+  background: var(--cta-bg); color: #fff; font-weight: 600; margin-left: 0.25rem;
 }
-.nav-links a.cta-pdf:hover { background: #ffe05c; }
+.nav-links a.cta-pdf:hover { background: var(--cta-hover); color: #fff; }
 
-.container { max-width: 1280px; margin: 0 auto; padding: 1.75rem 1.25rem 3.5rem; }
+.container { max-width: 1200px; margin: 0 auto; padding: 2.5rem 1.5rem 4.5rem; }
 
-/* Hero */
+/* Hub Editorial Intro */
+.hub-intro {
+  padding: 1.5rem 0 2.75rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2.75rem;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--accent);
+  margin: 0 0 0.85rem;
+}
+.hub-intro h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.15rem, 4.2vw, 3.15rem);
+  font-weight: 700; line-height: 1.08; letter-spacing: -0.032em;
+  color: var(--ink); max-width: 720px;
+}
+.hub-intro p {
+  margin: 0; color: var(--ink-secondary);
+  font-size: 1.06rem; line-height: 1.65; max-width: 640px;
+}
+.spec-strip {
+  display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.75rem;
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted);
+}
+.spec-strip span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.spec-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: 0.75; }
+
+/* Hub Featured Showcase Card */
+.hub-feature {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: grid; grid-template-columns: 1.15fr 1fr;
+  transition: box-shadow 0.22s ease, border-color 0.22s ease;
+  margin-bottom: 1.5rem;
+}
+.hub-feature:hover {
+  box-shadow: var(--shadow-lg);
+  border-color: var(--border-strong);
+}
+.hub-feature-media {
+  background: #eff1ee;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 320px;
+}
+.hub-feature-media img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hub-feature:hover .hub-feature-media img { transform: scale(1.025); }
+.hub-feature-body {
+  padding: 2.25rem 2.25rem 2rem;
+  display: flex; flex-direction: column; justify-content: center; gap: 0.9rem;
+}
+.hub-feature-body h2 {
+  margin: 0; font-size: 1.55rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.024em;
+  color: var(--ink);
+}
+.hub-feature-body h2 a { color: inherit; }
+.hub-feature-body h2 a:hover { color: var(--accent); }
+.hub-feature-body p {
+  margin: 0; color: var(--ink-secondary); font-size: 0.94rem; line-height: 1.65;
+}
+.meta-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;
+}
+.meta-tag {
+  font-family: var(--font-mono); font-size: 0.74rem; font-weight: 500;
+  color: var(--ink-secondary); background: var(--surface-alt);
+  border: 1px solid var(--border);
+  padding: 0.24rem 0.62rem; border-radius: 999px;
+}
+.meta-tag.accent {
+  background: var(--accent-soft); color: var(--accent); border-color: transparent; font-weight: 600;
+}
+.upcoming-note {
+  display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; flex-wrap: wrap;
+  padding: 1.15rem 1.4rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--ink-secondary);
+  font-size: 0.88rem;
+  margin-top: 2rem;
+}
+.upcoming-note strong { color: var(--ink); font-weight: 600; margin-right: 0.35rem; }
+.upcoming-note .meta-tag { flex-shrink: 0; }
+
+/* Model Page Hero (Airy Light Editorial Card) */
 .hero {
-  background: linear-gradient(135deg, #134726 0%, #1e6b3a 60%, #277c46 100%);
-  color: #fff; border-radius: 18px; padding: 2.2rem;
-  display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 2rem; align-items: center;
-  box-shadow: 0 10px 30px rgba(19, 71, 38, 0.22);
-  margin-bottom: 2rem;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem;
+  display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 2.25rem; align-items: center;
+  box-shadow: var(--shadow);
+  margin-bottom: 2.5rem;
 }
-.hero h1 { margin: 0 0 0.65rem; font-size: 2.25rem; line-height: 1.15; }
-.hero p { margin: 0 0 1.25rem; color: rgba(255,255,255,0.9); font-size: 1.03rem; }
-.pill-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.35rem; }
+.hero h1 {
+  margin: 0 0 0.75rem; font-size: clamp(1.75rem, 3vw, 2.3rem);
+  font-weight: 700; line-height: 1.14; letter-spacing: -0.028em; color: var(--ink);
+}
+.hero p { margin: 0 0 1.4rem; color: var(--ink-secondary); font-size: 0.98rem; line-height: 1.65; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.15rem; }
 .pill {
-  background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.24);
-  padding: 0.28rem 0.7rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+  background: var(--surface-alt); border: 1px solid var(--border); color: var(--ink-secondary);
+  padding: 0.24rem 0.65rem; border-radius: 999px;
+  font-family: var(--font-mono); font-size: 0.74rem; font-weight: 500;
 }
-.pill.gold { background: var(--fendt-yellow); color: var(--fendt-dark); border-color: transparent; font-weight: 800; }
-.btn-row { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+.pill.gold {
+  background: var(--accent-soft); color: var(--accent); border-color: transparent; font-weight: 600;
+}
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.55rem; }
 .btn {
   display: inline-flex; align-items: center; gap: 0.45rem;
-  padding: 0.65rem 1.15rem; border-radius: 10px; font-weight: 700; font-size: 0.94rem;
-  border: none; cursor: pointer; transition: transform 0.12s, box-shadow 0.12s;
+  padding: 0.58rem 1.05rem; border-radius: 999px; font-weight: 600; font-size: 0.88rem;
+  border: 1px solid transparent; cursor: pointer;
+  transition: transform 0.14s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
-.btn:hover { transform: translateY(-1px); text-decoration: none; }
-.btn-primary { background: var(--fendt-yellow); color: var(--fendt-dark); box-shadow: 0 4px 12px rgba(0,0,0,0.18); }
-.btn-secondary { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
-.btn-green { background: var(--fendt-green); color: #fff; }
-.btn-outline { background: #fff; color: var(--fendt-dark); border: 1.5px solid var(--border); }
+.btn:hover { transform: translateY(-1px); }
+.btn-primary {
+  background: var(--cta-bg); color: #fff;
+  box-shadow: 0 2px 8px rgba(22, 26, 23, 0.12);
+}
+.btn-primary:hover { background: var(--cta-hover); color: #fff; }
+.btn-secondary {
+  background: var(--surface); color: var(--ink); border-color: var(--border-strong);
+}
+.btn-secondary:hover { background: var(--surface-alt); color: var(--ink); border-color: #b4bdb3; }
+.btn-green {
+  background: var(--accent); color: #fff;
+}
+.btn-green:hover { background: var(--accent-hover); color: #fff; }
+.btn-outline {
+  background: var(--surface); color: var(--ink-secondary); border-color: var(--border);
+}
+.btn-outline:hover { background: var(--surface-alt); color: var(--ink); border-color: var(--border-strong); }
 .hero-media img, .hero-media video {
-  width: 100%; border-radius: 14px; display: block;
-  box-shadow: 0 10px 28px rgba(0,0,0,0.32); background: #d9dde0;
+  width: 100%; border-radius: var(--radius); display: block;
+  border: 1px solid var(--border); background: #eff1ee;
 }
 
-/* Cards & Grids */
-.section-title {
-  font-size: 1.55rem; margin: 2.2rem 0 0.4rem; color: var(--fendt-dark);
-  display: flex; align-items: center; gap: 0.6rem;
+/* Section Headings & Grids */
+.section-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  margin-bottom: 1.25rem;
 }
-.section-sub { margin: 0 0 1.25rem; color: var(--muted); }
-.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.2rem; }
-.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 1.25rem; }
+.section-title {
+  font-size: 1.38rem; font-weight: 700; letter-spacing: -0.022em;
+  margin: 2.75rem 0 0.35rem; color: var(--ink);
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.section-sub { margin: 0 0 1.4rem; color: var(--muted); font-size: 0.95rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.25rem; }
+
 .card {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-  box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column;
+  box-shadow: var(--shadow-sm); overflow: hidden; display: flex; flex-direction: column;
+  transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
-.card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: #e8ece8; }
-.card-body { padding: 1.15rem 1.25rem; flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
-.card-body h3 { margin: 0; font-size: 1.12rem; color: var(--fendt-dark); }
-.card-body p { margin: 0; font-size: 0.92rem; color: var(--muted); }
-.card-meta { font-size: 0.82rem; font-weight: 700; color: var(--fendt-green); margin-top: auto; padding-top: 0.5rem; }
-.card-dashed {
-  background: var(--surface-alt); border: 2px dashed #bfd0c3; border-radius: var(--radius);
-  padding: 2rem 1.5rem; display: flex; flex-direction: column; justify-content: center;
-  align-items: flex-start; gap: 0.6rem; color: var(--muted);
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+  border-color: var(--border-strong);
 }
-.card-dashed h3 { margin: 0; color: var(--fendt-dark); }
+.card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: #eff1ee; }
+.card-body { padding: 1.25rem 1.35rem; flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
+.card-body h3 { margin: 0; font-size: 1.06rem; font-weight: 700; letter-spacing: -0.015em; color: var(--ink); }
+.card-body h3 a { color: inherit; }
+.card-body h3 a:hover { color: var(--accent); }
+.card-body p { margin: 0; font-size: 0.9rem; color: var(--ink-secondary); line-height: 1.58; }
+.card-meta {
+  font-family: var(--font-mono); font-size: 0.77rem; font-weight: 500;
+  color: var(--muted); margin-top: auto; padding-top: 0.65rem;
+  border-top: 1px solid var(--surface-alt);
+}
+.card-meta a { font-family: var(--font-sans); font-weight: 600; color: var(--accent); }
 
 /* Video section */
 .video-box {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-  padding: 1.25rem; box-shadow: var(--shadow); overflow: hidden;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: 1rem; box-shadow: var(--shadow-sm); overflow: hidden;
 }
 .video-box video {
-  width: 100%; max-height: 540px; border-radius: 12px; display: block; background: #cfd3d6;
+  width: 100%; max-height: 540px; border-radius: var(--radius); display: block; background: #eff1ee;
 }
+.video-caption {
+  margin-top: 0.85rem; padding: 0.85rem 1.15rem; border-radius: var(--radius-sm);
+  background: var(--surface-alt); border: 1px solid var(--border); color: var(--ink-secondary);
+  font-size: 0.88rem; display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 0.5rem;
+}
+.video-caption strong { color: var(--ink); }
 
-/* Download Banner */
+/* Download Cards */
 .download-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.9rem;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem;
 }
 .dl-card {
-  background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px;
-  padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.35rem;
-  box-shadow: var(--shadow);
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1.15rem 1.25rem; display: flex; flex-direction: column; gap: 0.35rem;
+  box-shadow: var(--shadow-sm); transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
-.dl-card strong { color: var(--fendt-dark); font-size: 1rem; }
-.dl-card span { color: var(--muted); font-size: 0.85rem; }
-.dl-card a { margin-top: 0.45rem; font-weight: 700; font-size: 0.9rem; }
+.dl-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow); }
+.dl-card strong { color: var(--ink); font-size: 0.96rem; font-weight: 700; }
+.dl-card span { color: var(--muted); font-size: 0.84rem; line-height: 1.5; }
+.dl-card a { margin-top: auto; padding-top: 0.6rem; font-weight: 600; font-size: 0.86rem; color: var(--accent); }
 
 /* Instructions Layout */
-.book-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.4rem; }
+.book-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.5rem; }
 .book-tab {
-  background: var(--surface); border: 1.5px solid var(--border); color: var(--ink);
-  padding: 0.55rem 1rem; border-radius: 10px; font-weight: 700; font-size: 0.9rem;
-  cursor: pointer; transition: all 0.15s;
+  background: var(--surface); border: 1px solid var(--border); color: var(--ink-secondary);
+  padding: 0.5rem 0.95rem; border-radius: 999px; font-weight: 600; font-size: 0.86rem;
+  cursor: pointer; transition: all 0.15s ease; font-family: inherit;
 }
-.book-tab:hover { border-color: var(--fendt-green); }
-.book-tab.active { background: var(--fendt-green); color: #fff; border-color: var(--fendt-green); }
+.book-tab:hover { border-color: var(--border-strong); color: var(--ink); background: var(--surface-alt); }
+.book-tab.active { background: var(--cta-bg); color: #fff; border-color: var(--cta-bg); }
 
 .book-banner {
-  background: var(--fendt-dark); color: #fff; border-radius: 14px;
-  padding: 1.25rem 1.5rem; margin-bottom: 1.25rem;
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1.35rem 1.5rem; margin-bottom: 1.5rem; box-shadow: var(--shadow-sm);
   display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
 }
-.book-banner h2 { margin: 0 0 0.25rem; font-size: 1.45rem; }
-.book-banner p { margin: 0; color: rgba(255,255,255,0.85); font-size: 0.92rem; }
+.book-banner h2 { margin: 0 0 0.25rem; font-size: 1.3rem; letter-spacing: -0.02em; color: var(--ink); }
+.book-banner p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.book-banner p strong { color: var(--ink); }
 
 .step-card {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-  box-shadow: var(--shadow); margin-bottom: 1.5rem; overflow: hidden;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow-sm); margin-bottom: 1.5rem; overflow: hidden;
 }
 .step-header {
   background: var(--surface-alt); border-bottom: 1px solid var(--border);
   padding: 0.85rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap;
 }
 .step-num-badge {
-  background: var(--fendt-green); color: #fff; font-weight: 900; font-size: 1rem;
-  padding: 0.25rem 0.7rem; border-radius: 8px;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--border-strong);
+  font-family: var(--font-mono); font-weight: 700; font-size: 0.82rem;
+  padding: 0.24rem 0.65rem; border-radius: 999px;
 }
-.step-title { font-size: 1.12rem; font-weight: 800; color: var(--ink); margin: 0; flex: 1; }
+.step-title { font-size: 1.04rem; font-weight: 700; color: var(--ink); margin: 0; flex: 1; letter-spacing: -0.01em; }
 .step-done-toggle {
-  display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.86rem; font-weight: 700;
+  display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.84rem; font-weight: 600;
   color: var(--muted); cursor: pointer; user-select: none;
 }
-.step-body { display: grid; grid-template-columns: 340px 1fr; gap: 0; }
+.step-body { display: grid; grid-template-columns: 330px 1fr; gap: 0; }
 .step-callout {
-  background: #f2f6f2; border-right: 1px solid var(--border); padding: 1rem;
-  display: flex; flex-direction: column; gap: 0.55rem;
+  background: #fafbf9; border-right: 1px solid var(--border); padding: 1rem;
+  display: flex; flex-direction: column; gap: 0.6rem;
 }
 .callout-title {
-  font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
-  color: var(--fendt-dark); display: flex; justify-content: space-between;
+  font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--muted); display: flex; justify-content: space-between;
 }
-.callout-list { display: flex; flex-direction: column; gap: 0.32rem; max-height: 440px; overflow-y: auto; }
+.callout-list { display: flex; flex-direction: column; gap: 0.35rem; max-height: 440px; overflow-y: auto; }
 .part-chip {
-  background: #fff; border: 1px solid #d9e2da; border-radius: 8px;
-  padding: 0.35rem 0.55rem; display: grid; grid-template-columns: 16px 34px 1fr;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 0.38rem 0.55rem; display: grid; grid-template-columns: 16px 34px 1fr;
   align-items: center; gap: 0.45rem; font-size: 0.82rem;
 }
 .swatch {
-  width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.28); display: inline-block;
+  width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.2); display: inline-block;
 }
-.part-qty { font-weight: 900; color: var(--fendt-dark); font-size: 0.88rem; }
-.part-desc { line-height: 1.25; }
-.part-desc code { font-size: 0.78rem; background: #eef2ee; padding: 0.05rem 0.3rem; border-radius: 4px; }
+.part-qty { font-family: var(--font-mono); font-weight: 700; color: var(--ink); font-size: 0.84rem; }
+.part-desc { line-height: 1.28; }
+.part-desc code { font-size: 0.76rem; }
 .part-desc small { display: block; color: var(--muted); font-size: 0.75rem; }
 
-.step-visual { padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.step-visual { padding: 1.15rem 1.25rem; display: flex; flex-direction: column; gap: 0.8rem; }
 .step-visual img {
   width: 100%; border-radius: 10px; border: 1px solid var(--border);
-  cursor: zoom-in; background: #e8ece8; display: block;
+  cursor: zoom-in; background: #eff1ee; display: block;
 }
 .step-note {
-  margin: 0; font-size: 0.93rem; color: var(--ink);
-  background: #fdfae8; border-left: 4px solid var(--fendt-yellow);
-  padding: 0.65rem 0.9rem; border-radius: 6px;
+  margin: 0; font-size: 0.9rem; color: var(--ink-secondary);
+  background: var(--surface-alt); border-left: 3px solid var(--accent);
+  padding: 0.7rem 0.95rem; border-radius: 0 8px 8px 0;
 }
 
 /* Parts Table */
 .controls-bar {
   display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; justify-content: space-between;
-  margin-bottom: 1rem; background: var(--surface); padding: 0.9rem 1.1rem;
-  border-radius: 12px; border: 1px solid var(--border);
+  margin-bottom: 1rem; background: var(--surface); padding: 0.85rem 1rem;
+  border-radius: var(--radius); border: 1px solid var(--border);
 }
 .search-input {
-  padding: 0.5rem 0.85rem; border: 1.5px solid var(--border); border-radius: 8px;
-  font-size: 0.92rem; min-width: 240px; flex: 1;
+  padding: 0.52rem 0.9rem; border: 1px solid var(--border-strong); border-radius: 999px;
+  font-size: 0.9rem; min-width: 240px; flex: 1; font-family: inherit;
+  background: var(--bg); color: var(--ink); outline: none; transition: border-color 0.15s ease, background 0.15s ease;
 }
-.filter-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.search-input:focus { border-color: var(--ink); background: var(--surface); }
+.filter-pills { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .filter-pill {
-  padding: 0.4rem 0.75rem; border-radius: 8px; border: 1px solid var(--border);
-  background: var(--surface-alt); font-weight: 700; font-size: 0.82rem; cursor: pointer;
+  padding: 0.38rem 0.8rem; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--ink-secondary); font-weight: 600; font-size: 0.8rem;
+  cursor: pointer; font-family: inherit; transition: all 0.15s ease;
 }
-.filter-pill.active { background: var(--fendt-green); color: #fff; border-color: var(--fendt-green); }
+.filter-pill:hover { background: var(--surface-alt); color: var(--ink); }
+.filter-pill.active { background: var(--cta-bg); color: #fff; border-color: var(--cta-bg); }
 
 .progress-wrap {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-  padding: 0.75rem 1rem; margin-bottom: 1rem;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 0.85rem 1.1rem; margin-bottom: 1rem;
 }
 .progress-bar {
-  height: 10px; background: #e3e9e4; border-radius: 999px; overflow: hidden; margin-top: 0.4rem;
+  height: 7px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; margin-top: 0.55rem;
 }
-.progress-fill { height: 100%; background: var(--fendt-green); width: 0%; transition: width 0.2s; }
+.progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.2s ease; border-radius: 999px; }
 
 .table-wrap {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-  overflow-x: auto; box-shadow: var(--shadow);
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  overflow-x: auto; box-shadow: var(--shadow-sm);
 }
 table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
 th {
-  text-align: left; background: var(--fendt-dark); color: #fff;
-  padding: 0.65rem 0.75rem; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em;
+  text-align: left; background: var(--surface-alt); color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  padding: 0.72rem 0.85rem; font-family: var(--font-mono); font-size: 0.73rem;
+  font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
 }
-td { padding: 0.55rem 0.75rem; border-bottom: 1px solid #edf1ed; vertical-align: middle; }
-tr.checked { opacity: 0.5; background: #f4faf4; }
+td { padding: 0.62rem 0.85rem; border-bottom: 1px solid var(--surface-alt); vertical-align: middle; color: var(--ink-secondary); }
+tbody tr:hover { background: #fafbf9; }
+tr.checked { opacity: 0.45; background: var(--surface-alt); }
 .tag-warn {
-  background: #fff3cd; color: #856404; padding: 0.15rem 0.45rem; border-radius: 5px;
-  font-size: 0.74rem; font-weight: 700;
+  background: var(--warn-bg); color: var(--warn-ink); padding: 0.2rem 0.58rem; border-radius: 999px;
+  font-size: 0.73rem; font-weight: 600; white-space: nowrap; display: inline-block;
 }
 .tag-ok {
-  background: #e4f4e8; color: #1b6535; padding: 0.15rem 0.45rem; border-radius: 5px;
-  font-size: 0.74rem; font-weight: 700;
+  background: var(--accent-soft); color: var(--accent); padding: 0.2rem 0.58rem; border-radius: 999px;
+  font-size: 0.73rem; font-weight: 600; white-space: nowrap; display: inline-block;
 }
 
 /* Lightbox */
 .lightbox {
-  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+  display: none; position: fixed; inset: 0; background: rgba(15, 20, 17, 0.84);
+  backdrop-filter: blur(6px);
   z-index: 999; align-items: center; justify-content: center; padding: 1.5rem; cursor: zoom-out;
 }
 .lightbox.open { display: flex; }
-.lightbox img { max-width: 95vw; max-height: 92vh; border-radius: 12px; box-shadow: 0 12px 40px rgba(0,0,0,0.5); }
+.lightbox img { max-width: 95vw; max-height: 92vh; border-radius: 14px; box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
 
 footer {
-  text-align: center; color: var(--muted); font-size: 0.85rem;
-  border-top: 1px solid var(--border); padding: 1.5rem 1rem; margin-top: 2.5rem;
+  max-width: 1200px; margin: 3rem auto 0;
+  color: var(--muted); font-size: 0.82rem;
+  border-top: 1px solid var(--border); padding: 1.75rem 1.5rem 2.5rem;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
 }
 
-@media (max-width: 880px) {
-  .hero { grid-template-columns: 1fr; padding: 1.5rem; }
+@media (max-width: 900px) {
+  .hub-feature { grid-template-columns: 1fr; }
+  .hub-feature-media { min-height: 240px; }
+  .hub-feature-body { padding: 1.5rem; }
+  .hero { grid-template-columns: 1fr; padding: 1.5rem; gap: 1.5rem; }
   .step-body { grid-template-columns: 1fr; }
   .step-callout { border-right: none; border-bottom: 1px solid var(--border); }
   .callout-list { max-height: 240px; }
+  .grid-2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .topbar-inner { padding: 0.75rem 1rem; }
+  .container { padding: 1.5rem 1rem 3rem; }
+  .hub-intro { padding: 0.75rem 0 1.75rem; margin-bottom: 1.75rem; }
 }
 """
+
+
+FONTS_HEAD = """\
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">"""
+
+BRAND_MARK_SVG = (
+    '<span class="brand-mark" aria-hidden="true">'
+    '<svg width="14" height="14" viewBox="0 0 14 14" fill="none">'
+    '<rect x="1.5" y="4.5" width="11" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4"/>'
+    '<rect x="3.5" y="2" width="2.5" height="2.5" rx="0.6" fill="currentColor"/>'
+    '<rect x="8" y="2" width="2.5" height="2.5" rx="0.6" fill="currentColor"/>'
+    '</svg></span>'
+)
 
 
 def _nav_html(cfg: ModelSiteConfig, inst: dict, bom: dict, active: str) -> str:
@@ -352,16 +559,17 @@ def _nav_html(cfg: ModelSiteConfig, inst: dict, bom: dict, active: str) -> str:
     <div class="brand-group">
       <a class="hub-back" href="../index.html">← All Models</a>
       <a class="brand" href="index.html">
-        <span class="brand-badge">{esc(cfg.brand_badge)}</span>
+        {BRAND_MARK_SVG}
         <span>{esc(cfg.brand_title)}</span>
+        <span class="brand-badge">{esc(cfg.brand_badge)}</span>
       </a>
     </div>
     <nav class="nav-links">
-      <a href="index.html"{cls("index")}>Overview &amp; Video</a>
-      <a href="../viewer/index.html?model={esc(cfg.slug)}">3D WebGPU Viewer</a>
-      <a href="instructions.html"{cls("instructions")}>Build Instructions ({inst['total_steps']} Steps)</a>
-      <a href="parts.html"{cls("parts")}>Unified Parts List ({bom['total_pieces']:,} pcs)</a>
-      <a href="{esc(cfg.pdf_filename)}" class="cta-pdf" download>Download PDF Manual</a>
+      <a href="index.html"{cls("index")}>Overview</a>
+      <a href="../viewer/index.html?model={esc(cfg.slug)}">3D Viewer</a>
+      <a href="instructions.html"{cls("instructions")}>Instructions ({inst['total_steps']})</a>
+      <a href="parts.html"{cls("parts")}>Parts ({bom['total_pieces']:,})</a>
+      <a href="{esc(cfg.pdf_filename)}" class="cta-pdf" download>PDF Manual</a>
     </nav>
   </div>
 </header>"""
@@ -405,9 +613,9 @@ def _build_index_html(cfg: ModelSiteConfig, inst: dict, bom: dict, youtube_id: s
   <p class="section-sub">{cfg.video_subtitle_html}</p>
   <div class="video-box" style="position:relative;">
     <img src="{esc(cfg.video_preview_img)}" alt="{esc(cfg.video_title)} Preview" style="width:100%;display:block;border-radius:10px;cursor:zoom-in;" onclick="openLightbox(this.src)">
-    <div style="margin-top:0.85rem;padding:0.85rem 1.2rem;border-radius:10px;background:#134726;color:#fff;font-size:0.9rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+    <div class="video-caption">
       <span><strong>HD Showcase Video</strong> — Rendered locally in Blender 5.3 (YouTube embed coming soon).</span>
-      <span style="opacity:0.85;font-size:0.82rem;">Run <code>{esc(cfg.build_docs_cmd)} --youtube-id &lt;ID&gt; --skip-pdf</code> to embed</span>
+      <span style="font-size:0.8rem;">Run <code>{esc(cfg.build_docs_cmd)} --youtube-id &lt;ID&gt; --skip-pdf</code> to embed</span>
     </div>
   </div>"""
 
@@ -416,7 +624,9 @@ def _build_index_html(cfg: ModelSiteConfig, inst: dict, bom: dict, youtube_id: s
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{esc(cfg.hub_summary)}">
   <title>{esc(cfg.page_title)}</title>
+{FONTS_HEAD}
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -424,19 +634,18 @@ def _build_index_html(cfg: ModelSiteConfig, inst: dict, bom: dict, youtube_id: s
 <main class="container">
   <section class="hero">
     <div>
-      <div class="pill-row">
-        <span class="pill gold">{esc(cfg.scale_badge)}</span>
-        <span class="pill">{bom['total_pieces']:,} Pieces · {bom['unique_lots']} Lots</span>
-        <span class="pill">{esc(cfg.checks_badge)}</span>
-        <span class="pill">{bom['errors']} BOM Errors</span>
-      </div>
+      <p class="eyebrow">{esc(cfg.scale_badge)} · {bom['errors']} BOM Errors</p>
       <h1>{esc(cfg.hero_heading)}</h1>
       <p>{cfg.hero_description_html}</p>
+      <div class="meta-row" style="margin-bottom:1.35rem;">
+        <span class="meta-tag accent">{bom['total_pieces']:,} pieces · {bom['unique_lots']} lots</span>
+        <span class="meta-tag">{esc(cfg.checks_badge)}</span>
+      </div>
       <div class="btn-row">
-        <a class="btn btn-primary" href="../viewer/index.html?model={esc(cfg.slug)}">Interactive 3D WebGPU Viewer</a>
-        <a class="btn btn-secondary" href="instructions.html">Start Building ({inst['total_steps']} Steps)</a>
-        <a class="btn btn-secondary" href="{esc(cfg.pdf_filename)}" download>Download PDF Manual</a>
-        <a class="btn btn-secondary" href="parts.html">Unified Parts List</a>
+        <a class="btn btn-primary" href="../viewer/index.html?model={esc(cfg.slug)}">Interactive 3D Viewer</a>
+        <a class="btn btn-secondary" href="instructions.html">Instructions ({inst['total_steps']} Steps)</a>
+        <a class="btn btn-outline" href="{esc(cfg.pdf_filename)}" download>PDF Manual</a>
+        <a class="btn btn-outline" href="parts.html">Parts List</a>
       </div>
     </div>
     <div class="hero-media">
@@ -569,7 +778,9 @@ def _build_instructions_html(cfg: ModelSiteConfig, inst: dict, bom: dict) -> str
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Step-by-step illustrated LEGO building instructions for {esc(cfg.brand_title)} ({inst['total_steps']} steps, {inst['total_pieces']:,} pieces).">
   <title>Building Instructions — {esc(cfg.brand_title)}</title>
+{FONTS_HEAD}
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -633,7 +844,9 @@ def _build_parts_html(cfg: ModelSiteConfig, inst: dict, bom: dict) -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Unified BrickLink, Pick a Brick, and Rebrickable ordering parts list for {esc(cfg.brand_title)} ({bom['total_pieces']:,} pieces, {bom['unique_lots']} lots).">
   <title>Unified Parts List ({bom['total_pieces']:,} pcs) — {esc(cfg.brand_title)}</title>
+{FONTS_HEAD}
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -1009,92 +1222,118 @@ def rebuild_hub_index(docs_root: Path) -> None:
     for meta_path in sorted(docs_root.glob("*/model_meta.json")):
         entries.append(json.loads(meta_path.read_text(encoding="utf-8")))
 
-    cards = []
-    for m in entries:
-        slug = m["slug"]
-        cards.append(
-            f"""\
-    <div class="card">
+    if len(entries) <= 2:
+        models_html_items = []
+        for m in entries:
+            slug = m["slug"]
+            models_html_items.append(
+                f"""\
+  <article class="hub-feature">
+    <a class="hub-feature-media" href="{esc(slug)}/index.html">
+      <img src="{esc(slug)}/{esc(m['hero_img'])}" alt="{esc(m['title'])}">
+    </a>
+    <div class="hub-feature-body">
+      <div class="meta-row">
+        <span class="meta-tag accent">{esc(m['scale_badge'])}</span>
+        <span class="meta-tag">{m['total_pieces']:,} pieces · {m['total_books']} books · {m['total_steps']} steps</span>
+      </div>
+      <h2><a href="{esc(slug)}/index.html">{esc(m['title'])}</a></h2>
+      <p>{esc(m['summary'])}</p>
+      <div class="btn-row" style="margin-top:0.4rem;">
+        <a class="btn btn-primary" href="{esc(slug)}/index.html">Explore Model →</a>
+        <a class="btn btn-secondary" href="viewer/index.html?model={esc(slug)}">3D Viewer</a>
+        <a class="btn btn-outline" href="{esc(slug)}/instructions.html">Instructions</a>
+        <a class="btn btn-outline" href="{esc(slug)}/{esc(m['pdf_filename'])}" download>PDF</a>
+      </div>
+    </div>
+  </article>"""
+            )
+        models_section = "\n".join(models_html_items)
+    else:
+        cards = []
+        for m in entries:
+            slug = m["slug"]
+            cards.append(
+                f"""\
+    <article class="card">
       <a href="{esc(slug)}/index.html">
         <img src="{esc(slug)}/{esc(m['hero_img'])}" alt="{esc(m['title'])}">
       </a>
       <div class="card-body">
-        <div class="pill-row" style="margin-bottom:0.4rem;">
-          <span class="pill gold" style="font-size:0.75rem">{esc(m['scale_badge'])}</span>
-          <span class="pill" style="background:#edf3ee;color:#134726;border-color:#d0ddd3;font-size:0.75rem">{m['total_pieces']:,} pcs · {m['total_steps']} steps</span>
+        <div class="meta-row">
+          <span class="meta-tag accent">{esc(m['scale_badge'])}</span>
+          <span class="meta-tag">{m['total_pieces']:,} pcs · {m['total_steps']} steps</span>
         </div>
         <h3><a href="{esc(slug)}/index.html">{esc(m['title'])}</a></h3>
         <p>{esc(m['summary'])}</p>
         <div class="btn-row" style="margin-top:auto;padding-top:0.75rem;">
-          <a class="btn btn-green" href="{esc(slug)}/index.html" style="padding:0.45rem 0.9rem;font-size:0.86rem;">Open Model →</a>
-          <a class="btn btn-primary" href="viewer/index.html?model={esc(slug)}" style="padding:0.45rem 0.85rem;font-size:0.86rem;box-shadow:none;">3D WebGPU</a>
-          <a class="btn btn-outline" href="{esc(slug)}/instructions.html" style="padding:0.45rem 0.85rem;font-size:0.86rem;">Instructions</a>
-          <a class="btn btn-outline" href="{esc(slug)}/{esc(m['pdf_filename'])}" download style="padding:0.45rem 0.85rem;font-size:0.86rem;">PDF</a>
+          <a class="btn btn-primary" href="{esc(slug)}/index.html" style="padding:0.44rem 0.9rem;font-size:0.84rem;">Explore →</a>
+          <a class="btn btn-secondary" href="viewer/index.html?model={esc(slug)}" style="padding:0.44rem 0.85rem;font-size:0.84rem;">3D Viewer</a>
+          <a class="btn btn-outline" href="{esc(slug)}/instructions.html" style="padding:0.44rem 0.85rem;font-size:0.84rem;">Steps</a>
+          <a class="btn btn-outline" href="{esc(slug)}/{esc(m['pdf_filename'])}" download style="padding:0.44rem 0.85rem;font-size:0.84rem;">PDF</a>
         </div>
       </div>
-    </div>"""
-        )
+    </article>"""
+            )
+        models_section = f'  <div class="grid-2">\n{chr(10).join(cards)}\n  </div>'
 
-    cards.append(
-        """\
-    <div class="card-dashed">
-      <span class="pill" style="background:#e9f0ea;color:#134726;border-color:#c9d8cd;">UPCOMING BUILDS</span>
-      <h3>More Mechanical LEGO Machines Coming Soon</h3>
-      <p>
-        This repository uses a shared programmatic LDraw + Blender 5.3 pipeline (<code>lib/</code>) designed
-        for realistic, physically validated functional machines — classic tractors, cranes, and construction equipment.
-      </p>
-      <p style="font-size:0.84rem;">
-        Every new model lives in its own top-level folder and publishes automatically to this hub.
-      </p>
-    </div>"""
-    )
-
+    count_label = f"{len(entries)} {'model' if len(entries) == 1 else 'models'}"
     hub_html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Custom mechanical LEGO MOCs engineered in Python and LDraw, simulated in Blender, with interactive 3D viewer, illustrated instructions, A4 PDFs, and verified ordering BOMs.">
   <title>Functional LEGO Machines — LDraw &amp; Blender MOC Collection</title>
+{FONTS_HEAD}
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="index.html">
-      <span class="brand-badge">LEGO MOCs</span>
-      <span>Functional Mechanical Machines</span>
+      {BRAND_MARK_SVG}
+      <span>Functional LEGO Machines</span>
     </a>
     <nav class="nav-links">
-      <a href="index.html" class="active">All Models ({len(entries)})</a>
-      <a href="viewer/index.html" class="cta-pdf">3D WebGPU Viewer</a>
+      <a href="index.html" class="active">Models ({len(entries)})</a>
+      <a href="viewer/index.html" class="cta-pdf">3D Viewer</a>
     </nav>
   </div>
 </header>
 <main class="container">
-  <section class="hero" style="grid-template-columns:1fr;padding:2rem 2.25rem;">
-    <div>
-      <div class="pill-row">
-        <span class="pill gold">Programmatic LDraw + Blender 5.3</span>
-        <span class="pill">Zero-Clash Validated</span>
-        <span class="pill">Rebrickable &amp; BrickLink Ready</span>
-      </div>
-      <h1>Realistic Functional LEGO Machines</h1>
-      <p style="max-width:780px;margin-bottom:0;">
-        Custom mechanical LEGO MOCs engineered in Python/LDraw, kinematically simulated in Blender 5.3,
-        and published with illustrated step-by-step instructions, printable A4 PDFs, and single-click ordering BOMs.
-      </p>
+  <section class="hub-intro">
+    <p class="eyebrow">LDraw · Blender · WebGPU</p>
+    <h1>Functional LEGO Machines</h1>
+    <p>
+      Mechanical MOCs engineered programmatically in Python and LDraw, kinematically verified across every
+      degree of freedom, and published with interactive 3D inspection, illustrated manuals, and ready-to-order BOMs.
+    </p>
+    <div class="spec-strip">
+      <span><i class="spec-dot"></i>Zero-clash 3D verified</span>
+      <span><i class="spec-dot"></i>Rebrickable &amp; BrickLink ready</span>
+      <span><i class="spec-dot"></i>Interactive 3D viewer &amp; A4 PDFs</span>
     </div>
   </section>
 
-  <h2 class="section-title">Available Models</h2>
-  <p class="section-sub">Select a model to browse its illustrated build manual, interactive parts list, and downloadable PDF.</p>
-  <div class="grid-2">
-{chr(10).join(cards)}
+  <div class="section-head">
+    <h2 class="section-title" style="margin:0;">Collection</h2>
+    <span style="font-family:var(--font-mono);font-size:0.8rem;color:var(--muted);">{count_label}</span>
   </div>
+
+{models_section}
+
+  <aside class="upcoming-note">
+    <div>
+      <strong>More mechanical builds in progress.</strong>
+      <span>Built on the shared <code>lib/</code> LDraw + Blender pipeline — classic tractors, cranes, and construction machinery publish here automatically.</span>
+    </div>
+    <span class="meta-tag">Open Pipeline</span>
+  </aside>
 </main>
 <footer>
-  Functional LEGO Mechanical MOC Collection · Shared LDraw + Blender 5.3 Pipeline
+  <span>Functional LEGO Machines · LDraw &amp; Blender Pipeline</span>
+  <span><a href="viewer/index.html">Interactive 3D Viewer</a></span>
 </footer>
 </body>
 </html>
