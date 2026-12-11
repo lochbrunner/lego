@@ -13,6 +13,7 @@ import {
   computeCameraRay,
   computeExplodeDirections,
   decodeLMSH,
+  findNearestPartToRay,
   makeFallbackBoxMesh,
   parseLDrawMPD,
   pickLeafPart,
@@ -80,6 +81,7 @@ const state = {
   takeScreenshot: false,
   dirtyTransforms: true,
   dirtyInstances: true,
+  zoomCache: null,
   // Orbit camera spherical coordinates around target
   cam: {
     azDeg: -38,
@@ -118,6 +120,7 @@ function updateCameraEye() {
 }
 
 function fitCameraToBounds(azDeg = -38, elDeg = 20) {
+  state.zoomCache = null;
   state.cam.target = [...state.bounds.center];
   state.cam.azDeg = azDeg;
   state.cam.elDeg = elDeg;
@@ -419,14 +422,75 @@ function selectPart(leafPart) {
   partCard.classList.remove("hidden");
 }
 
-function pickAtClientPos(clientX, clientY) {
-  if (!state.scene) return;
+function computeClientRay(clientX, clientY, eye = state.cam.eye, target = state.cam.target) {
   const rect = canvas.getBoundingClientRect();
-  if (rect.width <= 0 || rect.height <= 0) return;
+  if (rect.width <= 0 || rect.height <= 0) return null;
   const ndcX = ((clientX - rect.left) / rect.width) * 2 - 1;
   const ndcY = 1 - ((clientY - rect.top) / rect.height) * 2;
   const aspect = rect.width / rect.height;
-  const ray = computeCameraRay(state.cam.eye, state.cam.target, ndcX, ndcY, aspect, 40);
+  const ray = computeCameraRay(eye, target, ndcX, ndcY, aspect, 40);
+  let fx = target[0] - eye[0], fy = target[1] - eye[1], fz = target[2] - eye[2];
+  const flen = Math.hypot(fx, fy, fz) || 1;
+  fx /= flen; fy /= flen; fz /= flen;
+  return { origin: ray.origin, dir: ray.dir, forward: [fx, fy, fz] };
+}
+
+/**
+ * Resolve a 3D anchor point on the cursor ray defined by:
+ *   1. Exact ray-triangle hit on the closest LEGO part directly under the cursor, OR
+ *   2. Intersection of the cursor ray with the camera-parallel plane passing through
+ *      the nearest LEGO part to the cursor (or orbit target if no parts are in view).
+ */
+function resolveCursorPlanePoint(clientX, clientY) {
+  const ray = computeClientRay(clientX, clientY);
+  if (!ray) return null;
+
+  const { origin, dir, forward } = ray;
+  const minDepth = Math.max(0.08, state.bounds.radius * 0.06);
+  const maxDepth = Math.max(state.bounds.radius * 10, state.cam.dist * 4);
+
+  if (state.scene) {
+    const hit = pickLeafPart(state.scene, state.partCache, state.visiblePieces, origin, dir);
+    if (hit) {
+      const wp = hit.worldPoint;
+      const depth =
+        (wp[0] - origin[0]) * forward[0] +
+        (wp[1] - origin[1]) * forward[1] +
+        (wp[2] - origin[2]) * forward[2];
+      if (depth > 0.02) {
+        return { point: wp, depth, ray, hitPart: hit.part };
+      }
+    }
+  }
+
+  let planeDepth = state.cam.dist;
+  if (state.scene) {
+    const nearest = findNearestPartToRay(state.scene, state.partCache, state.visiblePieces, origin, dir);
+    if (nearest) {
+      const np = nearest.worldPoint;
+      const d =
+        (np[0] - origin[0]) * forward[0] +
+        (np[1] - origin[1]) * forward[1] +
+        (np[2] - origin[2]) * forward[2];
+      if (d > 0.02) planeDepth = d;
+    }
+  }
+
+  planeDepth = Math.max(minDepth, Math.min(maxDepth, planeDepth));
+  const denom = Math.max(0.25, dir[0] * forward[0] + dir[1] * forward[1] + dir[2] * forward[2]);
+  const t = planeDepth / denom;
+  return {
+    point: [origin[0] + dir[0] * t, origin[1] + dir[1] * t, origin[2] + dir[2] * t],
+    depth: planeDepth,
+    ray,
+    hitPart: null,
+  };
+}
+
+function pickAtClientPos(clientX, clientY) {
+  if (!state.scene) return;
+  const ray = computeClientRay(clientX, clientY);
+  if (!ray) return;
   const hit = pickLeafPart(state.scene, state.partCache, state.visiblePieces, ray.origin, ray.dir);
   if (hit) {
     selectPart(hit.part);
@@ -496,25 +560,148 @@ function setupPointerControls() {
   let lastX = 0, lastY = 0;
   let downX = 0, downY = 0, downButton = 0, movedDist = 0, wasMultiTouch = false;
   let pinchDist = 0;
+  let panState = null;
   const activePointers = new Map();
 
+  const clearCursorClasses = () => {
+    canvas.classList.remove("orbiting", "panning");
+  };
+
+  const beginPanAt = (clientX, clientY) => {
+    state.autoSpin = false;
+    document.getElementById("autoSpinBtn").classList.remove("active");
+    state.zoomCache = null;
+    const anchor = resolveCursorPlanePoint(clientX, clientY);
+    if (!anchor) {
+      panState = null;
+      return;
+    }
+    panState = {
+      eye0: [...state.cam.eye],
+      target0: [...state.cam.target],
+      forward0: [...anchor.ray.forward],
+      point0: [...anchor.point],
+      depth0: anchor.depth,
+    };
+  };
+
+  const zoomAtClientPos = (clientX, clientY, factor, useCache = true) => {
+    const now = performance.now();
+    let anchorPoint = null;
+
+    if (
+      useCache &&
+      state.zoomCache &&
+      !state.autoSpin &&
+      !state.demoAnim &&
+      now - state.zoomCache.time < 220 &&
+      Math.hypot(clientX - state.zoomCache.x, clientY - state.zoomCache.y) < 4
+    ) {
+      anchorPoint = state.zoomCache.point;
+      state.zoomCache.time = now;
+    } else {
+      const resolved = resolveCursorPlanePoint(clientX, clientY);
+      if (resolved) {
+        anchorPoint = resolved.point;
+        state.zoomCache = { x: clientX, y: clientY, time: now, point: anchorPoint };
+      }
+    }
+
+    const minDist = Math.max(0.08, state.bounds.radius * 0.08);
+    const maxDist = Math.max(6.0, state.bounds.radius * 12);
+
+    if (!anchorPoint) {
+      state.cam.dist = Math.max(minDist, Math.min(maxDist, state.cam.dist * factor));
+      updateCameraEye();
+      return;
+    }
+
+    const eye = state.cam.eye;
+    const target = state.cam.target;
+    let fx = target[0] - eye[0], fy = target[1] - eye[1], fz = target[2] - eye[2];
+    const flen = Math.hypot(fx, fy, fz) || 1;
+    fx /= flen; fy /= flen; fz /= flen;
+
+    const dPlane =
+      (anchorPoint[0] - eye[0]) * fx +
+      (anchorPoint[1] - eye[1]) * fy +
+      (anchorPoint[2] - eye[2]) * fz;
+
+    if (dPlane <= 0.02) {
+      state.cam.dist = Math.max(minDist, Math.min(maxDist, state.cam.dist * factor));
+      updateCameraEye();
+      return;
+    }
+
+    // Re-parameterize target onto the anchor's depth plane (0px visual jump), then scale
+    // camera distance toward anchorPoint so anchorPoint stays 100% locked under the cursor.
+    const tx = eye[0] + fx * dPlane;
+    const ty = eye[1] + fy * dPlane;
+    const tz = eye[2] + fz * dPlane;
+
+    const newDist = Math.max(minDist, Math.min(maxDist, dPlane * factor));
+    const ratio = newDist / dPlane;
+
+    let ntx = anchorPoint[0] + ratio * (tx - anchorPoint[0]);
+    let nty = anchorPoint[1] + ratio * (ty - anchorPoint[1]);
+    let ntz = anchorPoint[2] + ratio * (tz - anchorPoint[2]);
+
+    // Prevent target from drifting infinitely far when repeatedly zooming out off-center
+    const maxOffset = Math.max(4.0, state.bounds.radius * 8);
+    const ox = ntx - state.bounds.center[0];
+    const oy = nty - state.bounds.center[1];
+    const oz = ntz - state.bounds.center[2];
+    const olen = Math.hypot(ox, oy, oz);
+    if (olen > maxOffset) {
+      const s = maxOffset / olen;
+      ntx = state.bounds.center[0] + ox * s;
+      nty = state.bounds.center[1] + oy * s;
+      ntz = state.bounds.center[2] + oz * s;
+    }
+
+    state.cam.dist = newDist;
+    state.cam.target = [ntx, nty, ntz];
+    updateCameraEye();
+  };
+
   canvas.addEventListener("contextmenu", (e) => e.preventDefault());
+  // Prevent native browser middle-click autoscroll icon on Windows/Linux
+  canvas.addEventListener("mousedown", (e) => {
+    if (e.button === 1) e.preventDefault();
+  });
+  canvas.addEventListener("auxclick", (e) => {
+    if (e.button === 1) e.preventDefault();
+  });
 
   canvas.addEventListener("pointerdown", (e) => {
-    canvas.setPointerCapture(e.pointerId);
+    if (e.button === 1) e.preventDefault();
+    try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
     activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    state.zoomCache = null;
+
     if (activePointers.size === 1) {
-      mode = e.button === 2 || e.shiftKey ? "pan" : "orbit";
+      const isPan = e.button === 1 || e.button === 2 || e.shiftKey;
+      mode = isPan ? "pan" : "orbit";
       lastX = downX = e.clientX;
       lastY = downY = e.clientY;
       downButton = e.button;
       movedDist = 0;
       wasMultiTouch = false;
+      clearCursorClasses();
+      if (isPan) {
+        canvas.classList.add("panning");
+        beginPanAt(e.clientX, e.clientY);
+      } else {
+        canvas.classList.add("orbiting");
+        panState = null;
+      }
     } else if (activePointers.size === 2) {
       const pts = Array.from(activePointers.values());
       pinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
       mode = "pinch";
+      panState = null;
       wasMultiTouch = true;
+      clearCursorClasses();
     }
   });
 
@@ -525,9 +712,10 @@ function setupPointerControls() {
     if (mode === "pinch" && activePointers.size === 2) {
       const pts = Array.from(activePointers.values());
       const nd = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-      if (pinchDist > 1) {
-        state.cam.dist = Math.max(0.25, Math.min(state.bounds.radius * 12, state.cam.dist * (pinchDist / nd)));
-        updateCameraEye();
+      if (pinchDist > 1 && nd > 1) {
+        const midX = (pts[0].x + pts[1].x) * 0.5;
+        const midY = (pts[0].y + pts[1].y) * 0.5;
+        zoomAtClientPos(midX, midY, pinchDist / nd, false);
       }
       pinchDist = nd;
       return;
@@ -545,13 +733,35 @@ function setupPointerControls() {
       state.cam.elDeg = Math.max(-80, Math.min(84, state.cam.elDeg + dy * 0.38));
       updateCameraEye();
     } else if (mode === "pan") {
-      const panScale = state.cam.dist * 0.0014;
-      const az = (state.cam.azDeg * Math.PI) / 180;
-      const rightX = Math.cos(az), rightZ = -Math.sin(az);
-      state.cam.target[0] -= rightX * dx * panScale;
-      state.cam.target[2] -= rightZ * dx * panScale;
-      state.cam.target[1] += dy * panScale;
-      updateCameraEye();
+      if (panState) {
+        const ray = computeClientRay(e.clientX, e.clientY, panState.eye0, panState.target0);
+        if (ray) {
+          const denom =
+            ray.dir[0] * panState.forward0[0] +
+            ray.dir[1] * panState.forward0[1] +
+            ray.dir[2] * panState.forward0[2];
+          if (denom > 0.15) {
+            const t = panState.depth0 / denom;
+            const p1x = panState.eye0[0] + ray.dir[0] * t;
+            const p1y = panState.eye0[1] + ray.dir[1] * t;
+            const p1z = panState.eye0[2] + ray.dir[2] * t;
+            state.cam.target = [
+              panState.target0[0] + (panState.point0[0] - p1x),
+              panState.target0[1] + (panState.point0[1] - p1y),
+              panState.target0[2] + (panState.point0[2] - p1z),
+            ];
+            updateCameraEye();
+          }
+        }
+      } else {
+        const panScale = state.cam.dist * 0.0014;
+        const az = (state.cam.azDeg * Math.PI) / 180;
+        const rightX = Math.cos(az), rightZ = -Math.sin(az);
+        state.cam.target[0] -= rightX * dx * panScale;
+        state.cam.target[2] -= rightZ * dx * panScale;
+        state.cam.target[1] += dy * panScale;
+        updateCameraEye();
+      }
     }
   });
 
@@ -564,7 +774,11 @@ function setupPointerControls() {
       movedDist < 6 &&
       Math.hypot(e.clientX - downX, e.clientY - downY) < 6;
     activePointers.delete(e.pointerId);
-    if (activePointers.size === 0) mode = null;
+    if (activePointers.size === 0) {
+      mode = null;
+      panState = null;
+      clearCursorClasses();
+    }
     if (isClick) pickAtClientPos(e.clientX, e.clientY);
   };
   canvas.addEventListener("pointerup", endPtr);
@@ -572,9 +786,12 @@ function setupPointerControls() {
 
   canvas.addEventListener("wheel", (e) => {
     e.preventDefault();
-    const factor = Math.exp(e.deltaY * 0.0011);
-    state.cam.dist = Math.max(0.25, Math.min(state.bounds.radius * 12, state.cam.dist * factor));
-    updateCameraEye();
+    let deltaPx = e.deltaY;
+    if (e.deltaMode === 1) deltaPx *= 16;
+    else if (e.deltaMode === 2) deltaPx *= 120;
+    deltaPx = Math.max(-350, Math.min(350, deltaPx));
+    const factor = Math.exp(deltaPx * 0.0011);
+    zoomAtClientPos(e.clientX, e.clientY, factor, true);
   }, { passive: false });
 }
 
@@ -596,6 +813,7 @@ function setupUIHandlers() {
   });
   partFocusBtn.addEventListener("click", () => {
     if (!state.selectedPart) return;
+    state.zoomCache = null;
     const mesh = state.partCache.get(state.selectedPart.partId);
     const m = state.selectedPart.worldMat;
     let cx = 0, cy = 0, cz = 0;

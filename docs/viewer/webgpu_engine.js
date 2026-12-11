@@ -776,7 +776,12 @@ export class WebGPULegoEngine {
   render(camera, bounds) {
     this.resize();
     const aspect = this.width / Math.max(1, this.height);
-    const near = Math.max(0.12, bounds.radius * 0.08);
+    const camDist = Math.hypot(
+      camera.eye[0] - camera.target[0],
+      camera.eye[1] - camera.target[1],
+      camera.eye[2] - camera.target[2]
+    );
+    const near = Math.max(0.03, Math.min(Math.max(0.12, bounds.radius * 0.08), camDist * 0.16));
     const proj = mat4Perspective((40 * Math.PI) / 180, aspect, near, Math.max(40, bounds.radius * 35));
     const view = mat4LookAt(camera.eye, camera.target, [0, 1, 0]);
     const viewProj = mat4Mul(proj, view);

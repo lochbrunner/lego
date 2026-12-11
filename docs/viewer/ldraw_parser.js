@@ -791,3 +791,59 @@ export function pickLeafPart(scene, partCache, visibleCount, rayOrigin, rayDir) 
     worldPoint: [wox + wdx * bestT, woy + wdy * bestT, woz + wdz * bestT],
   };
 }
+
+/**
+ * Find the visible LEGO part closest in angular (screen-space) proximity to a camera ray.
+ * Returns { part, worldPoint, t, angDist } or null if no parts lie in front of the camera.
+ */
+export function findNearestPartToRay(scene, partCache, visibleCount, rayOrigin, rayDir) {
+  if (!scene || !partCache) return null;
+  const limit = Math.min(visibleCount, scene.leafParts.length);
+  const [wox, woy, woz] = rayOrigin;
+  const [wdx, wdy, wdz] = rayDir;
+
+  let bestScore = Infinity;
+  let bestPart = null;
+  let bestPoint = null;
+  let bestT = 0;
+
+  for (let i = 0; i < limit; i++) {
+    const p = scene.leafParts[i];
+    const mesh = partCache.get(p.partId);
+    const m = p.worldMat;
+    let lx = 0, ly = 0, lz = 0;
+    if (mesh) {
+      lx = (mesh.bboxMin[0] + mesh.bboxMax[0]) * 0.5;
+      ly = (mesh.bboxMin[1] + mesh.bboxMax[1]) * 0.5;
+      lz = (mesh.bboxMin[2] + mesh.bboxMax[2]) * 0.5;
+    }
+    const cx = m[0] * lx + m[4] * ly + m[8] * lz + m[12];
+    const cy = m[1] * lx + m[5] * ly + m[9] * lz + m[13];
+    const cz = m[2] * lx + m[6] * ly + m[10] * lz + m[14];
+
+    const vx = cx - wox, vy = cy - woy, vz = cz - woz;
+    const along = vx * wdx + vy * wdy + vz * wdz;
+    if (along <= 0.02) continue;
+
+    const px = vx - wdx * along;
+    const py = vy - wdy * along;
+    const pz = vz - wdz * along;
+    const angSq = (px * px + py * py + pz * pz) / (along * along);
+
+    if (angSq < bestScore) {
+      bestScore = angSq;
+      bestPart = p;
+      bestPoint = [cx, cy, cz];
+      bestT = along;
+    }
+  }
+
+  if (!bestPart) return null;
+  return {
+    part: bestPart,
+    worldPoint: bestPoint,
+    t: bestT,
+    angDist: Math.sqrt(bestScore),
+  };
+}
+
