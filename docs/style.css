@@ -615,6 +615,22 @@ tr.checked { opacity: 0.45; background: var(--surface-alt); }
   background: var(--accent-soft); color: var(--accent); padding: 0.2rem 0.58rem; border-radius: 999px;
   font-size: 0.73rem; font-weight: 600; white-space: nowrap; display: inline-block;
 }
+.dl-links { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; margin-top: auto; padding-top: 0.6rem; align-items: center; }
+.dl-links a { margin-top: 0; padding-top: 0; }
+.dl-links a.dl-alt { color: var(--ink-secondary); font-weight: 500; font-size: 0.81rem; }
+.dl-links a.dl-alt:hover { color: var(--accent); }
+.spares-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem 1rem;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 0.75rem 1rem; margin-bottom: 1rem;
+}
+.spares-note { font-size: 0.8rem; color: var(--muted); line-height: 1.45; margin: 0; flex: 1 1 280px; }
+.spare-badge {
+  display: inline-block; margin-left: 0.28rem;
+  background: var(--accent-soft); color: var(--accent);
+  font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700;
+  padding: 0.08rem 0.38rem; border-radius: 999px; vertical-align: middle;
+}
 
 /* Lightbox */
 .lightbox {

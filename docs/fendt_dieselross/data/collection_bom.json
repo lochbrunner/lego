@@ -1,7 +1,10 @@
 {
   "title": "Classic 1950s Fendt Dieselross F24 \u2014 Complete 5-Model LEGO Collection",
   "total_pieces": 1243,
-  "unique_lots": 227,
+  "total_spares": 90,
+  "total_order_pieces": 1333,
+  "spare_lots": 45,
+  "unique_lots": 228,
   "errors": 0,
   "warnings": 2,
   "models": [
@@ -9,6 +12,7 @@
       "key": "tractor",
       "title": "Fendt Dieselross F24 + M\u00e4hbalken",
       "pieces": 637,
+      "spares": 55,
       "unique_lots": 165,
       "errors": 0,
       "warnings": 2
@@ -17,6 +21,7 @@
       "key": "kreiselheuer",
       "title": "Kreiselheuer (Rotary Hay Tedder)",
       "pieces": 148,
+      "spares": 14,
       "unique_lots": 24,
       "errors": 0,
       "warnings": 0
@@ -25,6 +30,7 @@
       "key": "kartoffelroder",
       "title": "Kartoffelroder (Spinner Potato Digger)",
       "pieces": 131,
+      "spares": 14,
       "unique_lots": 29,
       "errors": 0,
       "warnings": 0
@@ -33,6 +39,7 @@
       "key": "drehpflug",
       "title": "Zweischar-Volldrehpflug (Reversible Plow)",
       "pieces": 83,
+      "spares": 11,
       "unique_lots": 27,
       "errors": 0,
       "warnings": 1
@@ -41,6 +48,7 @@
       "key": "kipper",
       "title": "Einachs-Kipper (Tipping Wooden Trailer)",
       "pieces": 244,
+      "spares": 17,
       "unique_lots": 52,
       "errors": 0,
       "warnings": 1
@@ -56,6 +64,8 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 196,
+      "spare_qty": 20,
+      "order_qty": 216,
       "element_id": "4121715",
       "set_count": 4142,
       "max_year": 2026,
@@ -67,6 +77,13 @@
         "kartoffelroder": 37,
         "drehpflug": 24,
         "kipper": 20
+      },
+      "models_spares": {
+        "tractor": 7,
+        "kreiselheuer": 5,
+        "kartoffelroder": 4,
+        "drehpflug": 3,
+        "kipper": 2
       }
     },
     {
@@ -78,6 +95,8 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 82,
+      "spare_qty": 9,
+      "order_qty": 91,
       "element_id": "6073231",
       "set_count": 331,
       "max_year": 2026,
@@ -89,25 +108,35 @@
         "kartoffelroder": 18,
         "drehpflug": 7,
         "kipper": 13
+      },
+      "models_spares": {
+        "tractor": 3,
+        "kreiselheuer": 3,
+        "kartoffelroder": 2,
+        "drehpflug": 2,
+        "kipper": 2
       }
     },
     {
       "part": "92947",
       "ldraw_part": "3941",
-      "name": "Brick Round 2 x 2 with Axle Hole",
+      "name": "Brick Round 2 x 2 [Grill]",
       "color": "Dark Brown",
       "rb_color": 308,
       "bl_color": 120,
       "hex": "#352100",
       "qty": 36,
-      "element_id": "6097432",
+      "spare_qty": 0,
+      "order_qty": 36,
+      "element_id": "6109329",
       "set_count": 32,
       "max_year": 2026,
       "status": "OK",
-      "note": "mapped\u219292947",
+      "note": "mapped\u219292947 (alt)",
       "models": {
         "kipper": 36
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "32523",
@@ -118,6 +147,8 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 30,
+      "spare_qty": 0,
+      "order_qty": 30,
       "element_id": "6007973",
       "set_count": 30,
       "max_year": 2026,
@@ -126,7 +157,8 @@
       "models": {
         "tractor": 17,
         "kipper": 13
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3941",
@@ -137,14 +169,17 @@
       "bl_color": 88,
       "hex": "#582A12",
       "qty": 27,
+      "spare_qty": 0,
+      "order_qty": 27,
       "element_id": "4211166",
-      "set_count": 603,
+      "set_count": 481,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "kipper": 27
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3068b",
@@ -155,14 +190,17 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 25,
-      "element_id": "306828",
+      "spare_qty": 0,
+      "order_qty": 25,
+      "element_id": "4107762",
       "set_count": 184,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 25
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "6558",
@@ -173,6 +211,8 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 23,
+      "spare_qty": 3,
+      "order_qty": 26,
       "element_id": "655826",
       "set_count": 463,
       "max_year": 2013,
@@ -182,6 +222,11 @@
         "tractor": 14,
         "drehpflug": 6,
         "kipper": 3
+      },
+      "models_spares": {
+        "tractor": 2,
+        "drehpflug": 2,
+        "kipper": 1
       }
     },
     {
@@ -193,7 +238,9 @@
       "bl_color": 86,
       "hex": "#A0A5A9",
       "qty": 21,
-      "element_id": "4211573",
+      "spare_qty": 3,
+      "order_qty": 24,
+      "element_id": "6271165",
       "set_count": 1187,
       "max_year": 2026,
       "status": "OK",
@@ -203,6 +250,12 @@
         "kartoffelroder": 2,
         "drehpflug": 1,
         "kipper": 7
+      },
+      "models_spares": {
+        "tractor": 2,
+        "kartoffelroder": 1,
+        "drehpflug": 1,
+        "kipper": 1
       }
     },
     {
@@ -214,6 +267,8 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 18,
+      "spare_qty": 0,
+      "order_qty": 18,
       "element_id": "6116259",
       "set_count": 100,
       "max_year": 2026,
@@ -221,7 +276,8 @@
       "note": "common",
       "models": {
         "tractor": 18
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "32523",
@@ -232,6 +288,8 @@
       "bl_color": 5,
       "hex": "#C91A09",
       "qty": 18,
+      "spare_qty": 0,
+      "order_qty": 18,
       "element_id": "4153718",
       "set_count": 174,
       "max_year": 2026,
@@ -242,7 +300,8 @@
         "kreiselheuer": 8,
         "kartoffelroder": 8,
         "drehpflug": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "87087",
@@ -253,6 +312,8 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 18,
+      "spare_qty": 2,
+      "order_qty": 20,
       "element_id": "4558954",
       "set_count": 505,
       "max_year": 2026,
@@ -261,6 +322,10 @@
       "models": {
         "tractor": 14,
         "kipper": 4
+      },
+      "models_spares": {
+        "tractor": 2,
+        "kipper": 1
       }
     },
     {
@@ -272,6 +337,8 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 16,
+      "spare_qty": 0,
+      "order_qty": 16,
       "element_id": "302328",
       "set_count": 766,
       "max_year": 2026,
@@ -279,7 +346,8 @@
       "note": "common",
       "models": {
         "tractor": 16
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "49668",
@@ -290,6 +358,8 @@
       "bl_color": 95,
       "hex": "#898788",
       "qty": 13,
+      "spare_qty": 2,
+      "order_qty": 15,
       "element_id": "4625146",
       "set_count": 102,
       "max_year": 2026,
@@ -297,6 +367,9 @@
       "note": "common",
       "models": {
         "tractor": 13
+      },
+      "models_spares": {
+        "tractor": 2
       }
     },
     {
@@ -308,6 +381,8 @@
       "bl_color": 86,
       "hex": "#A0A5A9",
       "qty": 12,
+      "spare_qty": 2,
+      "order_qty": 14,
       "element_id": "4274194",
       "set_count": 1415,
       "max_year": 2026,
@@ -316,6 +391,10 @@
       "models": {
         "tractor": 2,
         "kartoffelroder": 10
+      },
+      "models_spares": {
+        "tractor": 1,
+        "kartoffelroder": 2
       }
     },
     {
@@ -327,13 +406,18 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 12,
-      "element_id": "601928",
+      "spare_qty": 2,
+      "order_qty": 14,
+      "element_id": "6535693",
       "set_count": 8,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 12
+      },
+      "models_spares": {
+        "tractor": 2
       }
     },
     {
@@ -345,14 +429,17 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 12,
-      "element_id": "6036557",
+      "spare_qty": 0,
+      "order_qty": 12,
+      "element_id": "6374071",
       "set_count": 11,
       "max_year": 2023,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 12
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3004",
@@ -363,14 +450,17 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 11,
-      "element_id": "300428",
-      "set_count": 496,
+      "spare_qty": 0,
+      "order_qty": 11,
+      "element_id": "4107736",
+      "set_count": 495,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 11
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "32316",
@@ -381,6 +471,8 @@
       "bl_color": 5,
       "hex": "#C91A09",
       "qty": 11,
+      "spare_qty": 0,
+      "order_qty": 11,
       "element_id": "4142132",
       "set_count": 145,
       "max_year": 2026,
@@ -389,7 +481,8 @@
       "models": {
         "kreiselheuer": 6,
         "kartoffelroder": 5
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3713",
@@ -400,7 +493,9 @@
       "bl_color": 5,
       "hex": "#C91A09",
       "qty": 11,
-      "element_id": "4227155",
+      "spare_qty": 2,
+      "order_qty": 13,
+      "element_id": "6271820",
       "set_count": 704,
       "max_year": 2026,
       "status": "OK",
@@ -410,6 +505,12 @@
         "kartoffelroder": 1,
         "drehpflug": 2,
         "kipper": 3
+      },
+      "models_spares": {
+        "tractor": 1,
+        "kartoffelroder": 1,
+        "drehpflug": 1,
+        "kipper": 1
       }
     },
     {
@@ -421,6 +522,8 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 10,
+      "spare_qty": 0,
+      "order_qty": 10,
       "element_id": "6092586",
       "set_count": 278,
       "max_year": 2026,
@@ -428,7 +531,8 @@
       "note": "common",
       "models": {
         "tractor": 10
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3749",
@@ -439,6 +543,8 @@
       "bl_color": 2,
       "hex": "#E4CD9E",
       "qty": 10,
+      "spare_qty": 2,
+      "order_qty": 12,
       "element_id": "4666579",
       "set_count": 1595,
       "max_year": 2026,
@@ -449,6 +555,13 @@
         "kreiselheuer": 2,
         "kartoffelroder": 1,
         "drehpflug": 2,
+        "kipper": 1
+      },
+      "models_spares": {
+        "tractor": 1,
+        "kreiselheuer": 1,
+        "kartoffelroder": 1,
+        "drehpflug": 1,
         "kipper": 1
       }
     },
@@ -461,14 +574,17 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 10,
-      "element_id": "6036624",
+      "spare_qty": 0,
+      "order_qty": 10,
+      "element_id": "6115618",
       "set_count": 15,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 10
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "54200",
@@ -479,13 +595,18 @@
       "bl_color": 86,
       "hex": "#A0A5A9",
       "qty": 10,
-      "element_id": "4244372",
+      "spare_qty": 2,
+      "order_qty": 12,
+      "element_id": "4521921",
       "set_count": 872,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 10
+      },
+      "models_spares": {
+        "tractor": 2
       }
     },
     {
@@ -497,6 +618,8 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 9,
+      "spare_qty": 0,
+      "order_qty": 9,
       "element_id": "4116671",
       "set_count": 177,
       "max_year": 2026,
@@ -504,7 +627,8 @@
       "note": "common",
       "models": {
         "tractor": 9
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "32316",
@@ -515,6 +639,8 @@
       "bl_color": 85,
       "hex": "#6C6E68",
       "qty": 9,
+      "spare_qty": 0,
+      "order_qty": 9,
       "element_id": "32316199",
       "set_count": 219,
       "max_year": 2026,
@@ -524,7 +650,8 @@
         "tractor": 2,
         "kreiselheuer": 6,
         "drehpflug": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "15573",
@@ -535,6 +662,8 @@
       "bl_color": 85,
       "hex": "#6C6E68",
       "qty": 8,
+      "spare_qty": 0,
+      "order_qty": 8,
       "element_id": "6092572",
       "set_count": 954,
       "max_year": 2026,
@@ -542,7 +671,8 @@
       "note": "common",
       "models": {
         "kipper": 8
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "15712",
@@ -553,6 +683,8 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 8,
+      "spare_qty": 2,
+      "order_qty": 10,
       "element_id": "6494113",
       "set_count": 31,
       "max_year": 2026,
@@ -560,6 +692,9 @@
       "note": "common",
       "models": {
         "tractor": 8
+      },
+      "models_spares": {
+        "tractor": 2
       }
     },
     {
@@ -571,6 +706,8 @@
       "bl_color": 1,
       "hex": "#FFFFFF",
       "qty": 8,
+      "spare_qty": 0,
+      "order_qty": 8,
       "element_id": "6601902",
       "set_count": 641,
       "max_year": 2026,
@@ -578,7 +715,8 @@
       "note": "common",
       "models": {
         "tractor": 8
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3008",
@@ -589,14 +727,17 @@
       "bl_color": 150,
       "hex": "#AA7D55",
       "qty": 8,
-      "element_id": "4569383",
+      "spare_qty": 0,
+      "order_qty": 8,
+      "element_id": "6396749",
       "set_count": 31,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "kipper": 8
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3024",
@@ -607,6 +748,8 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 8,
+      "spare_qty": 2,
+      "order_qty": 10,
       "element_id": "302428",
       "set_count": 341,
       "max_year": 2026,
@@ -614,6 +757,9 @@
       "note": "common",
       "models": {
         "tractor": 8
+      },
+      "models_spares": {
+        "tractor": 2
       }
     },
     {
@@ -625,14 +771,17 @@
       "bl_color": 88,
       "hex": "#582A12",
       "qty": 8,
-      "element_id": "4211213",
+      "spare_qty": 0,
+      "order_qty": 8,
+      "element_id": "4271874",
       "set_count": 278,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "kipper": 8
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3062b",
@@ -643,6 +792,8 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 8,
+      "spare_qty": 2,
+      "order_qty": 10,
       "element_id": "306228",
       "set_count": 233,
       "max_year": 2026,
@@ -650,6 +801,9 @@
       "note": "common",
       "models": {
         "tractor": 8
+      },
+      "models_spares": {
+        "tractor": 2
       }
     },
     {
@@ -661,6 +815,8 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 8,
+      "spare_qty": 0,
+      "order_qty": 8,
       "element_id": "4177431",
       "set_count": 725,
       "max_year": 2026,
@@ -669,7 +825,8 @@
       "models": {
         "tractor": 2,
         "kreiselheuer": 6
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "32316",
@@ -680,14 +837,17 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 8,
-      "element_id": "6036569",
+      "spare_qty": 0,
+      "order_qty": 8,
+      "element_id": "6410414",
       "set_count": 7,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 8
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "32524",
@@ -698,7 +858,9 @@
       "bl_color": 85,
       "hex": "#6C6E68",
       "qty": 8,
-      "element_id": "4210752",
+      "spare_qty": 0,
+      "order_qty": 8,
+      "element_id": "4495931",
       "set_count": 231,
       "max_year": 2026,
       "status": "OK",
@@ -709,7 +871,8 @@
         "kartoffelroder": 2,
         "drehpflug": 1,
         "kipper": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3623",
@@ -720,6 +883,8 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 8,
+      "spare_qty": 0,
+      "order_qty": 8,
       "element_id": "362326",
       "set_count": 1529,
       "max_year": 2026,
@@ -727,7 +892,8 @@
       "note": "common",
       "models": {
         "kipper": 8
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3737",
@@ -738,6 +904,8 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 8,
+      "spare_qty": 0,
+      "order_qty": 8,
       "element_id": "373726",
       "set_count": 799,
       "max_year": 2026,
@@ -746,7 +914,8 @@
       "models": {
         "kartoffelroder": 1,
         "kipper": 7
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "48729b",
@@ -757,13 +926,18 @@
       "bl_color": 86,
       "hex": "#A0A5A9",
       "qty": 8,
-      "element_id": "4222045",
+      "spare_qty": 2,
+      "order_qty": 10,
+      "element_id": "6278156",
       "set_count": 296,
       "max_year": 2025,
       "status": "OK",
       "note": "common",
       "models": {
         "kreiselheuer": 8
+      },
+      "models_spares": {
+        "kreiselheuer": 2
       }
     },
     {
@@ -775,13 +949,18 @@
       "bl_color": 3,
       "hex": "#F2CD37",
       "qty": 8,
-      "element_id": "4107445",
+      "spare_qty": 2,
+      "order_qty": 10,
+      "element_id": "6347294",
       "set_count": 156,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "kreiselheuer": 8
+      },
+      "models_spares": {
+        "kreiselheuer": 2
       }
     },
     {
@@ -793,6 +972,8 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 8,
+      "spare_qty": 2,
+      "order_qty": 10,
       "element_id": "4542190",
       "set_count": 56,
       "max_year": 2026,
@@ -800,6 +981,9 @@
       "note": "common",
       "models": {
         "tractor": 8
+      },
+      "models_spares": {
+        "tractor": 2
       }
     },
     {
@@ -811,6 +995,8 @@
       "bl_color": 5,
       "hex": "#C91A09",
       "qty": 8,
+      "spare_qty": 0,
+      "order_qty": 8,
       "element_id": "6275080",
       "set_count": 49,
       "max_year": 2026,
@@ -818,7 +1004,8 @@
       "note": "common",
       "models": {
         "kreiselheuer": 8
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3023",
@@ -829,6 +1016,8 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 7,
+      "spare_qty": 0,
+      "order_qty": 7,
       "element_id": "302326",
       "set_count": 3290,
       "max_year": 2026,
@@ -837,7 +1026,8 @@
       "models": {
         "tractor": 5,
         "kipper": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3069b",
@@ -848,6 +1038,8 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 7,
+      "spare_qty": 0,
+      "order_qty": 7,
       "element_id": "306928",
       "set_count": 292,
       "max_year": 2026,
@@ -855,7 +1047,8 @@
       "note": "common",
       "models": {
         "tractor": 7
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "32523",
@@ -866,6 +1059,8 @@
       "bl_color": 85,
       "hex": "#6C6E68",
       "qty": 7,
+      "spare_qty": 0,
+      "order_qty": 7,
       "element_id": "32523199",
       "set_count": 259,
       "max_year": 2026,
@@ -874,7 +1069,8 @@
       "models": {
         "tractor": 6,
         "kipper": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "32524",
@@ -885,7 +1081,9 @@
       "bl_color": 5,
       "hex": "#C91A09",
       "qty": 7,
-      "element_id": "4162098",
+      "spare_qty": 0,
+      "order_qty": 7,
+      "element_id": "4495933",
       "set_count": 113,
       "max_year": 2026,
       "status": "OK",
@@ -893,7 +1091,8 @@
       "models": {
         "kreiselheuer": 3,
         "kartoffelroder": 4
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3707",
@@ -904,6 +1103,8 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 7,
+      "spare_qty": 0,
+      "order_qty": 7,
       "element_id": "370726",
       "set_count": 953,
       "max_year": 2026,
@@ -912,7 +1113,8 @@
       "models": {
         "tractor": 6,
         "kipper": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "43093",
@@ -923,13 +1125,20 @@
       "bl_color": 7,
       "hex": "#0055BF",
       "qty": 7,
-      "element_id": "4225927",
+      "spare_qty": 2,
+      "order_qty": 9,
+      "element_id": "4309323",
       "set_count": 2767,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 5,
+        "drehpflug": 1,
+        "kipper": 1
+      },
+      "models_spares": {
+        "tractor": 1,
         "drehpflug": 1,
         "kipper": 1
       }
@@ -943,6 +1152,8 @@
       "bl_color": 86,
       "hex": "#A0A5A9",
       "qty": 7,
+      "spare_qty": 0,
+      "order_qty": 7,
       "element_id": "44294194",
       "set_count": 673,
       "max_year": 2026,
@@ -953,7 +1164,8 @@
         "kartoffelroder": 1,
         "drehpflug": 1,
         "kipper": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "2431",
@@ -964,6 +1176,8 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 6,
+      "spare_qty": 0,
+      "order_qty": 6,
       "element_id": "243128",
       "set_count": 173,
       "max_year": 2026,
@@ -971,7 +1185,8 @@
       "note": "common",
       "models": {
         "tractor": 6
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "2540",
@@ -982,14 +1197,17 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 6,
-      "element_id": "4176649",
+      "spare_qty": 0,
+      "order_qty": 6,
+      "element_id": "4542391",
       "set_count": 49,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 6
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3005",
@@ -1000,6 +1218,8 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 6,
+      "spare_qty": 1,
+      "order_qty": 7,
       "element_id": "300528",
       "set_count": 340,
       "max_year": 2026,
@@ -1007,6 +1227,9 @@
       "note": "common",
       "models": {
         "tractor": 6
+      },
+      "models_spares": {
+        "tractor": 1
       }
     },
     {
@@ -1018,14 +1241,17 @@
       "bl_color": 2,
       "hex": "#E4CD9E",
       "qty": 6,
-      "element_id": "301005",
+      "spare_qty": 0,
+      "order_qty": 6,
+      "element_id": "4113916",
       "set_count": 542,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "kipper": 6
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "32062",
@@ -1036,7 +1262,9 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 6,
-      "element_id": "3206226",
+      "spare_qty": 1,
+      "order_qty": 7,
+      "element_id": "4109810",
       "set_count": 1231,
       "max_year": 2026,
       "status": "OK",
@@ -1044,6 +1272,10 @@
       "models": {
         "tractor": 3,
         "kartoffelroder": 3
+      },
+      "models_spares": {
+        "tractor": 1,
+        "kartoffelroder": 1
       }
     },
     {
@@ -1055,6 +1287,8 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 6,
+      "spare_qty": 0,
+      "order_qty": 6,
       "element_id": "370526",
       "set_count": 1922,
       "max_year": 2026,
@@ -1064,7 +1298,8 @@
         "tractor": 4,
         "kreiselheuer": 1,
         "kartoffelroder": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "4519",
@@ -1075,6 +1310,8 @@
       "bl_color": 86,
       "hex": "#A0A5A9",
       "qty": 6,
+      "spare_qty": 0,
+      "order_qty": 6,
       "element_id": "4211815",
       "set_count": 1652,
       "max_year": 2026,
@@ -1083,7 +1320,8 @@
       "models": {
         "tractor": 3,
         "kreiselheuer": 3
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "6141",
@@ -1094,14 +1332,20 @@
       "bl_color": 98,
       "hex": "#F08F1C",
       "qty": 6,
-      "element_id": "4222960",
-      "set_count": 868,
+      "spare_qty": 1,
+      "order_qty": 7,
+      "element_id": "6514059",
+      "set_count": 642,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 4,
         "kipper": 2
+      },
+      "models_spares": {
+        "tractor": 1,
+        "kipper": 1
       }
     },
     {
@@ -1113,6 +1357,8 @@
       "bl_color": 86,
       "hex": "#A0A5A9",
       "qty": 6,
+      "spare_qty": 0,
+      "order_qty": 6,
       "element_id": "6261375",
       "set_count": 280,
       "max_year": 2026,
@@ -1120,7 +1366,8 @@
       "note": "common",
       "models": {
         "kartoffelroder": 6
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "87087",
@@ -1131,6 +1378,8 @@
       "bl_color": 2,
       "hex": "#E4CD9E",
       "qty": 6,
+      "spare_qty": 1,
+      "order_qty": 7,
       "element_id": "4579260",
       "set_count": 358,
       "max_year": 2026,
@@ -1138,6 +1387,9 @@
       "note": "common",
       "models": {
         "kipper": 6
+      },
+      "models_spares": {
+        "kipper": 1
       }
     },
     {
@@ -1149,7 +1401,9 @@
       "bl_color": 150,
       "hex": "#AA7D55",
       "qty": 5,
-      "element_id": "6047565",
+      "spare_qty": 0,
+      "order_qty": 5,
+      "element_id": "6223183",
       "set_count": 87,
       "max_year": 2026,
       "status": "OK",
@@ -1157,7 +1411,8 @@
       "models": {
         "tractor": 1,
         "kipper": 4
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3062b",
@@ -1168,13 +1423,18 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 5,
+      "spare_qty": 1,
+      "order_qty": 6,
       "element_id": "306226",
-      "set_count": 1041,
+      "set_count": 914,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 5
+      },
+      "models_spares": {
+        "tractor": 1
       }
     },
     {
@@ -1186,6 +1446,8 @@
       "bl_color": 85,
       "hex": "#6C6E68",
       "qty": 5,
+      "spare_qty": 0,
+      "order_qty": 5,
       "element_id": "6271830",
       "set_count": 161,
       "max_year": 2026,
@@ -1194,7 +1456,8 @@
       "models": {
         "drehpflug": 4,
         "kipper": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3706",
@@ -1205,6 +1468,8 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 5,
+      "spare_qty": 0,
+      "order_qty": 5,
       "element_id": "370626",
       "set_count": 1459,
       "max_year": 2026,
@@ -1213,7 +1478,8 @@
       "models": {
         "tractor": 3,
         "kipper": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3710",
@@ -1224,6 +1490,8 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 5,
+      "spare_qty": 0,
+      "order_qty": 5,
       "element_id": "371028",
       "set_count": 455,
       "max_year": 2026,
@@ -1231,7 +1499,8 @@
       "note": "common",
       "models": {
         "tractor": 5
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "61903",
@@ -1242,7 +1511,9 @@
       "bl_color": 86,
       "hex": "#A0A5A9",
       "qty": 5,
-      "element_id": "6321309",
+      "spare_qty": 0,
+      "order_qty": 5,
+      "element_id": "6335279",
       "set_count": 176,
       "max_year": 2026,
       "status": "OK",
@@ -1251,7 +1522,8 @@
         "tractor": 1,
         "kreiselheuer": 2,
         "kartoffelroder": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "87994",
@@ -1262,14 +1534,17 @@
       "bl_color": 86,
       "hex": "#A0A5A9",
       "qty": 5,
-      "element_id": "6064033",
+      "spare_qty": 0,
+      "order_qty": 5,
+      "element_id": "6093527",
       "set_count": 309,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "kartoffelroder": 5
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "15573",
@@ -1280,6 +1555,8 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 4,
+      "spare_qty": 0,
+      "order_qty": 4,
       "element_id": "6092585",
       "set_count": 1487,
       "max_year": 2027,
@@ -1287,7 +1564,8 @@
       "note": "common",
       "models": {
         "tractor": 4
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "2412b",
@@ -1298,6 +1576,8 @@
       "bl_color": 85,
       "hex": "#6C6E68",
       "qty": 4,
+      "spare_qty": 0,
+      "order_qty": 4,
       "element_id": "4210631",
       "set_count": 968,
       "max_year": 2026,
@@ -1305,7 +1585,8 @@
       "note": "common",
       "models": {
         "tractor": 4
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3004",
@@ -1316,14 +1597,17 @@
       "bl_color": 2,
       "hex": "#E4CD9E",
       "qty": 4,
-      "element_id": "300405",
+      "spare_qty": 0,
+      "order_qty": 4,
+      "element_id": "4109995",
       "set_count": 758,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "kipper": 4
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3009",
@@ -1334,14 +1618,17 @@
       "bl_color": 150,
       "hex": "#AA7D55",
       "qty": 4,
-      "element_id": "4569381",
+      "spare_qty": 0,
+      "order_qty": 4,
+      "element_id": "6099341",
       "set_count": 84,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "kipper": 4
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3010",
@@ -1352,14 +1639,17 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 4,
-      "element_id": "301028",
+      "spare_qty": 0,
+      "order_qty": 4,
+      "element_id": "4112838",
       "set_count": 312,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 4
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3020",
@@ -1370,14 +1660,17 @@
       "bl_color": 86,
       "hex": "#A0A5A9",
       "qty": 4,
+      "spare_qty": 0,
+      "order_qty": 4,
       "element_id": "4211395",
-      "set_count": 1793,
+      "set_count": 1618,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "drehpflug": 4
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3024",
@@ -1388,6 +1681,8 @@
       "bl_color": 3,
       "hex": "#F2CD37",
       "qty": 4,
+      "spare_qty": 1,
+      "order_qty": 5,
       "element_id": "302424",
       "set_count": 673,
       "max_year": 2026,
@@ -1395,6 +1690,9 @@
       "note": "common",
       "models": {
         "tractor": 4
+      },
+      "models_spares": {
+        "tractor": 1
       }
     },
     {
@@ -1406,14 +1704,17 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 4,
-      "element_id": "4566177",
+      "spare_qty": 0,
+      "order_qty": 4,
+      "element_id": "6584850",
       "set_count": 6,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 4
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "32073",
@@ -1424,7 +1725,9 @@
       "bl_color": 86,
       "hex": "#A0A5A9",
       "qty": 4,
-      "element_id": "4211639",
+      "spare_qty": 0,
+      "order_qty": 4,
+      "element_id": "32073194",
       "set_count": 1001,
       "max_year": 2026,
       "status": "OK",
@@ -1433,7 +1736,8 @@
         "tractor": 2,
         "drehpflug": 1,
         "kipper": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "32278",
@@ -1444,7 +1748,9 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 4,
-      "element_id": "4163802",
+      "spare_qty": 0,
+      "order_qty": 4,
+      "element_id": "6418453",
       "set_count": 9,
       "max_year": 2026,
       "status": "OK",
@@ -1452,27 +1758,8 @@
       "models": {
         "tractor": 2,
         "kipper": 2
-      }
-    },
-    {
-      "part": "3483",
-      "ldraw_part": "61254",
-      "name": "Tyre Offset Tread with Center Band 23 x 7",
-      "color": "Black",
-      "rb_color": 0,
-      "bl_color": 11,
-      "hex": "#212121",
-      "qty": 4,
-      "element_id": "348326",
-      "set_count": 504,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "mapped\u21923483",
-      "models": {
-        "kreiselheuer": 2,
-        "kartoffelroder": 1,
-        "drehpflug": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3673",
@@ -1483,13 +1770,18 @@
       "bl_color": 86,
       "hex": "#A0A5A9",
       "qty": 4,
-      "element_id": "3673194",
+      "spare_qty": 1,
+      "order_qty": 5,
+      "element_id": "4211807",
       "set_count": 1540,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 4
+      },
+      "models_spares": {
+        "tractor": 1
       }
     },
     {
@@ -1501,6 +1793,8 @@
       "bl_color": 86,
       "hex": "#A0A5A9",
       "qty": 4,
+      "spare_qty": 0,
+      "order_qty": 4,
       "element_id": "4211441",
       "set_count": 313,
       "max_year": 2026,
@@ -1508,7 +1802,8 @@
       "note": "common",
       "models": {
         "drehpflug": 4
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3710",
@@ -1519,6 +1814,8 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 4,
+      "spare_qty": 0,
+      "order_qty": 4,
       "element_id": "371026",
       "set_count": 2437,
       "max_year": 2026,
@@ -1526,7 +1823,8 @@
       "note": "common",
       "models": {
         "tractor": 4
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3941",
@@ -1537,14 +1835,17 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 4,
+      "spare_qty": 0,
+      "order_qty": 4,
       "element_id": "614376",
-      "set_count": 716,
+      "set_count": 585,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 4
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "40490",
@@ -1555,14 +1856,17 @@
       "bl_color": 5,
       "hex": "#C91A09",
       "qty": 4,
-      "element_id": "4192225",
+      "spare_qty": 0,
+      "order_qty": 4,
+      "element_id": "4645733",
       "set_count": 99,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "kartoffelroder": 4
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "42610",
@@ -1573,6 +1877,8 @@
       "bl_color": 5,
       "hex": "#C91A09",
       "qty": 4,
+      "spare_qty": 0,
+      "order_qty": 4,
       "element_id": "6467942",
       "set_count": 10,
       "max_year": 2026,
@@ -1582,7 +1888,8 @@
         "kreiselheuer": 2,
         "kartoffelroder": 1,
         "drehpflug": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "59443",
@@ -1593,15 +1900,41 @@
       "bl_color": 85,
       "hex": "#6C6E68",
       "qty": 4,
+      "spare_qty": 0,
+      "order_qty": 4,
       "element_id": "6084613",
-      "set_count": 366,
+      "set_count": 327,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "kartoffelroder": 3,
         "kipper": 1
-      }
+      },
+      "models_spares": {}
+    },
+    {
+      "part": "61254",
+      "ldraw_part": "61254",
+      "name": "Tyre Offset Tread with Center Band 23 x 7",
+      "color": "Black",
+      "rb_color": 0,
+      "bl_color": 11,
+      "hex": "#212121",
+      "qty": 4,
+      "spare_qty": 0,
+      "order_qty": 4,
+      "element_id": "4541455",
+      "set_count": 163,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "kreiselheuer": 2,
+        "kartoffelroder": 1,
+        "drehpflug": 1
+      },
+      "models_spares": {}
     },
     {
       "part": "6141",
@@ -1612,7 +1945,9 @@
       "bl_color": 17,
       "hex": "#C91A09",
       "qty": 4,
-      "element_id": "3005741",
+      "spare_qty": 1,
+      "order_qty": 5,
+      "element_id": "6514051",
       "set_count": 1863,
       "max_year": 2026,
       "status": "OK",
@@ -1620,6 +1955,10 @@
       "models": {
         "tractor": 2,
         "kipper": 2
+      },
+      "models_spares": {
+        "tractor": 1,
+        "kipper": 1
       }
     },
     {
@@ -1631,6 +1970,8 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 4,
+      "spare_qty": 0,
+      "order_qty": 4,
       "element_id": "6023083",
       "set_count": 77,
       "max_year": 2026,
@@ -1638,7 +1979,8 @@
       "note": "common",
       "models": {
         "tractor": 4
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "6536",
@@ -1649,14 +1991,17 @@
       "bl_color": 7,
       "hex": "#0055BF",
       "qty": 4,
-      "element_id": "4107799",
+      "spare_qty": 0,
+      "order_qty": 4,
+      "element_id": "6261383",
       "set_count": 43,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "drehpflug": 4
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "6541",
@@ -1667,6 +2012,8 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 4,
+      "spare_qty": 1,
+      "order_qty": 5,
       "element_id": "654126",
       "set_count": 485,
       "max_year": 2026,
@@ -1675,6 +2022,10 @@
       "models": {
         "tractor": 2,
         "kipper": 2
+      },
+      "models_spares": {
+        "tractor": 1,
+        "kipper": 1
       }
     },
     {
@@ -1686,15 +2037,18 @@
       "bl_color": 86,
       "hex": "#A0A5A9",
       "qty": 4,
-      "element_id": "4211563",
-      "set_count": 326,
+      "spare_qty": 0,
+      "order_qty": 4,
+      "element_id": "4640536",
+      "set_count": 254,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 2,
         "kartoffelroder": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3004",
@@ -1705,34 +2059,17 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 3,
+      "spare_qty": 0,
+      "order_qty": 3,
       "element_id": "300426",
-      "set_count": 2029,
+      "set_count": 2019,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 3
-      }
-    },
-    {
-      "part": "3020",
-      "ldraw_part": "3709",
-      "name": "Technic Plate 2 x 4 [3 Holes]",
-      "color": "Dark Bluish Gray",
-      "rb_color": 72,
-      "bl_color": 85,
-      "hex": "#6C6E68",
-      "qty": 3,
-      "element_id": "4211065",
-      "set_count": 1740,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "mapped\u21923020",
-      "models": {
-        "tractor": 1,
-        "kartoffelroder": 1,
-        "kipper": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3022",
@@ -1743,6 +2080,8 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 3,
+      "spare_qty": 0,
+      "order_qty": 3,
       "element_id": "302226",
       "set_count": 2610,
       "max_year": 2026,
@@ -1750,7 +2089,8 @@
       "note": "common",
       "models": {
         "tractor": 3
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "32062",
@@ -1761,6 +2101,8 @@
       "bl_color": 5,
       "hex": "#C91A09",
       "qty": 3,
+      "spare_qty": 1,
+      "order_qty": 4,
       "element_id": "4142865",
       "set_count": 2493,
       "max_year": 2026,
@@ -1768,6 +2110,9 @@
       "note": "common",
       "models": {
         "kartoffelroder": 3
+      },
+      "models_spares": {
+        "kartoffelroder": 1
       }
     },
     {
@@ -1779,14 +2124,17 @@
       "bl_color": 7,
       "hex": "#0055BF",
       "qty": 3,
-      "element_id": "3231623",
+      "spare_qty": 0,
+      "order_qty": 3,
+      "element_id": "4142134",
       "set_count": 71,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "drehpflug": 3
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "32316",
@@ -1797,6 +2145,8 @@
       "bl_color": 86,
       "hex": "#A0A5A9",
       "qty": 3,
+      "spare_qty": 0,
+      "order_qty": 3,
       "element_id": "4211651",
       "set_count": 263,
       "max_year": 2026,
@@ -1804,7 +2154,8 @@
       "note": "common",
       "models": {
         "tractor": 3
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "32524",
@@ -1815,14 +2166,17 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 3,
-      "element_id": "6038628",
+      "spare_qty": 0,
+      "order_qty": 3,
+      "element_id": "6215041",
       "set_count": 9,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 3
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3700",
@@ -1833,6 +2187,8 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 3,
+      "spare_qty": 0,
+      "order_qty": 3,
       "element_id": "370026",
       "set_count": 902,
       "max_year": 2026,
@@ -1840,7 +2196,8 @@
       "note": "common",
       "models": {
         "tractor": 3
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3700",
@@ -1851,6 +2208,8 @@
       "bl_color": 85,
       "hex": "#6C6E68",
       "qty": 3,
+      "spare_qty": 0,
+      "order_qty": 3,
       "element_id": "4211111",
       "set_count": 526,
       "max_year": 2026,
@@ -1859,7 +2218,8 @@
       "models": {
         "kartoffelroder": 1,
         "kipper": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3700",
@@ -1870,14 +2230,17 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 3,
-      "element_id": "4157133",
+      "spare_qty": 0,
+      "order_qty": 3,
+      "element_id": "6230235",
       "set_count": 41,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 3
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3710",
@@ -1888,6 +2251,8 @@
       "bl_color": 3,
       "hex": "#F2CD37",
       "qty": 3,
+      "spare_qty": 0,
+      "order_qty": 3,
       "element_id": "371024",
       "set_count": 989,
       "max_year": 2026,
@@ -1895,7 +2260,8 @@
       "note": "common",
       "models": {
         "tractor": 3
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3713",
@@ -1906,13 +2272,18 @@
       "bl_color": 86,
       "hex": "#A0A5A9",
       "qty": 3,
-      "element_id": "4211622",
+      "spare_qty": 1,
+      "order_qty": 4,
+      "element_id": "6275844",
       "set_count": 1013,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 3
+      },
+      "models_spares": {
+        "tractor": 1
       }
     },
     {
@@ -1924,14 +2295,17 @@
       "bl_color": 88,
       "hex": "#582A12",
       "qty": 3,
-      "element_id": "4501848",
+      "spare_qty": 0,
+      "order_qty": 3,
+      "element_id": "4585337",
       "set_count": 204,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "kipper": 3
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "4185",
@@ -1942,7 +2316,9 @@
       "bl_color": 85,
       "hex": "#6C6E68",
       "qty": 3,
-      "element_id": "4587275",
+      "spare_qty": 0,
+      "order_qty": 3,
+      "element_id": "6321744",
       "set_count": 68,
       "max_year": 2026,
       "status": "OK",
@@ -1950,7 +2326,8 @@
       "models": {
         "tractor": 2,
         "drehpflug": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "59443",
@@ -1961,14 +2338,17 @@
       "bl_color": 5,
       "hex": "#C91A09",
       "qty": 3,
+      "spare_qty": 0,
+      "order_qty": 3,
       "element_id": "4513174",
-      "set_count": 318,
+      "set_count": 283,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "kartoffelroder": 3
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "6589",
@@ -1979,6 +2359,8 @@
       "bl_color": 2,
       "hex": "#E4CD9E",
       "qty": 3,
+      "spare_qty": 0,
+      "order_qty": 3,
       "element_id": "4565452",
       "set_count": 499,
       "max_year": 2026,
@@ -1986,7 +2368,8 @@
       "note": "common",
       "models": {
         "tractor": 3
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "6636",
@@ -1997,6 +2380,8 @@
       "bl_color": 88,
       "hex": "#582A12",
       "qty": 3,
+      "spare_qty": 0,
+      "order_qty": 3,
       "element_id": "4211204",
       "set_count": 359,
       "max_year": 2026,
@@ -2004,7 +2389,8 @@
       "note": "common",
       "models": {
         "kipper": 3
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "11477",
@@ -2015,6 +2401,8 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 2,
+      "spare_qty": 0,
+      "order_qty": 2,
       "element_id": "6047426",
       "set_count": 217,
       "max_year": 2026,
@@ -2022,7 +2410,8 @@
       "note": "common",
       "models": {
         "tractor": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "11477",
@@ -2033,6 +2422,8 @@
       "bl_color": 150,
       "hex": "#AA7D55",
       "qty": 2,
+      "spare_qty": 0,
+      "order_qty": 2,
       "element_id": "6356566",
       "set_count": 60,
       "max_year": 2026,
@@ -2040,7 +2431,8 @@
       "note": "common",
       "models": {
         "tractor": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "15038",
@@ -2051,14 +2443,17 @@
       "bl_color": 5,
       "hex": "#C91A09",
       "qty": 2,
-      "element_id": "6149984",
+      "spare_qty": 0,
+      "order_qty": 2,
+      "element_id": "6276853",
       "set_count": 5,
       "max_year": 2018,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "15068",
@@ -2069,6 +2464,8 @@
       "bl_color": 86,
       "hex": "#A0A5A9",
       "qty": 2,
+      "spare_qty": 0,
+      "order_qty": 2,
       "element_id": "6102357",
       "set_count": 409,
       "max_year": 2026,
@@ -2076,17 +2473,20 @@
       "note": "common",
       "models": {
         "kartoffelroder": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "18575",
       "ldraw_part": "32269",
-      "name": "Technic Gear 20 Tooth Double Bevel with Axle Hole Type 2 [X Opening]",
+      "name": "Technic Gear 20 Tooth Double Bevel with Axle Hole Type 1 [+ Opening]",
       "color": "Black",
       "rb_color": 0,
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 2,
+      "spare_qty": 0,
+      "order_qty": 2,
       "element_id": "6346535",
       "set_count": 188,
       "max_year": 2026,
@@ -2094,7 +2494,8 @@
       "note": "mapped\u219218575",
       "models": {
         "tractor": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "18654",
@@ -2105,6 +2506,8 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 2,
+      "spare_qty": 1,
+      "order_qty": 3,
       "element_id": "6121485",
       "set_count": 285,
       "max_year": 2026,
@@ -2112,6 +2515,9 @@
       "note": "common",
       "models": {
         "tractor": 2
+      },
+      "models_spares": {
+        "tractor": 1
       }
     },
     {
@@ -2123,6 +2529,8 @@
       "bl_color": 86,
       "hex": "#A0A5A9",
       "qty": 2,
+      "spare_qty": 0,
+      "order_qty": 2,
       "element_id": "6183782",
       "set_count": 271,
       "max_year": 2026,
@@ -2130,7 +2538,8 @@
       "note": "common",
       "models": {
         "tractor": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "23798",
@@ -2141,6 +2550,8 @@
       "bl_color": 11,
       "hex": "#212121",
       "qty": 2,
+      "spare_qty": 0,
+      "order_qty": 2,
       "element_id": "6141782",
       "set_count": 8,
       "max_year": 2023,
@@ -2148,7 +2559,8 @@
       "note": "common",
       "models": {
         "tractor": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "2540",
@@ -2159,14 +2571,17 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 2,
-      "element_id": "254026",
+      "spare_qty": 0,
+      "order_qty": 2,
+      "element_id": "4140588",
       "set_count": 809,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "kipper": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "2736",
@@ -2177,6 +2592,8 @@
       "bl_color": 86,
       "hex": "#A0A5A9",
       "qty": 2,
+      "spare_qty": 0,
+      "order_qty": 2,
       "element_id": "6443149",
       "set_count": 625,
       "max_year": 2026,
@@ -2184,7 +2601,8 @@
       "note": "common",
       "models": {
         "tractor": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "2850b",
@@ -2195,6 +2613,8 @@
       "bl_color": 86,
       "hex": "#A0A5A9",
       "qty": 2,
+      "spare_qty": 0,
+      "order_qty": 2,
       "element_id": "6514436",
       "set_count": 97,
       "max_year": 2025,
@@ -2202,7 +2622,8 @@
       "note": "common",
       "models": {
         "tractor": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "2851",
@@ -2213,6 +2634,8 @@
       "bl_color": 3,
       "hex": "#F2CD37",
       "qty": 2,
+      "spare_qty": 0,
+      "order_qty": 2,
       "element_id": "4112203",
       "set_count": 125,
       "max_year": 2026,
@@ -2220,7 +2643,8 @@
       "note": "common",
       "models": {
         "tractor": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "2852",
@@ -2231,6 +2655,8 @@
       "bl_color": 86,
       "hex": "#A0A5A9",
       "qty": 2,
+      "spare_qty": 0,
+      "order_qty": 2,
       "element_id": "6000018",
       "set_count": 110,
       "max_year": 2026,
@@ -2238,7 +2664,8 @@
       "note": "common",
       "models": {
         "tractor": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "2853",
@@ -2249,6 +2676,8 @@
       "bl_color": 86,
       "hex": "#A0A5A9",
       "qty": 2,
+      "spare_qty": 0,
+      "order_qty": 2,
       "element_id": "6640384",
       "set_count": 100,
       "max_year": 2026,
@@ -2256,7 +2685,8 @@
       "note": "mapped\u21922853",
       "models": {
         "tractor": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3005",
@@ -2267,13 +2697,18 @@
       "bl_color": 2,
       "hex": "#E4CD9E",
       "qty": 2,
-      "element_id": "300505",
+      "spare_qty": 1,
+      "order_qty": 3,
+      "element_id": "4113915",
       "set_count": 563,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "kipper": 2
+      },
+      "models_spares": {
+        "kipper": 1
       }
     },
     {
@@ -2285,14 +2720,17 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 2,
-      "element_id": "300928",
+      "spare_qty": 0,
+      "order_qty": 2,
+      "element_id": "4111844",
       "set_count": 129,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3009",
@@ -2303,6 +2741,8 @@
       "bl_color": 2,
       "hex": "#E4CD9E",
       "qty": 2,
+      "spare_qty": 0,
+      "order_qty": 2,
       "element_id": "4112982",
       "set_count": 366,
       "max_year": 2026,
@@ -2310,7 +2750,8 @@
       "note": "common",
       "models": {
         "kipper": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3021",
@@ -2321,6 +2762,8 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 2,
+      "spare_qty": 0,
+      "order_qty": 2,
       "element_id": "302128",
       "set_count": 419,
       "max_year": 2026,
@@ -2328,7 +2771,8 @@
       "note": "common",
       "models": {
         "tractor": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3021",
@@ -2339,14 +2783,17 @@
       "bl_color": 150,
       "hex": "#AA7D55",
       "qty": 2,
-      "element_id": "4645060",
+      "spare_qty": 0,
+      "order_qty": 2,
+      "element_id": "6334099",
       "set_count": 95,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3023",
@@ -2357,6 +2804,8 @@
       "bl_color": 3,
       "hex": "#F2CD37",
       "qty": 2,
+      "spare_qty": 0,
+      "order_qty": 2,
       "element_id": "302324",
       "set_count": 1554,
       "max_year": 2026,
@@ -2364,7 +2813,8 @@
       "note": "common",
       "models": {
         "tractor": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3069b",
@@ -2375,6 +2825,8 @@
       "bl_color": 5,
       "hex": "#C91A09",
       "qty": 2,
+      "spare_qty": 0,
+      "order_qty": 2,
       "element_id": "4178178",
       "set_count": 1021,
       "max_year": 2026,
@@ -2382,7 +2834,8 @@
       "note": "common",
       "models": {
         "tractor": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3070b",
@@ -2393,6 +2846,8 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 2,
+      "spare_qty": 1,
+      "order_qty": 3,
       "element_id": "307026",
       "set_count": 990,
       "max_year": 2026,
@@ -2400,6 +2855,9 @@
       "note": "common",
       "models": {
         "tractor": 2
+      },
+      "models_spares": {
+        "tractor": 1
       }
     },
     {
@@ -2411,14 +2869,17 @@
       "bl_color": 86,
       "hex": "#A0A5A9",
       "qty": 2,
-      "element_id": "6055628",
+      "spare_qty": 0,
+      "order_qty": 2,
+      "element_id": "6247352",
       "set_count": 37,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "32017",
@@ -2429,6 +2890,8 @@
       "bl_color": 85,
       "hex": "#6C6E68",
       "qty": 2,
+      "spare_qty": 0,
+      "order_qty": 2,
       "element_id": "32017199",
       "set_count": 39,
       "max_year": 2026,
@@ -2436,7 +2899,8 @@
       "note": "common",
       "models": {
         "tractor": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "32019",
@@ -2447,6 +2911,8 @@
       "bl_color": 11,
       "hex": "#212121",
       "qty": 2,
+      "spare_qty": 0,
+      "order_qty": 2,
       "element_id": "6411639",
       "set_count": 29,
       "max_year": 2026,
@@ -2454,7 +2920,29 @@
       "note": "common",
       "models": {
         "tractor": 2
-      }
+      },
+      "models_spares": {}
+    },
+    {
+      "part": "32039",
+      "ldraw_part": "32039",
+      "name": "Technic Axle Connector with Axle Hole",
+      "color": "Dark Bluish Gray",
+      "rb_color": 72,
+      "bl_color": 85,
+      "hex": "#6C6E68",
+      "qty": 2,
+      "spare_qty": 0,
+      "order_qty": 2,
+      "element_id": "6184977",
+      "set_count": 93,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 2
+      },
+      "models_spares": {}
     },
     {
       "part": "32278",
@@ -2465,14 +2953,17 @@
       "bl_color": 7,
       "hex": "#0055BF",
       "qty": 2,
-      "element_id": "4144299",
+      "spare_qty": 0,
+      "order_qty": 2,
+      "element_id": "6057799",
       "set_count": 24,
       "max_year": 2025,
       "status": "OK",
       "note": "common",
       "models": {
         "drehpflug": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "32278",
@@ -2483,14 +2974,17 @@
       "bl_color": 5,
       "hex": "#C91A09",
       "qty": 2,
-      "element_id": "4163147",
+      "spare_qty": 0,
+      "order_qty": 2,
+      "element_id": "4542575",
       "set_count": 73,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "kreiselheuer": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "32523",
@@ -2501,6 +2995,8 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 2,
+      "spare_qty": 0,
+      "order_qty": 2,
       "element_id": "4142822",
       "set_count": 430,
       "max_year": 2026,
@@ -2508,7 +3004,8 @@
       "note": "common",
       "models": {
         "kipper": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "32523",
@@ -2519,14 +3016,17 @@
       "bl_color": 7,
       "hex": "#0055BF",
       "qty": 2,
-      "element_id": "4144284",
+      "spare_qty": 0,
+      "order_qty": 2,
+      "element_id": "4509376",
       "set_count": 91,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "drehpflug": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "32524",
@@ -2537,14 +3037,17 @@
       "bl_color": 7,
       "hex": "#0055BF",
       "qty": 2,
-      "element_id": "4144285",
+      "spare_qty": 0,
+      "order_qty": 2,
+      "element_id": "4506043",
       "set_count": 51,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "drehpflug": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "32524",
@@ -2555,6 +3058,8 @@
       "bl_color": 3,
       "hex": "#F2CD37",
       "qty": 2,
+      "spare_qty": 0,
+      "order_qty": 2,
       "element_id": "4495934",
       "set_count": 114,
       "max_year": 2026,
@@ -2562,7 +3067,8 @@
       "note": "common",
       "models": {
         "kreiselheuer": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "32526",
@@ -2573,14 +3079,17 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 2,
-      "element_id": "4143153",
+      "spare_qty": 0,
+      "order_qty": 2,
+      "element_id": "6013557",
       "set_count": 19,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3666",
@@ -2591,6 +3100,8 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 2,
+      "spare_qty": 0,
+      "order_qty": 2,
       "element_id": "366628",
       "set_count": 241,
       "max_year": 2026,
@@ -2598,7 +3109,8 @@
       "note": "common",
       "models": {
         "tractor": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3666",
@@ -2609,6 +3121,8 @@
       "bl_color": 3,
       "hex": "#F2CD37",
       "qty": 2,
+      "spare_qty": 0,
+      "order_qty": 2,
       "element_id": "366624",
       "set_count": 507,
       "max_year": 2026,
@@ -2616,7 +3130,30 @@
       "note": "common",
       "models": {
         "tractor": 2
-      }
+      },
+      "models_spares": {}
+    },
+    {
+      "part": "3709",
+      "ldraw_part": "3709",
+      "name": "Technic Plate 2 x 4 [3 Holes]",
+      "color": "Dark Bluish Gray",
+      "rb_color": 72,
+      "bl_color": 85,
+      "hex": "#6C6E68",
+      "qty": 2,
+      "spare_qty": 0,
+      "order_qty": 2,
+      "element_id": "4227398",
+      "set_count": 234,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 1,
+        "kipper": 1
+      },
+      "models_spares": {}
     },
     {
       "part": "3795",
@@ -2627,14 +3164,17 @@
       "bl_color": 85,
       "hex": "#6C6E68",
       "qty": 2,
-      "element_id": "4198572",
+      "spare_qty": 0,
+      "order_qty": 2,
+      "element_id": "4211002",
       "set_count": 1217,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "kipper": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3795",
@@ -2645,14 +3185,17 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 2,
-      "element_id": "6382502",
-      "set_count": 363,
+      "spare_qty": 0,
+      "order_qty": 2,
+      "element_id": "379528",
+      "set_count": 352,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3895",
@@ -2663,6 +3206,8 @@
       "bl_color": 85,
       "hex": "#6C6E68",
       "qty": 2,
+      "spare_qty": 0,
+      "order_qty": 2,
       "element_id": "4210963",
       "set_count": 138,
       "max_year": 2026,
@@ -2670,7 +3215,8 @@
       "note": "common",
       "models": {
         "kipper": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3937",
@@ -2681,14 +3227,17 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 2,
-      "element_id": "4541232",
+      "spare_qty": 0,
+      "order_qty": 2,
+      "element_id": "6170765",
       "set_count": 24,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3938",
@@ -2699,6 +3248,8 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 2,
+      "spare_qty": 0,
+      "order_qty": 2,
       "element_id": "393826",
       "set_count": 446,
       "max_year": 2026,
@@ -2706,17 +3257,20 @@
       "note": "common",
       "models": {
         "tractor": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "4032a",
       "ldraw_part": "4032",
-      "name": "Plate Round 2 x 2 with Axle Hole Type 2 (X Opening)",
+      "name": "Plate Round 2 x 2 with Axle Hole Type 1 (+ Opening)",
       "color": "Red",
       "rb_color": 4,
       "bl_color": 5,
       "hex": "#C91A09",
       "qty": 2,
+      "spare_qty": 0,
+      "order_qty": 2,
       "element_id": "403221",
       "set_count": 598,
       "max_year": 2026,
@@ -2724,7 +3278,8 @@
       "note": "mapped\u21924032a",
       "models": {
         "kreiselheuer": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "40490",
@@ -2735,14 +3290,17 @@
       "bl_color": 7,
       "hex": "#0055BF",
       "qty": 2,
-      "element_id": "4239749",
+      "spare_qty": 0,
+      "order_qty": 2,
+      "element_id": "6115617",
       "set_count": 37,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "drehpflug": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "41747",
@@ -2753,6 +3311,8 @@
       "bl_color": 86,
       "hex": "#A0A5A9",
       "qty": 2,
+      "spare_qty": 0,
+      "order_qty": 2,
       "element_id": "4212007",
       "set_count": 26,
       "max_year": 2025,
@@ -2760,7 +3320,8 @@
       "note": "common",
       "models": {
         "drehpflug": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "41748",
@@ -2771,14 +3332,17 @@
       "bl_color": 86,
       "hex": "#A0A5A9",
       "qty": 2,
-      "element_id": "4212008",
+      "spare_qty": 0,
+      "order_qty": 2,
+      "element_id": "6439174",
       "set_count": 25,
       "max_year": 2025,
       "status": "OK",
       "note": "common",
       "models": {
         "drehpflug": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "4185",
@@ -2789,32 +3353,17 @@
       "bl_color": 3,
       "hex": "#F2CD37",
       "qty": 2,
-      "element_id": "4494224",
+      "spare_qty": 0,
+      "order_qty": 2,
+      "element_id": "6636439",
       "set_count": 40,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "kreiselheuer": 2
-      }
-    },
-    {
-      "part": "42135",
-      "ldraw_part": "32039",
-      "name": "Technic Axle Connector with Axle Hole",
-      "color": "Dark Bluish Gray",
-      "rb_color": 72,
-      "bl_color": 85,
-      "hex": "#6C6E68",
-      "qty": 2,
-      "element_id": "4210669",
-      "set_count": 93,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "mapped\u219242135",
-      "models": {
-        "tractor": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "4740",
@@ -2825,6 +3374,8 @@
       "bl_color": 12,
       "hex": "#FCFCFC",
       "qty": 2,
+      "spare_qty": 0,
+      "order_qty": 2,
       "element_id": "6514246",
       "set_count": 197,
       "max_year": 2026,
@@ -2832,7 +3383,8 @@
       "note": "common",
       "models": {
         "tractor": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "56145",
@@ -2843,14 +3395,17 @@
       "bl_color": 5,
       "hex": "#C91A09",
       "qty": 2,
-      "element_id": "4621948",
+      "spare_qty": 0,
+      "order_qty": 2,
+      "element_id": "6414466",
       "set_count": 14,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "kipper": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "57585",
@@ -2861,6 +3416,8 @@
       "bl_color": 86,
       "hex": "#A0A5A9",
       "qty": 2,
+      "spare_qty": 0,
+      "order_qty": 2,
       "element_id": "4502595",
       "set_count": 213,
       "max_year": 2026,
@@ -2868,7 +3425,8 @@
       "note": "common",
       "models": {
         "kartoffelroder": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "60483",
@@ -2879,6 +3437,8 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 2,
+      "spare_qty": 0,
+      "order_qty": 2,
       "element_id": "6439559",
       "set_count": 11,
       "max_year": 2026,
@@ -2886,7 +3446,8 @@
       "note": "common",
       "models": {
         "tractor": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "61252",
@@ -2897,13 +3458,18 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 2,
-      "element_id": "601926",
+      "spare_qty": 1,
+      "order_qty": 3,
+      "element_id": "6308000",
       "set_count": 796,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "kipper": 2
+      },
+      "models_spares": {
+        "kipper": 1
       }
     },
     {
@@ -2915,13 +3481,18 @@
       "bl_color": 12,
       "hex": "#FCFCFC",
       "qty": 2,
-      "element_id": "3005740",
-      "set_count": 1288,
+      "spare_qty": 1,
+      "order_qty": 3,
+      "element_id": "6514052",
+      "set_count": 1193,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 2
+      },
+      "models_spares": {
+        "tractor": 1
       }
     },
     {
@@ -2933,13 +3504,18 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 2,
+      "spare_qty": 1,
+      "order_qty": 3,
       "element_id": "6173119",
-      "set_count": 567,
+      "set_count": 481,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 2
+      },
+      "models_spares": {
+        "tractor": 1
       }
     },
     {
@@ -2951,12 +3527,18 @@
       "bl_color": 3,
       "hex": "#F2CD37",
       "qty": 2,
-      "element_id": "4526983",
-      "set_count": 193,
+      "spare_qty": 1,
+      "order_qty": 3,
+      "element_id": "6173122",
+      "set_count": 147,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
+        "kreiselheuer": 1,
+        "kartoffelroder": 1
+      },
+      "models_spares": {
         "kreiselheuer": 1,
         "kartoffelroder": 1
       }
@@ -2970,6 +3552,8 @@
       "bl_color": 85,
       "hex": "#6C6E68",
       "qty": 2,
+      "spare_qty": 1,
+      "order_qty": 3,
       "element_id": "4210639",
       "set_count": 333,
       "max_year": 2026,
@@ -2977,6 +3561,9 @@
       "note": "common",
       "models": {
         "kipper": 2
+      },
+      "models_spares": {
+        "kipper": 1
       }
     },
     {
@@ -2988,6 +3575,8 @@
       "bl_color": 11,
       "hex": "#212121",
       "qty": 2,
+      "spare_qty": 0,
+      "order_qty": 2,
       "element_id": "6325260",
       "set_count": 19,
       "max_year": 2026,
@@ -2995,7 +3584,8 @@
       "note": "common",
       "models": {
         "kipper": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "86652",
@@ -3006,6 +3596,8 @@
       "bl_color": 5,
       "hex": "#C91A09",
       "qty": 2,
+      "spare_qty": 0,
+      "order_qty": 2,
       "element_id": "6613799",
       "set_count": 1,
       "max_year": 2026,
@@ -3013,7 +3605,8 @@
       "note": "rare (1 sets)",
       "models": {
         "tractor": 2
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "11090",
@@ -3024,14 +3617,17 @@
       "bl_color": 5,
       "hex": "#C91A09",
       "qty": 1,
-      "element_id": "6328911",
+      "spare_qty": 0,
+      "order_qty": 1,
+      "element_id": "6341972",
       "set_count": 41,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "11477",
@@ -3042,6 +3638,8 @@
       "bl_color": 5,
       "hex": "#C91A09",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "6029946",
       "set_count": 434,
       "max_year": 2026,
@@ -3049,7 +3647,8 @@
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "18654",
@@ -3060,12 +3659,17 @@
       "bl_color": 5,
       "hex": "#C91A09",
       "qty": 1,
+      "spare_qty": 1,
+      "order_qty": 2,
       "element_id": "6093950",
       "set_count": 62,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
+        "tractor": 1
+      },
+      "models_spares": {
         "tractor": 1
       }
     },
@@ -3078,6 +3682,8 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "6195325",
       "set_count": 346,
       "max_year": 2026,
@@ -3085,7 +3691,8 @@
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "18946",
@@ -3096,6 +3703,8 @@
       "bl_color": 5,
       "hex": "#C91A09",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "6100930",
       "set_count": 96,
       "max_year": 2026,
@@ -3103,7 +3712,8 @@
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "18947",
@@ -3114,6 +3724,8 @@
       "bl_color": 85,
       "hex": "#6C6E68",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "6100931",
       "set_count": 56,
       "max_year": 2026,
@@ -3121,7 +3733,8 @@
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "18948",
@@ -3132,14 +3745,17 @@
       "bl_color": 1,
       "hex": "#FFFFFF",
       "qty": 1,
-      "element_id": "6100932",
+      "spare_qty": 0,
+      "order_qty": 1,
+      "element_id": "6276052",
       "set_count": 81,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "24201",
@@ -3150,6 +3766,8 @@
       "bl_color": 5,
       "hex": "#C91A09",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "6186398",
       "set_count": 107,
       "max_year": 2026,
@@ -3157,7 +3775,8 @@
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "2431",
@@ -3168,6 +3787,8 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "243126",
       "set_count": 1421,
       "max_year": 2026,
@@ -3175,7 +3796,8 @@
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "2431",
@@ -3186,6 +3808,8 @@
       "bl_color": 88,
       "hex": "#582A12",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "4211194",
       "set_count": 483,
       "max_year": 2026,
@@ -3193,7 +3817,8 @@
       "note": "common",
       "models": {
         "kipper": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "2431",
@@ -3204,6 +3829,8 @@
       "bl_color": 3,
       "hex": "#F2CD37",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "243124",
       "set_count": 448,
       "max_year": 2026,
@@ -3211,7 +3838,8 @@
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "2540",
@@ -3222,14 +3850,17 @@
       "bl_color": 5,
       "hex": "#C91A09",
       "qty": 1,
-      "element_id": "254021",
+      "spare_qty": 0,
+      "order_qty": 1,
+      "element_id": "4140585",
       "set_count": 227,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "27938",
@@ -3240,6 +3871,8 @@
       "bl_color": 85,
       "hex": "#6C6E68",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "6170153",
       "set_count": 29,
       "max_year": 2026,
@@ -3247,7 +3880,8 @@
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "2819",
@@ -3258,6 +3892,8 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "4580509",
       "set_count": 72,
       "max_year": 2026,
@@ -3265,7 +3901,8 @@
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "2854",
@@ -3276,14 +3913,17 @@
       "bl_color": 2,
       "hex": "#E4CD9E",
       "qty": 1,
-      "element_id": "6013937",
+      "spare_qty": 0,
+      "order_qty": 1,
+      "element_id": "6355727",
       "set_count": 75,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3003",
@@ -3294,14 +3934,17 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "4103587",
-      "set_count": 1453,
+      "set_count": 1452,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3020",
@@ -3312,14 +3955,38 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "302026",
-      "set_count": 3004,
+      "set_count": 2636,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
+    },
+    {
+      "part": "3020",
+      "ldraw_part": "3020",
+      "name": "Plate 2 x 4",
+      "color": "Dark Bluish Gray",
+      "rb_color": 72,
+      "bl_color": 85,
+      "hex": "#6C6E68",
+      "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
+      "element_id": "4211065",
+      "set_count": 1506,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "kartoffelroder": 1
+      },
+      "models_spares": {}
     },
     {
       "part": "3020",
@@ -3330,14 +3997,17 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "302028",
-      "set_count": 578,
+      "set_count": 576,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3020",
@@ -3348,14 +4018,17 @@
       "bl_color": 5,
       "hex": "#C91A09",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "302021",
-      "set_count": 1724,
+      "set_count": 1554,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3021",
@@ -3366,6 +4039,8 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "302126",
       "set_count": 2123,
       "max_year": 2026,
@@ -3373,7 +4048,8 @@
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3021",
@@ -3384,6 +4060,8 @@
       "bl_color": 5,
       "hex": "#C91A09",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "302121",
       "set_count": 1148,
       "max_year": 2026,
@@ -3391,7 +4069,8 @@
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3022",
@@ -3402,6 +4081,8 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "302228",
       "set_count": 589,
       "max_year": 2026,
@@ -3409,7 +4090,8 @@
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3023",
@@ -3420,6 +4102,8 @@
       "bl_color": 85,
       "hex": "#6C6E68",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "4211063",
       "set_count": 1597,
       "max_year": 2026,
@@ -3427,7 +4111,8 @@
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3023",
@@ -3438,6 +4123,8 @@
       "bl_color": 86,
       "hex": "#A0A5A9",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "4211398",
       "set_count": 1961,
       "max_year": 2026,
@@ -3445,7 +4132,8 @@
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3034",
@@ -3456,6 +4144,8 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "303428",
       "set_count": 208,
       "max_year": 2026,
@@ -3463,7 +4153,8 @@
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "30374",
@@ -3474,14 +4165,17 @@
       "bl_color": 5,
       "hex": "#C91A09",
       "qty": 1,
-      "element_id": "4648251",
+      "spare_qty": 0,
+      "order_qty": 1,
+      "element_id": "6296954",
       "set_count": 84,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3068b",
@@ -3492,6 +4186,8 @@
       "bl_color": 150,
       "hex": "#AA7D55",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "6102990",
       "set_count": 120,
       "max_year": 2026,
@@ -3499,7 +4195,8 @@
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "32013",
@@ -3510,14 +4207,17 @@
       "bl_color": 6,
       "hex": "#237841",
       "qty": 1,
-      "element_id": "4199244",
+      "spare_qty": 0,
+      "order_qty": 1,
+      "element_id": "6428614",
       "set_count": 13,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "32013",
@@ -3528,14 +4228,17 @@
       "bl_color": 5,
       "hex": "#C91A09",
       "qty": 1,
-      "element_id": "4119033",
+      "spare_qty": 0,
+      "order_qty": 1,
+      "element_id": "6332580",
       "set_count": 131,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "kipper": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "32016",
@@ -3546,14 +4249,17 @@
       "bl_color": 7,
       "hex": "#0055BF",
       "qty": 1,
-      "element_id": "6177396",
+      "spare_qty": 0,
+      "order_qty": 1,
+      "element_id": "6261397",
       "set_count": 23,
       "max_year": 2025,
       "status": "OK",
       "note": "common",
       "models": {
         "drehpflug": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "32039",
@@ -3564,6 +4270,8 @@
       "bl_color": 5,
       "hex": "#C91A09",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "4118897",
       "set_count": 138,
       "max_year": 2026,
@@ -3571,7 +4279,8 @@
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "32072",
@@ -3582,6 +4291,8 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "6284188",
       "set_count": 168,
       "max_year": 2026,
@@ -3589,7 +4300,8 @@
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "32072",
@@ -3600,14 +4312,17 @@
       "bl_color": 3,
       "hex": "#F2CD37",
       "qty": 1,
-      "element_id": "4203493",
+      "spare_qty": 0,
+      "order_qty": 1,
+      "element_id": "6284189",
       "set_count": 96,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "32123b",
@@ -3618,12 +4333,17 @@
       "bl_color": 5,
       "hex": "#C91A09",
       "qty": 1,
+      "spare_qty": 1,
+      "order_qty": 2,
       "element_id": "6588365",
       "set_count": 7,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
+        "tractor": 1
+      },
+      "models_spares": {
         "tractor": 1
       }
     },
@@ -3636,14 +4356,17 @@
       "bl_color": 88,
       "hex": "#582A12",
       "qty": 1,
-      "element_id": "4211277",
+      "spare_qty": 0,
+      "order_qty": 1,
+      "element_id": "6179614",
       "set_count": 15,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "32556",
@@ -3654,12 +4377,17 @@
       "bl_color": 2,
       "hex": "#E4CD9E",
       "qty": 1,
+      "spare_qty": 1,
+      "order_qty": 2,
       "element_id": "4514554",
-      "set_count": 724,
-      "max_year": 2026,
+      "set_count": 464,
+      "max_year": 2020,
       "status": "OK",
       "note": "common",
       "models": {
+        "tractor": 1
+      },
+      "models_spares": {
         "tractor": 1
       }
     },
@@ -3672,6 +4400,8 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "346026",
       "set_count": 1169,
       "max_year": 2026,
@@ -3679,7 +4409,8 @@
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3623",
@@ -3690,6 +4421,8 @@
       "bl_color": 85,
       "hex": "#6C6E68",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "4211133",
       "set_count": 843,
       "max_year": 2026,
@@ -3697,7 +4430,8 @@
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3623",
@@ -3708,6 +4442,8 @@
       "bl_color": 5,
       "hex": "#C91A09",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "362321",
       "set_count": 782,
       "max_year": 2026,
@@ -3715,7 +4451,8 @@
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3623",
@@ -3726,14 +4463,17 @@
       "bl_color": 1,
       "hex": "#FFFFFF",
       "qty": 1,
-      "element_id": "362301",
+      "spare_qty": 0,
+      "order_qty": 1,
+      "element_id": "6552105",
       "set_count": 1221,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "kipper": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3648b",
@@ -3744,6 +4484,8 @@
       "bl_color": 85,
       "hex": "#6C6E68",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "6133119",
       "set_count": 293,
       "max_year": 2026,
@@ -3751,7 +4493,8 @@
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3700",
@@ -3762,6 +4505,8 @@
       "bl_color": 5,
       "hex": "#C91A09",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "370021",
       "set_count": 440,
       "max_year": 2026,
@@ -3769,7 +4514,8 @@
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3710",
@@ -3780,6 +4526,8 @@
       "bl_color": 85,
       "hex": "#6C6E68",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "4211001",
       "set_count": 1347,
       "max_year": 2026,
@@ -3787,7 +4535,8 @@
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3710",
@@ -3798,6 +4547,8 @@
       "bl_color": 150,
       "hex": "#AA7D55",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "6167700",
       "set_count": 211,
       "max_year": 2026,
@@ -3805,7 +4556,8 @@
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3941",
@@ -3816,17 +4568,20 @@
       "bl_color": 85,
       "hex": "#6C6E68",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "4249139",
-      "set_count": 321,
+      "set_count": 279,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "kipper": 1
-      }
+      },
+      "models_spares": {}
     },
     {
-      "part": "3957a",
+      "part": "3957b",
       "ldraw_part": "3957b",
       "name": "Antenna 1 x 4 with Flat Top",
       "color": "Black",
@@ -3834,14 +4589,17 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "395726",
       "set_count": 604,
       "max_year": 2026,
       "status": "OK",
-      "note": "mapped\u21923957a",
+      "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "3957b",
@@ -3852,6 +4610,8 @@
       "bl_color": 86,
       "hex": "#A0A5A9",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "4211473",
       "set_count": 337,
       "max_year": 2026,
@@ -3859,7 +4619,8 @@
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "40490",
@@ -3870,14 +4631,17 @@
       "bl_color": 3,
       "hex": "#F2CD37",
       "qty": 1,
-      "element_id": "4187136",
+      "spare_qty": 0,
+      "order_qty": 1,
+      "element_id": "6115616",
       "set_count": 102,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "kreiselheuer": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "41239",
@@ -3888,14 +4652,17 @@
       "bl_color": 85,
       "hex": "#6C6E68",
       "qty": 1,
-      "element_id": "4261932",
+      "spare_qty": 0,
+      "order_qty": 1,
+      "element_id": "4522937",
       "set_count": 123,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "4162",
@@ -3906,6 +4673,8 @@
       "bl_color": 5,
       "hex": "#C91A09",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "416221",
       "set_count": 243,
       "max_year": 2026,
@@ -3913,7 +4682,8 @@
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "4477",
@@ -3924,14 +4694,17 @@
       "bl_color": 85,
       "hex": "#6C6E68",
       "qty": 1,
-      "element_id": "4210816",
+      "spare_qty": 0,
+      "order_qty": 1,
+      "element_id": "4257526",
       "set_count": 439,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "4477",
@@ -3942,6 +4715,8 @@
       "bl_color": 5,
       "hex": "#C91A09",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "447721",
       "set_count": 271,
       "max_year": 2026,
@@ -3949,7 +4724,8 @@
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "4599b",
@@ -3960,6 +4736,8 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "459926",
       "set_count": 431,
       "max_year": 2026,
@@ -3967,7 +4745,8 @@
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "60479",
@@ -3978,6 +4757,8 @@
       "bl_color": 86,
       "hex": "#A0A5A9",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "4514846",
       "set_count": 323,
       "max_year": 2026,
@@ -3985,7 +4766,8 @@
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "60485",
@@ -3996,6 +4778,8 @@
       "bl_color": 86,
       "hex": "#A0A5A9",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "4535768",
       "set_count": 327,
       "max_year": 2026,
@@ -4003,7 +4787,8 @@
       "note": "common",
       "models": {
         "kreiselheuer": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "61252",
@@ -4014,12 +4799,17 @@
       "bl_color": 5,
       "hex": "#C91A09",
       "qty": 1,
-      "element_id": "601921",
+      "spare_qty": 1,
+      "order_qty": 2,
+      "element_id": "6335377",
       "set_count": 213,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
+        "tractor": 1
+      },
+      "models_spares": {
         "tractor": 1
       }
     },
@@ -4032,12 +4822,17 @@
       "bl_color": 86,
       "hex": "#A0A5A9",
       "qty": 1,
+      "spare_qty": 1,
+      "order_qty": 2,
       "element_id": "4211525",
-      "set_count": 1666,
+      "set_count": 1048,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
+        "tractor": 1
+      },
+      "models_spares": {
         "tractor": 1
       }
     },
@@ -4050,12 +4845,17 @@
       "bl_color": 5,
       "hex": "#C91A09",
       "qty": 1,
+      "spare_qty": 1,
+      "order_qty": 2,
       "element_id": "614121",
-      "set_count": 1161,
+      "set_count": 982,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
+        "tractor": 1
+      },
+      "models_spares": {
         "tractor": 1
       }
     },
@@ -4068,12 +4868,17 @@
       "bl_color": 1,
       "hex": "#FFFFFF",
       "qty": 1,
-      "element_id": "614101",
-      "set_count": 1808,
+      "spare_qty": 1,
+      "order_qty": 2,
+      "element_id": "6601919",
+      "set_count": 1246,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
+        "tractor": 1
+      },
+      "models_spares": {
         "tractor": 1
       }
     },
@@ -4086,14 +4891,17 @@
       "bl_color": 85,
       "hex": "#6C6E68",
       "qty": 1,
-      "element_id": "4525184",
+      "spare_qty": 0,
+      "order_qty": 1,
+      "element_id": "4562210",
       "set_count": 97,
       "max_year": 2026,
       "status": "OK",
       "note": "mapped\u219262821b",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "64179",
@@ -4104,6 +4912,8 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "6016154",
       "set_count": 66,
       "max_year": 2026,
@@ -4111,7 +4921,8 @@
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "6536",
@@ -4122,14 +4933,17 @@
       "bl_color": 85,
       "hex": "#6C6E68",
       "qty": 1,
-      "element_id": "4210851",
+      "spare_qty": 0,
+      "order_qty": 1,
+      "element_id": "6536199",
       "set_count": 198,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "6541",
@@ -4140,12 +4954,17 @@
       "bl_color": 86,
       "hex": "#A0A5A9",
       "qty": 1,
+      "spare_qty": 1,
+      "order_qty": 2,
       "element_id": "4211535",
       "set_count": 392,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
+        "tractor": 1
+      },
+      "models_spares": {
         "tractor": 1
       }
     },
@@ -4158,14 +4977,17 @@
       "bl_color": 5,
       "hex": "#C91A09",
       "qty": 1,
-      "element_id": "6313493",
-      "set_count": 85,
-      "max_year": 2026,
+      "spare_qty": 0,
+      "order_qty": 1,
+      "element_id": "6099696",
+      "set_count": 59,
+      "max_year": 2019,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "85984",
@@ -4176,6 +4998,8 @@
       "bl_color": 86,
       "hex": "#A0A5A9",
       "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
       "element_id": "4568637",
       "set_count": 692,
       "max_year": 2026,
@@ -4183,7 +5007,8 @@
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     },
     {
       "part": "87082",
@@ -4194,14 +5019,17 @@
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 1,
-      "element_id": "6366229",
+      "spare_qty": 0,
+      "order_qty": 1,
+      "element_id": "4560174",
       "set_count": 153,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "tractor": 1
-      }
+      },
+      "models_spares": {}
     }
   ]
 }

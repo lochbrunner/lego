@@ -45,6 +45,12 @@ def main() -> int:
             "impl_drehpflug",
             "impl_kipper",
         ),
+        extra_export_mpds=(
+            MODEL_DIR / "models" / "fendt_with_kreiselheuer.mpd",
+            MODEL_DIR / "models" / "fendt_with_kartoffelroder.mpd",
+            MODEL_DIR / "models" / "fendt_with_drehpflug.mpd",
+            MODEL_DIR / "models" / "fendt_with_kipper.mpd",
+        ),
     )
     err_count = int(payload.get("errors", 0))
     if args.strict and err_count > 0:

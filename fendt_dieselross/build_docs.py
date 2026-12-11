@@ -55,7 +55,8 @@ FENDT_SITE = ModelSiteConfig(
     pdf_cover_subtitle_html="+ Side <em>Mähbalken</em> &amp; Four Classic 1950s Rear Implements",
     parts_footer_html=(
         "Note: Option B front rim <code>86652</code> in Red (Element ID <code>6613799</code>, Qty 2) is a "
-        "new-for-2026 LEGO element; all other 205 lots are widely stocked common parts."
+        "new-for-2026 LEGO element, and 3L friction pin <code>6558</code> in Black is widely stocked on BrickLink "
+        "(or interchangeable with Blue <code>42924</code>); all other lots are widely stocked current LEGO parts."
     ),
     site_footer_text="Fendt Dieselross F24 LEGO MOC · Programmatic LDraw + Blender 5.3 Pipeline · Ready for GitHub Pages",
     build_docs_cmd="python3 fendt_dieselross/build_docs.py",
@@ -109,7 +110,8 @@ FENDT_SITE = ModelSiteConfig(
     pdf_cover_subtitle_html_de="+ Seiten-Mähbalken &amp; vier klassische 1950er-Anbaugeräte",
     parts_footer_html_de=(
         "Hinweis: Die schmale Vorderradfelge <code>86652</code> in Rot (Element-ID <code>6613799</code>, 2×) ist ein "
-        "neues 2026er LEGO-Element; alle übrigen Positionen sind weit verbreitete Standardteile."
+        "neues 2026er LEGO-Element, und der schwarze 3L-Pin <code>6558</code> ist auf BrickLink weit verbreitet "
+        "(oder durch den blauen <code>42924</code> ersetzbar); alle übrigen Positionen sind aktuelle Standardteile."
     ),
     site_footer_text_de="Fendt Dieselross F24 LEGO MOC · Programmatische LDraw- & Blender-Pipeline",
     model_filter_labels_de=(

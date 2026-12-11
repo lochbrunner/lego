@@ -123,6 +123,64 @@ class ValidatedLot:
     alt_colors: list[str]
 
 
+# Official-LEGO-style small-part spare categories (model-agnostic):
+# Pins, bushes, 1L collars, tiny 1x1 plates/tiles/clips/slopes/teeth & 2L axles are
+# easily dropped or miscounted and cost pennies; bulky/expensive parts get 0 spares.
+SPARE_PINS: frozenset[str] = frozenset({
+    "2780", "6558", "42924", "3673", "32556", "4274", "3749", "43093", "89678", "15100", "6628",
+})
+SPARE_BUSHES_TINY_AXLES: frozenset[str] = frozenset({
+    "32123b", "32123a", "3713", "18654", "62462", "32062",
+})
+SPARE_SYSTEM_1X1: frozenset[str] = frozenset({
+    "6141", "4073", "49668", "61252", "15712", "54200", "3024", "3070b", "3070",
+    "4081b", "6019", "48729b", "3062b", "85861", "98138", "3005", "6541", "87087",
+})
+
+
+def compute_spare_qty(ldraw_part: str, rebrickable_part: str, qty: int) -> int:
+    """Return recommended small-part spare quantity for a BOM lot (0 for large/expensive parts)."""
+    if qty <= 0:
+        return 0
+    ids = {ldraw_part.lower(), rebrickable_part.lower()}
+    if ids & SPARE_PINS:
+        base_min = 2 if qty >= 6 else 1
+        return max(base_min, (qty + 9) // 10)  # +10% rounded up, min +1..2
+    if ids & SPARE_BUSHES_TINY_AXLES:
+        return max(1, (qty + 9) // 10)  # +10% rounded up, min +1
+    if ids & SPARE_SYSTEM_1X1:
+        return 2 if qty >= 8 else 1
+    return 0
+
+
+def apply_smart_spares(lots: list[ValidatedLot]) -> tuple[list[ValidatedLot], dict[tuple[str, int], int]]:
+    """Return a copy of lots with smart small-part spares added to qty, plus {(part, rb_color): spare_qty}."""
+    spare_map: dict[tuple[str, int], int] = {}
+    out: list[ValidatedLot] = []
+    for lot in lots:
+        sp = compute_spare_qty(lot.ldraw_part, lot.rebrickable_part, lot.qty)
+        spare_map[(lot.rebrickable_part, lot.rb_color)] = sp
+        out.append(
+            ValidatedLot(
+                ldraw_part=lot.ldraw_part,
+                rebrickable_part=lot.rebrickable_part,
+                part_name=lot.part_name,
+                ldraw_color=lot.ldraw_color,
+                rb_color=lot.rb_color,
+                bl_color=lot.bl_color,
+                color_label=lot.color_label,
+                qty=lot.qty + sp,
+                status=lot.status,
+                note=lot.note,
+                set_count=lot.set_count,
+                max_year=lot.max_year,
+                element_id=lot.element_id,
+                alt_colors=lot.alt_colors,
+            )
+        )
+    return out, spare_map
+
+
 def validate_bom(
     counts: Counter[tuple[str, int]],
     conn: sqlite3.Connection,
@@ -140,35 +198,55 @@ def validate_bom(
         crow = conn.execute("SELECT name FROM colors WHERE id = ?", (rb_col,)).fetchone()
         clabel = crow["name"] if crow else color_name(ld_col)
 
-        # Find exact or related mold/alternate Rebrickable part IDs
-        candidates = [part_id]
-        # Strip common LDraw mold suffix fallback (e.g. 3001a -> 3001) or try adding a/b (e.g. 62821 -> 62821b)
+        # Tier 1: exact part ID + mold letter variants + Rebrickable 'M' (Mold) equivalents only.
+        # Never mix 'A' (Alternate) here — Alternates include non-equivalent substitutes (e.g. solid 3020 for holed 3709)!
+        base_candidates = [part_id]
         if len(part_id) > 2 and part_id[-1].isalpha() and part_id[:-1].isdigit():
-            candidates.append(part_id[:-1])
+            base_candidates.append(part_id[:-1])
         else:
-            candidates.extend([f"{part_id}b", f"{part_id}a"])
+            base_candidates.extend([f"{part_id}b", f"{part_id}a"])
 
-        expanded: list[str] = []
-        for c in candidates:
-            if c not in expanded:
-                expanded.append(c)
+        tier1: list[str] = []
+        for c in base_candidates:
+            if c not in tier1:
+                tier1.append(c)
             rel_rows = conn.execute(
                 """
                 SELECT child_part_num, parent_part_num
                 FROM part_relationships
                 WHERE (child_part_num = ? OR parent_part_num = ?)
-                  AND rel_type IN ('M', 'A', 'T')
+                  AND rel_type = 'M'
                 """,
                 (c, c),
             ).fetchall()
             for r in rel_rows:
                 for x in (r["child_part_num"], r["parent_part_num"]):
-                    if x not in expanded:
-                        expanded.append(x)
+                    if x not in tier1:
+                        tier1.append(x)
+
+        # Tier 2: Rebrickable 'A'/'T' alternates — ONLY consulted if Tier 1 has zero availability in this color
+        # (e.g., 3941 Round 2x2 Brick in Dark Brown falls back to 92947 Fluted Round 2x2 Brick with Axle Hole).
+        tier2: list[str] = []
+        for c in tier1:
+            rel_rows = conn.execute(
+                """
+                SELECT child_part_num, parent_part_num
+                FROM part_relationships
+                WHERE (child_part_num = ? OR parent_part_num = ?)
+                  AND rel_type IN ('A', 'T')
+                """,
+                (c, c),
+            ).fetchall()
+            for r in rel_rows:
+                for x in (r["child_part_num"], r["parent_part_num"]):
+                    if x not in tier1 and x not in tier2:
+                        tier2.append(x)
+
+        all_candidates = tier1 + tier2
 
         # Resolve part metadata
         prow = None
-        for cand in expanded:
+        for cand in all_candidates:
             prow = conn.execute("SELECT part_num, name FROM parts WHERE part_num = ?", (cand,)).fetchone()
             if prow:
                 break
@@ -194,43 +272,57 @@ def validate_bom(
             )
             continue
 
-        # Check availability across exact part & molds/alternates
-        placeholders = ",".join("?" for _ in expanded)
-        stat_rows = conn.execute(
-            f"""
-            SELECT part_num, set_count, max_year
-            FROM part_color_stats
-            WHERE part_num IN ({placeholders}) AND color_id = ?
-            ORDER BY set_count DESC
-            """,
-            (*expanded, rb_col),
-        ).fetchall()
+        def _query_tier(cands: list[str]) -> tuple[list[sqlite3.Row], sqlite3.Row | None]:
+            if not cands:
+                return [], None
+            ph = ",".join("?" for _ in cands)
+            srows = conn.execute(
+                f"""
+                SELECT part_num, set_count, max_year
+                FROM part_color_stats
+                WHERE part_num IN ({ph}) AND color_id = ?
+                ORDER BY set_count DESC
+                """,
+                (*cands, rb_col),
+            ).fetchall()
+            erow = conn.execute(
+                f"""
+                SELECT element_id, part_num
+                FROM elements
+                WHERE part_num IN ({ph}) AND color_id = ?
+                ORDER BY CAST(element_id AS INTEGER) DESC
+                LIMIT 1
+                """,
+                (*cands, rb_col),
+            ).fetchone()
+            return srows, erow
 
-        el_row = conn.execute(
-            f"""
-            SELECT element_id, part_num
-            FROM elements
-            WHERE part_num IN ({placeholders}) AND color_id = ?
-            LIMIT 1
-            """,
-            (*expanded, rb_col),
-        ).fetchone()
+        stat_rows, el_row = _query_tier(tier1)
+        used_tier2 = False
+        if not stat_rows and tier2:
+            t2_stats, t2_el = _query_tier(tier2)
+            if t2_stats or (el_row is None and t2_el is not None):
+                stat_rows, el_row = t2_stats, t2_el
+                used_tier2 = True
 
         if not stat_rows and el_row is None:
-            # Suggest top 4 real available colors
+            ph = ",".join("?" for _ in all_candidates)
             alt_rows = conn.execute(
                 f"""
                 SELECT c.id, c.name, SUM(s.set_count) AS sets
                 FROM part_color_stats s
                 JOIN colors c ON c.id = s.color_id
-                WHERE s.part_num IN ({placeholders})
+                WHERE s.part_num IN ({ph})
                 GROUP BY s.color_id
                 ORDER BY sets DESC
                 LIMIT 5
                 """,
-                tuple(expanded),
+                tuple(all_candidates),
             ).fetchall()
-            alts = [f"{r['name']} (LDraw {BY_REBRICKABLE[r['id']].ldraw_id if r['id'] in BY_REBRICKABLE else r['id']})" for r in alt_rows]
+            alts = [
+                f"{r['name']} (LDraw {BY_REBRICKABLE[r['id']].ldraw_id if r['id'] in BY_REBRICKABLE else r['id']})"
+                for r in alt_rows
+            ]
             results.append(
                 ValidatedLot(
                     ldraw_part=part_id,
@@ -251,15 +343,49 @@ def validate_bom(
             )
             continue
 
-        best_part = stat_rows[0]["part_num"] if stat_rows else (el_row["part_num"] if el_row else prow["part_num"])
+        # Pick best active mold within the matched tier:
+        # 1) Keep exact part_id if currently produced (max_year >= 2020 and set_count >= 5)
+        # 2) Otherwise prefer active molds (max_year >= 2020) by highest set_count, then overall set_count
+        if stat_rows:
+            exact_active = [
+                r for r in stat_rows
+                if r["part_num"] == part_id and (r["max_year"] or 0) >= 2020 and r["set_count"] >= 5
+            ]
+            if exact_active:
+                best_part = exact_active[0]["part_num"]
+            else:
+                ranked = sorted(
+                    stat_rows,
+                    key=lambda r: (1 if (r["max_year"] or 0) >= 2020 else 0, r["set_count"], r["max_year"] or 0),
+                    reverse=True,
+                )
+                best_part = ranked[0]["part_num"]
+        else:
+            best_part = el_row["part_num"] if el_row else prow["part_num"]
+
+        # Always fetch the latest official LEGO Element ID belonging specifically to `best_part` first!
+        exact_el = conn.execute(
+            """
+            SELECT element_id FROM elements
+            WHERE part_num = ? AND color_id = ?
+            ORDER BY CAST(element_id AS INTEGER) DESC
+            LIMIT 1
+            """,
+            (best_part, rb_col),
+        ).fetchone()
+        el_id = exact_el["element_id"] if exact_el else (el_row["element_id"] if el_row else None)
+
+        # Resolve part name matching best_part when mapped to an alternate/mold
+        bprow = conn.execute("SELECT name FROM parts WHERE part_num = ?", (best_part,)).fetchone()
+        best_name = bprow["name"] if bprow else prow["name"]
+
         total_sets = sum(r["set_count"] for r in stat_rows)
         max_yr = max((r["max_year"] for r in stat_rows if r["max_year"] is not None), default=None)
-        el_id = el_row["element_id"] if el_row else None
 
         notes: list[str] = []
         status = "OK"
         if best_part != part_id:
-            notes.append(f"mapped→{best_part}")
+            notes.append(f"mapped→{best_part}" + (" (alt)" if used_tier2 else ""))
         if total_sets < min_sets_warn:
             status = "WARN"
             notes.append(f"rare ({total_sets} sets)")
@@ -273,7 +399,7 @@ def validate_bom(
             ValidatedLot(
                 ldraw_part=part_id,
                 rebrickable_part=best_part,
-                part_name=prow["name"],
+                part_name=best_name,
                 ldraw_color=ld_col,
                 rb_color=rb_col,
                 bl_color=bl_col,
@@ -291,7 +417,13 @@ def validate_bom(
     return results
 
 
-def export_outputs(lots: list[ValidatedLot], out_dir: Path, stem: str) -> dict[str, Path]:
+def export_outputs(
+    lots: list[ValidatedLot],
+    out_dir: Path,
+    stem: str,
+    *,
+    spare_map: dict[tuple[str, int], int] | None = None,
+) -> dict[str, Path]:
     out_dir.mkdir(parents=True, exist_ok=True)
     paths: dict[str, Path] = {}
 
@@ -336,20 +468,46 @@ def export_outputs(lots: list[ValidatedLot], out_dir: Path, stem: str) -> dict[s
     lines = [
         f"# BOM Report: {stem}",
         "",
-        f"- **Total pieces:** {total_qty}",
-        f"- **Unique lots:** {len(lots)}",
-        f"- **Errors (unavailable):** {len(errs)}",
-        f"- **Warnings (rare/retired):** {len(warns)}",
-        "",
-        "| Status | Qty | Part | Color | Sets | Last Yr | Element ID | Name | Note |",
-        "|---|---:|---|---|---:|---:|---|---|---|",
     ]
-    for l in lots:
-        lines.append(
-            f"| {l.status} | {l.qty} | `{l.rebrickable_part}` | {l.color_label} | "
-            f"{l.set_count} | {l.max_year or '-'} | `{l.element_id or '-'}` | "
-            f"{l.part_name} | {l.note} |"
-        )
+    if spare_map is not None:
+        total_spares = sum(spare_map.get((l.rebrickable_part, l.rb_color), 0) for l in lots)
+        exact_qty = total_qty - total_spares
+        lines.extend([
+            f"- **Exact build pieces:** {exact_qty}",
+            f"- **Smart small-part spares:** +{total_spares} (pins, bushes, 1×1 lights/clips/slopes only)",
+            f"- **Total order pieces:** {total_qty}",
+            f"- **Unique lots:** {len(lots)}",
+            f"- **Errors (unavailable):** {len(errs)}",
+            f"- **Warnings (rare/retired):** {len(warns)}",
+            "",
+            "| Status | Exact | +Spare | Order | Part | Color | Sets | Last Yr | Element ID | Name | Note |",
+            "|---|---:|---:|---:|---|---|---:|---:|---|---|---|",
+        ])
+        for l in lots:
+            sp = spare_map.get((l.rebrickable_part, l.rb_color), 0)
+            ex = l.qty - sp
+            sp_str = f"+{sp}" if sp else "—"
+            lines.append(
+                f"| {l.status} | {ex} | {sp_str} | {l.qty} | `{l.rebrickable_part}` | {l.color_label} | "
+                f"{l.set_count} | {l.max_year or '-'} | `{l.element_id or '-'}` | "
+                f"{l.part_name} | {l.note} |"
+            )
+    else:
+        lines.extend([
+            f"- **Total pieces:** {total_qty}",
+            f"- **Unique lots:** {len(lots)}",
+            f"- **Errors (unavailable):** {len(errs)}",
+            f"- **Warnings (rare/retired):** {len(warns)}",
+            "",
+            "| Status | Qty | Part | Color | Sets | Last Yr | Element ID | Name | Note |",
+            "|---|---:|---|---|---:|---:|---|---|---|",
+        ])
+        for l in lots:
+            lines.append(
+                f"| {l.status} | {l.qty} | `{l.rebrickable_part}` | {l.color_label} | "
+                f"{l.set_count} | {l.max_year or '-'} | `{l.element_id or '-'}` | "
+                f"{l.part_name} | {l.note} |"
+            )
     if errs:
         lines.extend(["", "## Unavailable Part/Color Fixes", ""])
         for e in errs:

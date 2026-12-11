@@ -730,6 +730,22 @@ tr.checked { opacity: 0.45; background: var(--surface-alt); }
   background: var(--accent-soft); color: var(--accent); padding: 0.2rem 0.58rem; border-radius: 999px;
   font-size: 0.73rem; font-weight: 600; white-space: nowrap; display: inline-block;
 }
+.dl-links { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; margin-top: auto; padding-top: 0.6rem; align-items: center; }
+.dl-links a { margin-top: 0; padding-top: 0; }
+.dl-links a.dl-alt { color: var(--ink-secondary); font-weight: 500; font-size: 0.81rem; }
+.dl-links a.dl-alt:hover { color: var(--accent); }
+.spares-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem 1rem;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 0.75rem 1rem; margin-bottom: 1rem;
+}
+.spares-note { font-size: 0.8rem; color: var(--muted); line-height: 1.45; margin: 0; flex: 1 1 280px; }
+.spare-badge {
+  display: inline-block; margin-left: 0.28rem;
+  background: var(--accent-soft); color: var(--accent);
+  font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700;
+  padding: 0.08rem 0.38rem; border-radius: 999px; vertical-align: middle;
+}
 
 /* Lightbox */
 .lightbox {
@@ -958,17 +974,26 @@ def _build_index_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lang: str,
     <div class="dl-card">
       <strong>BrickLink Wanted List XML</strong>
       <span>Direkter 1-Klick-Import über BrickLink → Wanted List → Upload XML.</span>
-      <a href="bom/{esc(cfg.bom_stem)}_bricklink.xml" download>XML herunterladen →</a>
+      <div class="dl-links">
+        <a href="bom/{esc(cfg.bom_stem)}_bricklink.xml" download>Exakt →</a>
+        <a class="dl-alt" href="bom/{esc(cfg.bom_stem)}_with_spares_bricklink.xml" download>+ Kleinteile-Reserve →</a>
+      </div>
     </div>
     <div class="dl-card">
       <strong>LEGO Pick a Brick CSV</strong>
       <span>Offizielle LEGO Element-IDs &amp; Stückzahlen für den direkten PaB-Import.</span>
-      <a href="bom/{esc(cfg.bom_stem)}_pab.csv" download>PaB-CSV herunterladen →</a>
+      <div class="dl-links">
+        <a href="bom/{esc(cfg.bom_stem)}_pab.csv" download>Exakt →</a>
+        <a class="dl-alt" href="bom/{esc(cfg.bom_stem)}_with_spares_pab.csv" download>+ Kleinteile-Reserve →</a>
+      </div>
     </div>
     <div class="dl-card">
       <strong>Rebrickable Custom List CSV</strong>
       <span>Teilenummern, Rebrickable-Farbcodes &amp; Stückzahlen.</span>
-      <a href="bom/{esc(cfg.bom_stem)}_rebrickable.csv" download>CSV herunterladen →</a>
+      <div class="dl-links">
+        <a href="bom/{esc(cfg.bom_stem)}_rebrickable.csv" download>Exakt →</a>
+        <a class="dl-alt" href="bom/{esc(cfg.bom_stem)}_with_spares_rebrickable.csv" download>+ Kleinteile-Reserve →</a>
+      </div>
     </div>
     <div class="dl-card">
       <strong>Druckbare PDF-Bauanleitung (Deutsch)</strong>
@@ -982,17 +1007,26 @@ def _build_index_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lang: str,
     <div class="dl-card">
       <strong>BrickLink Wanted List XML</strong>
       <span>Direct 1-click upload via BrickLink → Wanted List → Upload XML.</span>
-      <a href="bom/{esc(cfg.bom_stem)}_bricklink.xml" download>Download XML →</a>
+      <div class="dl-links">
+        <a href="bom/{esc(cfg.bom_stem)}_bricklink.xml" download>Exact →</a>
+        <a class="dl-alt" href="bom/{esc(cfg.bom_stem)}_with_spares_bricklink.xml" download>+ Small-Part Spares →</a>
+      </div>
     </div>
     <div class="dl-card">
       <strong>LEGO Pick a Brick CSV</strong>
       <span>Official LEGO Element IDs &amp; quantities for direct PaB import.</span>
-      <a href="bom/{esc(cfg.bom_stem)}_pab.csv" download>Download PaB CSV →</a>
+      <div class="dl-links">
+        <a href="bom/{esc(cfg.bom_stem)}_pab.csv" download>Exact →</a>
+        <a class="dl-alt" href="bom/{esc(cfg.bom_stem)}_with_spares_pab.csv" download>+ Small-Part Spares →</a>
+      </div>
     </div>
     <div class="dl-card">
       <strong>Rebrickable Custom List CSV</strong>
       <span>Part numbers, Rebrickable color IDs &amp; quantities.</span>
-      <a href="bom/{esc(cfg.bom_stem)}_rebrickable.csv" download>Download CSV →</a>
+      <div class="dl-links">
+        <a href="bom/{esc(cfg.bom_stem)}_rebrickable.csv" download>Exact →</a>
+        <a class="dl-alt" href="bom/{esc(cfg.bom_stem)}_with_spares_rebrickable.csv" download>+ Small-Part Spares →</a>
+      </div>
     </div>
     <div class="dl-card">
       <strong>Printable PDF Build Manual (English)</strong>
@@ -1461,6 +1495,10 @@ def _build_parts_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lang: str)
     bom_json_inline = json.dumps(bom)
     brand_title = _cfg_field(cfg, "brand_title", lang)
     filter_labels = _cfg_field(cfg, "model_filter_labels", lang)
+    total_pcs = int(bom["total_pieces"])
+    total_spares = int(bom.get("total_spares", 0))
+    total_order = int(bom.get("total_order_pieces", total_pcs + total_spares))
+    spare_lots = int(bom.get("spare_lots", 0))
 
     all_lbl = f"Alle {len(filter_labels)} Modelle" if is_de else f"All {len(filter_labels)} Models"
     filter_buttons = [
@@ -1472,36 +1510,43 @@ def _build_parts_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lang: str)
         )
 
     if is_de:
-        page_title = f"Teileliste ({fmt_num(bom['total_pieces'], lang)} Teile) — {brand_title}"
-        meta_desc = f"Einheitliche Bestell-Teileliste für BrickLink, LEGO Pick a Brick und Rebrickable ({fmt_num(bom['total_pieces'], lang)} Teile, {bom['unique_lots']} Positionen)."
+        page_title = f"Teileliste ({fmt_num(total_pcs, lang)} Teile) — {brand_title}"
+        meta_desc = f"Einheitliche Bestell-Teileliste für BrickLink, LEGO Pick a Brick und Rebrickable ({fmt_num(total_pcs, lang)} Teile, {bom['unique_lots']} Positionen)."
         h1_txt = "Gesamt-Teileliste &amp; Sortier-Checkliste"
         sub_txt = (
             f"Komplette Stückliste für {esc(brand_title)}: "
-            f"<strong>{fmt_num(bom['total_pieces'], lang)} Teile</strong> in <strong>{bom['unique_lots']} Positionen</strong> "
-            f"({bom['errors']} nicht verfügbare Teile)."
+            f"<strong>{fmt_num(total_pcs, lang)} Teile</strong> in <strong>{bom['unique_lots']} Positionen</strong> "
+            f"({bom['errors']} nicht verfügbare Teile) — optional mit <strong>+{total_spares} Kleinteile-Reserve</strong> "
+            f"(<strong>{fmt_num(total_order, lang)} Teile</strong>)."
+        )
+        spares_exact_btn = f"Exakte Stückzahl ({fmt_num(total_pcs, lang)} Teile)"
+        spares_on_btn = f"+ Kleinteile-Reserve ({fmt_num(total_order, lang)} Teile · +{total_spares})"
+        spares_note = (
+            f"Die Kleinteile-Reserve ergänzt +10 % bei Technic-Pins, Buchsen &amp; Verbindern sowie +1–2 bei "
+            f"1×1-Lichtern, Clips, Zähnen &amp; Käseecken ({spare_lots} Kleinteile-Positionen; keine Extra-Reifen, Felgen, Zahnräder oder große Träger)."
         )
         dl_cards = f"""\
     <div class="dl-card">
       <strong>BrickLink Wanted List XML</strong>
-      <span>Komplette Sammlung ({bom['unique_lots']} Positionen)</span>
-      <a href="bom/{esc(cfg.bom_stem)}_bricklink.xml" download>XML herunterladen →</a>
+      <span id="dlDescBl">Exakte Stückzahl ({fmt_num(total_pcs, lang)} Teile · {bom['unique_lots']} Positionen)</span>
+      <a id="dlLinkBl" href="bom/{esc(cfg.bom_stem)}_bricklink.xml" download>XML herunterladen →</a>
     </div>
     <div class="dl-card">
       <strong>LEGO Pick a Brick CSV</strong>
-      <span>Offizielle LEGO Element-IDs + Stückzahlen</span>
-      <a href="bom/{esc(cfg.bom_stem)}_pab.csv" download>PaB-CSV herunterladen →</a>
+      <span id="dlDescPab">Offizielle LEGO Element-IDs + exakte Stückzahlen</span>
+      <a id="dlLinkPab" href="bom/{esc(cfg.bom_stem)}_pab.csv" download>PaB-CSV herunterladen →</a>
     </div>
     <div class="dl-card">
       <strong>Rebrickable CSV</strong>
-      <span>Direkter Import als Rebrickable Custom List</span>
-      <a href="bom/{esc(cfg.bom_stem)}_rebrickable.csv" download>CSV herunterladen →</a>
+      <span id="dlDescRb">Direkter Import als Rebrickable Custom List (exakt)</span>
+      <a id="dlLinkRb" href="bom/{esc(cfg.bom_stem)}_rebrickable.csv" download>CSV herunterladen →</a>
     </div>
     <div class="dl-card">
       <strong>Markdown-Stückliste</strong>
-      <span>Textübersicht mit Set-Häufigkeit &amp; Hinweisen</span>
-      <a href="bom/{esc(cfg.bom_stem)}_bom.md" download>MD herunterladen →</a>
+      <span id="dlDescMd">Textübersicht mit Set-Häufigkeit &amp; Hinweisen</span>
+      <a id="dlLinkMd" href="bom/{esc(cfg.bom_stem)}_bom.md" download>MD herunterladen →</a>
     </div>"""
-        prog_init = f"Sortiert: 0 / {bom['total_pieces']} Teile (0%)"
+        prog_init = f"Sortiert: 0 / {total_pcs} Teile (0%)"
         reset_lbl = "Häkchen zurücksetzen"
         search_ph = "Filtern nach Teilenummer, Element-ID, Farbe oder Beschreibung..."
         th_img, th_qty, th_part, th_col, th_name, th_el, th_st = "Bild", "Anz.", "Teil-Nr.", "Farbe", "Bezeichnung", "Element-ID", "Status"
@@ -1510,37 +1555,58 @@ def _build_parts_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lang: str)
         js_rare = "Selten / Neu"
         js_common = "Gängig"
         js_set_sg, js_set_pl = "Set", "Sets"
+        js_dl_meta = {
+            "exact": {
+                "bl": f"Exakte Stückzahl ({fmt_num(total_pcs, lang)} Teile · {bom['unique_lots']} Positionen)",
+                "pab": "Offizielle LEGO Element-IDs + exakte Stückzahlen",
+                "rb": "Direkter Import als Rebrickable Custom List (exakt)",
+                "md": "Textübersicht mit Set-Häufigkeit & Hinweisen",
+            },
+            "spares": {
+                "bl": f"Inkl. +{total_spares} Kleinteile-Reserve ({fmt_num(total_order, lang)} Teile · {bom['unique_lots']} Positionen)",
+                "pab": f"Offizielle LEGO Element-IDs inkl. +{total_spares} Kleinteile-Reserve",
+                "rb": f"Rebrickable Custom List inkl. +{total_spares} Kleinteile-Reserve",
+                "md": "Textübersicht mit Spalten Exakt / +Reserve / Bestellmenge",
+            },
+        }
     else:
-        page_title = f"Unified Parts List ({fmt_num(bom['total_pieces'], lang)} pcs) — {brand_title}"
-        meta_desc = f"Unified BrickLink, Pick a Brick, and Rebrickable ordering parts list for {brand_title} ({fmt_num(bom['total_pieces'], lang)} pieces, {bom['unique_lots']} lots)."
+        page_title = f"Unified Parts List ({fmt_num(total_pcs, lang)} pcs) — {brand_title}"
+        meta_desc = f"Unified BrickLink, Pick a Brick, and Rebrickable ordering parts list for {brand_title} ({fmt_num(total_pcs, lang)} pieces, {bom['unique_lots']} lots)."
         h1_txt = "Unified Ordering Parts List &amp; Sorting Checklist"
         sub_txt = (
             f"Single merged BOM for {esc(brand_title)}: "
-            f"<strong>{fmt_num(bom['total_pieces'], lang)} pieces</strong> across <strong>{bom['unique_lots']} unique lots</strong> "
-            f"({bom['errors']} unavailable parts)."
+            f"<strong>{fmt_num(total_pcs, lang)} pieces</strong> across <strong>{bom['unique_lots']} unique lots</strong> "
+            f"({bom['errors']} unavailable parts) — or switch to <strong>+{total_spares} smart small-part spares</strong> "
+            f"(<strong>{fmt_num(total_order, lang)} pcs</strong>)."
+        )
+        spares_exact_btn = f"Exact Build ({fmt_num(total_pcs, lang)} pcs)"
+        spares_on_btn = f"+ Small-Part Spares ({fmt_num(total_order, lang)} pcs · +{total_spares})"
+        spares_note = (
+            f"Smart spares add +10% on Technic pins, bushes &amp; connectors and +1–2 on 1×1 lights, clips, slopes &amp; teeth "
+            f"({spare_lots} small-part lots; 0 extras on tires, rims, gears, or large beams)."
         )
         dl_cards = f"""\
     <div class="dl-card">
       <strong>BrickLink Wanted List XML</strong>
-      <span>Complete collection ({bom['unique_lots']} lots)</span>
-      <a href="bom/{esc(cfg.bom_stem)}_bricklink.xml" download>Download XML →</a>
+      <span id="dlDescBl">Exact build ({fmt_num(total_pcs, lang)} pcs · {bom['unique_lots']} lots)</span>
+      <a id="dlLinkBl" href="bom/{esc(cfg.bom_stem)}_bricklink.xml" download>Download XML →</a>
     </div>
     <div class="dl-card">
       <strong>LEGO Pick a Brick CSV</strong>
-      <span>Official LEGO Element IDs + quantities</span>
-      <a href="bom/{esc(cfg.bom_stem)}_pab.csv" download>Download PaB CSV →</a>
+      <span id="dlDescPab">Official LEGO Element IDs + exact build quantities</span>
+      <a id="dlLinkPab" href="bom/{esc(cfg.bom_stem)}_pab.csv" download>Download PaB CSV →</a>
     </div>
     <div class="dl-card">
       <strong>Rebrickable CSV</strong>
-      <span>Import directly as a Rebrickable Custom List</span>
-      <a href="bom/{esc(cfg.bom_stem)}_rebrickable.csv" download>Download CSV →</a>
+      <span id="dlDescRb">Import directly as a Rebrickable Custom List (exact)</span>
+      <a id="dlLinkRb" href="bom/{esc(cfg.bom_stem)}_rebrickable.csv" download>Download CSV →</a>
     </div>
     <div class="dl-card">
       <strong>Markdown BOM Table</strong>
-      <span>Plain-text reference with set counts &amp; notes</span>
-      <a href="bom/{esc(cfg.bom_stem)}_bom.md" download>Download MD →</a>
+      <span id="dlDescMd">Plain-text reference with set counts &amp; notes</span>
+      <a id="dlLinkMd" href="bom/{esc(cfg.bom_stem)}_bom.md" download>Download MD →</a>
     </div>"""
-        prog_init = f"Sorted: 0 / {bom['total_pieces']} pieces (0%)"
+        prog_init = f"Sorted: 0 / {total_pcs} pieces (0%)"
         reset_lbl = "Reset Checkboxes"
         search_ph = "Filter by part ID, Element ID, color, or part name..."
         th_img, th_qty, th_part, th_col, th_name, th_el, th_st = "Photo", "Qty", "Part ID", "Color", "Part Name", "Element ID", "Status"
@@ -1549,6 +1615,20 @@ def _build_parts_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lang: str)
         js_rare = "Rare / New"
         js_common = "Common"
         js_set_sg, js_set_pl = "set", "sets"
+        js_dl_meta = {
+            "exact": {
+                "bl": f"Exact build ({fmt_num(total_pcs, lang)} pcs · {bom['unique_lots']} lots)",
+                "pab": "Official LEGO Element IDs + exact build quantities",
+                "rb": "Import directly as a Rebrickable Custom List (exact)",
+                "md": "Plain-text reference with set counts & notes",
+            },
+            "spares": {
+                "bl": f"Includes +{total_spares} small-part spares ({fmt_num(total_order, lang)} pcs · {bom['unique_lots']} lots)",
+                "pab": f"Official LEGO Element IDs incl. +{total_spares} small-part spares",
+                "rb": f"Rebrickable Custom List incl. +{total_spares} small-part spares",
+                "md": "Plain-text table with Exact / +Spare / Order columns",
+            },
+        }
 
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
@@ -1565,6 +1645,14 @@ def _build_parts_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lang: str)
 <main class="container">
   <h1 class="section-title" style="margin-top:0.2rem">{h1_txt}</h1>
   <p class="section-sub">{sub_txt}</p>
+
+  <div class="spares-bar">
+    <div class="filter-pills">
+      <button class="filter-pill active" data-spares="0" onclick="setSpares(false)">{spares_exact_btn}</button>
+      <button class="filter-pill" data-spares="1" onclick="setSpares(true)">{spares_on_btn}</button>
+    </div>
+    <p class="spares-note">{spares_note}</p>
+  </div>
 
   <div class="download-grid" style="margin-bottom:1.25rem">
 {dl_cards}
@@ -1591,7 +1679,7 @@ def _build_parts_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lang: str)
         <tr>
           <th style="width:36px">✓</th>
           <th style="width:54px">{th_img}</th>
-          <th style="width:62px">{th_qty}</th>
+          <th style="width:94px">{th_qty}</th>
           <th style="width:90px">{th_part}</th>
           <th style="width:165px">{th_col}</th>
           <th>{th_name}</th>
@@ -1607,10 +1695,29 @@ def _build_parts_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lang: str)
 <script>
 const BOM = {bom_json_inline};
 const BOM_PREFIX = {json.dumps(cfg.slug + "_bom_")};
+const BOM_STEM = {json.dumps(cfg.bom_stem)};
+const DL_META = {json.dumps(js_dl_meta)};
 const IS_DE = {json.dumps(is_de)};
 let currentModel = 'all';
+let includeSpares = false;
 
 function lotKey(lot) {{ return BOM_PREFIX + lot.part + '_' + lot.rb_color; }}
+
+function setSpares(on) {{
+  includeSpares = !!on;
+  document.querySelectorAll('.filter-pill[data-spares]').forEach(b => b.classList.toggle('active', (b.dataset.spares === '1') === includeSpares));
+  const stem = includeSpares ? (BOM_STEM + '_with_spares') : BOM_STEM;
+  const meta = includeSpares ? DL_META.spares : DL_META.exact;
+  document.getElementById('dlLinkBl').href = `bom/${{stem}}_bricklink.xml`;
+  document.getElementById('dlLinkPab').href = `bom/${{stem}}_pab.csv`;
+  document.getElementById('dlLinkRb').href = `bom/${{stem}}_rebrickable.csv`;
+  document.getElementById('dlLinkMd').href = `bom/${{stem}}_bom.md`;
+  document.getElementById('dlDescBl').textContent = meta.bl;
+  document.getElementById('dlDescPab').textContent = meta.pab;
+  document.getElementById('dlDescRb').textContent = meta.rb;
+  document.getElementById('dlDescMd').textContent = meta.md;
+  renderTable();
+}}
 
 function setModel(m) {{
   currentModel = m;
@@ -1629,17 +1736,22 @@ function toggleLot(key, cb) {{
   updateProgress();
 }}
 
-function activeQty(lot) {{
-  return currentModel === 'all' ? lot.qty : (lot.models[currentModel] || 0);
+function activeCounts(lot) {{
+  const base = currentModel === 'all' ? lot.qty : (lot.models[currentModel] || 0);
+  if (!base) return {{ base: 0, spare: 0, total: 0 }};
+  const spare = includeSpares
+    ? (currentModel === 'all' ? (lot.spare_qty || 0) : ((lot.models_spares && lot.models_spares[currentModel]) || 0))
+    : 0;
+  return {{ base, spare, total: base + spare }};
 }}
 
 function updateProgress() {{
   let total = 0, done = 0;
   for (const lot of BOM.lots) {{
-    const q = activeQty(lot);
-    if (!q) continue;
-    total += q;
-    if (localStorage.getItem(lotKey(lot)) === '1') done += q;
+    const c = activeCounts(lot);
+    if (!c.total) continue;
+    total += c.total;
+    if (localStorage.getItem(lotKey(lot)) === '1') done += c.total;
   }}
   const pct = total ? Math.round((done / total) * 100) : 0;
   document.getElementById('progressLabel').textContent = `{js_sorted_word}: ${{done}} / ${{total}} {js_pcs_word} (${{pct}}%)`;
@@ -1651,8 +1763,8 @@ function renderTable() {{
   const tbody = document.getElementById('bomTbody');
   const rows = [];
   for (const lot of BOM.lots) {{
-    const qty = activeQty(lot);
-    if (!qty) continue;
+    const c = activeCounts(lot);
+    if (!c.total) continue;
     const cname = IS_DE ? (lot.color_de || lot.color) : lot.color;
     const pname = IS_DE ? (lot.name_de || lot.name) : lot.name;
     if (q) {{
@@ -1666,11 +1778,14 @@ function renderTable() {{
       ? `<span class="tag-warn">{js_rare} (${{lot.set_count}} ${{setWord}})</span>`
       : `<span class="tag-ok">{js_common} (${{lot.set_count}} ${{setWord}})</span>`;
     const imgSrc = lot.img || `img/parts/${{lot.part}}_${{lot.rb_color}}.png`;
+    const qtyHtml = c.spare > 0
+      ? `<strong>${{c.total}}×</strong><span class="spare-badge">+${{c.spare}}</span>`
+      : `<strong>${{c.base}}×</strong>`;
     rows.push(`
       <tr class="${{checked ? 'checked' : ''}}">
         <td><input type="checkbox" ${{checked ? 'checked' : ''}} onchange="toggleLot('${{k}}', this)"></td>
         <td><img class="parts-thumb" src="${{imgSrc}}" alt="" loading="lazy"></td>
-        <td><strong>${{qty}}×</strong></td>
+        <td style="white-space:nowrap">${{qtyHtml}}</td>
         <td><code>${{lot.part}}</code></td>
         <td><span class="swatch" style="background:${{lot.hex}};vertical-align:middle;margin-right:6px"></span>${{cname}}</td>
         <td>${{pname}}</td>
