@@ -37,7 +37,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LDRAW_DIR = Path(os.environ.get("LDRAW_DIR", "/home/antigravity/ldraw"))
+LDRAW_DIR = Path(os.environ.get("LDRAW_DIR", str(Path.home() / "ldraw")))
 
 # =============================================================================
 # 3D Vector / Matrix Math
