@@ -55,6 +55,15 @@ class StepSpec:
     arrow_dir: tuple[float, float, float] | None = None
     # 1 = compact multi-step slot (2-up / 2x2 per A4 page), 2 = wide showcase slot
     page_span: int = 1
+    # Render model rotated 180° upside-down (e.g., building underside of hood roof or trailer floor!)
+    flip_upside_down: bool = False
+    # Optional badge hint: "flip_down" (turn upside down) or "flip_up" (turn right-side up)
+    flip_badge: str = ""
+    # Render an isolated zoomed-in inset window showing ONLY the new parts / combined sub-assembly
+    show_inset: bool = False
+    inset_cam: tuple[float, float] | None = None
+    # Optional second camera angle (az, el) for front + rear dual-view clarity
+    alt_cam: tuple[float, float] | None = None
 
 
 @dataclass(frozen=True)

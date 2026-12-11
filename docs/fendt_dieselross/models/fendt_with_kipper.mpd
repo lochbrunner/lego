@@ -403,15 +403,17 @@
 0 Name: engine_crank.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
-0 // Crank rear shaft 4L
-1 0 0 0 -205 0 0 1 0 1 0 -1 0 0 3705.dat
+0 // Crank throw cyl 1 (rear)
+1 71 0 0 -250 0 1 0 1 0 0 0 0 -1 2853a.dat
+0 // Crankshaft center 180° coupler
+1 19 0 0 -270 0 1 0 -1 0 0 0 0 1 2854.dat
+0 // Crank throw cyl 2 (front)
+1 71 0 0 -290 0 1 0 -1 0 0 0 0 1 2853a.dat
+0 // Crank rear shaft 4L (Z=-240..-160)
+1 0 0 0 -200 0 0 1 0 1 0 -1 0 0 3705.dat
 0 // Upper 16T crank gear
 1 71 0 0 -180 0.9808 -0.1951 0 0.1951 0.9808 0 0 0 1 94925.dat
-0 // Crank throw cyl 1
-1 71 0 0 -250 0 -1 0 1 0 0 0 0 1 2853a.dat
-0 // Crank throw cyl 2
-1 71 0 0 -290 0 1 0 -1 0 0 0 0 1 2853a.dat
-0 // Fan drive shaft 4L
+0 // Fan drive shaft 4L (Z=-380..-300)
 1 0 0 0 -340 0 0 1 0 1 0 -1 0 0 3705.dat
 0 // Front flywheel pulley
 1 72 0 0 -359 1 0 0 0 1 0 0 0 1 4185.dat

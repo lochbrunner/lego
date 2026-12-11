@@ -379,6 +379,11 @@ code {
   letter-spacing: 0.04em; background: var(--crimson-soft); color: var(--crimson);
   padding: 0.16rem 0.52rem; border-radius: 999px;
 }
+.step-badge-flip {
+  font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.04em; background: var(--warn-bg); color: var(--warn-ink);
+  padding: 0.16rem 0.52rem; border-radius: 999px;
+}
 .step-title {
   font-size: 0.94rem; font-weight: 600; color: var(--ink-secondary);
   margin: 0; letter-spacing: -0.01em;
@@ -415,11 +420,44 @@ code {
   display: flex; flex-direction: column; gap: 0.65rem;
   background: #ffffff; flex: 1; justify-content: space-between;
 }
-.step-visual img {
-  width: 100%; max-height: 410px; object-fit: contain;
+.step-visual-stage {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  gap: 0.75rem; flex: 1; min-height: 220px; background: #ffffff;
+}
+.step-visual-stage > img.step-main-img {
+  width: 100%; max-height: 430px; object-fit: contain;
   cursor: zoom-in; background: #ffffff; display: block; margin: 0 auto;
 }
-.step-card.span-2 .step-visual img { max-height: 500px; }
+.step-card.span-2 .step-visual-stage > img.step-main-img { max-height: 520px; }
+.step-inset-box {
+  flex-shrink: 0; width: 175px;
+  background: #fafbf9; border: 1.5px solid #cbd9cf; border-radius: 10px;
+  padding: 0.4rem; display: flex; flex-direction: column; align-items: center; gap: 0.25rem;
+  align-self: flex-start;
+}
+.step-card.span-2 .step-inset-box { width: 225px; }
+.step-inset-lbl {
+  font-family: var(--font-mono); font-size: 0.64rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent);
+}
+.step-inset-box img {
+  width: 100%; max-height: 140px; object-fit: contain; cursor: zoom-in; background: #ffffff;
+  border-radius: 6px; padding: 3px; display: block;
+}
+.step-dual-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; width: 100%; align-items: center;
+}
+.step-dual-pane {
+  display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+  border: 1px solid var(--surface-alt); border-radius: 10px; padding: 0.45rem; background: #ffffff;
+}
+.step-dual-pane img {
+  width: 100%; max-height: 380px; object-fit: contain; cursor: zoom-in; display: block;
+}
+.step-dual-tag {
+  font-family: var(--font-mono); font-size: 0.66rem; font-weight: 600;
+  color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em;
+}
 .step-note {
   margin: 0; font-size: 0.84rem; color: var(--ink-secondary); line-height: 1.48;
   background: var(--surface-alt); border-left: 3px solid var(--accent);

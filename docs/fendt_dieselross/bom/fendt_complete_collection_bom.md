@@ -1,7 +1,7 @@
 # BOM Report: fendt_complete_collection
 
-- **Total pieces:** 1211
-- **Unique lots:** 215
+- **Total pieces:** 1212
+- **Unique lots:** 216
 - **Errors (unavailable):** 0
 - **Warnings (rare/retired):** 3
 
@@ -172,6 +172,7 @@
 | OK | 1 | `2540` | Red | 227 | 2026 | `254021` | Plate Special 1 x 2 Side Handle [Free Ends] | common |
 | OK | 1 | `27938` | Dark Bluish Gray | 29 | 2026 | `6170153` | Technic Worm Gear Short | common |
 | OK | 1 | `2819` | Black | 72 | 2026 | `4580509` | Technic Steering Wheel Small (3 Studs Diameter) | common |
+| OK | 1 | `2854` | Tan | 75 | 2026 | `6013937` | Technic Engine Crankshaft Center | common |
 | OK | 1 | `3003` | Black | 1453 | 2026 | `4103587` | Brick 2 x 2 | common |
 | OK | 1 | `3020` | Black | 3004 | 2026 | `302026` | Plate 2 x 4 | common |
 | OK | 1 | `3020` | Green | 578 | 2026 | `302028` | Plate 2 x 4 | common |

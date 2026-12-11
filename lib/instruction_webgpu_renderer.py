@@ -40,6 +40,7 @@ if str(ROOT) not in sys.path:
 
 from lib.bom_validator import DB_PATH, validate_bom
 from lib.colors import BY_LDRAW
+from lib.part_names_de import part_name_de
 from lib.part_thumbnails import ensure_part_thumbnails
 from lib.validate_buildability import parse_mpd_flattened
 
@@ -471,12 +472,48 @@ class ManualRenderer {
     const allVis = [...prevParts, ...newParts];
     const newSet = new Set(newParts);
 
-    const visBox = this._bboxOf(allVis);
-    const newBox = newParts.length ? this._bboxOf(newParts) : visBox;
+    // Optional 180° upside-down flip around X (rot_x(180): y -> -y, z -> -z around visBox center, det=+1 preserves normals!)
+    const rawVisBox = this._bboxOf(allVis);
+    const flip = Boolean(req.flipUpsideDown);
+    const flipMat = (m) => {
+      if (!flip) return m;
+      const out = new Float32Array(m);
+      // Left-multiply by T(c) * diag(1, -1, -1) * T(-c)
+      out[1] = -out[1]; out[2] = -out[2];
+      out[5] = -out[5]; out[6] = -out[6];
+      out[9] = -out[9]; out[10] = -out[10];
+      out[13] = 2 * rawVisBox.center[1] - out[13];
+      out[14] = 2 * rawVisBox.center[2] - out[14];
+      return out;
+    };
+    const matMap = new Map();
+    for (const p of allVis) matMap.set(p, flipMat(p.worldMat));
+    const bboxOfMapped = (parts) => {
+      const mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity];
+      for (const p of parts) {
+        const mesh = this.partCache.get(p.partId);
+        const b0 = mesh ? mesh.bboxMin : [-10,-10,-10], b1 = mesh ? mesh.bboxMax : [10,10,10];
+        const m = matMap.get(p) || p.worldMat;
+        for (let cx = 0; cx < 2; cx++) for (let cy = 0; cy < 2; cy++) for (let cz = 0; cz < 2; cz++) {
+          const x = cx ? b1[0] : b0[0], y = cy ? b1[1] : b0[1], z = cz ? b1[2] : b0[2];
+          const wx = m[0]*x + m[4]*y + m[8]*z + m[12];
+          const wy = m[1]*x + m[5]*y + m[9]*z + m[13];
+          const wz = m[2]*x + m[6]*y + m[10]*z + m[14];
+          if (wx < mn[0]) mn[0] = wx; if (wy < mn[1]) mn[1] = wy; if (wz < mn[2]) mn[2] = wz;
+          if (wx > mx[0]) mx[0] = wx; if (wy > mx[1]) mx[1] = wy; if (wz > mx[2]) mx[2] = wz;
+        }
+      }
+      const center = [(mn[0]+mx[0])/2, (mn[1]+mx[1])/2, (mn[2]+mx[2])/2];
+      const radius = Math.max(0.08, Math.hypot(mx[0]-mn[0], mx[1]-mn[1], mx[2]-mn[2]) * 0.5);
+      return { min: mn, max: mx, center, radius };
+    };
+
+    const visBox = flip ? bboxOfMapped(allVis) : rawVisBox;
+    const newBox = newParts.length ? (flip ? bboxOfMapped(newParts) : this._bboxOf(newParts)) : visBox;
 
     // Camera framing: tightly frame active region while keeping context visible
     const hasPrev = prevParts.length > 0;
-    const focusBlend = (hasPrev && req.focusZoom > 1.02) ? Math.min(0.45, (req.focusZoom - 1.0) * 1.6) : 0.0;
+    const focusBlend = (hasPrev && req.focusZoom > 1.02) ? Math.min(0.50, (req.focusZoom - 1.0) * 1.65) : 0.0;
     const target = [
       visBox.center[0] * (1 - focusBlend) + newBox.center[0] * focusBlend,
       visBox.center[1] * (1 - focusBlend) + newBox.center[1] * focusBlend,
@@ -486,14 +523,14 @@ class ManualRenderer {
     // In ldrawToWorldMatrix: LDraw (x, y, z) -> WebGPU (x*s, -y*s, -z*s), so Front (-Z LDraw) is +Z world, Left (-X LDraw) is -X world
     const az = ((req.camAz) * Math.PI) / 180;
     const el = ((req.camEl) * Math.PI) / 180;
-    const fovY = (32 * Math.PI) / 180;
+    const fovY = (30 * Math.PI) / 180;
     const aspect = this.w / this.h;
 
     const dirX = Math.cos(el) * Math.sin(az);
     const dirY = Math.sin(el);
     const dirZ = Math.cos(el) * Math.cos(az);
 
-    // Build orthonormal camera basis (right, up, fwd=dir) and fit the 8 AABB corners tightly to ~78% of frame
+    // Build orthonormal camera basis (right, up, fwd=dir) and fit the 8 AABB corners tightly to ~86% of frame
     const fwd = [dirX, dirY, dirZ];
     let rx = fwd[2], ry = 0, rz = -fwd[0]; // cross([0,1,0], fwd)
     const rl = Math.hypot(rx, ry, rz) || 1;
@@ -504,7 +541,7 @@ class ManualRenderer {
 
     const tanHalfY = Math.tan(fovY * 0.5);
     const tanHalfX = tanHalfY * aspect;
-    const fillTarget = 0.78;
+    const fillTarget = 0.86;
     let reqDist = 0.25;
     for (let cx = 0; cx < 2; cx++) for (let cy = 0; cy < 2; cy++) for (let cz = 0; cz < 2; cz++) {
       const px = (cx ? visBox.max[0] : visBox.min[0]) - target[0];
@@ -562,7 +599,7 @@ class ManualRenderer {
         for (let k = 0; k < items.length; k++) {
           const { part, cinfo, isNew } = items[k];
           const b = k * 28;
-          cpu.set(part.worldMat, b);
+          cpu.set(matMap.get(part) || part.worldMat, b);
           const rgb = hex2lin(cinfo.hex);
           cpu[b+16] = rgb[0]; cpu[b+17] = rgb[1]; cpu[b+18] = rgb[2]; cpu[b+19] = cinfo.alpha ?? 1.0;
           const isHighlight = isNew && dimMode > 0.5;
@@ -661,16 +698,16 @@ class ManualRenderer {
 
     const arrows = [];
     if (hasPrev && !req.noArrows && newParts.length > 0) {
-      // ldrawToWorldMatrix maps LDraw (x, y, z) -> WebGPU (x*s, -y*s, -z*s)
+      // ldrawToWorldMatrix maps LDraw (x, y, z) -> WebGPU (x*s, -y*s, -z*s); flip rotates 180° around X (y -> -y, z -> -z)
       const ad = req.arrowDir || [0, 1, 0];
-      const wDirBase = [ad[0], -ad[1], -ad[2]];
+      const wDirBase = flip ? [ad[0], ad[1], ad[2]] : [ad[0], -ad[1], -ad[2]];
       const dl = Math.hypot(...wDirBase) || 1;
       const bdx = wDirBase[0]/dl, bdy = wDirBase[1]/dl, bdz = wDirBase[2]/dl;
 
       // Only split into Left/Right symmetric arrows when parts are genuinely disjoint across X (no central bridge)
-      const leftP = newParts.filter(p => p.worldMat[12] < -0.05);
-      const rightP = newParts.filter(p => p.worldMat[12] > 0.05);
-      const centerP = newParts.filter(p => Math.abs(p.worldMat[12]) <= 0.05);
+      const leftP = newParts.filter(p => (matMap.get(p) || p.worldMat)[12] < -0.05);
+      const rightP = newParts.filter(p => (matMap.get(p) || p.worldMat)[12] > 0.05);
+      const centerP = newParts.filter(p => Math.abs((matMap.get(p) || p.worldMat)[12]) <= 0.05);
       const isSymmetricSplit = (
         leftP.length >= 1 && rightP.length >= 1 &&
         (centerP.length === 0 || Math.abs(bdx) > 0.7) &&
@@ -679,7 +716,7 @@ class ManualRenderer {
       const clusters = isSymmetricSplit ? [leftP, rightP] : [newParts];
 
       for (const cl of clusters) {
-        const cb = this._bboxOf(cl);
+        const cb = flip ? bboxOfMapped(cl) : this._bboxOf(cl);
         const cx = cb.center[0], cy = cb.center[1], cz = cb.center[2];
         let dx = bdx, dy = bdy, dz = bdz;
         // For symmetric X-axis insertions (e.g. left & right wheels/fenders), point INWARD toward chassis center
@@ -691,13 +728,12 @@ class ManualRenderer {
         const hy = Math.max(0.01, (cb.max[1] - cb.min[1]) * 0.5);
         const hz = Math.max(0.01, (cb.max[2] - cb.min[2]) * 0.5);
         const surfOff = Math.abs(dx)*hx + Math.abs(dy)*hy + Math.abs(dz)*hz;
-        const gap = Math.max(0.015, visBox.radius * 0.035);
-        const arrowLen = Math.max(0.11, visBox.radius * 0.28);
+        const gap = Math.max(0.015, visBox.radius * 0.032);
+        const arrowLen = Math.max(0.10, visBox.radius * 0.24);
         const head = [cx - dx * (surfOff + gap), cy - dy * (surfOff + gap), cz - dz * (surfOff + gap)];
         const tail = [head[0] - dx * arrowLen, head[1] - dy * arrowLen, head[2] - dz * arrowLen];
         const p0 = proj2d(tail), p1 = proj2d(head);
         if (p0 && p1 && Math.hypot(p1[0]-p0[0], p1[1]-p0[1]) > 22) {
-          // Clamp tail cleanly inside frame with 28px padding so arrow never clips off edge
           const clampX = (v) => Math.max(28, Math.min(this.w - 28, v));
           const clampY = (v) => Math.max(28, Math.min(this.h - 28, v));
           arrows.push({ x0: clampX(p0[0]), y0: clampY(p0[1]), x1: clampX(p1[0]), y1: clampY(p1[1]) });
@@ -716,6 +752,29 @@ window.__ready = true;
 </script>
 </body></html>
 """
+
+
+def _tight_crop_white(im: Image.Image, pad_frac: float = 0.045, min_aspect: float = 0.72, max_aspect: float = 2.15) -> Image.Image:
+    """Trim excess pure-white outer borders so models fill maximum page space with balanced clean margins."""
+    gray = im.convert("L")
+    mask = gray.point(lambda v: 255 if v < 252 else 0)
+    bbox = mask.getbbox()
+    if not bbox:
+        return im
+    x0, y0, x1, y1 = bbox
+    bw, bh = max(1, x1 - x0), max(1, y1 - y0)
+    pad = max(16, int(max(bw, bh) * pad_frac))
+    cx, cy = (x0 + x1) * 0.5, (y0 + y1) * 0.5
+    tw, th = bw + 2 * pad, bh + 2 * pad
+    # Gently clamp extreme aspect ratios so tiny tall/skinny sub-assemblies still look balanced
+    if tw / th > max_aspect:
+        th = int(round(tw / max_aspect))
+    elif tw / th < min_aspect:
+        tw = int(round(th * min_aspect))
+    out = Image.new("RGB", (tw, th), (255, 255, 255))
+    crop = im.crop((x0, y0, x1, y1))
+    out.paste(crop, ((tw - bw) // 2, (th - bh) // 2))
+    return out
 
 
 def _draw_dotted_arrows(im: Image.Image, arrows: list[dict[str, float]]) -> None:
@@ -987,12 +1046,14 @@ def render_all_instructions_webgpu(
                 step_new_count = sum(step_counts.values())
                 bom_covered_count += step_new_count
 
-                # Determine what was previously visible vs newly added in THIS step (official LEGO sub-assembly logic!)
+                # Determine what was previously visible vs newly added in THIS step (supports nested sub-assemblies!)
                 if step.subassembly:
-                    # Isolated sub-assembly build step!
+                    # Isolated sub-assembly build step (can also combine a child sub-assembly!)
                     prev_s = list(sub_slices.get(step.subassembly, []))
                     new_s = list(step.slices)
-                    sub_slices.setdefault(step.subassembly, []).extend(step.slices)
+                    for cid in step.combines:
+                        new_s.extend(sub_slices.pop(cid, []))
+                    sub_slices.setdefault(step.subassembly, []).extend(new_s)
                     sub_step_counter[step.subassembly] = sub_step_counter.get(step.subassembly, 0) + 1
                     sub_step_idx = sub_step_counter[step.subassembly]
                 else:
@@ -1007,6 +1068,23 @@ def render_all_instructions_webgpu(
                 out_png = steps_img_dir / f"{step.step_id}.png"
                 valid_step_files.add(out_png.name)
 
+                # Decide whether to render an isolated "new part / sub-assembly" inset preview
+                want_inset = bool(getattr(step, "show_inset", False) or (step.combines and prev_s))
+                inset_rel = ""
+                if want_inset and new_s:
+                    inset_png = steps_img_dir / f"{step.step_id}_inset.png"
+                    valid_step_files.add(inset_png.name)
+                    inset_rel = f"img/steps/{inset_png.name}"
+
+                alt_cam = getattr(step, "alt_cam", None)
+                alt_rel = ""
+                if alt_cam is not None:
+                    alt_png = steps_img_dir / f"{step.step_id}_alt.png"
+                    valid_step_files.add(alt_png.name)
+                    alt_rel = f"img/steps/{alt_png.name}"
+
+                flip_ud = bool(getattr(step, "flip_upside_down", False))
+
                 if limit_steps is None or rendered_total < limit_steps:
                     req = {
                         "mpdUrl": mpd_url,
@@ -1016,6 +1094,7 @@ def render_all_instructions_webgpu(
                         "camEl": float(step.cam_el),
                         "focusZoom": float(step.focus_zoom),
                         "arrowDir": list(step.arrow_dir) if step.arrow_dir else None,
+                        "flipUpsideDown": flip_ud,
                         "noDim": False,
                         "noArrows": False,
                     }
@@ -1023,9 +1102,61 @@ def render_all_instructions_webgpu(
                     raw = base64.b64decode(res["b64"])
                     im = Image.frombytes("RGBA", (width, height), raw).convert("RGB")
                     _draw_dotted_arrows(im, res.get("arrows", []))
+                    im = _tight_crop_white(im, pad_frac=0.04)
                     im.save(out_png, format="PNG", optimize=True)
+
+                    if inset_rel:
+                        ic = getattr(step, "inset_cam", None) or (step.cam_az, step.cam_el)
+                        ireq = {
+                            "mpdUrl": mpd_url,
+                            "prevSlices": [],
+                            "newSlices": [[a, b, c] for a, b, c in new_s],
+                            "camAz": float(ic[0]),
+                            "camEl": float(ic[1]),
+                            "focusZoom": 1.0,
+                            "arrowDir": None,
+                            "flipUpsideDown": flip_ud,
+                            "noDim": True,
+                            "noArrows": True,
+                        }
+                        ires = cdp.eval_async(f"window.__renderer.renderStep({json.dumps(ireq)})")
+                        iim = Image.frombytes("RGBA", (width, height), base64.b64decode(ires["b64"])).convert("RGB")
+                        iim = _tight_crop_white(iim, pad_frac=0.06, min_aspect=0.85, max_aspect=1.8)
+                        iim.thumbnail((520, 420), Image.Resampling.LANCZOS)
+                        iim.save(steps_img_dir / f"{step.step_id}_inset.png", format="PNG", optimize=True)
+
+                    if alt_rel and alt_cam is not None:
+                        areq = {
+                            "mpdUrl": mpd_url,
+                            "prevSlices": [[a, b, c] for a, b, c in prev_s],
+                            "newSlices": [[a, b, c] for a, b, c in new_s],
+                            "camAz": float(alt_cam[0]),
+                            "camEl": float(alt_cam[1]),
+                            "focusZoom": float(step.focus_zoom),
+                            "arrowDir": list(step.arrow_dir) if step.arrow_dir else None,
+                            "flipUpsideDown": flip_ud,
+                            "noDim": False,
+                            "noArrows": False,
+                        }
+                        ares = cdp.eval_async(f"window.__renderer.renderStep({json.dumps(areq)})")
+                        aim = Image.frombytes("RGBA", (width, height), base64.b64decode(ares["b64"])).convert("RGB")
+                        _draw_dotted_arrows(aim, ares.get("arrows", []))
+                        aim = _tight_crop_white(aim, pad_frac=0.04)
+                        aim.save(steps_img_dir / f"{step.step_id}_alt.png", format="PNG", optimize=True)
+
                     rendered_total += 1
-                    tag = f" [SUB:{step.subassembly} #{sub_step_idx}]" if step.subassembly else (f" [COMBINE:{','.join(step.combines)}]" if step.combines else "")
+                    flags = []
+                    if step.subassembly:
+                        flags.append(f"SUB:{step.subassembly} #{sub_step_idx}")
+                    if step.combines:
+                        flags.append(f"COMBINE:{','.join(step.combines)}")
+                    if flip_ud:
+                        flags.append("FLIP180")
+                    if inset_rel:
+                        flags.append("INSET")
+                    if alt_rel:
+                        flags.append("DUAL")
+                    tag = f" [{' | '.join(flags)}]" if flags else ""
                     print(f"  Step {idx:02d}/{len(book.steps):02d} (+{step_new_count:2d} pcs){tag} -> {out_png.name}")
 
                 lots = validate_bom(step_counts, conn)
@@ -1036,6 +1167,7 @@ def render_all_instructions_webgpu(
                         {
                             "part": l.rebrickable_part,
                             "name": l.part_name,
+                            "name_de": part_name_de(l.rebrickable_part, l.part_name),
                             "color": l.color_label,
                             "color_de": color_de(l.color_label),
                             "rb_color": l.rb_color,
@@ -1055,6 +1187,10 @@ def render_all_instructions_webgpu(
                         "note": step.note,
                         "note_de": step.note_de or step.note,
                         "image": f"img/steps/{step.step_id}.png",
+                        "inset_image": inset_rel,
+                        "alt_image": alt_rel,
+                        "flip_upside_down": flip_ud,
+                        "flip_badge": getattr(step, "flip_badge", ""),
                         "pieces_added": step_new_count,
                         "pieces_cumulative": bom_covered_count,
                         "subassembly": step.subassembly,
@@ -1116,13 +1252,15 @@ def render_all_instructions_webgpu(
                     "newSlices": [[sn, None, None] for sn in sub_names],
                     "camAz": az,
                     "camEl": el,
-                    "focusZoom": 1.05,
+                    "focusZoom": 1.0,
                     "arrowDir": None,
+                    "flipUpsideDown": False,
                     "noDim": True,
                     "noArrows": True,
                 }
                 res = cdp.eval_async(f"window.__renderer.renderStep({json.dumps(req)})")
                 im = Image.frombytes("RGBA", (width, height), base64.b64decode(res["b64"])).convert("RGB")
+                im = _tight_crop_white(im, pad_frac=0.045, min_aspect=1.15, max_aspect=1.65)
                 im.save(hero_img_dir / fname, format="PNG", optimize=True)
                 local_renders = ROOT / model_slug / "renders"
                 if local_renders.is_dir():

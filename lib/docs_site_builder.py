@@ -24,6 +24,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from lib.instruction_webgpu_renderer import COLOR_DE
+from lib.part_names_de import part_name_de
 
 
 def esc(val: object) -> str:
@@ -493,6 +494,11 @@ code {
   letter-spacing: 0.04em; background: var(--crimson-soft); color: var(--crimson);
   padding: 0.16rem 0.52rem; border-radius: 999px;
 }
+.step-badge-flip {
+  font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.04em; background: var(--warn-bg); color: var(--warn-ink);
+  padding: 0.16rem 0.52rem; border-radius: 999px;
+}
 .step-title {
   font-size: 0.94rem; font-weight: 600; color: var(--ink-secondary);
   margin: 0; letter-spacing: -0.01em;
@@ -529,11 +535,44 @@ code {
   display: flex; flex-direction: column; gap: 0.65rem;
   background: #ffffff; flex: 1; justify-content: space-between;
 }
-.step-visual img {
-  width: 100%; max-height: 410px; object-fit: contain;
+.step-visual-stage {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  gap: 0.75rem; flex: 1; min-height: 220px; background: #ffffff;
+}
+.step-visual-stage > img.step-main-img {
+  width: 100%; max-height: 430px; object-fit: contain;
   cursor: zoom-in; background: #ffffff; display: block; margin: 0 auto;
 }
-.step-card.span-2 .step-visual img { max-height: 500px; }
+.step-card.span-2 .step-visual-stage > img.step-main-img { max-height: 520px; }
+.step-inset-box {
+  flex-shrink: 0; width: 175px;
+  background: #fafbf9; border: 1.5px solid #cbd9cf; border-radius: 10px;
+  padding: 0.4rem; display: flex; flex-direction: column; align-items: center; gap: 0.25rem;
+  align-self: flex-start;
+}
+.step-card.span-2 .step-inset-box { width: 225px; }
+.step-inset-lbl {
+  font-family: var(--font-mono); font-size: 0.64rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent);
+}
+.step-inset-box img {
+  width: 100%; max-height: 140px; object-fit: contain; cursor: zoom-in; background: #ffffff;
+  border-radius: 6px; padding: 3px; display: block;
+}
+.step-dual-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; width: 100%; align-items: center;
+}
+.step-dual-pane {
+  display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+  border: 1px solid var(--surface-alt); border-radius: 10px; padding: 0.45rem; background: #ffffff;
+}
+.step-dual-pane img {
+  width: 100%; max-height: 380px; object-fit: contain; cursor: zoom-in; display: block;
+}
+.step-dual-tag {
+  font-family: var(--font-mono); font-size: 0.66rem; font-weight: 600;
+  color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em;
+}
 .step-note {
   margin: 0; font-size: 0.84rem; color: var(--ink-secondary); line-height: 1.48;
   background: var(--surface-alt); border-left: 3px solid var(--accent);
@@ -1005,22 +1044,36 @@ def _build_instructions_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lan
             elif combines:
                 card_classes.append("is-combine")
 
-            badge_html = ""
+            badge_parts = []
             if sub_id:
                 slbl = _sub_label(s, lang)
                 snum = s.get("subassembly_step", 1)
-                badge_html = (
+                badge_parts.append(
                     f'<span class="step-badge-sub">Baugruppe: {esc(slbl)} · {snum}</span>'
                     if is_de
                     else f'<span class="step-badge-sub">Sub-Assembly: {esc(slbl)} · {snum}</span>'
                 )
-            elif combines:
+            if combines:
                 clbls = ", ".join(sub_labels_map.get(c, c) for c in combines)
-                badge_html = (
+                badge_parts.append(
                     f'<span class="step-badge-combine">Einsetzen: {esc(clbls)}</span>'
                     if is_de
                     else f'<span class="step-badge-combine">Combine: {esc(clbls)}</span>'
                 )
+            flip_b = s.get("flip_badge", "")
+            if flip_b == "flip_down":
+                badge_parts.append(
+                    '<span class="step-badge-flip">↻ 180° umdrehen</span>'
+                    if is_de
+                    else '<span class="step-badge-flip">↻ Flip 180° Upside-Down</span>'
+                )
+            elif flip_b == "flip_up":
+                badge_parts.append(
+                    '<span class="step-badge-flip">↻ 180° zurückdrehen</span>'
+                    if is_de
+                    else '<span class="step-badge-flip">↻ Flip 180° Right-Side-Up</span>'
+                )
+            badge_html = " ".join(badge_parts)
 
             # Official LEGO style: ONLY official part picture + bold quantity (NO text description or serial number!)
             tiles = []
@@ -1043,6 +1096,38 @@ def _build_instructions_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lan
                 else ""
             )
 
+            alt_img = s.get("alt_image", "")
+            inset_img = s.get("inset_image", "")
+            if alt_img:
+                lbl_v1 = "Ansicht 1" if is_de else "View 1"
+                lbl_v2 = "↻ Rück- / Gegenansicht" if is_de else "↻ Alternate / Rear View"
+                visual_stage = f"""\
+          <div class="step-dual-grid">
+            <div class="step-dual-pane">
+              <span class="step-dual-tag">{lbl_v1}</span>
+              <img src="{esc(s['image'])}" alt="{book_lbl} {s['step_num']}: {esc(stitle)}" loading="lazy" onclick="openLightbox(this.src)">
+            </div>
+            <div class="step-dual-pane">
+              <span class="step-dual-tag">{lbl_v2}</span>
+              <img src="{esc(alt_img)}" alt="{book_lbl} {s['step_num']} ({lbl_v2})" loading="lazy" onclick="openLightbox(this.src)">
+            </div>
+          </div>"""
+            elif inset_img:
+                lbl_ins = "Neues Bauteil →" if is_de else "New Part →"
+                visual_stage = f"""\
+          <div class="step-visual-stage">
+            <div class="step-inset-box">
+              <span class="step-inset-lbl">{lbl_ins}</span>
+              <img src="{esc(inset_img)}" alt="" loading="lazy" onclick="openLightbox(this.src)">
+            </div>
+            <img class="step-main-img" src="{esc(s['image'])}" alt="{book_lbl} {s['step_num']}: {esc(stitle)}" loading="lazy" onclick="openLightbox(this.src)">
+          </div>"""
+            else:
+                visual_stage = f"""\
+          <div class="step-visual-stage">
+            <img class="step-main-img" src="{esc(s['image'])}" alt="{book_lbl} {s['step_num']}: {esc(stitle)}" loading="lazy" onclick="openLightbox(this.src)">
+          </div>"""
+
             done_lbl = "Fertig ✓" if is_de else "Built ✓"
             step_cards.append(
                 f"""\
@@ -1060,7 +1145,7 @@ def _build_instructions_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lan
         </div>
 {parts_bar_html}
         <div class="step-visual">
-          <img src="{esc(s['image'])}" alt="{book_lbl} {s['step_num']}: {esc(stitle)}" loading="lazy" onclick="openLightbox(this.src)">
+{visual_stage}
           <p class="step-note">{esc(snote)}</p>
         </div>
       </article>"""
@@ -1098,17 +1183,18 @@ def _build_instructions_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lan
     for lot in bom["lots"]:
         img_src = lot.get("img") or f"img/parts/{lot['part']}_{lot['rb_color']}.png"
         cname = lot.get("color_de", lot["color"]) if is_de else lot["color"]
+        pname = lot.get("name_de", lot["name"]) if is_de else lot["name"]
         el_str = f" · ID {lot['element_id']}" if lot.get("element_id") else ""
         glossary_cards.append(
             f"""\
       <div class="glossary-card">
-        <img class="glossary-thumb" src="{esc(img_src)}" alt="{esc(lot['name'])}" loading="lazy">
+        <img class="glossary-thumb" src="{esc(img_src)}" alt="{esc(pname)}" loading="lazy">
         <div class="glossary-meta">
           <div class="glossary-top">
             <span class="glossary-qty">{lot['qty']}×</span>
             <span class="glossary-ids">#{esc(lot['part'])}{esc(el_str)}</span>
           </div>
-          <div class="glossary-name">{esc(lot['name'])}</div>
+          <div class="glossary-name">{esc(pname)}</div>
           <div class="glossary-color"><span class="swatch" style="background:{esc(lot['hex'])}"></span>{esc(cname)}</div>
         </div>
       </div>"""
@@ -1404,8 +1490,9 @@ function renderTable() {{
     const qty = activeQty(lot);
     if (!qty) continue;
     const cname = IS_DE ? (lot.color_de || lot.color) : lot.color;
+    const pname = IS_DE ? (lot.name_de || lot.name) : lot.name;
     if (q) {{
-      const hay = `${{lot.part}} ${{lot.name}} ${{cname}} ${{lot.color}} ${{lot.element_id || ''}}`.toLowerCase();
+      const hay = `${{lot.part}} ${{pname}} ${{lot.name}} ${{cname}} ${{lot.color}} ${{lot.element_id || ''}}`.toLowerCase();
       if (!hay.includes(q)) continue;
     }}
     const k = lotKey(lot);
@@ -1422,7 +1509,7 @@ function renderTable() {{
         <td><strong>${{qty}}×</strong></td>
         <td><code>${{lot.part}}</code></td>
         <td><span class="swatch" style="background:${{lot.hex}};vertical-align:middle;margin-right:6px"></span>${{cname}}</td>
-        <td>${{lot.name}}</td>
+        <td>${{pname}}</td>
         <td><code>${{lot.element_id || '—'}}</code></td>
         <td>${{badge}}</td>
       </tr>`);
@@ -1451,7 +1538,13 @@ def _pack_steps_into_pages(steps: list[dict]) -> list[tuple[str, list[dict]]]:
     i = 0
 
     def is_compact(s: dict) -> bool:
-        return int(s.get("page_span", 1)) == 1 and len(s.get("parts", [])) <= 6 and not s.get("combines")
+        return (
+            int(s.get("page_span", 1)) == 1
+            and len(s.get("parts", [])) <= 6
+            and not s.get("combines")
+            and not s.get("alt_image")
+            and not s.get("inset_image")
+        )
 
     while i < n:
         s = steps[i]
@@ -1459,17 +1552,16 @@ def _pack_steps_into_pages(steps: list[dict]) -> list[tuple[str, list[dict]]]:
             pages.append(("grid1", [s]))
             i += 1
             continue
-        # Try 2x2 quad when 4 consecutive compact steps exist (leaves no ugly 1-step orphan if n-(i+4)==1 -> do 2+3? Wait, check!)
+        # Try 2x2 quad when 4 consecutive compact steps exist
         if i + 3 < n and all(is_compact(steps[k]) for k in range(i, i + 4)):
             pages.append(("grid4", steps[i : i + 4]))
             i += 4
             continue
-        # Otherwise pair 2 steps side-by-side when next step is also page_span == 1
+        # Pair 2 steps side-by-side when next step is also page_span == 1
         if i + 1 < n and int(steps[i + 1].get("page_span", 1)) == 1:
             pages.append(("grid2", steps[i : i + 2]))
             i += 2
             continue
-        # Single remaining step gets clean full-page 1-up layout
         pages.append(("grid1", [s]))
         i += 1
     return pages
@@ -1482,8 +1574,8 @@ def _build_print_manual_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lan
       - Pure #FFFFFF white canvas (zero heavy dark-green slabs)
       - Multi-step packing: 2-up side-by-side & 2x2 quad pages, plus full-page 1-up major showcases
       - Official-LEGO image-only step parts boxes (ONLY official part photo + bold quantity)
-      - Isolated sub-assembly framing & combine callout badges
-      - Full visual Parts Glossary / Teileglossar at the end (official photo + Qty + description + Part ID + Element ID + Color)
+      - Isolated sub-assembly framing, isolated "New Part" inset windows, dual front/rear views & 180° flip badges
+      - Full visual Parts Glossary / Teileglossar at the end (with pure German part names in DE)
     """
     is_de = lang == "de"
     pages: list[str] = []
@@ -1586,22 +1678,36 @@ def _build_print_manual_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lan
                 elif combines:
                     cell_cls.append("cell-combine")
 
-                badge = ""
+                badges = []
                 if sub_id:
                     slbl = _sub_label(s, lang)
                     snum = s.get("subassembly_step", 1)
-                    badge = (
+                    badges.append(
                         f'<span class="c-badge sub">Baugruppe: {esc(slbl)} · {snum}</span>'
                         if is_de
                         else f'<span class="c-badge sub">Sub-Assembly: {esc(slbl)} · {snum}</span>'
                     )
-                elif combines:
+                if combines:
                     clbls = ", ".join(sub_labels_map.get(c, c) for c in combines)
-                    badge = (
+                    badges.append(
                         f'<span class="c-badge comb">Einsetzen: {esc(clbls)}</span>'
                         if is_de
                         else f'<span class="c-badge comb">Combine: {esc(clbls)}</span>'
                     )
+                flip_b = s.get("flip_badge", "")
+                if flip_b == "flip_down":
+                    badges.append(
+                        '<span class="c-badge flip">↻ 180° umdrehen</span>'
+                        if is_de
+                        else '<span class="c-badge flip">↻ Flip 180°</span>'
+                    )
+                elif flip_b == "flip_up":
+                    badges.append(
+                        '<span class="c-badge flip">↻ 180° zurück</span>'
+                        if is_de
+                        else '<span class="c-badge flip">↻ Flip Back 180°</span>'
+                    )
+                badge_html = " ".join(badges)
 
                 # Image-ONLY step parts callout (official photo + bold qty; ZERO text descriptions or serial numbers!)
                 ptiles = []
@@ -1612,6 +1718,34 @@ def _build_print_manual_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lan
                     )
                 parts_box = f'<div class="c-parts">{"".join(ptiles)}</div>' if ptiles else ""
 
+                alt_img = s.get("alt_image", "")
+                inset_img = s.get("inset_image", "")
+                if alt_img:
+                    v1 = "Ansicht 1" if is_de else "View 1"
+                    v2 = "↻ Rück- / Gegenansicht" if is_de else "↻ Rear / Alt View"
+                    img_area = f"""\
+        <div class="c-dual">
+          <div class="c-dual-pane"><span>{v1}</span><img src="{esc(s['image'])}" alt=""></div>
+          <div class="c-dual-pane"><span>{v2}</span><img src="{esc(alt_img)}" alt=""></div>
+        </div>"""
+                elif inset_img and layout != "grid4":
+                    ins_lbl = "Neues Bauteil →" if is_de else "New Part →"
+                    img_area = f"""\
+        <div class="c-stage-inset">
+          <div class="c-inset">
+            <span>{ins_lbl}</span>
+            <img src="{esc(inset_img)}" alt="">
+          </div>
+          <div class="c-img-wrap">
+            <img src="{esc(s['image'])}" alt="">
+          </div>
+        </div>"""
+                else:
+                    img_area = f"""\
+        <div class="c-img-wrap">
+          <img src="{esc(s['image'])}" alt="">
+        </div>"""
+
                 note_html = f'<div class="c-note">{esc(snote)}</div>' if layout != "grid4" else ""
 
                 cells_html.append(
@@ -1620,15 +1754,13 @@ def _build_print_manual_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lan
       <div class="c-top">
         <span class="c-num">{s['step_num']}</span>
         <div class="c-meta">
-          {badge}
+          {badge_html}
           <span class="c-title">{esc(stitle)}</span>
         </div>
       </div>
       <div class="c-body">
         {parts_box}
-        <div class="c-img-wrap">
-          <img src="{esc(s['image'])}" alt="">
-        </div>
+        {img_area}
       </div>
       {note_html}
     </div>"""
@@ -1655,9 +1787,9 @@ def _build_print_manual_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lan
 </section>"""
             )
 
-    # Visual Parts Glossary Pages at End of Manual (Official Photo + Qty + Description + Part ID + Element ID + Color)
+    # Visual Parts Glossary Pages at End of Manual (Official Photo + Qty + Localized Name + Part ID + Element ID + Color)
     lots = bom["lots"]
-    per_page = 27  # 3 columns x 9 rows -> spacious official part thumbnails + crisp readable metadata
+    per_page = 27
     gloss_total_pages = (len(lots) + per_page - 1) // per_page
     gloss_hdr = "TEILEGLOSSAR · VOLLSTÄNDIGE STÜCKLISTE" if is_de else "PARTS GLOSSARY · COMPLETE REFERENCE"
 
@@ -1669,6 +1801,7 @@ def _build_print_manual_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lan
         for l in chunk:
             img_src = l.get("img") or f"img/parts/{l['part']}_{l['rb_color']}.png"
             cname = l.get("color_de", l["color"]) if is_de else l["color"]
+            pname = l.get("name_de", l["name"]) if is_de else l["name"]
             el_str = f" · ID {l['element_id']}" if l.get("element_id") else ""
             g_items.append(
                 f"""\
@@ -1679,7 +1812,7 @@ def _build_print_manual_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lan
           <strong>{l['qty']}×</strong>
           <code>#{esc(l['part'])}{esc(el_str)}</code>
         </div>
-        <div class="gl-name">{esc(short_name(l['name'], 44))}</div>
+        <div class="gl-name">{esc(short_name(pname, 44))}</div>
         <div class="gl-col"><span class="sw" style="background:{esc(l['hex'])}"></span>{esc(cname)}</div>
       </div>
     </div>"""
@@ -1734,7 +1867,7 @@ def _build_print_manual_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lan
 
     /* Pure-White Minimal Cover Page */
     .cover-page {{
-      padding: 10mm 13mm 9mm; justify-content: space-between; background: #ffffff;
+      padding: 9mm 12mm 8mm; justify-content: space-between; background: #ffffff;
     }}
     .cover-badge {{
       display: inline-block; background: #eaf3ee; color: #2c6e49;
@@ -1750,10 +1883,10 @@ def _build_print_manual_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lan
     }}
     .cover-hero {{
       flex: 1; display: flex; align-items: center; justify-content: center;
-      min-height: 0; margin: 3mm 0; background: #ffffff;
+      min-height: 0; margin: 2mm 0; background: #ffffff;
     }}
     .cover-hero img {{
-      max-height: 100%; max-width: 82%; object-fit: contain;
+      max-height: 100%; max-width: 88%; object-fit: contain;
     }}
     .cover-footer {{
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm;
@@ -1764,132 +1897,169 @@ def _build_print_manual_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lan
 
     /* Book Divider Page */
     .book-cover {{
-      flex-direction: row; background: #ffffff; padding: 12mm 14mm; gap: 10mm; align-items: center;
+      flex-direction: row; background: #ffffff; padding: 11mm 13mm; gap: 9mm; align-items: center;
     }}
-    .bc-left {{ flex: 1; }}
+    .bc-left {{ flex: 0.9; }}
     .bc-left h1 {{
       margin: 4mm 0 3mm; font-size: 24pt; font-weight: 800;
       color: #161a17; line-height: 1.1; letter-spacing: -0.025em;
     }}
     .bc-left p {{ margin: 0 0 6mm; font-size: 10.5pt; color: #4a554e; line-height: 1.5; }}
     .bc-stats {{ display: flex; gap: 6mm; font-size: 10.5pt; color: #2c6e49; }}
-    .bc-right {{ flex: 1.25; height: 100%; display: flex; align-items: center; justify-content: center; background: #ffffff; }}
+    .bc-right {{ flex: 1.35; height: 100%; display: flex; align-items: center; justify-content: center; background: #ffffff; }}
     .bc-right img {{ max-width: 100%; max-height: 100%; object-fit: contain; }}
 
     /* Running Top Header Bar */
     .pg-bar {{
-      height: 8.5mm; padding: 0 5mm;
+      height: 7.5mm; padding: 0 4.5mm;
       display: flex; align-items: center; justify-content: space-between; gap: 4mm;
       border-bottom: 0.35mm solid #e5e8e3; background: #fafbf9; flex-shrink: 0;
     }}
-    .pg-book {{ font-size: 8pt; font-weight: 700; color: #434d47; letter-spacing: 0.02em; }}
-    .pg-range {{ font-size: 7.8pt; font-weight: 600; color: #6c7670; }}
+    .pg-book {{ font-size: 7.8pt; font-weight: 700; color: #434d47; letter-spacing: 0.02em; }}
+    .pg-range {{ font-size: 7.6pt; font-weight: 600; color: #6c7670; }}
     .pg-num {{
-      font-size: 8pt; font-weight: 800; color: #161a17;
-      background: #ecefe9; padding: 0.6mm 2.4mm; border-radius: 99px;
+      font-size: 7.8pt; font-weight: 800; color: #161a17;
+      background: #ecefe9; padding: 0.5mm 2.3mm; border-radius: 99px;
     }}
 
-    /* Multi-Step Spreads (1-up, 2-up, 2x2 quad) */
+    /* Multi-Step Spreads (1-up, 2-up, 2x2 quad) — Maximized Space for Models! */
     .steps-canvas {{
-      flex: 1; min-height: 0; display: grid; padding: 3mm; gap: 3mm; background: #ffffff;
+      flex: 1; min-height: 0; display: grid; padding: 2.4mm; gap: 2.4mm; background: #ffffff;
     }}
     .steps-canvas.grid1 {{ grid-template-columns: 1fr; grid-template-rows: 1fr; }}
     .steps-canvas.grid2 {{ grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; }}
     .steps-canvas.grid4 {{ grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }}
 
     .step-cell {{
-      border: 0.3mm solid #e5e8e3; border-radius: 2.5mm;
-      padding: 2.5mm 3mm; display: flex; flex-direction: column; min-height: 0;
+      border: 0.3mm solid #e5e8e3; border-radius: 2.2mm;
+      padding: 2mm 2.6mm; display: flex; flex-direction: column; min-height: 0;
       background: #ffffff; overflow: hidden;
     }}
-    .step-cell.cell-sub {{
-      border: 0.45mm solid #b9d2c3; background: #ffffff;
-    }}
-    .step-cell.cell-combine {{
-      border: 0.45mm solid #2c6e49; background: #ffffff;
-    }}
+    .step-cell.cell-sub {{ border: 0.45mm solid #b9d2c3; }}
+    .step-cell.cell-combine {{ border: 0.45mm solid #2c6e49; }}
 
     .c-top {{
-      display: flex; align-items: center; gap: 2.2mm; margin-bottom: 1.5mm; flex-shrink: 0;
+      display: flex; align-items: center; gap: 2mm; margin-bottom: 1.2mm; flex-shrink: 0;
     }}
     .c-num {{
-      font-size: 16pt; font-weight: 900; line-height: 1; color: #161a17;
-      letter-spacing: -0.03em; min-width: 7mm;
+      font-size: 15.5pt; font-weight: 900; line-height: 1; color: #161a17;
+      letter-spacing: -0.03em; min-width: 6.5mm;
     }}
-    .grid4 .c-num {{ font-size: 13pt; min-width: 5.5mm; }}
-    .c-meta {{ display: flex; align-items: center; gap: 1.8mm; flex-wrap: wrap; min-width: 0; flex: 1; }}
+    .grid4 .c-num {{ font-size: 12.5pt; min-width: 5mm; }}
+    .c-meta {{ display: flex; align-items: center; gap: 1.5mm; flex-wrap: wrap; min-width: 0; flex: 1; }}
     .c-badge {{
-      font-size: 6.2pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
-      padding: 0.5mm 1.8mm; border-radius: 99px; white-space: nowrap;
+      font-size: 6pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+      padding: 0.45mm 1.7mm; border-radius: 99px; white-space: nowrap;
     }}
     .c-badge.sub {{ background: #eaf3ee; color: #2c6e49; }}
     .c-badge.comb {{ background: #fdf0ee; color: #c93326; }}
+    .c-badge.flip {{ background: #fef7e0; color: #8a5a00; }}
     .c-title {{
-      font-size: 8.2pt; font-weight: 600; color: #434d47;
+      font-size: 8pt; font-weight: 600; color: #434d47;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }}
-    .grid4 .c-title {{ font-size: 7.2pt; }}
+    .grid4 .c-title {{ font-size: 7pt; }}
 
-    /* Step Content: Image-only parts box + seamless pure-white step render */
+    /* Step Content: Compact Image-only Parts Box + Full-Space Model Render + Inset / Dual View */
     .c-body {{
-      flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 1.5mm;
+      flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 1.4mm;
     }}
-    .grid1 .c-body {{ flex-direction: row; align-items: stretch; gap: 4mm; }}
+    .grid1 .c-body {{ flex-direction: row; align-items: stretch; gap: 3mm; }}
     .c-parts {{
-      display: flex; flex-wrap: wrap; gap: 1.4mm; align-content: flex-start;
-      background: #fafbf9; border: 0.25mm solid #e5e8e3; border-radius: 2mm;
-      padding: 1.4mm 1.8mm; flex-shrink: 0;
+      display: flex; flex-wrap: wrap; gap: 1.2mm; align-content: flex-start;
+      background: #fafbf9; border: 0.25mm solid #e5e8e3; border-radius: 1.8mm;
+      padding: 1.1mm 1.5mm; flex-shrink: 0;
     }}
     .grid1 .c-parts {{
-      width: 56mm; flex-direction: row; align-content: flex-start; gap: 2mm; padding: 2.5mm;
+      width: 48mm; flex-direction: row; align-content: flex-start; gap: 1.6mm; padding: 2mm;
     }}
     .pt {{
-      background: #ffffff; border: 0.25mm solid #e5e8e3; border-radius: 1.5mm;
-      padding: 0.6mm 1.4mm 0.6mm 0.8mm;
-      display: inline-flex; align-items: center; gap: 1mm;
+      background: #ffffff; border: 0.25mm solid #e5e8e3; border-radius: 1.4mm;
+      padding: 0.5mm 1.2mm 0.5mm 0.6mm;
+      display: inline-flex; align-items: center; gap: 0.8mm;
     }}
-    .pt img {{ width: 9.5mm; height: 9.5mm; object-fit: contain; display: block; }}
-    .pt span {{ font-size: 7.8pt; font-weight: 800; color: #161a17; }}
-    .grid4 .pt img {{ width: 7.2mm; height: 7.2mm; }}
-    .grid4 .pt span {{ font-size: 6.8pt; }}
-    .grid1 .pt img {{ width: 11.5mm; height: 11.5mm; }}
-    .grid1 .pt span {{ font-size: 8.8pt; }}
+    .pt img {{ width: 8.8mm; height: 8.8mm; object-fit: contain; display: block; }}
+    .pt span {{ font-size: 7.4pt; font-weight: 800; color: #161a17; }}
+    .grid4 .pt img {{ width: 6.8mm; height: 6.8mm; }}
+    .grid4 .pt span {{ font-size: 6.5pt; }}
+    .grid1 .pt img {{ width: 10.2mm; height: 10.2mm; }}
+    .grid1 .pt span {{ font-size: 8.2pt; }}
 
     .c-img-wrap {{
-      flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
+      flex: 1; min-height: 0; min-width: 0; display: flex; align-items: center; justify-content: center;
       background: #ffffff; overflow: hidden;
     }}
     .c-img-wrap img {{
-      max-width: 100%; max-height: 100%; object-fit: contain; display: block;
+      width: 100%; height: 100%; object-fit: contain; display: block;
     }}
+
+    /* Isolated "New Part" Mini Inset Window alongside main attachment render */
+    .c-stage-inset {{
+      flex: 1; min-height: 0; min-width: 0; display: flex; gap: 2mm; align-items: stretch;
+    }}
+    .c-inset {{
+      width: 34mm; flex-shrink: 0; align-self: flex-start;
+      background: #fafbf9; border: 0.4mm solid #c5d6cc; border-radius: 2mm;
+      padding: 1.2mm; display: flex; flex-direction: column; align-items: center; gap: 0.8mm;
+    }}
+    .grid1 .c-inset {{ width: 52mm; padding: 1.8mm; }}
+    .c-inset span {{
+      font-size: 5.8pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+      color: #2c6e49; white-space: nowrap;
+    }}
+    .grid1 .c-inset span {{ font-size: 6.8pt; }}
+    .c-inset img {{
+      width: 100%; max-height: 30mm; object-fit: contain; background: #ffffff;
+      border-radius: 1.2mm; padding: 0.8mm; display: block;
+    }}
+    .grid1 .c-inset img {{ max-height: 46mm; }}
+
+    /* Side-by-Side Front + Rear Dual Views */
+    .c-dual {{
+      flex: 1; min-height: 0; min-width: 0;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2.2mm; align-items: stretch;
+    }}
+    .c-dual-pane {{
+      min-height: 0; min-width: 0; border: 0.25mm solid #ecefe9; border-radius: 1.8mm;
+      padding: 1.2mm; display: flex; flex-direction: column; align-items: center; gap: 0.8mm;
+      background: #ffffff;
+    }}
+    .c-dual-pane span {{
+      font-size: 6.2pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+      color: #6c7670; flex-shrink: 0;
+    }}
+    .c-dual-pane img {{
+      flex: 1; min-height: 0; width: 100%; height: 100%; object-fit: contain; display: block;
+    }}
+
     .c-note {{
-      margin-top: 1.5mm; font-size: 7.2pt; line-height: 1.32; color: #434d47;
-      background: #f5f7f5; border-left: 0.9mm solid #2c6e49;
-      padding: 1.2mm 2.2mm; border-radius: 0 1.2mm 1.2mm 0; flex-shrink: 0;
+      margin-top: 1.2mm; font-size: 7pt; line-height: 1.3; color: #434d47;
+      background: #f5f7f5; border-left: 0.85mm solid #2c6e49;
+      padding: 1mm 2mm; border-radius: 0 1.2mm 1.2mm 0; flex-shrink: 0;
     }}
 
     /* Visual Parts Glossary at End of Manual */
     .gl-grid {{
-      flex: 1; min-height: 0; padding: 3.5mm 4mm;
+      flex: 1; min-height: 0; padding: 3mm 3.8mm;
       display: grid; grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: repeat(9, 1fr); gap: 2mm 2.8mm;
+      grid-template-rows: repeat(9, 1fr); gap: 1.8mm 2.6mm;
       background: #ffffff;
     }}
     .gl-item {{
       border: 0.25mm solid #e5e8e3; border-radius: 1.8mm;
-      padding: 1mm 1.8mm; display: grid; grid-template-columns: 14mm 1fr;
-      gap: 2mm; align-items: center; overflow: hidden; background: #ffffff;
+      padding: 0.9mm 1.6mm; display: grid; grid-template-columns: 13.5mm 1fr;
+      gap: 1.8mm; align-items: center; overflow: hidden; background: #ffffff;
     }}
-    .gl-item img {{ width: 13.5mm; height: 13.5mm; object-fit: contain; display: block; }}
+    .gl-item img {{ width: 13mm; height: 13mm; object-fit: contain; display: block; }}
     .gl-info {{ min-width: 0; }}
     .gl-row1 {{ display: flex; justify-content: space-between; align-items: baseline; gap: 1.5mm; }}
     .gl-row1 strong {{ font-size: 8pt; font-weight: 800; color: #161a17; }}
-    .gl-row1 code {{ font-size: 6.3pt; color: #6c7670; background: #f2f4f1; padding: 0.2mm 1mm; border-radius: 1mm; }}
+    .gl-row1 code {{ font-size: 6.2pt; color: #6c7670; background: #f2f4f1; padding: 0.2mm 1mm; border-radius: 1mm; }}
     .gl-name {{
       font-size: 6.7pt; font-weight: 600; color: #161a17; line-height: 1.2;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0.5mm 0;
     }}
-    .gl-col {{ font-size: 6.4pt; color: #6c7670; display: flex; align-items: center; gap: 1.2mm; }}
+    .gl-col {{ font-size: 6.3pt; color: #6c7670; display: flex; align-items: center; gap: 1.2mm; }}
     .sw {{
       width: 2.6mm; height: 2.6mm; border-radius: 0.8mm;
       border: 0.25mm solid rgba(0,0,0,0.28); display: inline-block; flex-shrink: 0;
@@ -2129,13 +2299,14 @@ def build_model_site(
     inst = json.loads((model_docs / "data" / "instructions.json").read_text(encoding="utf-8"))
     bom = json.loads((model_docs / "data" / "collection_bom.json").read_text(encoding="utf-8"))
 
-    # Enrich BOM lots with local official part photo paths & German color names
+    # Enrich BOM lots with local official part photo paths, German color names & German part descriptions
     parts_img_dir = model_docs / "img" / "parts"
     for lot in bom.get("lots", []):
         rel_img = f"img/parts/{lot['part']}_{lot['rb_color']}.png"
         if (parts_img_dir / f"{lot['part']}_{lot['rb_color']}.png").exists():
             lot["img"] = rel_img
         lot["color_de"] = COLOR_DE.get(lot["color"], lot["color"])
+        lot["name_de"] = part_name_de(lot["part"], lot["name"])
 
     hero_dir = model_docs / "img" / "hero"
     hero_dir.mkdir(parents=True, exist_ok=True)

@@ -1,15 +1,15 @@
 {
   "title": "Classic 1950s Fendt Dieselross F24 \u2014 Complete 5-Model LEGO Collection",
-  "total_pieces": 1211,
-  "unique_lots": 215,
+  "total_pieces": 1212,
+  "unique_lots": 216,
   "errors": 0,
   "warnings": 3,
   "models": [
     {
       "key": "tractor",
       "title": "Fendt Dieselross F24 + M\u00e4hbalken",
-      "pieces": 611,
-      "unique_lots": 156,
+      "pieces": 612,
+      "unique_lots": 157,
       "errors": 0,
       "warnings": 2
     },
@@ -3076,6 +3076,24 @@
       "qty": 1,
       "element_id": "4580509",
       "set_count": 72,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 1
+      }
+    },
+    {
+      "part": "2854",
+      "ldraw_part": "2854",
+      "name": "Technic Engine Crankshaft Center",
+      "color": "Tan",
+      "rb_color": 19,
+      "bl_color": 2,
+      "hex": "#E4CD9E",
+      "qty": 1,
+      "element_id": "6013937",
+      "set_count": 75,
       "max_year": 2026,
       "status": "OK",
       "note": "common",

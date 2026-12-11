@@ -227,11 +227,17 @@ def build_chassis_submodels(
 
     eng_crank = proj.submodel("engine_crank", "Engine Crankshaft & Cooling Fan")
     subs["engine_crank"] = eng_crank
-    eng_crank.add("3705", Color.BLACK, pos=(0, 0, -205), rot=AXLE_Z, comment="Crank rear shaft 4L")
+    # Authentic official LEGO 2-cylinder 180° crankshaft:
+    #   Cyl 1 2853a (flipped via rot_y(180): axlehole Z=-240..-230, crankpin Z=-270..-240 at 90°)
+    #   -> 2854 Crankshaft Center (Tan, Z=-270: joins both 180°-opposed crankpins at Z=-270..-260 & Z=-280..-270!)
+    #   -> Cyl 2 2853a (normal: crankpin Z=-300..-270 at -90°, axlehole Z=-310..-300)
+    eng_crank.add("2853a", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, S.Z_CYL_1), rot=mat_mul(rot_z(-90 + crank_deg), rot_y(180)), comment="Crank throw cyl 1 (rear)")
+    eng_crank.add("2854", Color.TAN, pos=(0, 0, -270), rot=rot_z(-90 + crank_deg), comment="Crankshaft center 180° coupler")
+    eng_crank.add("2853a", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, S.Z_CYL_2), rot=rot_z(-90 + crank_deg), comment="Crank throw cyl 2 (front)")
+    # Outer drive & fan shafts (threaded cleanly through fixed cradle bearings Z=-220 & Z=-340 after engine core is seated!):
+    eng_crank.add("3705", Color.BLACK, pos=(0, 0, -200), rot=AXLE_Z, comment="Crank rear shaft 4L (Z=-240..-160)")
     eng_crank.add("94925", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, S.Z_ENGINE_GEAR), rot=rot_z(11.25), comment="Upper 16T crank gear")
-    eng_crank.add("2853a", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, S.Z_CYL_1), rot=rot_z(90 + crank_deg), comment="Crank throw cyl 1")
-    eng_crank.add("2853a", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, S.Z_CYL_2), rot=rot_z(-90 + crank_deg), comment="Crank throw cyl 2")
-    eng_crank.add("3705", Color.BLACK, pos=(0, 0, -340), rot=AXLE_Z, comment="Fan drive shaft 4L")
+    eng_crank.add("3705", Color.BLACK, pos=(0, 0, -340), rot=AXLE_Z, comment="Fan drive shaft 4L (Z=-380..-300)")
     eng_crank.add("4185", Color.DARK_BLUISH_GRAY, pos=(0, 0, -359), rot=GEAR_Z, comment="Front flywheel pulley")
     # Compact 4-blade Black knob fan (32072, Z=-385..-365 -> 1 LDU clear of 4185 & 15 LDU clear behind Z=-400 grille!)
     eng_crank.add("32072", Color.BLACK, pos=(0, 0, -375), rot=GEAR_Z, comment="4-blade radiator cooling fan")

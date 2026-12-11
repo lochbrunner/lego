@@ -373,7 +373,8 @@ EXPLICIT_HOLES: dict[str, list[tuple[Vec3, Vec3, str]]] = {
     "3941":  [((0, 0, 0), (0, 24, 0), "axle")],
     "4032":  [((0, 0, 0), (0, 8, 0), "axle")],
     "3062b": [((0, 0, 0), (0, 24, 0), "pin")],    # Hollow 1x1 round brick fits axle/bar through center!
-    "2853a": [((0, 0, -20), (0, 0, -10), "axle"), ((0, 0, 10), (0, 0, 20), "axle")],
+    "2853a": [((0, 0, -20), (0, 0, -10), "axle")],
+    "2854":  [((-10, 0, -10), (-10, 0, 0), "axle"), ((10, 0, 0), (10, 0, 10), "axle")],
     "60483": [((0, -10, 0), (0, 10, 0), "axle"), ((0, -10, 20), (0, 10, 20), "pin")],
     "6632":  [((0, -5, 0), (0, 5, 0), "axle"), ((0, -5, 20), (0, 5, 20), "pin"), ((0, -5, 40), (0, 5, 40), "axle")],
     "32017": [((0, -5, z), (0, 5, z), "pin") for z in (-40, -20, 0, 20, 40)],
@@ -1146,6 +1147,17 @@ def verify_parts_connections(
             report.findings.append(
                 Finding("ERROR", "CONROD_NO_CRANK", cr.idx, f"{_part_label(cr)} big-end not on any 2853a crank throw!")
             )
+
+    # 8b. 2854 Crankshaft Center offset holes ((-10,0,-5) & (+10,0,+5)) <-> 2853a crankpin tips (local (-10,0,+15))
+    crank_centers = [p for p in parts if p.part == "2854"]
+    for cc in crank_centers:
+        for hole_local in ((-10.0, 0.0, -5.0), (10.0, 0.0, 5.0)):
+            hw = to_world(cc.pos, cc.rot, hole_local)
+            for ck in cranks:
+                tip_w = to_world(ck.pos, ck.rot, (-10.0, 0.0, 15.0))
+                d = v_dist(hw, tip_w)
+                if d <= 2.5:
+                    add_edge(cc.idx, ck.idx, "ENGINE", f"crank-2854-coupler err={d:.2f}", d)
 
     # -------------------------------------------------------------------------
     # 9. TRANSMISSION CLUTCH (18948 hub <-> 18947 ring <-> 18946 gear <-> 6641 catch)
