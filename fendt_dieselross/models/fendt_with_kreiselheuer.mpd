@@ -83,6 +83,12 @@
 0 STEP
 0 // Kreiselheuer main frame
 1 16 0 0 0 1 0 0 0 1 0 0 0 1 impl_tedder_frame.ldr
+0 // Kreiselheuer Zapfwelle front U-joint
+1 16 0 -134 112 1 0 0 0 1 0 0 0 1 impl_tedder_pto_front_uj.ldr
+0 // Kreiselheuer Zapfwelle Cardan shaft
+1 16 0 -134 112 1 0 0 0 1 0 0 0 1 impl_tedder_pto_cardan.ldr
+0 // Kreiselheuer Zapfwelle rear U-joint
+1 16 0 -134 216 1 0 0 0 1 0 0 0 1 impl_tedder_pto_rear_uj.ldr
 0 // Kreiselheuer PTO shaft
 1 16 0 -134 300 1 0 0 0 1 0 0 0 1 impl_tedder_pto.ldr
 0 // Kreiselheuer transverse shaft
@@ -358,14 +364,12 @@
 0 Name: driveshaft_pto.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
-0 // Rear PTO 5L shaft
-1 71 0 0 75 0 0 1 0 1 0 -1 0 0 32073.dat
+0 // Rear PTO 4L output stub shaft
+1 0 0 0 66 0 0 1 0 1 0 -1 0 0 3705.dat
 0 // Rear PTO 20T bevel pinion
 1 0 0 0 36 1 0 0 0 1 0 0 0 1 32269.dat
-0 // Spinning rear PTO spline sleeve
-1 71 0 0 90 1 0 0 0 1 0 0 0 1 59443.dat
-0 // PTO spline tip indicator
-1 72 0 0 120 1 0 0 0 1 0 0 0 1 10928.dat
+0 // Rear PTO retainer half-bush
+1 71 0 0 75 1 0 0 0 1 0 0 0 1 32123b.dat
 0 NOFILE
 
 0 FILE driveshaft_engine.ldr
@@ -1723,17 +1727,42 @@
 1 256 100 -34 420 0 0 1 0 1 0 -1 0 0 61254.dat
 0 NOFILE
 
+0 FILE impl_tedder_pto_front_uj.ldr
+0 Kreiselheuer Zapfwelle Front Universal Joint (Tractor Coupler)
+0 Name: impl_tedder_pto_front_uj.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // Zapfwelle front PTO universal joint
+1 71 0 0 0 1 0 0 0 1 0 0 0 1 61903.dat
+0 NOFILE
+
+0 FILE impl_tedder_pto_cardan.ldr
+0 Kreiselheuer Articulating Zapfwelle Cardan Shaft & Yellow Guard
+0 Name: impl_tedder_pto_cardan.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // Zapfwelle articulating 4L Cardan axle
+1 0 0 0 52 0 0 1 0 1 0 -1 0 0 3705.dat
+0 // Yellow Zapfwelle safety guard tube 2L
+1 14 0 0 52 0 0 1 0 1 0 -1 0 0 62462.dat
+0 NOFILE
+
+0 FILE impl_tedder_pto_rear_uj.ldr
+0 Kreiselheuer Zapfwelle Rear Universal Joint (Implement Coupler)
+0 Name: impl_tedder_pto_rear_uj.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // Zapfwelle rear PTO universal joint
+1 71 0 0 0 1 0 0 0 1 0 0 0 1 61903.dat
+0 NOFILE
+
 0 FILE impl_tedder_pto.ldr
-0 Kreiselheuer PTO U-Joint Shaft & Center Bevel
+0 Kreiselheuer PTO Gearbox Input Shaft & Center Bevel
 0 Name: impl_tedder_pto.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
-0 // Implement PTO universal joint
-1 71 0 0 -94 1 0 0 0 1 0 0 0 1 61903.dat
-0 // PTO driveshaft 5L
-1 71 0 0 -60 0 0 1 0 1 0 -1 0 0 32073.dat
-0 // Yellow PTO safety guard half-bush
-1 14 0 0 -56 1 0 0 0 1 0 0 0 1 32123b.dat
+0 // PTO gearbox input 3L shaft
+1 71 0 0 -40 0 0 1 0 1 0 -1 0 0 4519.dat
 0 // PTO input 12T bevel gear
 1 0 0 0 -14 1 0 0 0 1 0 0 0 1 32270.dat
 0 NOFILE

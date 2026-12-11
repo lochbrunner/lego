@@ -83,6 +83,12 @@
 0 STEP
 0 // Schleuderradroder main frame
 1 16 0 0 0 1 0 0 0 1 0 0 0 1 impl_roder_frame.ldr
+0 // Schleuderradroder Zapfwelle front U-joint
+1 16 0 -134 112 1 0 0 0 1 0 0 0 1 impl_roder_pto_front_uj.ldr
+0 // Schleuderradroder Zapfwelle Cardan shaft
+1 16 0 -134 112 1 0 0 0 1 0 0 0 1 impl_roder_pto_cardan.ldr
+0 // Schleuderradroder Zapfwelle rear U-joint
+1 16 0 -134 216 1 0 0 0 1 0 0 0 1 impl_roder_pto_rear_uj.ldr
 0 // Schleuderradroder PTO shaft
 1 16 0 -134 310 1 0 0 0 1 0 0 0 1 impl_roder_pto.ldr
 0 // Schleuderradroder radial spinner wheel
@@ -354,14 +360,12 @@
 0 Name: driveshaft_pto.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
-0 // Rear PTO 5L shaft
-1 71 0 0 75 0 0 1 0 1 0 -1 0 0 32073.dat
+0 // Rear PTO 4L output stub shaft
+1 0 0 0 66 0 0 1 0 1 0 -1 0 0 3705.dat
 0 // Rear PTO 20T bevel pinion
 1 0 0 0 36 1 0 0 0 1 0 0 0 1 32269.dat
-0 // Spinning rear PTO spline sleeve
-1 71 0 0 90 1 0 0 0 1 0 0 0 1 59443.dat
-0 // PTO spline tip indicator
-1 72 0 0 120 1 0 0 0 1 0 0 0 1 10928.dat
+0 // Rear PTO retainer half-bush
+1 71 0 0 75 1 0 0 0 1 0 0 0 1 32123b.dat
 0 NOFILE
 
 0 FILE driveshaft_engine.ldr
@@ -1713,17 +1717,42 @@
 1 256 -80 -34 280 0 0 1 0 1 0 -1 0 0 61254.dat
 0 NOFILE
 
+0 FILE impl_roder_pto_front_uj.ldr
+0 Schleuderradroder Zapfwelle Front Universal Joint (Tractor Coupler)
+0 Name: impl_roder_pto_front_uj.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // Zapfwelle front PTO universal joint
+1 71 0 0 0 1 0 0 0 1 0 0 0 1 61903.dat
+0 NOFILE
+
+0 FILE impl_roder_pto_cardan.ldr
+0 Schleuderradroder Articulating Zapfwelle Cardan Shaft & Yellow Guard
+0 Name: impl_roder_pto_cardan.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // Zapfwelle articulating 4L Cardan axle
+1 0 0 0 52 0 0 1 0 1 0 -1 0 0 3705.dat
+0 // Yellow Zapfwelle safety guard tube 2L
+1 14 0 0 52 0 0 1 0 1 0 -1 0 0 62462.dat
+0 NOFILE
+
+0 FILE impl_roder_pto_rear_uj.ldr
+0 Schleuderradroder Zapfwelle Rear Universal Joint (Implement Coupler)
+0 Name: impl_roder_pto_rear_uj.ldr
+0 Author: Antigravity LEGO CAD
+0 !LDRAW_ORG Model
+0 // Zapfwelle rear PTO universal joint
+1 71 0 0 0 1 0 0 0 1 0 0 0 1 61903.dat
+0 NOFILE
+
 0 FILE impl_roder_pto.ldr
-0 Schleuderradroder PTO Input Shaft & Upper 16T Gear
+0 Schleuderradroder PTO Gearbox Input Shaft & Upper 16T Gear
 0 Name: impl_roder_pto.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
-0 // PTO universal joint
-1 71 0 0 -104 1 0 0 0 1 0 0 0 1 61903.dat
-0 // PTO input 10L shaft (dual-bearing)
-1 0 0 0 -44 0 0 1 0 1 0 -1 0 0 3737.dat
-0 // Yellow PTO safety guard half-bush
-1 14 0 0 -64 1 0 0 0 1 0 0 0 1 32123b.dat
+0 // PTO gearbox input 6L shaft (dual-bearing)
+1 0 0 0 -20 0 0 1 0 1 0 -1 0 0 3706.dat
 0 // Upper 16T PTO drive gear
 1 71 0 0 0 1 0 0 0 1 0 0 0 1 94925.dat
 0 NOFILE

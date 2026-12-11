@@ -153,14 +153,29 @@ def build_kreiselheuer(
         frame.add("61254", Color.RUBBER_BLACK, pos=(sx * 100, -34, 420), rot=GEAR_X, comment="Gauge wheel tire (R=30, outboard clear)")
 
     # =========================================================================
-    # 2. TELESCOPIC PTO DRIVESHAFT & TRANSVERSE CROSS-DRIVE (All 5 Bevels Free!)
+    # 2. FULL ARTICULATING DOUBLE-U-JOINT PTO ZAPFWELLE & TRANSVERSE CROSS-DRIVE
+    #    Front 61903 (Z=112) <-> 4L Cardan axle + Yellow 62462 guard <-> Rear 61903 (Z=220)
+    #    Tracks the 4-bar 3-point hitch lift (-12°..+32°) with dL <= 0.7 LDU & max bend 26.9°!
     # =========================================================================
-    pto = proj.submodel("impl_tedder_pto", "Kreiselheuer PTO U-Joint Shaft & Center Bevel")
+    pto_front = proj.submodel("impl_tedder_pto_front_uj", "Kreiselheuer Zapfwelle Front Universal Joint (Tractor Coupler)")
+    subs["impl_tedder_pto_front_uj"] = pto_front
+    pto_front.add("61903", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 0), rot=GEAR_Z, comment="Zapfwelle front PTO universal joint")
+
+    pto_cardan = proj.submodel("impl_tedder_pto_cardan", "Kreiselheuer Articulating Zapfwelle Cardan Shaft & Yellow Guard")
+    subs["impl_tedder_pto_cardan"] = pto_cardan
+    # Origin at exact front U-joint pivot (0, -134, 112); local Z=+12..+92 enters BOTH U-joints (Z=112 & Z=216) by 18 LDU!
+    pto_cardan.add("3705", Color.BLACK, pos=(0, 0, 52), rot=AXLE_Z, comment="Zapfwelle articulating 4L Cardan axle")
+    pto_cardan.add("62462", Color.YELLOW, pos=(0, 0, 52), rot=AXLE_Z, comment="Yellow Zapfwelle safety guard tube 2L")
+
+    pto_rear = proj.submodel("impl_tedder_pto_rear_uj", "Kreiselheuer Zapfwelle Rear Universal Joint (Implement Coupler)")
+    subs["impl_tedder_pto_rear_uj"] = pto_rear
+    # Rear U-joint centered at global Z = +216 (6 LDU clear ahead of Z=260 front boom, clears Z=220 lower bar across -12°..+32°!)
+    pto_rear.add("61903", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 0), rot=GEAR_Z, comment="Zapfwelle rear PTO universal joint")
+
+    pto = proj.submodel("impl_tedder_pto", "Kreiselheuer PTO Gearbox Input Shaft & Center Bevel")
     subs["impl_tedder_pto"] = pto
-    # U-joint at global Z = +206 (clears lifted top link at +30°!); 32123b half-bush collar at Z=+244 (3 LDU clear of both 61903 & front boom!)
-    pto.add("61903", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, -94), rot=GEAR_Z, comment="Implement PTO universal joint")
-    pto.add("32073", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, -60), rot=AXLE_Z, comment="PTO driveshaft 5L")
-    pto.add("32123b", Color.YELLOW, pos=(0, 0, -56), rot=IDENTITY, comment="Yellow PTO safety guard half-bush")
+    # 3L LBG axle (4519: global Z=230..290) enters rear 61903 socket (228..246), front boom bearing (260), & 32270 bevel (286)!
+    pto.add("4519", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, -40), rot=AXLE_Z, comment="PTO gearbox input 3L shaft")
     pto.add("32270", Color.BLACK, pos=(0, 0, -14), rot=GEAR_Z, comment="PTO input 12T bevel gear")
 
     cross = proj.submodel("impl_tedder_cross_shaft", "Kreiselheuer Transverse Rotor Drive Shaft")
@@ -222,6 +237,9 @@ def build_kreiselheuer(
     if attach_to_main:
         proj.main.step()
         proj.main.add_submodel(frame, pos=(0, 0, z_offset), comment="Kreiselheuer main frame")
+        proj.main.add_submodel(pto_front, pos=(0, Y_PTO, 112.0 + z_offset), comment="Kreiselheuer Zapfwelle front U-joint")
+        proj.main.add_submodel(pto_cardan, pos=(0, Y_PTO, 112.0 + z_offset), comment="Kreiselheuer Zapfwelle Cardan shaft")
+        proj.main.add_submodel(pto_rear, pos=(0, Y_PTO, 216.0 + z_offset), comment="Kreiselheuer Zapfwelle rear U-joint")
         proj.main.add_submodel(pto, pos=(0, Y_PTO, Z_BOOM + z_offset), comment="Kreiselheuer PTO shaft")
         proj.main.add_submodel(cross, pos=(0, Y_PTO, Z_BOOM + z_offset), comment="Kreiselheuer transverse shaft")
         proj.main.add_submodel(subs["impl_tedder_rotor_left"], pos=(-X_ROTOR, Y_ROTOR_HUB, Z_BOOM + z_offset), comment="Left hay rotor")

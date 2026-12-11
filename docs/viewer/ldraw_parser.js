@@ -237,6 +237,20 @@ function _evalHitch4Bar(hitchDeg) {
   return { topAlpha, implPhi };
 }
 
+function _evalPtoCardanPitch(hitchDeg, zFront = 112, zRear = 220) {
+  const h = (hitchDeg * Math.PI) / 180;
+  const By = -114 - 120 * Math.sin(h);
+  const Bz = 80 + 120 * Math.cos(h);
+  const { implPhi } = _evalHitch4Bar(hitchDeg);
+  const phi = (implPhi * Math.PI) / 180;
+  const ry = -134 - -114;
+  const rz = zRear - 200;
+  const cp = Math.cos(phi), sp = Math.sin(phi);
+  const Py = By + ry * cp - rz * sp;
+  const Pz = Bz + ry * sp + rz * cp;
+  return (Math.atan2(-(Py - -134), Pz - zFront) * 180) / Math.PI;
+}
+
 function evalTerm(term, sliderValues) {
   if (Array.isArray(term.gate) && term.gate.length > 0) {
     let active = true;
@@ -289,6 +303,8 @@ function evalTerm(term, sliderValues) {
       return _evalHitch4Bar(sliderValues[term.slider ?? "hitch_deg"] ?? 0).topAlpha;
     case "hitch_4bar_pitch":
       return _evalHitch4Bar(sliderValues[term.slider ?? "hitch_deg"] ?? 0).implPhi;
+    case "pto_cardan_pitch":
+      return _evalPtoCardanPitch(sliderValues[term.slider ?? "hitch_deg"] ?? 0, term.zFront ?? 112, term.zRear ?? 220) * (term.k ?? 1);
     case "crank_slider_x": {
       const r = term.r ?? 20, L = term.L ?? 120, dy0 = term.dy0 ?? 44;
       const dy = dy0 - r * Math.sin(rad);
@@ -378,9 +394,15 @@ export function updateSceneTransforms(scene, rigDef, sliderValues, explodeAmount
       let rm = null;
       if (rx || ry || rz) {
         rm = mat4Identity();
-        if (rz) rm = mat4Mul(rm, mat4RotZ(rz));
-        if (ry) rm = mat4Mul(rm, mat4RotY(ry));
-        if (rx) rm = mat4Mul(rm, mat4RotX(rx));
+        if (b.rotOrder === "xyz") {
+          if (rx) rm = mat4Mul(rm, mat4RotX(rx));
+          if (ry) rm = mat4Mul(rm, mat4RotY(ry));
+          if (rz) rm = mat4Mul(rm, mat4RotZ(rz));
+        } else {
+          if (rz) rm = mat4Mul(rm, mat4RotZ(rz));
+          if (ry) rm = mat4Mul(rm, mat4RotY(ry));
+          if (rx) rm = mat4Mul(rm, mat4RotX(rx));
+        }
       }
       bindingDeltas.set(b.submodel, { tm, rm, pivot: Array.isArray(b.pivot) ? b.pivot : null });
     }

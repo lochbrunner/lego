@@ -203,11 +203,11 @@ def build_chassis_submodels(
     # =========================================================================
     pto_shaft = proj.submodel("driveshaft_pto", "Rear PTO Shaft & Bevel Pinion")
     subs["driveshaft_pto"] = pto_shaft
-    pto_shaft.add("32073", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 75), rot=AXLE_Z, comment="Rear PTO 5L shaft")
-    # Z=+36 (4 LDU clear inside 64179 Z=+51 inner wall, dead-on mesh with 62821!)
+    # 4L Black PTO output stub (Z=26..106) engages 32269 bevel (36), 64179 rear bearing (60), 32123b collar (75),
+    # and extends cleanly out to Z=106 to drive the articulating implement Zapfwelle U-joint centered at Z=112!
+    pto_shaft.add("3705", Color.BLACK, pos=(0, 0, 66), rot=AXLE_Z, comment="Rear PTO 4L output stub shaft")
     pto_shaft.add("32269", Color.BLACK, pos=(0, 0, 36), rot=GEAR_Z, comment="Rear PTO 20T bevel pinion")
-    pto_shaft.add("59443", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 90), rot=GEAR_Z, comment="Spinning rear PTO spline sleeve")
-    pto_shaft.add("10928", Color.DARK_BLUISH_GRAY, pos=(0, 0, 120), rot=GEAR_Z, comment="PTO spline tip indicator")
+    pto_shaft.add("32123b", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 75), rot=IDENTITY, comment="Rear PTO retainer half-bush")
 
     fwd_shaft = proj.submodel("driveshaft_engine", "Forward Engine Driveshaft")
     subs["driveshaft_engine"] = fwd_shaft

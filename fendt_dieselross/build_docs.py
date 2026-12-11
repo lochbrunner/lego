@@ -235,12 +235,37 @@ def write_fendt_webgpu_rigs(data_dir: Path) -> None:
     # 1. Tractor solo
     (data_dir / "rig_tractor.json").write_text(json.dumps(_tractor_base_rig(0.0), indent=2), encoding="utf-8")
 
-    # 2. Tractor + Kreiselheuer (reparent moving drivetrain/rotors under frame so 4-bar hitch pitch rides rigidly!)
+    # 2. Tractor + Kreiselheuer (reparent moving drivetrain/rotors under frame; Zapfwelle front UJ & Cardan stay anchored at tractor PTO Z=112!)
     r_ted = _tractor_base_rig(65.0)
-    for child in ("impl_tedder_pto", "impl_tedder_cross_shaft", "impl_tedder_rotor_left", "impl_tedder_rotor_right"):
+    for child in ("impl_tedder_pto_rear_uj", "impl_tedder_pto", "impl_tedder_cross_shaft", "impl_tedder_rotor_left", "impl_tedder_rotor_right"):
         r_ted["reparent"].append({"child": child, "parent": "impl_tedder_frame"})
     r_ted["bindings"].append(_hitch_4bar_implement_binding("impl_tedder_frame"))
     r_ted["bindings"].extend([
+        {
+            "submodel": "impl_tedder_pto_front_uj",
+            "rotOrder": "xyz",
+            "terms": [
+                {"slider": "hitch_deg", "axis": "rx", "op": "pto_cardan_pitch", "k": 0.5, "zFront": 112, "zRear": 216},
+                {"slider": "drive_deg", "axis": "rz", "op": "scale", "k": 1.4},
+            ],
+        },
+        {
+            "submodel": "impl_tedder_pto_cardan",
+            "rotOrder": "xyz",
+            "terms": [
+                {"slider": "hitch_deg", "axis": "rx", "op": "pto_cardan_pitch", "k": 1.0, "zFront": 112, "zRear": 216},
+                {"slider": "drive_deg", "axis": "rz", "op": "scale", "k": 1.4},
+            ],
+        },
+        {
+            "submodel": "impl_tedder_pto_rear_uj",
+            "rotOrder": "xyz",
+            "terms": [
+                {"slider": "hitch_deg", "axis": "rx", "op": "pto_cardan_pitch", "k": 0.5, "zFront": 112, "zRear": 216},
+                {"slider": "hitch_deg", "axis": "rx", "op": "hitch_impl_pitch", "k": -0.5},
+                {"slider": "drive_deg", "axis": "rz", "op": "scale", "k": 1.4},
+            ],
+        },
         {"submodel": "impl_tedder_pto", "terms": [{"slider": "drive_deg", "axis": "rz", "op": "scale", "k": 1.4}]},
         {"submodel": "impl_tedder_cross_shaft", "terms": [{"slider": "drive_deg", "axis": "rx", "op": "scale", "k": 1.4}]},
         {"submodel": "impl_tedder_rotor_left", "terms": [{"slider": "drive_deg", "axis": "ry", "op": "scale", "k": 1.4}]},
@@ -248,12 +273,37 @@ def write_fendt_webgpu_rigs(data_dir: Path) -> None:
     ])
     (data_dir / "rig_kreiselheuer.json").write_text(json.dumps(r_ted, indent=2), encoding="utf-8")
 
-    # 3. Tractor + Kartoffelroder
+    # 3. Tractor + Kartoffelroder (reparent gearbox/spinner under frame; Zapfwelle front UJ & Cardan articulate from tractor PTO Z=112!)
     r_rod = _tractor_base_rig(65.0)
-    for child in ("impl_roder_pto", "impl_roder_spinner"):
+    for child in ("impl_roder_pto_rear_uj", "impl_roder_pto", "impl_roder_spinner"):
         r_rod["reparent"].append({"child": child, "parent": "impl_roder_frame"})
     r_rod["bindings"].append(_hitch_4bar_implement_binding("impl_roder_frame"))
     r_rod["bindings"].extend([
+        {
+            "submodel": "impl_roder_pto_front_uj",
+            "rotOrder": "xyz",
+            "terms": [
+                {"slider": "hitch_deg", "axis": "rx", "op": "pto_cardan_pitch", "k": 0.5, "zFront": 112, "zRear": 216},
+                {"slider": "drive_deg", "axis": "rz", "op": "scale", "k": 1.4},
+            ],
+        },
+        {
+            "submodel": "impl_roder_pto_cardan",
+            "rotOrder": "xyz",
+            "terms": [
+                {"slider": "hitch_deg", "axis": "rx", "op": "pto_cardan_pitch", "k": 1.0, "zFront": 112, "zRear": 216},
+                {"slider": "drive_deg", "axis": "rz", "op": "scale", "k": 1.4},
+            ],
+        },
+        {
+            "submodel": "impl_roder_pto_rear_uj",
+            "rotOrder": "xyz",
+            "terms": [
+                {"slider": "hitch_deg", "axis": "rx", "op": "pto_cardan_pitch", "k": 0.5, "zFront": 112, "zRear": 216},
+                {"slider": "hitch_deg", "axis": "rx", "op": "hitch_impl_pitch", "k": -0.5},
+                {"slider": "drive_deg", "axis": "rz", "op": "scale", "k": 1.4},
+            ],
+        },
         {"submodel": "impl_roder_pto", "terms": [{"slider": "drive_deg", "axis": "rz", "op": "scale", "k": 1.4}]},
         {"submodel": "impl_roder_spinner", "terms": [{"slider": "drive_deg", "axis": "rz", "op": "scale", "k": -1.4}]},
     ])
@@ -301,13 +351,13 @@ def main() -> None:
         slug=FENDT_SITE.slug,
         collection_title="Fendt Dieselross F24 Collection",
         models=(
-            WebGPUModelEntry("fendt_dieselross", "Fendt Dieselross F24 + Mähbalken", "583 pcs · Working Steering, Engine, PTO, Hitch & Clutched Mower", models_dir / "fendt_dieselross.mpd", "data/rig_tractor.json", (-38.0, 20.0)),
-            WebGPUModelEntry("fendt_with_kreiselheuer", "Fendt + Kreiselheuer (Hay Tedder)", "731 pcs · Coupled PTO Twin-Rotor Tedder", models_dir / "fendt_with_kreiselheuer.mpd", "data/rig_kreiselheuer.json", (218.0, 22.0)),
-            WebGPUModelEntry("fendt_with_kartoffelroder", "Fendt + Kartoffelroder (Potato Digger)", "720 pcs · Coupled PTO 8-Spoked Spinner Digger", models_dir / "fendt_with_kartoffelroder.mpd", "data/rig_kartoffelroder.json", (215.0, 22.0)),
-            WebGPUModelEntry("fendt_with_drehpflug", "Fendt + Zweischar-Volldrehpflug", "665 pcs · Coupled 180° Reversible Moldboard Plow", models_dir / "fendt_with_drehpflug.mpd", "data/rig_drehpflug.json", (218.0, 22.0)),
-            WebGPUModelEntry("fendt_with_kipper", "Fendt + Einachs-Kipper (Tipping Trailer)", "823 pcs · Coupled Hydraulic Tipping Wooden Trailer", models_dir / "fendt_with_kipper.mpd", "data/rig_kipper.json", (222.0, 24.0)),
-            WebGPUModelEntry("impl_kreiselheuer", "Standalone: Kreiselheuer", "148 pcs · Book 2 Implement", models_dir / "impl_kreiselheuer.mpd", "", (215.0, 24.0)),
-            WebGPUModelEntry("impl_kartoffelroder", "Standalone: Kartoffelroder", "137 pcs · Book 3 Implement", models_dir / "impl_kartoffelroder.mpd", "", (142.0, 24.0)),
+            WebGPUModelEntry("fendt_dieselross", "Fendt Dieselross F24 + Mähbalken", "582 pcs · Working Steering, Engine, PTO, Hitch & Clutched Mower", models_dir / "fendt_dieselross.mpd", "data/rig_tractor.json", (-38.0, 20.0)),
+            WebGPUModelEntry("fendt_with_kreiselheuer", "Fendt + Kreiselheuer (Hay Tedder)", "732 pcs · Coupled Articulating Zapfwelle Twin-Rotor Tedder", models_dir / "fendt_with_kreiselheuer.mpd", "data/rig_kreiselheuer.json", (218.0, 22.0)),
+            WebGPUModelEntry("fendt_with_kartoffelroder", "Fendt + Kartoffelroder (Potato Digger)", "721 pcs · Coupled Articulating Zapfwelle 8-Spoked Digger", models_dir / "fendt_with_kartoffelroder.mpd", "data/rig_kartoffelroder.json", (215.0, 22.0)),
+            WebGPUModelEntry("fendt_with_drehpflug", "Fendt + Zweischar-Volldrehpflug", "664 pcs · Coupled 180° Reversible Moldboard Plow", models_dir / "fendt_with_drehpflug.mpd", "data/rig_drehpflug.json", (218.0, 22.0)),
+            WebGPUModelEntry("fendt_with_kipper", "Fendt + Einachs-Kipper (Tipping Trailer)", "822 pcs · Coupled Hydraulic Tipping Wooden Trailer", models_dir / "fendt_with_kipper.mpd", "data/rig_kipper.json", (222.0, 24.0)),
+            WebGPUModelEntry("impl_kreiselheuer", "Standalone: Kreiselheuer", "150 pcs · Book 2 Implement", models_dir / "impl_kreiselheuer.mpd", "", (215.0, 24.0)),
+            WebGPUModelEntry("impl_kartoffelroder", "Standalone: Kartoffelroder", "139 pcs · Book 3 Implement", models_dir / "impl_kartoffelroder.mpd", "", (142.0, 24.0)),
             WebGPUModelEntry("impl_drehpflug", "Standalone: Volldrehpflug", "82 pcs · Book 4 Implement", models_dir / "impl_drehpflug.mpd", "", (220.0, 24.0)),
             WebGPUModelEntry("impl_kipper", "Standalone: Einachs-Kipper", "240 pcs · Book 5 Implement", models_dir / "impl_kipper.mpd", "", (220.0, 24.0)),
         ),

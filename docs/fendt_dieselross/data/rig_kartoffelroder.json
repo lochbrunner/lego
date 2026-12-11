@@ -5,6 +5,10 @@
       "parent": "mower_bar_hinged"
     },
     {
+      "child": "impl_roder_pto_rear_uj",
+      "parent": "impl_roder_frame"
+    },
+    {
       "child": "impl_roder_pto",
       "parent": "impl_roder_frame"
     },
@@ -528,6 +532,72 @@
           "slider": "hitch_deg",
           "axis": "rx",
           "op": "hitch_4bar_pitch"
+        }
+      ]
+    },
+    {
+      "submodel": "impl_roder_pto_front_uj",
+      "rotOrder": "xyz",
+      "terms": [
+        {
+          "slider": "hitch_deg",
+          "axis": "rx",
+          "op": "pto_cardan_pitch",
+          "k": 0.5,
+          "zFront": 112,
+          "zRear": 216
+        },
+        {
+          "slider": "drive_deg",
+          "axis": "rz",
+          "op": "scale",
+          "k": 1.4
+        }
+      ]
+    },
+    {
+      "submodel": "impl_roder_pto_cardan",
+      "rotOrder": "xyz",
+      "terms": [
+        {
+          "slider": "hitch_deg",
+          "axis": "rx",
+          "op": "pto_cardan_pitch",
+          "k": 1.0,
+          "zFront": 112,
+          "zRear": 216
+        },
+        {
+          "slider": "drive_deg",
+          "axis": "rz",
+          "op": "scale",
+          "k": 1.4
+        }
+      ]
+    },
+    {
+      "submodel": "impl_roder_pto_rear_uj",
+      "rotOrder": "xyz",
+      "terms": [
+        {
+          "slider": "hitch_deg",
+          "axis": "rx",
+          "op": "pto_cardan_pitch",
+          "k": 0.5,
+          "zFront": 112,
+          "zRear": 216
+        },
+        {
+          "slider": "hitch_deg",
+          "axis": "rx",
+          "op": "hitch_impl_pitch",
+          "k": -0.5
+        },
+        {
+          "slider": "drive_deg",
+          "axis": "rz",
+          "op": "scale",
+          "k": 1.4
         }
       ]
     },

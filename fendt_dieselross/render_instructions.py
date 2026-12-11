@@ -162,9 +162,9 @@ BOOKS: tuple[BookSpec, ...] = (
             ),
             StepSpec(
                 "tedder_s02",
-                "Rotor Bearings, Yellow Guards, Rear Caster Wheels & PTO Drive",
-                "Hang the 5L vertical rotor bearing beams cleanly below the gear plane, add outboard Yellow 7L safety guards and rear caster gauge wheels (Z=+420, outboard clear), and install the PTO U-joint shaft & 12L transverse bevel shaft.",
-                (("impl_tedder_frame", 54, None), ("impl_tedder_pto", None, None), ("impl_tedder_cross_shaft", None, None)),
+                "Rotor Bearings, Yellow Guards, Rear Caster Wheels & Articulating Zapfwelle",
+                "Hang the 5L vertical rotor bearing beams cleanly below the gear plane, add outboard Yellow 7L safety guards and rear caster gauge wheels (Z=+420, outboard clear), and install the articulating double-U-joint Zapfwelle with Yellow 62462 guard tube & 12L transverse bevel shaft.",
+                (("impl_tedder_frame", 54, None), ("impl_tedder_pto_front_uj", None, None), ("impl_tedder_pto_cardan", None, None), ("impl_tedder_pto_rear_uj", None, None), ("impl_tedder_pto", None, None), ("impl_tedder_cross_shaft", None, None)),
                 142.0, 24.0,
             ),
             StepSpec(
@@ -188,7 +188,7 @@ BOOKS: tuple[BookSpec, ...] = (
             StepSpec(
                 "roder_s01",
                 "Quick-Hitch Headstock & Twin Red Gearbox Spines",
-                "Build the Red 3-point headstock with three 15100 quick-hitch couplers, twin 7L Red upper & lower gearbox spines ending cleanly ahead of the rear spinner, vertical tie posts, and pinned dual shaft bearings.",
+                "Build the Red 3-point headstock with three 15100 quick-hitch couplers, twin 9L Red upper & lower gearbox spines ending cleanly ahead of the rear spinner, vertical tie posts, and pinned dual shaft bearings.",
                 (("impl_roder_frame", 0, 59),),
                 140.0, 24.0,
             ),
@@ -201,9 +201,9 @@ BOOKS: tuple[BookSpec, ...] = (
             ),
             StepSpec(
                 "roder_s03",
-                "PTO 16T Step-Down Drive & 8-Spoked Radial Spinner Wheel",
-                "Install the 10L PTO U-joint shaft with Yellow 62462 sleeve and upper 16T gear, then mesh the 10L lower 16T shaft carrying the twin 45°-phased hub plates, Red 3713 retainer bush, and 8 clipped Red radial spokes with silver digging forks cleanly behind the frame.",
-                (("impl_roder_pto", None, None), ("impl_roder_spinner", None, None)),
+                "Articulating Zapfwelle, 16T Step-Down Drive & 8-Spoked Radial Spinner",
+                "Install the articulating double-U-joint Zapfwelle with Yellow 62462 guard tube and upper 16T gear, then mesh the 10L lower 16T shaft carrying the twin 45°-phased hub plates, Red 3713 retainer bush, and 8 clipped Red radial spokes with silver digging forks cleanly behind the frame.",
+                (("impl_roder_pto_front_uj", None, None), ("impl_roder_pto_cardan", None, None), ("impl_roder_pto_rear_uj", None, None), ("impl_roder_pto", None, None), ("impl_roder_spinner", None, None)),
                 218.0, 22.0,
             ),
         ),

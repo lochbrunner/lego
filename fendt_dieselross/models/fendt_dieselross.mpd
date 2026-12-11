@@ -347,14 +347,12 @@
 0 Name: driveshaft_pto.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
-0 // Rear PTO 5L shaft
-1 71 0 0 75 0 0 1 0 1 0 -1 0 0 32073.dat
+0 // Rear PTO 4L output stub shaft
+1 0 0 0 66 0 0 1 0 1 0 -1 0 0 3705.dat
 0 // Rear PTO 20T bevel pinion
 1 0 0 0 36 1 0 0 0 1 0 0 0 1 32269.dat
-0 // Spinning rear PTO spline sleeve
-1 71 0 0 90 1 0 0 0 1 0 0 0 1 59443.dat
-0 // PTO spline tip indicator
-1 72 0 0 120 1 0 0 0 1 0 0 0 1 10928.dat
+0 // Rear PTO retainer half-bush
+1 71 0 0 75 1 0 0 0 1 0 0 0 1 32123b.dat
 0 NOFILE
 
 0 FILE driveshaft_engine.ldr

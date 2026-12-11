@@ -150,13 +150,27 @@ def build_kartoffelroder(
     frame.add("61254", Color.RUBBER_BLACK, pos=(-80, -34, 280), rot=GEAR_X, comment="Depth wheel tire (R=30, outboard clear)")
 
     # =========================================================================
-    # 2. PTO INPUT DRIVESHAFT (U-joint at Z=+206 matching Kreiselheuer -> clears lowered & lifted top link!)
+    # 2. FULL ARTICULATING DOUBLE-U-JOINT PTO ZAPFWELLE (Z=112 <-> Z=220!)
+    #    Tracks the 4-bar 3-point hitch lift (-12°..+32°) with dL <= 0.7 LDU & max bend 26.9°!
     # =========================================================================
-    pto = proj.submodel("impl_roder_pto", "Schleuderradroder PTO Input Shaft & Upper 16T Gear")
+    pto_front = proj.submodel("impl_roder_pto_front_uj", "Schleuderradroder Zapfwelle Front Universal Joint (Tractor Coupler)")
+    subs["impl_roder_pto_front_uj"] = pto_front
+    pto_front.add("61903", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 0), rot=GEAR_Z, comment="Zapfwelle front PTO universal joint")
+
+    pto_cardan = proj.submodel("impl_roder_pto_cardan", "Schleuderradroder Articulating Zapfwelle Cardan Shaft & Yellow Guard")
+    subs["impl_roder_pto_cardan"] = pto_cardan
+    pto_cardan.add("3705", Color.BLACK, pos=(0, 0, 52), rot=AXLE_Z, comment="Zapfwelle articulating 4L Cardan axle")
+    pto_cardan.add("62462", Color.YELLOW, pos=(0, 0, 52), rot=AXLE_Z, comment="Yellow Zapfwelle safety guard tube 2L")
+
+    pto_rear = proj.submodel("impl_roder_pto_rear_uj", "Schleuderradroder Zapfwelle Rear Universal Joint (Implement Coupler)")
+    subs["impl_roder_pto_rear_uj"] = pto_rear
+    # Rear U-joint centered at global Z = +216 (clears Z=220 lower crossbar across full -12°..+32° hitch stroke!)
+    pto_rear.add("61903", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 0), rot=GEAR_Z, comment="Zapfwelle rear PTO universal joint")
+
+    pto = proj.submodel("impl_roder_pto", "Schleuderradroder PTO Gearbox Input Shaft & Upper 16T Gear")
     subs["impl_roder_pto"] = pto
-    pto.add("61903", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, -104), rot=GEAR_Z, comment="PTO universal joint")
-    pto.add("3737", Color.BLACK, pos=(0, 0, -44), rot=AXLE_Z, comment="PTO input 10L shaft (dual-bearing)")
-    pto.add("32123b", Color.YELLOW, pos=(0, 0, -64), rot=IDENTITY, comment="Yellow PTO safety guard half-bush")
+    # 6L Black axle (3706: global Z=230..350) spans rear U-joint (228..246) + both bearings (280 & 340)!
+    pto.add("3706", Color.BLACK, pos=(0, 0, -20), rot=AXLE_Z, comment="PTO gearbox input 6L shaft (dual-bearing)")
     pto.add("94925", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 0), rot=GEAR_Z, comment="Upper 16T PTO drive gear")
 
     # =========================================================================
@@ -212,6 +226,9 @@ def build_kartoffelroder(
     if attach_to_main:
         proj.main.step()
         proj.main.add_submodel(frame, pos=(0, 0, z_offset), comment="Schleuderradroder main frame")
+        proj.main.add_submodel(pto_front, pos=(0, Y_PTO, 112.0 + z_offset), comment="Schleuderradroder Zapfwelle front U-joint")
+        proj.main.add_submodel(pto_cardan, pos=(0, Y_PTO, 112.0 + z_offset), comment="Schleuderradroder Zapfwelle Cardan shaft")
+        proj.main.add_submodel(pto_rear, pos=(0, Y_PTO, 216.0 + z_offset), comment="Schleuderradroder Zapfwelle rear U-joint")
         proj.main.add_submodel(pto, pos=(0, Y_PTO, 310.0 + z_offset), comment="Schleuderradroder PTO shaft")
         proj.main.add_submodel(spinner, pos=(0, Y_SPINNER, 400.0 + z_offset), comment="Schleuderradroder radial spinner wheel")
 
