@@ -133,6 +133,7 @@ PART_NAME_DE: dict[str, str] = {
     "87082": "Technic-Pin-Verbinder mit 2 Reibungspins",
     "87087": "Stein 1 × 1 mit seitlicher Noppe (SNOT)",
     "87994": "Stange 3L",
+    "89678": "Technic-Pin 1/2 mit Reibung",
     "92947": "Rundstein 2 × 2 mit Achsloch (geriffelt)",
     "94925": "Technic-Zahnrad 16 Zähne verstärkt",
 }

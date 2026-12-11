@@ -43,5 +43,8 @@ jobs:
           python3 fendt_dieselross/build.py --all
           git diff --exit-code fendt_dieselross/models/
 
-      - name: Run full mechanical, DRC, 128-pose strict 3D collision & coverage verification
+      - name: Install Python image verification dependency (Pillow)
+        run: python3 -m pip install --quiet pillow
+
+      - name: Run full mechanical, DRC, 148-pose 3D collision, instruction & docs verification
         run: python3 scripts/verify_all.py --no-build

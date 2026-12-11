@@ -12,12 +12,15 @@ Multi-model repository for designing realistic, functional LEGO Technic & System
   - `bom_validator.py` — Single-model BOM validator & exporter (BrickLink XML, Pick a Brick CSV, Rebrickable CSV, Markdown)
   - `unified_bom.py` — Multi-model unified BOM merger & interactive checklist JSON generator
   - `validate_buildability.py` — Physical buildability auditor (3D OBB SAT beam clash, connectivity, ground clearance, solid overlap)
-  - `validate_connections.py` — Port-level LEGO realism & DRC verifier (stud/pin/axle/clip/U-joint physics, `DOUBLE_PIN_HOLE`, ground clearance, PTO continuity, multi-DOF sweeps)
+  - `validate_connections.py` — Port-level LEGO realism & DRC verifier (stud/pin/axle/clip/U-joint physics, axial retention, frictionless-pin free-spin, mirrored-transform/duplicate checks, ground clearance, PTO continuity, multi-DOF sweeps)
+  - `validate_instructions.py` — Model-agnostic instruction verifier (100% part coverage, step & substep connectivity, 2-stage trapped pre-assembly insertion check, bilingual/badge/thumbnail & pure-white render framing audits)
+  - `audit_docs.py` — Published docs, bilingual purity, WebGPU viewer catalog & live headless-Chrome A4 print-manual overflow auditor
   - `render_scene.py` — Blender 5.3 studio lighting, ImportLDraw loader, camera framing, and BVH collision check
   - `blender_rig_utils.py` — Shared Blender ZYX kinematic driver, control slider, orbiting camera, and H.264 MP4 helpers
   - `instruction_renderer.py` — Progressive step-by-step Blender 5.3 Cycles instruction renderer
   - `webgpu_exporter.py` — Reusable LDraw-to-WebGPU binary mesh compiler (`LMSH` v1), PBR color table & model catalog publisher
   - `docs_site_builder.py` — Shared GitHub Pages static site, A4-landscape PDF manual, and multi-model hub builder
+- **`AGENTS.md`** — General LEGO Technic/System design, instruction-engineering, and verification playbook for building new models cleanly
 - **`tools/`** — Native C++ developer utilities (auto-compiled into `tools/bin/`, gitignored):
   - `lego_inspector.cpp` — Fast C++17 triangle-exact 3D mesh collision checker & CPU cel-shaded software renderer (no Blender required)
 - **`data/rebrickable/`** — Shared local Rebrickable CSV dump & SQLite catalog index (`catalog.sqlite`, gitignored)
@@ -27,10 +30,10 @@ Multi-model repository for designing realistic, functional LEGO Technic & System
   - `viewer/` — Reusable pure native **WebGPU** 3D LDraw visualizer (4× MSAA PBR GGX, 2048×2048 PCF shadows, live kinematic rig sliders, assembly scrubber, exploded view, drag-and-drop `.mpd`/`.ldr`)
   - `<model_slug>/` — Per-model landing page, interactive step viewer, parts checklist, `.mpd` models, downloadable BOMs, and printable PDF
 - **`scripts/`** — Automation scripts:
-  - `verify_all.py` — Unified local dev & CI verification suite (strict BOM, DRC, 128-pose parallel 3D mesh collision sweep, 9-panel visual audit contact sheet)
+  - `verify_all.py` — Unified local dev & CI verification suite (strict BOM, DRC, 148-pose parallel 3D mesh collision sweep, instruction/render & headless-Chrome docs audit, 9-panel visual audit contact sheet)
   - `render_on_g2.sh` — Turnkey GCP Spot `g2-standard-4` (1× NVIDIA L4) Blender Cycles OptiX render runner with 3-layer guaranteed immediate VM deletion
 - **Model Folders (one dedicated root folder per machine):**
-  - **`fendt_dieselross/`** — Classic 1950s Fendt Dieselross F24 + clutched *Mähbalken* & 4 interchangeable rear implements (1,194 pcs, 5 books, 28 steps)
+  - **`fendt_dieselross/`** — Classic 1950s Fendt Dieselross F24 + clutched *Mähbalken* & 4 interchangeable rear implements (1,234 pcs, 5 books, 84 steps, EN & DE)
     - `fendt/`, `implements/` — Tractor & implement Python LDraw generators
     - `models/` — Tracked LDraw `.mpd` source models
     - `bom/` — Tracked validated BOMs (individual + unified collection)
@@ -39,9 +42,10 @@ Multi-model repository for designing realistic, functional LEGO Technic & System
 
 ## Adding a New Model (e.g., Cranes or Construction Equipment)
 
-1. Create a dedicated folder at repo root (e.g., `tower_crane/` with `models/`, `bom/`, `sim/`, `renders/`).
-2. Import shared primitives from `lib/` (`lib.ldraw_builder`, `lib.colors`, `lib.unified_bom`, `lib.instruction_renderer`, `lib.docs_site_builder`, `lib.blender_rig_utils`).
-3. Run your model's `build_docs.py` — `lib.docs_site_builder` automatically publishes `docs/<model_slug>/` and adds the model card to `docs/index.html`.
+1. Read [`AGENTS.md`](AGENTS.md) for the mechanical, instruction-design, and verification checklist.
+2. Create a dedicated folder at repo root (e.g., `tower_crane/` with `models/`, `bom/`, `sim/`, `renders/`).
+3. Import shared primitives from `lib/` (`lib.ldraw_builder`, `lib.colors`, `lib.unified_bom`, `lib.instruction_renderer`, `lib.docs_site_builder`, `lib.blender_rig_utils`).
+4. Validate with `lib/validate_connections.py`, `lib/validate_instructions.py`, and `lib/audit_docs.py`, then run your model's `build_docs.py` — `lib.docs_site_builder` automatically publishes `docs/<model_slug>/` and adds the model card to `docs/index.html`.
 
 ## Coordinate Convention
 

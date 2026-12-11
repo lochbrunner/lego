@@ -87,166 +87,6 @@ def _run_cmd(cmd: list[str], label: str) -> tuple[bool, float, str]:
     return ok, dt, out
 
 
-def check_instruction_and_viewer_coverage() -> tuple[bool, list[str]]:
-    """Verify 100% 5-book instruction slice coverage, step-by-step physical connectivity (zero floating parts),
-    and 100% viewer .bin + catalog coverage."""
-    errors: list[str] = []
-
-    # 1) 5-book instruction step slice coverage + step-by-step physical connectivity audit
-    sys.path.insert(0, str(ROOT / "fendt_dieselross"))
-    import importlib
-    import render_instructions as ri  # type: ignore
-
-    importlib.reload(ri)
-    books = getattr(ri, "BOOKS", None) or ri.build_books()
-
-    def _count_components(node_ids: set[int], adj: dict[int, set[int]], ignore_ids: set[int]) -> list[list[int]]:
-        active = node_ids - ignore_ids
-        seen: set[int] = set()
-        comps: list[list[int]] = []
-        for start in sorted(active):
-            if start in seen:
-                continue
-            stack = [start]
-            comp: list[int] = []
-            seen.add(start)
-            while stack:
-                u = stack.pop()
-                comp.append(u)
-                for v in adj.get(u, ()):
-                    if v in active and v not in seen:
-                        seen.add(v)
-                        stack.append(v)
-            comps.append(comp)
-        comps.sort(key=len, reverse=True)
-        return comps
-
-    for b in books:
-        mpd = Path(b.mpd_path)
-        parts = vc.parse_mpd(mpd)
-        rep = vc.verify_parts_connections(parts, model_name=mpd.name, is_standalone_impl=mpd.name.startswith("impl_"))
-
-        # Build physical connection adjacency graph (excluding intentional loose firewood cargo)
-        adj: dict[int, set[int]] = {p.idx: set() for p in parts}
-        for e in rep.edges:
-            adj[e.a].add(e.b)
-            adj[e.b].add(e.a)
-        loose_cargo_ids = {
-            p.idx
-            for p in parts
-            if p.submodel == "impl_kipper_cargo" or "firewood log" in (p.comment or "").lower()
-        }
-
-        by_sub: dict[str, list] = {}
-        for p in parts:
-            by_sub.setdefault(p.submodel, []).append(p)
-        counts = {sn: len(lst) for sn, lst in by_sub.items()}
-
-        cov_by_sub: dict[str, set[int]] = {sn: set() for sn in counts}
-        main_vis: set[int] = set()
-        sub_vis: dict[str, set[int]] = {}
-
-        def _collect_ids(slice_list: tuple | list, ctx_label: str) -> set[int]:
-            ids: set[int] = set()
-            for sn, lo, hi in slice_list:
-                if sn not in by_sub:
-                    errors.append(f"Book '{b.book_id}' {ctx_label}: unknown submodel '{sn}'")
-                    continue
-                n = counts[sn]
-                a = 0 if lo is None else lo
-                e = n if hi is None else hi
-                if a < 0 or e > n or a >= e:
-                    errors.append(f"Book '{b.book_id}' {ctx_label}: invalid slice '{sn}[{lo}:{hi}]' (len={n})")
-                    continue
-                for k in range(a, e):
-                    if k in cov_by_sub[sn]:
-                        errors.append(f"Book '{b.book_id}' {ctx_label}: duplicate part '{sn}[{k}]'")
-                    cov_by_sub[sn].add(k)
-                    ids.add(by_sub[sn][k].idx)
-            return ids
-
-        for s_idx, st in enumerate(b.steps, start=1):
-            subspecs = tuple(getattr(st, "substeps", ()) or ())
-            ss_all_ids: set[int] = set()
-            ss_cum_ids: set[int] = set()
-            for ss_i, ss in enumerate(subspecs, start=1):
-                new_ss = _collect_ids(ss.slices, f"step {s_idx} ({st.step_id}) sub{ss_i}")
-                ss_cum_ids |= new_ss
-                ss_all_ids |= new_ss
-                comps = _count_components(ss_cum_ids, adj, loose_cargo_ids)
-                if len(comps) > 1:
-                    sample = [f"{parts[i].submodel}:{parts[i].part}" for i in comps[1][:3]]
-                    errors.append(
-                        f"Book '{b.book_id}' step {s_idx} ({st.step_id}) sub{ss_i}: "
-                        f"{len(comps)} disconnected islands (floating: {sample})"
-                    )
-
-            main_new_ids = _collect_ids(st.slices, f"step {s_idx} ({st.step_id})")
-            all_new = ss_all_ids | main_new_ids
-
-            if st.subassembly:
-                vis = sub_vis.setdefault(st.subassembly, set())
-                vis |= all_new
-                for cid in st.combines:
-                    if cid not in sub_vis:
-                        errors.append(f"Book '{b.book_id}' step {s_idx} ({st.step_id}): combines unknown subassembly '{cid}'")
-                    else:
-                        vis |= sub_vis.pop(cid)
-                check_set = vis
-            else:
-                main_vis |= all_new
-                for cid in st.combines:
-                    if cid not in sub_vis:
-                        errors.append(f"Book '{b.book_id}' step {s_idx} ({st.step_id}): combines unknown subassembly '{cid}'")
-                    else:
-                        main_vis |= sub_vis.pop(cid)
-                check_set = main_vis
-
-            comps = _count_components(check_set, adj, loose_cargo_ids)
-            if len(comps) > 1:
-                sample = [f"{parts[i].submodel}:{parts[i].part}@{tuple(round(v) for v in parts[i].pos)}" for i in comps[1][:3]]
-                errors.append(
-                    f"Book '{b.book_id}' step {s_idx} ({st.step_id}): "
-                    f"{len(comps)} disconnected islands (floating: {sample})"
-                )
-
-        if sub_vis:
-            errors.append(f"Book '{b.book_id}': uncombined subassemblies left over: {sorted(sub_vis)}")
-        for sn, n in counts.items():
-            if len(cov_by_sub[sn]) != n:
-                missing_idx = sorted(set(range(n)) - cov_by_sub[sn])
-                errors.append(
-                    f"Book '{b.book_id}' submodel '{sn}': covered {len(cov_by_sub[sn])}/{n} parts (missing {missing_idx[:8]})"
-                )
-
-    # 2) Viewer .bin meshes & parts_catalog.json coverage across all published models
-    cat_path = ROOT / "docs" / "viewer" / "parts_catalog.json"
-    if not cat_path.exists():
-        errors.append(f"Missing {cat_path}")
-    else:
-        cat = json.loads(cat_path.read_text(encoding="utf-8"))
-        by_part = cat.get("byPart", {})
-        by_key = cat.get("byKey", {})
-        used: set[tuple[str, int]] = set()
-        for mpd in sorted((ROOT / "docs" / "fendt_dieselross" / "models").glob("*.mpd")):
-            for line in mpd.read_text(encoding="utf-8").splitlines():
-                if line.startswith("1 "):
-                    toks = line.split()
-                    fn = toks[14].lower()
-                    if fn.endswith(".dat"):
-                        used.add((fn[:-4], int(toks[1])))
-        missing_bin = sorted({p for p, _ in used if not (PARTS_DIR / f"{p}.bin").exists()})
-        missing_part = sorted({p for p, _ in used if p not in by_part})
-        missing_key = sorted({f"{p}:{c}" for p, c in used if f"{p}:{c}" not in by_key})
-        if missing_bin:
-            errors.append(f"Viewer missing .bin meshes: {missing_bin}")
-        if missing_part:
-            errors.append(f"parts_catalog.json missing byPart entries: {missing_part}")
-        if missing_key:
-            errors.append(f"parts_catalog.json missing byKey entries: {missing_key}")
-
-    return (len(errors) == 0), errors
-
 
 def _sweep_one_model(
     name: str,
@@ -344,6 +184,7 @@ def main() -> int:
     ap.add_argument("--model", action="append", default=None, choices=sorted(RIGGED_MODELS), help="Limit DOF sweep to specific rigged model(s)")
     ap.add_argument("--dof", action="append", default=None, help="Limit DOF sweep to specific slider ID(s) (e.g. drive_deg, hitch_deg, steer_deg)")
     ap.add_argument("--render-sheet", type=Path, default=None, help="Render a 9-panel visual audit contact sheet PNG to this path")
+    ap.add_argument("--check-insertion", action="store_true", help="Also run 2-stage trapped pre-assembly insertion advisory check")
     args = ap.parse_args()
 
     t_start = time.monotonic()
@@ -398,15 +239,39 @@ def main() -> int:
     if not ok:
         failures += 1
 
-    # 4. 100% 5-book instruction slice & viewer .bin/catalog coverage
-    t0 = time.monotonic()
-    cov_ok, cov_errs = check_instruction_and_viewer_coverage()
-    dt = time.monotonic() - t0
-    print(f"[{'PASS' if cov_ok else 'FAIL'}] {'4. Instruction slice & viewer catalog coverage':48s} ({dt:5.1f}s)")
-    if not cov_ok:
+    # 4. Instruction coverage/connectivity/renders + trapped-insertion self-test + docs/viewer/overflow audit
+    ok, _, _ = _run_cmd(
+        [sys.executable, "lib/validate_instructions.py", "--self-test"],
+        "4a. Trapped-insertion detector self-test",
+    )
+    if not ok:
         failures += 1
-        for err in cov_errs:
-            print(f"       [ERROR] {err}")
+
+    instr_cmd = [
+        sys.executable, "lib/validate_instructions.py",
+        "fendt_dieselross/render_instructions.py",
+        "--docs-dir", "docs/fendt_dieselross",
+        "--check-renders",
+    ]
+    if args.check_insertion:
+        instr_cmd.append("--check-insertion")
+    ok, _, instr_out = _run_cmd(instr_cmd, "4b. 5-book instruction, connectivity & renders")
+    if not ok:
+        failures += 1
+    elif args.check_insertion:
+        for ln in instr_out.splitlines():
+            if "[WARN]" in ln:
+                print(ln)
+
+    docs_cmd = [sys.executable, "lib/audit_docs.py", "docs/fendt_dieselross"]
+    if args.fast:
+        docs_cmd.append("--skip-chrome")
+    ok, _, _ = _run_cmd(
+        docs_cmd,
+        "4c. Docs, bilingual, viewer & print-layout audit" + (" (static)" if args.fast else " (Chrome)"),
+    )
+    if not ok:
+        failures += 1
 
     # 5. Parallel strict kinematic DOF + 3D mesh collision sweep
     if not args.fast and not args.no_dof:

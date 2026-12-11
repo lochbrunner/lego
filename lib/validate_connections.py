@@ -424,10 +424,11 @@ EXPLICIT_STUDS: dict[str, list[StudPort]] = {
         for z in (-10.0, 10.0)
     ],
     "4274": [StudPort((0.0, 0.0, 0.0), (1.0, 0.0, 0.0), True)],
+    "89678": [StudPort((0.0, 0.0, 0.0), (1.0, 0.0, 0.0), True)],
 }
 
 # Parts that are pure pins (do NOT treat their own internal cavities as receiving pin holes!)
-PIN_ONLY_PARTS = {"2780", "3673", "6558", "32556", "4274", "3749", "43093"}
+PIN_ONLY_PARTS = {"2780", "3673", "6558", "32556", "4274", "89678", "3749", "43093"}
 
 # Pin segments: list of (seg_center, seg_axis, seg_half_len, label)
 PIN_SEGMENTS: dict[str, list[tuple[Vec3, Vec3, float, str]]] = {
@@ -446,6 +447,7 @@ PIN_SEGMENTS: dict[str, list[tuple[Vec3, Vec3, float, str]]] = {
         ((20, 0, 0),  (1, 0, 0), 9.0, "long-1L"),
     ],
     "4274":  [((-10, 0, 0), (1, 0, 0), 9.0, "pin-1L")],
+    "89678": [((-10, 0, 0), (1, 0, 0), 9.0, "pin-1L")],
     "15100": [((20, 0, 0), (1, 0, 0), 9.0, "pin-1L")],
     "87082": [((-20, 0, 0), (1, 0, 0), 9.0, "left-1L"), ((20, 0, 0), (1, 0, 0), 9.0, "right-1L")],
 }
@@ -504,6 +506,7 @@ BAR_SOCKETS: dict[str, list[tuple[Vec3, Vec3]]] = {
     "85861": [((0, -4, 0), (0, 8, 0))],
     "11090": [((0, 10, 0), (0, 30, 0))],
     "4274":  [((-10, 0, 0), (4, 0, 0))],
+    "89678": [((-10, 0, 0), (4, 0, 0))],
     "3062b": [((0, -4, 0), (0, 24, 0))],
     "4599b": [((0, -4, 0), (0, 24, 0))],
 }
@@ -742,9 +745,14 @@ def _part_label(p: PlacedPart) -> str:
     return f"#{p.idx} {p.submodel}:{p.part}{c} @ ({p.pos[0]:.1f},{p.pos[1]:.1f},{p.pos[2]:.1f})"
 
 
-def verify_model_connections(path: Path) -> AuditReport:
+def verify_model_connections(path: Path, *, strict_rigidity: bool = False) -> AuditReport:
     parts = parse_mpd(path)
-    return verify_parts_connections(parts, model_name=path.name, is_standalone_impl=path.name.startswith("impl_"))
+    return verify_parts_connections(
+        parts,
+        model_name=path.name,
+        is_standalone_impl=path.name.startswith("impl_"),
+        strict_rigidity=strict_rigidity,
+    )
 
 
 def verify_parts_connections(
@@ -752,6 +760,7 @@ def verify_parts_connections(
     model_name: str = "model",
     *,
     is_standalone_impl: bool = False,
+    strict_rigidity: bool = False,
 ) -> AuditReport:
     report = AuditReport(model_name=model_name, part_count=len(parts))
 
@@ -1148,8 +1157,9 @@ def verify_parts_connections(
     # -------------------------------------------------------------------------
     for p_idx, matches in axle_hole_matches.items():
         p = parts[p_idx]
-        # Skip towballs, snap-in axle-pins (already retained by snap-pin collar!), and intentional telescoping hydraulic piston ram
-        if p.part in ("2736", "3749", "43093") or "piston rod" in p.comment.lower():
+        # Skip towballs, snap-in axle-pins (already retained by snap-pin collar!), and intentional telescoping piston/ram rods
+        cmt_lo = p.comment.lower()
+        if p.part in ("2736", "3749", "43093") or any(k in cmt_lo for k in ("piston rod", "telescoping", "sliding ram")):
             continue
         grips = [(lo, hi_t, hi) for hi, k, lo, hi_t in matches if k == "axle"]
         frees = [(lo, hi_t, hi) for hi, k, lo, hi_t in matches if k == "pin"]
@@ -1397,15 +1407,18 @@ def verify_parts_connections(
 
     for comp in components[1:]:
         sample = parts[comp[0]]
-        # Distinguish intentional gravity-resting axle-cored firewood logs inside Kipper trailer bed!
-        is_cargo = all("firewood log" in parts[i].comment.lower() for i in comp)
+        # Distinguish intentional gravity-resting loose cargo (e.g. firewood logs inside walled trailer bed)
+        is_cargo = all(
+            any(tag in parts[i].comment.lower() for tag in ("firewood log", "loose cargo", "gravity cargo"))
+            for i in comp
+        )
         if is_cargo:
             report.findings.append(
                 Finding(
                     "INFO",
                     "GRAVITY_CARGO",
                     comp[0],
-                    f"Gravity-resting solid log sub-assembly ({len(comp)} pcs on 10L core axle) inside walled trailer bed: {_part_label(sample)}",
+                    f"Gravity-resting loose cargo sub-assembly ({len(comp)} pcs): {_part_label(sample)}",
                 )
             )
         else:
@@ -1455,6 +1468,7 @@ def verify_parts_connections(
     # -------------------------------------------------------------------------
     # 13a. Undercarriage & axle endpoint ground clearance (front axle/tie-rod >= 40 LDU; chassis/ram axles >= 28 LDU above Y=0!)
     ground_tool_subs = {"mower_bar_hinged", "mower_knife_blade", "impl_plow_body", "impl_roder_frame", "impl_roder_spinner"}
+    ground_tool_tags = ("wheel", "ground tool", "outrigger", "stabilizer", "bucket", "blade", "track")
     for p in parts:
         if p.submodel in ("steering_tierod", "front_axle_beam") and p.pos[1] > -40.0:
             report.findings.append(
@@ -1470,7 +1484,7 @@ def verify_parts_connections(
             aseg
             and p.submodel not in ground_tool_subs
             and not p.submodel.startswith("impl_tedder_rotor")
-            and "wheel" not in p.comment.lower()
+            and not any(tag in p.comment.lower() for tag in ground_tool_tags)
         ):
             wp0 = to_world(p.pos, p.rot, aseg[0])
             wp1 = to_world(p.pos, p.rot, aseg[1])
@@ -1526,6 +1540,179 @@ def verify_parts_connections(
                         f"High single-side U-joint angle ({bend_deg:.1f}° > 21°; bisect or articulate 61903): {_part_label(parts[e.a])} <-> {_part_label(parts[e.b])}",
                     )
                 )
+
+    # -------------------------------------------------------------------------
+    # 14. RIGIDITY, ORIENTATION & DUPLICATE-PART AUDITS
+    # -------------------------------------------------------------------------
+    # 14a. Positive-determinant transform check (rejects physically impossible mirrored bricks & inverted normals)
+    for p in parts:
+        r = p.rot
+        det = (
+            r[0][0] * (r[1][1] * r[2][2] - r[1][2] * r[2][1])
+            - r[0][1] * (r[1][0] * r[2][2] - r[1][2] * r[2][0])
+            + r[0][2] * (r[1][0] * r[2][1] - r[1][1] * r[2][0])
+        )
+        if det < 0.5:
+            report.findings.append(
+                Finding(
+                    "ERROR",
+                    "MIRRORED_TRANSFORM",
+                    p.idx,
+                    f"Negative/degenerate transform determinant (det={det:.2f}; use real L/R brick instead of mirroring): {_part_label(p)}",
+                )
+            )
+
+    # 14b. Coincident duplicate part check (same part ID, position < 1.2 LDU, and same orientation)
+    pos_buckets: dict[tuple[str, int, int, int], list[PlacedPart]] = defaultdict(list)
+    for p in parts:
+        key = (p.part, round(p.pos[0] / 2.0), round(p.pos[1] / 2.0), round(p.pos[2] / 2.0))
+        for prev in pos_buckets[key]:
+            if v_dist(p.pos, prev.pos) < 1.2:
+                rot_diff = sum(abs(p.rot[r_i][c_i] - prev.rot[r_i][c_i]) for r_i in range(3) for c_i in range(3))
+                if rot_diff < 0.05:
+                    report.findings.append(
+                        Finding(
+                            "ERROR",
+                            "DUPLICATE_PART",
+                            p.idx,
+                            f"Coincident duplicate part overlapping {_part_label(prev)}: {_part_label(p)}",
+                        )
+                    )
+        pos_buckets[key].append(p)
+
+    # 14c & 14d. Same-submodel single-pin bridge audit (unintended free-rotation / swivel detection)
+    if components:
+        main_comp_set = set(components[0])
+        adj_ids: dict[int, set[int]] = {i: set() for i in main_comp_set}
+        for e in edges:
+            if e.a in main_comp_set and e.b in main_comp_set:
+                adj_ids[e.a].add(e.b)
+                adj_ids[e.b].add(e.a)
+
+        frictionless_through = {"3673", "32556"}
+        frictionless_half = {"4274"}
+        friction_pins = {"2780", "6558", "89678"}
+        candidate_pin_parts = frictionless_through | frictionless_half | friction_pins
+        rot_parts = TIRE_PARTS | RIM_PARTS | set(GEAR_SPECS.keys()) | {"4185", "2819"}
+        spacers = {"18654", "62462", "3713", "32123b"}
+
+        # Iterative O(V + E) Tarjan articulation-point DFS (handles 2000+ part models without recursion limits)
+        root_node = min(main_comp_set)
+        tin: dict[int, int] = {root_node: 0}
+        low: dict[int, int] = {root_node: 0}
+        parent: dict[int, int] = {root_node: -1}
+        articulation_points: set[int] = set()
+        root_children = 0
+        timer = 1
+        dfs_stack: list[tuple[int, list[int], int]] = [(root_node, list(adj_ids[root_node]), 0)]
+        while dfs_stack:
+            u, nbr_list, ni = dfs_stack[-1]
+            if ni < len(nbr_list):
+                dfs_stack[-1] = (u, nbr_list, ni + 1)
+                v = nbr_list[ni]
+                if v == parent[u]:
+                    continue
+                if v not in tin:
+                    parent[v] = u
+                    tin[v] = low[v] = timer
+                    timer += 1
+                    dfs_stack.append((v, list(adj_ids[v]), 0))
+                else:
+                    if tin[v] < low[u]:
+                        low[u] = tin[v]
+            else:
+                dfs_stack.pop()
+                pu = parent[u]
+                if pu != -1:
+                    if low[u] < low[pu]:
+                        low[pu] = low[u]
+                    if pu == root_node:
+                        root_children += 1
+                    elif low[u] >= tin[pu]:
+                        articulation_points.add(pu)
+        if root_children >= 2:
+            articulation_points.add(root_node)
+
+        for p in parts:
+            if p.idx not in articulation_points or p.part not in candidate_pin_parts:
+                continue
+            # Collect each detached branch when removing this articulation-point pin
+            nbrs = [v for v in adj_ids[p.idx] if v != p.idx]
+            if len(nbrs) < 2:
+                continue
+            seen_b: set[int] = {p.idx, nbrs[0]}
+            q_b = deque([nbrs[0]])
+            while q_b:
+                u = q_b.popleft()
+                for v in adj_ids[u]:
+                    if v not in seen_b:
+                        seen_b.add(v)
+                        q_b.append(v)
+            if len(seen_b) == len(main_comp_set):
+                continue
+
+            # Collect each detached branch
+            remaining = main_comp_set - seen_b
+            branch_a = seen_b - {p.idx}
+            branches: list[set[int]] = [branch_a]
+            rem_seen: set[int] = set()
+            for start in sorted(remaining):
+                if start in rem_seen:
+                    continue
+                br: set[int] = {start}
+                rem_seen.add(start)
+                qb2 = deque([start])
+                while qb2:
+                    u = qb2.popleft()
+                    for v in adj_ids[u]:
+                        if v in remaining and v not in rem_seen:
+                            rem_seen.add(v)
+                            br.add(v)
+                            qb2.append(v)
+                branches.append(br)
+            branches.sort(key=len, reverse=True)
+            primary_subs = {parts[i].submodel for i in branches[0]}
+
+            for small in branches[1:]:
+                if len(small) == 1 and parts[next(iter(small))].part in spacers:
+                    continue
+                small_subs = {parts[i].submodel for i in small}
+                same_sub = bool(primary_subs & small_subs)
+                if not same_sub:
+                    continue  # Cross-submodel kinematic pivot (hinge/crank/link) is intentional
+                has_rot = any(parts[i].part in rot_parts for i in small)
+                if has_rot:
+                    continue  # Wheel/gear/pulley on pin is intentional rotation
+                sample_names = ", ".join(f"{parts[i].part}" for i in sorted(small)[:4])
+                if p.part in frictionless_through:
+                    report.findings.append(
+                        Finding(
+                            "ERROR",
+                            "FRICTIONLESS_PIN_FREE_SPIN",
+                            p.idx,
+                            f"Rigid same-submodel assembly ({len(small)} pcs: {sample_names}) hangs solely on 1 frictionless pin {_part_label(p)} — use friction pin (2780/6558) + second bracing pin!",
+                        )
+                    )
+                elif p.part in frictionless_half and len(small) >= 2:
+                    sev = "WARN" if strict_rigidity else "INFO"
+                    report.findings.append(
+                        Finding(
+                            sev,
+                            "SINGLE_HALF_PIN_STUD_MOUNT",
+                            p.idx,
+                            f"Same-submodel assembly ({len(small)} pcs: {sample_names}) mounts via 1 frictionless 4274 half-pin {_part_label(p)} — prefer 89678 friction half-pin or 2-point brace for zero rotation",
+                        )
+                    )
+                elif p.part in friction_pins and len(small) >= 6:
+                    sev = "WARN" if strict_rigidity else "INFO"
+                    report.findings.append(
+                        Finding(
+                            sev,
+                            "SINGLE_PIN_SWIVEL_RISK",
+                            p.idx,
+                            f"Large same-submodel assembly ({len(small)} pcs: {sample_names}) relies on only 1 friction pin {_part_label(p)} — consider a second pin or stud lock against torque swivel",
+                        )
+                    )
 
     return report
 
@@ -1818,6 +2005,7 @@ def main() -> int:
     ap.add_argument("--dof", action="append", default=None, help="Limit --sweep-dof to specific slider ID(s) for fast dev (repeatable)")
     ap.add_argument("--collide", action="store_true", help="Also run 3D triangle-mesh collision check via lego_inspector")
     ap.add_argument("--inspector-bin", type=Path, default=None, help="Path to lego_inspector binary (auto-built from tools/lego_inspector.cpp if omitted)")
+    ap.add_argument("--strict-rigidity", action="store_true", help="Promote single-half-pin stud mounts & large single-friction-pin swivel risks from INFO to WARN")
     ap.add_argument("--verbose", "-v", action="store_true", help="Show INFO findings too")
     args = ap.parse_args()
 
@@ -1840,7 +2028,11 @@ def main() -> int:
             print(f"KINEMATIC DOF SWEEP: {mpath.name} + {args.rig.name} ({len(evaluated)} poses)")
             print("=" * 80)
             for label, vals, posed_parts in evaluated:
-                rep = verify_parts_connections(posed_parts, model_name=f"{mpath.name}[{label}]")
+                rep = verify_parts_connections(
+                    posed_parts,
+                    model_name=f"{mpath.name}[{label}]",
+                    strict_rigidity=args.strict_rigidity,
+                )
                 vp = {(min(e.a, e.b), max(e.a, e.b)) for e in rep.edges}
                 cols = check_pose_collisions_inspector(posed_parts, inspector_bin, vp) if (args.collide and inspector_bin) else []
                 errs, warns = rep.errors, rep.warnings
@@ -1859,7 +2051,12 @@ def main() -> int:
                 total_audits += 1
         else:
             parts = parse_mpd(mpath)
-            rep = verify_parts_connections(parts, model_name=mpath.name, is_standalone_impl=mpath.name.startswith("impl_"))
+            rep = verify_parts_connections(
+                parts,
+                model_name=mpath.name,
+                is_standalone_impl=mpath.name.startswith("impl_"),
+                strict_rigidity=args.strict_rigidity,
+            )
             print_report(rep, verbose=args.verbose)
             cols = []
             if args.collide and inspector_bin:
