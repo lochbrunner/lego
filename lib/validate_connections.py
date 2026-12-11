@@ -518,6 +518,7 @@ def get_antistud_spec(pid: str) -> AntiStudSpec | None:
         "3710":  AntiStudSpec(8, [(-30, 0), (-10, 0), (10, 0), (30, 0)], 40, 10),
         "3666":  AntiStudSpec(8, [(-50, 0), (-30, 0), (-10, 0), (10, 0), (30, 0), (50, 0)], 60, 10),
         "3460":  AntiStudSpec(8, [(-70 + 20 * i, 0) for i in range(8)], 80, 10),
+        "4477":  AntiStudSpec(8, [(-90 + 20 * i, 0) for i in range(10)], 100, 10),
         "60479": AntiStudSpec(8, [(-110 + 20 * i, 0) for i in range(12)], 120, 10),
         "3022":  AntiStudSpec(8, [(-10, -10), (10, -10), (-10, 10), (10, 10), (0, 0)], 20, 20),
         "3021":  AntiStudSpec(8, [(x, z) for x in (-20, 0, 20) for z in (-10, 10)] + [(-10, 0), (10, 0)], 30, 20),
@@ -568,6 +569,7 @@ def get_antistud_spec(pid: str) -> AntiStudSpec | None:
         "11477": AntiStudSpec(0, [(0, -10), (0, 10)], 10, 20),
         "15068": AntiStudSpec(0, [(-10, -10), (10, -10), (-10, 10), (10, 10), (0, 0)], 20, 20),
         "54200": AntiStudSpec(0, [(0, 0)], 10, 10),
+        "85984": AntiStudSpec(0, [(-10, 0), (10, 0)], 20, 10),
         "24201": AntiStudSpec(0, [(0, -10), (0, 10)], 10, 20),
         # Wedges 41747/41748 (y_bot = 24, exact asymmetric footprint X[-30..10]/[-10..30], Z[-100..20])
         "41747": AntiStudSpec(24, [(x, z) for x in (-20, 0) for z in (-90, -70, -50, -30, -10, 10)] + [(-10, z) for z in (-80, -60, -40, -20, 0)], 30, 100, False, (-30.0, 10.0), (-100.0, 20.0)),
@@ -1520,7 +1522,7 @@ def build_dof_sweep_poses(
         elif sid == "mower_clutch":
             samples = [0.0, 1.0]
         elif sid == "mower_fold_deg":
-            samples = [0.0, 25.0, 45.0, mx]
+            samples = [0.0, 25.0, 45.0, 54.0, 58.0, 60.0, 62.0, mx]
         elif sid == "hitch_deg":
             samples = [mn, mx * 0.5, mx]
         elif sid == "hood_open_deg":

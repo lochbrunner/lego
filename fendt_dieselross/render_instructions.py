@@ -95,8 +95,8 @@ BOOKS: tuple[BookSpec, ...] = (
             ),
             StepSpec(
                 "tractor_s10",
-                "12-Stud Bright-Red Mähbalken Cutter Bar, Knife & Swath Board",
-                "Bridge the Red hinge shoe to the 12-stud bright-Red cutter bar via a Red 3700 Technic brick and 24201 inverted skid shoe, attach all 11 Flat Silver finger guards, nest the reciprocating LBG serrated knife bar, and clip on the Red swath board & guide rod.",
+                "14-Stud Bright-Red Mähbalken Cutter Bar, Knife & Swath Board",
+                "Bridge the Red hinge shoe to the 14-stud bright-Red cutter bar via a Red 3700 Technic brick and 24201 inverted skid shoe, attach all 13 Flat Silver finger guards, nest the reciprocating LBG serrated knife bar, and clip on the Red swath board & guide rod.",
                 (("mower_bar_hinged", None, None), ("mower_knife_blade", None, None)),
                 44.0, 24.0,
             ),

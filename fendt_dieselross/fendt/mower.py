@@ -155,43 +155,48 @@ def build_mower_submodels(
     # Real inverted curved slope (24201) clicking directly into 3700 outer bottom anti-stud at (50, 14, 20) -> 0 overlap & 20+ LDU fold clearance!
     bar.add("24201", Color.RED, pos=(50, 14, 20), rot=IDENTITY, comment="Red inner curved grass skid shoe (inverted)")
 
-    # Long 11-Stud Cutter Bar Spine (local X = +60 .. +280 -> 10 LDU clear beyond 32523 hinge beam!)
+    # Long 13-Stud Cutter Bar Spine (local X = +60 .. +320 -> +2 studs longer so folded swath board cleanly clears front fender light!)
+    # Staggered DBG (1x10 + 1x3) & Red (1x3 + 1x10) seams interlock for rock-solid real-world rigidity!
     bar.add("3020", Color.RED, pos=(60, -18, 10), comment="Red shoe-to-bar lock plate 2x4")
-    bar.add("3460", Color.DARK_BLUISH_GRAY, pos=(140, -2, 0), comment="Mähbalken steel cutter spine inner 1x8")
-    bar.add("3623", Color.DARK_BLUISH_GRAY, pos=(250, -2, 0), comment="Mähbalken steel cutter spine outer 1x3")
-    bar.add("3460", Color.RED, pos=(140, -10, 0), comment="Bright Red Mähbalken bar cover inner 1x8")
-    bar.add("3623", Color.RED, pos=(250, -10, 0), comment="Bright Red Mähbalken bar cover outer 1x3")
+    bar.add("4477", Color.DARK_BLUISH_GRAY, pos=(160, -2, 0), comment="Mähbalken steel cutter spine inner 1x10")
+    bar.add("3623", Color.DARK_BLUISH_GRAY, pos=(290, -2, 0), comment="Mähbalken steel cutter spine outer 1x3")
+    bar.add("3623", Color.RED, pos=(90, -10, 0), comment="Bright Red Mähbalken bar cover inner 1x3")
+    bar.add("4477", Color.RED, pos=(220, -10, 0), comment="Bright Red Mähbalken bar cover outer 1x10")
     bar.add("4162", Color.RED, pos=(180, -18, 0), comment="Bright Red smooth top tile inner 1x8")
+    bar.add("3069b", Color.RED, pos=(280, -18, 0), comment="Bright Red smooth top tile outer 1x2")
 
-    # Row of 11 Flat Silver Metallic Mower Finger Guards (49668: teeth jutting forward along -Z!)
-    for idx in range(11):
+    # Row of 13 Flat Silver Metallic Mower Finger Guards (49668: teeth jutting forward along -Z!)
+    for idx in range(13):
         fx = 70.0 + idx * 20.0
         bar.add("49668", Color.FLAT_SILVER, pos=(fx, 8, 0), rot=IDENTITY, comment=f"Mower metallic finger guard #{idx+1}")
 
-    # Classic Bright RED Outer Divider Shoe & Real Bar-Clip Attached Swath Board ("Schwadbrett") — 100% clear of knife slide & folded fender!
-    bar.add("3021", Color.RED, pos=(280, -18, 20), rot=rot_y(90), comment="Red outer shoe base 2x3")
-    bar.add("11477", Color.RED, pos=(290, -18, 10), rot=IDENTITY, comment="Red outer crop divider nose 1x2")
-    bar.add("2540", Color.RED, pos=(280, -26, 40), rot=rot_y(180), comment="Outer shoe swath hinge bar")
-    # 2540 bar centerline at (280, -24, 60) -> 10 LDU clear behind 3021 (Z=+50); 61252 at (280, -26, 80) grips bar with 0.00 LDU error!
-    bar.add("61252", Color.RED, pos=(280, -26, 80), rot=IDENTITY, comment="Swath board hinge clip")
-    bar.add("3069b", Color.RED, pos=(290, -34, 80), rot=IDENTITY, comment="Classic Red swath board (Schwadbrett)")
-    # 11090 grips outer end of 2540 bar at (295, -24, 60) with local +Y sweeping up-and-slightly-back (160°) clear of folded fender!
+    # Classic Bright RED Outer Divider Shoe & Real Bar-Clip Attached Swath Board ("Schwadbrett") — 100% clear of knife slide & folded fender light!
+    bar.add("3021", Color.RED, pos=(320, -18, 20), rot=rot_y(90), comment="Red outer shoe base 2x3")
+    bar.add("11477", Color.RED, pos=(330, -18, 10), rot=IDENTITY, comment="Red outer crop divider nose 1x2")
+    bar.add("2540", Color.RED, pos=(320, -26, 40), rot=rot_y(180), comment="Outer shoe swath hinge bar")
+    # 2540 bar centerline at (320, -24, 60) -> 10 LDU clear behind 3021 (Z=+50); 61252 at (320, -26, 80) grips bar with 0.00 LDU error!
+    bar.add("61252", Color.RED, pos=(320, -26, 80), rot=IDENTITY, comment="Swath board hinge clip")
+    bar.add("3069b", Color.RED, pos=(330, -34, 80), rot=IDENTITY, comment="Classic Red swath board (Schwadbrett)")
+    # 11090 grips outer end of 2540 bar at (335, -24, 60) with local +Y sweeping up-and-slightly-back (160°) clear of folded fender!
     rod_rot = mat_mul(rot_x(160), rot_y(90))
-    bar.add("11090", Color.RED, pos=(295, -24, 60), rot=rod_rot, comment="Swath guide stick bar holder")
-    bar.add("30374", Color.RED, pos=(295, -33.397, 63.420), rot=rod_rot, comment="Red swath guide rod sweeping up-back")
+    bar.add("11090", Color.RED, pos=(335, -24, 60), rot=rod_rot, comment="Swath guide stick bar holder")
+    bar.add("30374", Color.RED, pos=(335, -33.397, 63.420), rot=rod_rot, comment="Red swath guide rod sweeping up-back")
 
     # =========================================================================
-    # 5. LONG 12-STUD RECIPROCATING SERRATED KNIFE BAR (Pinned directly to Pitman rod!)
+    # 5. LONG 14-STUD RECIPROCATING SERRATED KNIFE BAR (Pinned directly to Pitman rod!)
     # =========================================================================
     knife = proj.submodel("mower_knife_blade", "Reciprocating Serrated Mähbalken Knife Blade")
     subs["mower_knife_blade"] = knife
-    # Single continuous 1x12 LBG steel knife bar (60479) shifted +1.647 so 6541 real pin hole sits DEAD-ON world (131.647, -50, -220)!
+    # 1x12 (60479) + 1x2 (3023) LBG steel knife bar rigidly bridged across the seam by 1x2 30° slope (85984);
+    # 6541 real pin hole sits DEAD-ON world (131.647, -50, -220)!
     knife.add("6541", Color.LIGHT_BLUISH_GRAY, pos=(51.647, -26, -20), rot=IDENTITY, comment="Reciprocating knife head Technic brick 1x1")
     knife.add("3673", Color.LIGHT_BLUISH_GRAY, pos=(51.647, -16, -30), rot=AXLE_Z, comment="Knife head Pitman pivot pin")
-    knife.add("60479", Color.LIGHT_BLUISH_GRAY, pos=(161.647, -2, -20), comment="Continuous sliding steel knife bar 1x12")
+    knife.add("60479", Color.LIGHT_BLUISH_GRAY, pos=(161.647, -2, -20), comment="Continuous sliding steel knife bar inner 1x12")
+    knife.add("3023", Color.LIGHT_BLUISH_GRAY, pos=(301.647, -2, -20), comment="Sliding steel knife bar outer extension 1x2")
     for idx in range(10):
         kx = 71.647 + idx * 20.0
         knife.add("54200", Color.LIGHT_BLUISH_GRAY, pos=(kx, -2, -20), rot=rot_y(180), comment=f"Reciprocating knife tooth #{idx+1}")
+    knife.add("85984", Color.LIGHT_BLUISH_GRAY, pos=(281.647, -2, -20), rot=rot_y(180), comment="Reciprocating knife double tooth & seam bridge 1x2")
 
     # =========================================================================
     # ASSEMBLE MÄHBALKEN SUBMODELS INTO MAIN PROJECT
@@ -216,7 +221,7 @@ def build_mower_submodels(
         knife,
         pos=(S.X_MOWER_HINGE, S.Y_MOWER_HINGE, S.Z_MOWER),
         rot=rot_z(-mower_fold_deg),
-        comment="Reciprocating 12-stud Mähbalken serrated knife blade",
+        comment="Reciprocating 14-stud Mähbalken serrated knife blade",
     )
 
     return subs

@@ -74,7 +74,7 @@
 1 16 20 -94 -240 1 0 0 0 1 0 0 0 1 mower_pitman_rod.ldr
 0 // Long Bright-Red hinged right-side Mähbalken cutter bar
 1 16 80 -34 -200 1 0 0 0 1 0 0 0 1 mower_bar_hinged.ldr
-0 // Reciprocating 12-stud Mähbalken serrated knife blade
+0 // Reciprocating 14-stud Mähbalken serrated knife blade
 1 16 80 -34 -200 1 0 0 0 1 0 0 0 1 mower_knife_blade.ldr
 0 STEP
 0 // Stepped-side hinged Green Fendt Dieselross bonnet
@@ -882,16 +882,18 @@
 1 4 50 14 20 1 0 0 0 1 0 0 0 1 24201.dat
 0 // Red shoe-to-bar lock plate 2x4
 1 4 60 -18 10 1 0 0 0 1 0 0 0 1 3020.dat
-0 // Mähbalken steel cutter spine inner 1x8
-1 72 140 -2 0 1 0 0 0 1 0 0 0 1 3460.dat
+0 // Mähbalken steel cutter spine inner 1x10
+1 72 160 -2 0 1 0 0 0 1 0 0 0 1 4477.dat
 0 // Mähbalken steel cutter spine outer 1x3
-1 72 250 -2 0 1 0 0 0 1 0 0 0 1 3623.dat
-0 // Bright Red Mähbalken bar cover inner 1x8
-1 4 140 -10 0 1 0 0 0 1 0 0 0 1 3460.dat
-0 // Bright Red Mähbalken bar cover outer 1x3
-1 4 250 -10 0 1 0 0 0 1 0 0 0 1 3623.dat
+1 72 290 -2 0 1 0 0 0 1 0 0 0 1 3623.dat
+0 // Bright Red Mähbalken bar cover inner 1x3
+1 4 90 -10 0 1 0 0 0 1 0 0 0 1 3623.dat
+0 // Bright Red Mähbalken bar cover outer 1x10
+1 4 220 -10 0 1 0 0 0 1 0 0 0 1 4477.dat
 0 // Bright Red smooth top tile inner 1x8
 1 4 180 -18 0 1 0 0 0 1 0 0 0 1 4162.dat
+0 // Bright Red smooth top tile outer 1x2
+1 4 280 -18 0 1 0 0 0 1 0 0 0 1 3069b.dat
 0 // Mower metallic finger guard #1
 1 179 70 8 0 1 0 0 0 1 0 0 0 1 49668.dat
 0 // Mower metallic finger guard #2
@@ -914,20 +916,24 @@
 1 179 250 8 0 1 0 0 0 1 0 0 0 1 49668.dat
 0 // Mower metallic finger guard #11
 1 179 270 8 0 1 0 0 0 1 0 0 0 1 49668.dat
+0 // Mower metallic finger guard #12
+1 179 290 8 0 1 0 0 0 1 0 0 0 1 49668.dat
+0 // Mower metallic finger guard #13
+1 179 310 8 0 1 0 0 0 1 0 0 0 1 49668.dat
 0 // Red outer shoe base 2x3
-1 4 280 -18 20 0 0 1 0 1 0 -1 0 0 3021.dat
+1 4 320 -18 20 0 0 1 0 1 0 -1 0 0 3021.dat
 0 // Red outer crop divider nose 1x2
-1 4 290 -18 10 1 0 0 0 1 0 0 0 1 11477.dat
+1 4 330 -18 10 1 0 0 0 1 0 0 0 1 11477.dat
 0 // Outer shoe swath hinge bar
-1 4 280 -26 40 -1 0 0 0 1 0 0 0 -1 2540.dat
+1 4 320 -26 40 -1 0 0 0 1 0 0 0 -1 2540.dat
 0 // Swath board hinge clip
-1 4 280 -26 80 1 0 0 0 1 0 0 0 1 61252.dat
+1 4 320 -26 80 1 0 0 0 1 0 0 0 1 61252.dat
 0 // Classic Red swath board (Schwadbrett)
-1 4 290 -34 80 1 0 0 0 1 0 0 0 1 3069b.dat
+1 4 330 -34 80 1 0 0 0 1 0 0 0 1 3069b.dat
 0 // Swath guide stick bar holder
-1 4 295 -24 60 0 0 1 0.342 -0.9397 0 0.9397 0.342 0 11090.dat
+1 4 335 -24 60 0 0 1 0.342 -0.9397 0 0.9397 0.342 0 11090.dat
 0 // Red swath guide rod sweeping up-back
-1 4 295 -33.397 63.42 0 0 1 0.342 -0.9397 0 0.9397 0.342 0 30374.dat
+1 4 335 -33.397 63.42 0 0 1 0.342 -0.9397 0 0.9397 0.342 0 30374.dat
 0 NOFILE
 
 0 FILE mower_knife_blade.ldr
@@ -939,8 +945,10 @@
 1 71 51.647 -26 -20 1 0 0 0 1 0 0 0 1 6541.dat
 0 // Knife head Pitman pivot pin
 1 71 51.647 -16 -30 0 0 1 0 1 0 -1 0 0 3673.dat
-0 // Continuous sliding steel knife bar 1x12
+0 // Continuous sliding steel knife bar inner 1x12
 1 71 161.647 -2 -20 1 0 0 0 1 0 0 0 1 60479.dat
+0 // Sliding steel knife bar outer extension 1x2
+1 71 301.647 -2 -20 1 0 0 0 1 0 0 0 1 3023.dat
 0 // Reciprocating knife tooth #1
 1 71 71.647 -2 -20 -1 0 0 0 1 0 0 0 -1 54200.dat
 0 // Reciprocating knife tooth #2
@@ -961,6 +969,8 @@
 1 71 231.647 -2 -20 -1 0 0 0 1 0 0 0 -1 54200.dat
 0 // Reciprocating knife tooth #10
 1 71 251.647 -2 -20 -1 0 0 0 1 0 0 0 -1 54200.dat
+0 // Reciprocating knife double tooth & seam bridge 1x2
+1 71 281.647 -2 -20 -1 0 0 0 1 0 0 0 -1 85984.dat
 0 NOFILE
 
 0 FILE hood_hinged.ldr

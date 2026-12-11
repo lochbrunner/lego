@@ -1,15 +1,15 @@
 {
   "title": "Classic 1950s Fendt Dieselross F24 \u2014 Complete 5-Model LEGO Collection",
-  "total_pieces": 1206,
-  "unique_lots": 213,
+  "total_pieces": 1211,
+  "unique_lots": 215,
   "errors": 0,
   "warnings": 3,
   "models": [
     {
       "key": "tractor",
       "title": "Fendt Dieselross F24 + M\u00e4hbalken",
-      "pieces": 606,
-      "unique_lots": 154,
+      "pieces": 611,
+      "unique_lots": 156,
       "errors": 0,
       "warnings": 2
     },
@@ -321,6 +321,24 @@
       }
     },
     {
+      "part": "49668",
+      "ldraw_part": "49668",
+      "name": "Plate Special 1 x 1 with Tooth",
+      "color": "Flat Silver",
+      "rb_color": 179,
+      "bl_color": 95,
+      "hex": "#898788",
+      "qty": 13,
+      "element_id": "4625146",
+      "set_count": 102,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 13
+      }
+    },
+    {
       "part": "3713",
       "ldraw_part": "3713",
       "name": "Technic Bush",
@@ -414,24 +432,6 @@
       "models": {
         "tractor": 8,
         "kreiselheuer": 3
-      }
-    },
-    {
-      "part": "49668",
-      "ldraw_part": "49668",
-      "name": "Plate Special 1 x 1 with Tooth",
-      "color": "Flat Silver",
-      "rb_color": 179,
-      "bl_color": 95,
-      "hex": "#898788",
-      "qty": 11,
-      "element_id": "4625146",
-      "set_count": 102,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 11
       }
     },
     {
@@ -2254,6 +2254,24 @@
       }
     },
     {
+      "part": "3069b",
+      "ldraw_part": "3069b",
+      "name": "Tile 1 x 2 with Groove",
+      "color": "Red",
+      "rb_color": 4,
+      "bl_color": 5,
+      "hex": "#C91A09",
+      "qty": 2,
+      "element_id": "4178178",
+      "set_count": 1021,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 2
+      }
+    },
+    {
       "part": "3070b",
       "ldraw_part": "3070b",
       "name": "Tile 1 x 1 with Groove",
@@ -3192,6 +3210,24 @@
       }
     },
     {
+      "part": "3023",
+      "ldraw_part": "3023",
+      "name": "Plate 1 x 2",
+      "color": "Light Bluish Gray",
+      "rb_color": 71,
+      "bl_color": 86,
+      "hex": "#A0A5A9",
+      "qty": 1,
+      "element_id": "4211398",
+      "set_count": 1961,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 1
+      }
+    },
+    {
       "part": "3034",
       "ldraw_part": "3034",
       "name": "Plate 2 x 8",
@@ -3238,24 +3274,6 @@
       "qty": 1,
       "element_id": "6102990",
       "set_count": 120,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 1
-      }
-    },
-    {
-      "part": "3069b",
-      "ldraw_part": "3069b",
-      "name": "Tile 1 x 2 with Groove",
-      "color": "Red",
-      "rb_color": 4,
-      "bl_color": 5,
-      "hex": "#C91A09",
-      "qty": 1,
-      "element_id": "4178178",
-      "set_count": 1021,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
@@ -3400,42 +3418,6 @@
       "qty": 1,
       "element_id": "346026",
       "set_count": 1169,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 1
-      }
-    },
-    {
-      "part": "3460",
-      "ldraw_part": "3460",
-      "name": "Plate 1 x 8",
-      "color": "Dark Bluish Gray",
-      "rb_color": 72,
-      "bl_color": 85,
-      "hex": "#6C6E68",
-      "qty": 1,
-      "element_id": "4210998",
-      "set_count": 686,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 1
-      }
-    },
-    {
-      "part": "3460",
-      "ldraw_part": "3460",
-      "name": "Plate 1 x 8",
-      "color": "Red",
-      "rb_color": 4,
-      "bl_color": 5,
-      "hex": "#C91A09",
-      "qty": 1,
-      "element_id": "346021",
-      "set_count": 488,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
@@ -3714,6 +3696,42 @@
       }
     },
     {
+      "part": "4477",
+      "ldraw_part": "4477",
+      "name": "Plate 1 x 10",
+      "color": "Dark Bluish Gray",
+      "rb_color": 72,
+      "bl_color": 85,
+      "hex": "#6C6E68",
+      "qty": 1,
+      "element_id": "4210816",
+      "set_count": 439,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 1
+      }
+    },
+    {
+      "part": "4477",
+      "ldraw_part": "4477",
+      "name": "Plate 1 x 10",
+      "color": "Red",
+      "rb_color": 4,
+      "bl_color": 5,
+      "hex": "#C91A09",
+      "qty": 1,
+      "element_id": "447721",
+      "set_count": 271,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 1
+      }
+    },
+    {
       "part": "4599b",
       "ldraw_part": "4599b",
       "name": "Tap 1 x 1 without Hole in Spout",
@@ -3922,6 +3940,24 @@
       "qty": 1,
       "element_id": "6313493",
       "set_count": 85,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 1
+      }
+    },
+    {
+      "part": "85984",
+      "ldraw_part": "85984",
+      "name": "Brick Sloped 30\u00b0 1 x 2 x 2/3",
+      "color": "Light Bluish Gray",
+      "rb_color": 71,
+      "bl_color": 86,
+      "hex": "#A0A5A9",
+      "qty": 1,
+      "element_id": "4568637",
+      "set_count": 692,
       "max_year": 2026,
       "status": "OK",
       "note": "common",

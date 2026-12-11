@@ -31,7 +31,7 @@ FENDT_SITE = ModelSiteConfig(
     hero_description_html=(
         "Designed programmatically in LDraw and kinematically validated in Blender 5.3. "
         "Features exposed left-side drag-link steering (<em>Lenkstange</em>), a working 2-cylinder piston engine, "
-        "spinning rear PTO, self-locking worm-gear 3-point hitch, folding 12-stud <em>Mähbalken</em>, "
+        "spinning rear PTO, self-locking worm-gear 3-point hitch, folding 14-stud <em>Mähbalken</em>, "
         "and four quick-attach 1950s farm utilities."
     ),
     scale_badge="~1:11 Scale Functional MOC",
@@ -68,7 +68,7 @@ FENDT_SITE = ModelSiteConfig(
     ),
     gallery_items=(
         ("img/hero/fendt_v2_ref_front_left.png", "Fendt Dieselross F24 — Reference Front-Left 3/4 (Option B Slim Front Wheels)"),
-        ("img/hero/fendt_v2_front_right_mower.png", "12-Stud Bright-Red Mähbalken in Grass-Cutting Position"),
+        ("img/hero/fendt_v2_front_right_mower.png", "14-Stud Bright-Red Mähbalken in Grass-Cutting Position"),
         ("img/hero/fendt_v2_action_hood_hitch.png", "Stepped Bonnet Open (+52°), 2-Cyl Engine, Folded Mower & Raised 3-Point Hitch"),
         ("img/hero/fendt_v2_rear_open.png", "Airy Open Rear End — Hinged Fenders, Tubular Handrails, PTO & Worm-Gear Hitch"),
         ("img/hero/impl_kreiselheuer_lifted.png", "Kreiselheuer — Lifted Parallel on 3-Point Hitch"),
@@ -78,7 +78,7 @@ FENDT_SITE = ModelSiteConfig(
     ),
     hub_summary=(
         "Open-frame 1950s Fendt Dieselross F24 with exposed towball drag-link steering, 2-cylinder piston engine, "
-        "spinning rear PTO, worm-gear 3-point hitch, clutched & folding 12-stud Mähbalken, and four classic interchangeable "
+        "spinning rear PTO, worm-gear 3-point hitch, clutched & folding 14-stud Mähbalken, and four classic interchangeable "
         "rear farm implements (Kreiselheuer, Kartoffelroder, Volldrehpflug, Einachs-Kipper)."
     ),
 )
