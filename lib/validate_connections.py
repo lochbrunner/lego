@@ -522,8 +522,8 @@ def get_antistud_spec(pid: str) -> AntiStudSpec | None:
         "3022":  AntiStudSpec(8, [(-10, -10), (10, -10), (-10, 10), (10, 10), (0, 0)], 20, 20),
         "3021":  AntiStudSpec(8, [(x, z) for x in (-20, 0, 20) for z in (-10, 10)] + [(-10, 0), (10, 0)], 30, 20),
         "3020":  AntiStudSpec(8, [(x, z) for x in (-30, -10, 10, 30) for z in (-10, 10)] + [(-20, 0), (0, 0), (20, 0)], 40, 20),
-        "3709":  AntiStudSpec(8, [(x, z) for x in (-30, -10, 10, 30) for z in (-10, 10)], 40, 20),
-        "3709b": AntiStudSpec(8, [(x, z) for x in (-30, -10, 10, 30) for z in (-10, 10)], 40, 20),
+        "3709":  AntiStudSpec(8, [(x, z) for x in (-30, -10, 10, 30) for z in (-10, 10)] + [(-20, 0), (0, 0), (20, 0)], 40, 20),
+        "3709b": AntiStudSpec(8, [(x, z) for x in (-30, -10, 10, 30) for z in (-10, 10)] + [(-20, 0), (0, 0), (20, 0)], 40, 20),
         "3795":  AntiStudSpec(8, [(x, z) for x in (-50, -30, -10, 10, 30, 50) for z in (-10, 10)] + [(-40 + 20 * i, 0) for i in range(5)], 60, 20),
         "3034":  AntiStudSpec(8, [(x, z) for x in range(-70, 71, 20) for z in (-10, 10)] + [(x, 0) for x in range(-60, 61, 20)], 80, 20),
         "3032":  AntiStudSpec(8, [(x, z) for x in (-50, -30, -10, 10, 30, 50) for z in (-30, -10, 10, 30)] + [(x, z) for x in (-40, -20, 0, 20, 40) for z in (-20, 0, 20)], 60, 40),
@@ -1329,7 +1329,8 @@ def verify_parts_connections(
     # -------------------------------------------------------------------------
     # 13. DESIGN-RULE CHECKS (Ground clearance, PTO chain continuity, U-joint bisection)
     # -------------------------------------------------------------------------
-    # 13a. Front axle & steering tie-rod ground clearance (must stay >= 40 LDU above Y=0 ground!)
+    # 13a. Undercarriage & axle endpoint ground clearance (front axle/tie-rod >= 40 LDU; chassis/ram axles >= 28 LDU above Y=0!)
+    ground_tool_subs = {"mower_bar_hinged", "mower_knife_blade", "impl_plow_body", "impl_roder_frame", "impl_roder_spinner"}
     for p in parts:
         if p.submodel in ("steering_tierod", "front_axle_beam") and p.pos[1] > -40.0:
             report.findings.append(
@@ -1340,6 +1341,20 @@ def verify_parts_connections(
                     f"Low front undercarriage clearance (Y={p.pos[1]:.1f} > -40.0 LDU): {_part_label(p)}",
                 )
             )
+        aseg = AXLE_SEGMENTS.get(p.part)
+        if aseg and p.submodel not in ground_tool_subs and not p.submodel.startswith("impl_tedder_rotor"):
+            wp0 = to_world(p.pos, p.rot, aseg[0])
+            wp1 = to_world(p.pos, p.rot, aseg[1])
+            lowest_y = max(wp0[1], wp1[1])
+            if lowest_y > -28.0:
+                report.findings.append(
+                    Finding(
+                        "ERROR",
+                        "LOW_GROUND_CLEARANCE",
+                        p.idx,
+                        f"Axle end dips too close to ground (Y={lowest_y:.1f} > -28.0 LDU): {_part_label(p)}",
+                    )
+                )
 
     # 13b. Coupled PTO Zapfwelle drivetrain continuity (driveshaft_pto -> front_uj -> cardan -> rear_uj -> impl_*_pto)
     sub_edges: set[tuple[str, str]] = set()

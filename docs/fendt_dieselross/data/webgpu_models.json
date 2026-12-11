@@ -59,7 +59,7 @@
       "slug": "fendt_dieselross",
       "title": "Fendt + Einachs-Kipper (Tipping Trailer)",
       "subtitle": "829 pcs \u00b7 Coupled Hydraulic Tipping Wooden Trailer",
-      "pieces": 848,
+      "pieces": 843,
       "mpd": "../fendt_dieselross/models/fendt_with_kipper.mpd",
       "rig": "../fendt_dieselross/data/rig_kipper.json",
       "default_cam": [
@@ -111,7 +111,7 @@
       "slug": "fendt_dieselross",
       "title": "Standalone: Einachs-Kipper",
       "subtitle": "240 pcs \u00b7 Book 5 Implement",
-      "pieces": 240,
+      "pieces": 235,
       "mpd": "../fendt_dieselross/models/impl_kipper.mpd",
       "rig": "",
       "default_cam": [

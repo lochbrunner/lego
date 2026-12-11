@@ -7,7 +7,7 @@
 0 // Einachs-Kipper Green chassis
 1 16 0 0 0 1 0 0 0 1 0 0 0 1 impl_kipper_chassis.ldr
 0 // Einachs-Kipper hydraulic tipping ram
-1 16 0 -116 380 1 0 0 0 1 0 0 0 1 impl_kipper_ram.ldr
+1 16 0 -156 380 1 0 0 0 1 0 0 0 1 impl_kipper_ram.ldr
 0 // Einachs-Kipper matching Red wheels
 1 16 0 -74 440 1 0 0 0 1 0 0 0 1 impl_kipper_wheels.ldr
 0 // Einachs-Kipper wooden tipping bed & cargo
@@ -123,28 +123,18 @@
 1 0 30 -74 260 1 0 0 0 1 0 0 0 1 32062.dat
 0 // Jack crank Red handle
 1 4 40 -74 260 0 0 1 0 1 0 -1 0 0 3713.dat
-0 // Hydraulic cradle side hanger 3L
-1 72 -60 -94 380 0 -1 0 0 0 -1 1 0 0 32523.dat
-0 // Hydraulic cradle rail pin
-1 0 -50 -114 380 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Hydraulic cradle base coupler
-1 0 -40 -94 380 0 -1 0 1 0 0 0 0 1 15100.dat
-0 // Hydraulic cradle coupler pin
-1 0 -50 -94 380 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Hydraulic cradle side hanger 3L
-1 72 60 -94 380 0 -1 0 0 0 -1 1 0 0 32523.dat
-0 // Hydraulic cradle rail pin
-1 0 50 -114 380 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Hydraulic cradle base coupler
-1 0 40 -94 380 0 -1 0 1 0 0 0 0 1 15100.dat
-0 // Hydraulic cradle coupler pin
-1 0 50 -94 380 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Hydraulic ram lower guide bridge 5L
-1 72 0 -74 380 0 0 1 0 1 0 -1 0 0 32316.dat
-0 // Hydraulic cylinder base collar 2x2 round
-1 72 0 -92 380 1 0 0 0 1 0 0 0 1 4032.dat
+0 // Hydraulic cylinder rail mount brick 1x1
+1 72 -20 -124 380 0 0 1 0 1 0 -1 0 0 6541.dat
+0 // Hydraulic cylinder rail lock pin
+1 0 -30 -114 380 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Hydraulic cylinder rail mount brick 1x1
+1 72 20 -124 380 0 0 1 0 1 0 -1 0 0 6541.dat
+0 // Hydraulic cylinder rail lock pin
+1 0 30 -114 380 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Hydraulic cylinder mount plate 2x4
+1 72 0 -132 380 1 0 0 0 1 0 0 0 1 3709.dat
 0 // Tipping hydraulic cylinder barrel
-1 72 0 -116 380 1 0 0 0 1 0 0 0 1 3941.dat
+1 72 0 -156 380 1 0 0 0 1 0 0 0 1 3941.dat
 0 // Rear tipping hinge 7L axle
 1 71 0 -154 560 1 0 0 0 1 0 0 0 1 44294.dat
 0 // Rear lightbar vertical hanger 3L
@@ -525,8 +515,8 @@
 0 Name: impl_kipper_ram.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
-0 // Tipping hydraulic ram top cap
-1 71 0 -28 0 1 0 0 0 1 0 0 0 1 3062b.dat
-0 // Telescoping LBG hydraulic piston rod 7L
-1 71 0 42 0 0 -1 0 1 0 0 0 0 1 44294.dat
+0 // Tipping hydraulic ram top collar
+1 71 0 -10 0 1 0 0 0 0 -1 0 1 0 32123b.dat
+0 // Telescoping LBG hydraulic piston rod 5L
+1 71 0 35 0 0 -1 0 1 0 0 0 0 1 32073.dat
 0 NOFILE

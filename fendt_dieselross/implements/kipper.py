@@ -124,15 +124,12 @@ def build_kipper(
     chassis.add("32062", Color.BLACK, pos=(30, -74, 260), rot=AXLE_X, comment="Jack crank horizontal 2L stem axle")
     chassis.add("3713", Color.RED, pos=(40, -74, 260), rot=GEAR_X, comment="Jack crank Red handle")
 
-    # Physically Anchored Open-Center Hydraulic Cylinder Cradle (Z=+380, 40 LDU clear behind Z=320 connectors!)
+    # High-Clearance Hydraulic Cylinder Mount (6541 pinned directly into X=±40 Green main rails -> 3709 plate -> 3941 barrel!)
     for sx in (-1, 1):
-        chassis.add("32523", Color.DARK_BLUISH_GRAY, pos=(sx * 60, -94, 380), rot=BEAM_Y_HOLES_X, comment="Hydraulic cradle side hanger 3L")
-        chassis.add("2780", Color.BLACK, pos=(sx * 50, Y_COUPLER, 380), rot=AXLE_X, comment="Hydraulic cradle rail pin")
-        chassis.add("15100", Color.BLACK, pos=(sx * 40, -94, 380), rot=rot_z(90), comment="Hydraulic cradle base coupler")
-        chassis.add("2780", Color.BLACK, pos=(sx * 50, -94, 380), rot=AXLE_X, comment="Hydraulic cradle coupler pin")
-    chassis.add("32316", Color.DARK_BLUISH_GRAY, pos=(0, -74, 380), rot=BEAM_X_HOLES_Y, comment="Hydraulic ram lower guide bridge 5L")
-    chassis.add("4032", Color.DARK_BLUISH_GRAY, pos=(0, -92, 380), comment="Hydraulic cylinder base collar 2x2 round")
-    chassis.add("3941", Color.DARK_BLUISH_GRAY, pos=(0, -116, 380), comment="Tipping hydraulic cylinder barrel")
+        chassis.add("6541", Color.DARK_BLUISH_GRAY, pos=(sx * 20, -124, 380), rot=rot_y(90), comment="Hydraulic cylinder rail mount brick 1x1")
+        chassis.add("2780", Color.BLACK, pos=(sx * 30, Y_COUPLER, 380), rot=AXLE_X, comment="Hydraulic cylinder rail lock pin")
+    chassis.add("3709", Color.DARK_BLUISH_GRAY, pos=(0, -132, 380), comment="Hydraulic cylinder mount plate 2x4")
+    chassis.add("3941", Color.DARK_BLUISH_GRAY, pos=(0, -156, 380), comment="Tipping hydraulic cylinder barrel")
 
     # Rear Tipping Hinge 7L Axle spanning X = -70..+70 through BOTH Green hinge ears (X=±60) AND bed 3895 Technic rails (X=±40)!
     chassis.add("44294", Color.LIGHT_BLUISH_GRAY, pos=(0, Y_TIP_HINGE, Z_TIP_HINGE), rot=AXLE_X, comment="Rear tipping hinge 7L axle")
@@ -253,18 +250,18 @@ def build_kipper(
     gate.add("3010", Color.MEDIUM_NOUGAT, pos=(60, 54, 20), comment="Tailgate row 1 right 1x4")
 
     # =========================================================================
-    # 5. TELESCOPING HYDRAULIC TIPPING RAM (Seated cleanly atop 3941 barrel & guided through open center!)
+    # 5. TELESCOPING HYDRAULIC TIPPING RAM (High ground clearance: Y=-169..-69 -> 69 LDU above ground!)
     # =========================================================================
     ram = proj.submodel("impl_kipper_ram", "Telescoping Chrome Hydraulic Tipping Piston Rod")
     subs["impl_kipper_ram"] = ram
-    # 3062b cap sits 4 LDU clear above 3941 barrel (global Y=-144..-120); 7L 44294 rod stays guided in 32316+4032+3941 up to 42° tip!
-    ram.add("3062b", Color.LIGHT_BLUISH_GRAY, pos=(0, -28, 0), comment="Tipping hydraulic ram top cap")
-    ram.add("44294", Color.LIGHT_BLUISH_GRAY, pos=(0, 42, 0), rot=AXLE_Y, comment="Telescoping LBG hydraulic piston rod 7L")
+    # 32123b half-bush cap sits at world Y=-171..-161 (1 LDU clear of both 3941 studs -160 & bed floor -172); 5L 32073 -> 71 LDU ground clearance!
+    ram.add("32123b", Color.LIGHT_BLUISH_GRAY, pos=(0, -10, 0), rot=GEAR_Y, comment="Tipping hydraulic ram top collar")
+    ram.add("32073", Color.LIGHT_BLUISH_GRAY, pos=(0, 35, 0), rot=AXLE_Y, comment="Telescoping LBG hydraulic piston rod 5L")
 
     if attach_to_main:
         proj.main.step()
         proj.main.add_submodel(chassis, pos=(0, 0, z_offset), comment="Einachs-Kipper Green chassis")
-        proj.main.add_submodel(ram, pos=(0, -116, 380 + z_offset), comment="Einachs-Kipper hydraulic tipping ram")
+        proj.main.add_submodel(ram, pos=(0, -156, 380 + z_offset), comment="Einachs-Kipper hydraulic tipping ram")
         proj.main.add_submodel(wheels, pos=(0, Y_TRAILER_AXLE, Z_TRAILER_AXLE + z_offset), comment="Einachs-Kipper matching Red wheels")
         proj.main.add_submodel(
             bed,
