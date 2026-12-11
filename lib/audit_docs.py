@@ -33,6 +33,7 @@ import socket
 import struct
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.parse
 import urllib.request
@@ -322,49 +323,95 @@ def _audit_pages_chrome(
         s.bind(("127.0.0.1", 0))
         cdp_port = s.getsockname()[1]
 
-    proc = subprocess.Popen(
-        [
-            chrome_bin,
-            "--headless=new",
-            "--no-sandbox",
-            "--disable-gpu",
-            "--disable-dev-shm-usage",
-            "--window-size=1280,900",
-            f"--remote-debugging-port={cdp_port}",
-            "about:blank",
-        ],
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-    )
-    try:
-        ws_url = None
-        for _ in range(50):
-            try:
-                tabs = json.loads(urllib.request.urlopen(f"http://127.0.0.1:{cdp_port}/json", timeout=2).read())
-                matches = [t["webSocketDebuggerUrl"] for t in tabs if t.get("type") == "page" and t.get("webSocketDebuggerUrl")]
-                if matches:
-                    ws_url = matches[0]
-                    break
-            except Exception:
-                pass
-            time.sleep(0.15)
-        if not ws_url:
-            report.findings.append(
-                DocsFinding("ERROR", "CHROME_CDP_FAILED", "chrome", "Could not attach CDP to headless Chrome")
-            )
-            return
-
-        cdp = _CDPClient(ws_url)
+    with tempfile.TemporaryDirectory(prefix="lego_audit_chrome_") as tmp_profile:
+        proc = subprocess.Popen(
+            [
+                chrome_bin,
+                "--headless=new",
+                "--no-sandbox",
+                "--disable-gpu",
+                "--disable-dev-shm-usage",
+                "--no-first-run",
+                "--no-default-browser-check",
+                f"--user-data-dir={tmp_profile}",
+                "--remote-allow-origins=*",
+                "--window-size=1280,900",
+                f"--remote-debugging-port={cdp_port}",
+                "about:blank",
+            ],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.PIPE,
+            text=True,
+        )
         try:
-            cdp.call("Page.enable")
-            for html_path in html_paths:
-                # 1) Navigate cleanly and wait for Chrome's authoritative Page.loadEventFired event!
-                cdp.call("Page.navigate", {"url": html_path.resolve().as_uri()})
-                cdp.wait_event("Page.loadEventFired", timeout_s=45.0)
+            ws_url = None
+            for _ in range(60):
+                if proc.poll() is not None:
+                    break
+                try:
+                    tabs = json.loads(urllib.request.urlopen(f"http://127.0.0.1:{cdp_port}/json", timeout=2).read())
+                    matches = [t["webSocketDebuggerUrl"] for t in tabs if t.get("type") == "page" and t.get("webSocketDebuggerUrl")]
+                    if matches:
+                        ws_url = matches[0]
+                        break
+                except Exception:
+                    pass
+                time.sleep(0.2)
+            if not ws_url:
+                err_tail = ""
+                try:
+                    proc.terminate()
+                    _, stderr_txt = proc.communicate(timeout=3)
+                    err_tail = f" ({stderr_txt.strip()[:220]})" if stderr_txt else ""
+                except Exception:
+                    pass
+                report.findings.append(
+                    DocsFinding("ERROR", "CHROME_CDP_FAILED", "chrome", f"Could not attach CDP to headless Chrome{err_tail}")
+                )
+                return
 
-                # 2) Force-load any visible lazy images deterministically by detaching loading="lazy" + cycling src
-                cdp.eval("""
-                    (() => {
+            cdp = _CDPClient(ws_url)
+            try:
+                cdp.call("Page.enable")
+                for html_path in html_paths:
+                    # 1) Navigate cleanly and wait for Chrome's authoritative Page.loadEventFired event!
+                    cdp.call("Page.navigate", {"url": html_path.resolve().as_uri()})
+                    cdp.wait_event("Page.loadEventFired", timeout_s=45.0)
+
+                    # 2) Force-load any visible lazy images deterministically by detaching loading="lazy" + cycling src
+                    cdp.eval("""
+                        (() => {
+                            const isVisible = el => {
+                                let cur = el;
+                                while (cur && cur.nodeType === 1) {
+                                    if (getComputedStyle(cur).display === 'none') return false;
+                                    cur = cur.parentElement;
+                                }
+                                return true;
+                            };
+                            const promises = [];
+                            for (const img of document.images) {
+                                const raw = img.getAttribute('src') || '';
+                                if (!raw || raw.startsWith('data:')) continue;
+                                if (!isVisible(img)) continue;
+                                if (img.complete && img.naturalWidth > 0) continue;
+                                img.removeAttribute('loading');
+                                img.loading = 'eager';
+                                promises.push(new Promise(resolve => {
+                                    let done = false;
+                                    const fin = () => { if (!done) { done = true; resolve(); } };
+                                    img.addEventListener('load', fin, {once: true});
+                                    img.addEventListener('error', fin, {once: true});
+                                    img.setAttribute('src', '');
+                                    img.setAttribute('src', raw);
+                                    setTimeout(fin, 20000);
+                                }));
+                            }
+                            return Promise.all(promises).then(() => true);
+                        })()
+                    """)
+
+                    res = cdp.eval("""(() => {
                         const isVisible = el => {
                             let cur = el;
                             while (cur && cur.nodeType === 1) {
@@ -373,137 +420,106 @@ def _audit_pages_chrome(
                             }
                             return true;
                         };
-                        const promises = [];
+                        const broken = [];
                         for (const img of document.images) {
                             const raw = img.getAttribute('src') || '';
                             if (!raw || raw.startsWith('data:')) continue;
                             if (!isVisible(img)) continue;
-                            if (img.complete && img.naturalWidth > 0) continue;
-                            img.removeAttribute('loading');
-                            img.loading = 'eager';
-                            promises.push(new Promise(resolve => {
-                                let done = false;
-                                const fin = () => { if (!done) { done = true; resolve(); } };
-                                img.addEventListener('load', fin, {once: true});
-                                img.addEventListener('error', fin, {once: true});
-                                img.setAttribute('src', '');
-                                img.setAttribute('src', raw);
-                                setTimeout(fin, 20000);
-                            }));
+                            if (!img.complete || img.naturalWidth === 0) broken.push(raw);
                         }
-                        return Promise.all(promises).then(() => true);
-                    })()
-                """)
-
-                res = cdp.eval("""(() => {
-                    const isVisible = el => {
-                        let cur = el;
-                        while (cur && cur.nodeType === 1) {
-                            if (getComputedStyle(cur).display === 'none') return false;
-                            cur = cur.parentElement;
-                        }
-                        return true;
-                    };
-                    const broken = [];
-                    for (const img of document.images) {
-                        const raw = img.getAttribute('src') || '';
-                        if (!raw || raw.startsWith('data:')) continue;
-                        if (!isVisible(img)) continue;
-                        if (!img.complete || img.naturalWidth === 0) broken.push(raw);
-                    }
-                    const pages = Array.from(document.querySelectorAll('section.page'));
-                    const overflows = [];
-                    pages.forEach((pg, idx) => {
-                        const ph = pg.scrollHeight - pg.clientHeight;
-                        const pw = pg.scrollWidth - pg.clientWidth;
-                        if (ph > 3 || pw > 3) overflows.push({page: idx + 1, cls: 'section.page', dy: ph, dx: pw});
-                        for (const el of pg.querySelectorAll('.step-cell, .c-substeps, .c-ss-card, .c-dual-pane')) {
-                            const dy = el.scrollHeight - el.clientHeight;
-                            const dx = el.scrollWidth - el.clientWidth;
-                            if (dy > 3 || dx > 3) {
-                                const num = el.closest('.step-cell')?.querySelector('.c-num')?.textContent || '';
-                                overflows.push({page: idx + 1, step: num, cls: el.className, dy, dx});
+                        const pages = Array.from(document.querySelectorAll('section.page'));
+                        const overflows = [];
+                        pages.forEach((pg, idx) => {
+                            const ph = pg.scrollHeight - pg.clientHeight;
+                            const pw = pg.scrollWidth - pg.clientWidth;
+                            if (ph > 3 || pw > 3) overflows.push({page: idx + 1, cls: 'section.page', dy: ph, dx: pw});
+                            for (const el of pg.querySelectorAll('.step-cell, .c-substeps, .c-ss-card, .c-dual-pane')) {
+                                const dy = el.scrollHeight - el.clientHeight;
+                                const dx = el.scrollWidth - el.clientWidth;
+                                if (dy > 3 || dx > 3) {
+                                    const num = el.closest('.step-cell')?.querySelector('.c-num')?.textContent || '';
+                                    overflows.push({page: idx + 1, step: num, cls: el.className, dy, dx});
+                                }
                             }
-                        }
-                    });
-                    return {
-                        totalImages: document.images.length,
-                        broken,
-                        pageCount: pages.length,
-                        overflows,
-                    };
-                })()""")
+                        });
+                        return {
+                            totalImages: document.images.length,
+                            broken,
+                            pageCount: pages.length,
+                            overflows,
+                        };
+                    })()""")
 
-                report.chrome_pages_checked += 1
-                if not isinstance(res, dict):
-                    report.findings.append(
-                        DocsFinding("ERROR", "CHROME_EVAL_FAILED", html_path.name, "Runtime.evaluate returned empty payload")
-                    )
-                    continue
-
-                expected_pages = len(
-                    re.findall(r'<section\b[^>]*class="[^"]*\bpage\b', html_path.read_text(encoding="utf-8", errors="ignore"))
-                )
-                loaded_pages = int(res.get("pageCount", 0))
-                if expected_pages > 0 and loaded_pages != expected_pages:
-                    report.findings.append(
-                        DocsFinding(
-                            "ERROR", "INCOMPLETE_DOM_LOAD", html_path.name,
-                            f"Chrome loaded only {loaded_pages}/{expected_pages} <section class='page'> elements!",
+                    report.chrome_pages_checked += 1
+                    if not isinstance(res, dict):
+                        report.findings.append(
+                            DocsFinding("ERROR", "CHROME_EVAL_FAILED", html_path.name, "Runtime.evaluate returned empty payload")
                         )
-                    )
-                if loaded_pages > 0:
-                    report.print_page_counts[html_path.name] = loaded_pages
+                        continue
 
-                for src in res.get("broken") or []:
-                    report.findings.append(
-                        DocsFinding("ERROR", "BROKEN_DOM_IMAGE", html_path.name, f"Broken <img> in rendered DOM: '{src}'")
+                    expected_pages = len(
+                        re.findall(r'<section\b[^>]*class="[^"]*\bpage\b', html_path.read_text(encoding="utf-8", errors="ignore"))
                     )
-                for ov in res.get("overflows") or []:
-                    report.findings.append(
-                        DocsFinding(
-                            "ERROR", "PRINT_LAYOUT_OVERFLOW", html_path.name,
-                            f"Page {ov.get('page')} ({ov.get('cls')}, step={ov.get('step', '-')}) overflows by dy={ov.get('dy')}px, dx={ov.get('dx')}px",
-                        )
-                    )
-
-                if screenshots_dir is not None and loaded_pages > 0:
-                    screenshots_dir.mkdir(parents=True, exist_ok=True)
-                    chosen = sample_pages or sorted({1, max(1, loaded_pages // 4), max(1, loaded_pages // 2), max(1, (3 * loaded_pages) // 4), loaded_pages})
-                    for pnum in chosen:
-                        if pnum < 1 or pnum > loaded_pages:
-                            continue
-                        rect = cdp.eval(f"""(() => {{
-                            const pg = document.querySelectorAll('section.page')[{pnum - 1}];
-                            if (!pg) return null;
-                            pg.scrollIntoView();
-                            const r = pg.getBoundingClientRect();
-                            return {{x: r.left + window.scrollX, y: r.top + window.scrollY, width: r.width, height: r.height}};
-                        }})()""")
-                        if rect:
-                            shot = cdp.call(
-                                "Page.captureScreenshot",
-                                {
-                                    "format": "png",
-                                    "clip": {
-                                        "x": rect["x"], "y": rect["y"],
-                                        "width": rect["width"], "height": rect["height"],
-                                        "scale": 1.2,
-                                    },
-                                    "captureBeyondViewport": True,
-                                },
+                    loaded_pages = int(res.get("pageCount", 0))
+                    if expected_pages > 0 and loaded_pages != expected_pages:
+                        report.findings.append(
+                            DocsFinding(
+                                "ERROR", "INCOMPLETE_DOM_LOAD", html_path.name,
+                                f"Chrome loaded only {loaded_pages}/{expected_pages} <section class='page'> elements!",
                             )
-                            out_png = screenshots_dir / f"{html_path.stem}_p{pnum:03d}.png"
-                            out_png.write_bytes(base64.b64decode(shot["data"]))
-                            report.screenshots.append(out_png)
+                        )
+                    if loaded_pages > 0:
+                        report.print_page_counts[html_path.name] = loaded_pages
+
+                    for src in res.get("broken") or []:
+                        report.findings.append(
+                            DocsFinding("ERROR", "BROKEN_DOM_IMAGE", html_path.name, f"Broken <img> in rendered DOM: '{src}'")
+                        )
+                    for ov in res.get("overflows") or []:
+                        report.findings.append(
+                            DocsFinding(
+                                "ERROR", "PRINT_LAYOUT_OVERFLOW", html_path.name,
+                                f"Page {ov.get('page')} ({ov.get('cls')}, step={ov.get('step', '-')}) overflows by dy={ov.get('dy')}px, dx={ov.get('dx')}px",
+                            )
+                        )
+
+                    if screenshots_dir is not None and loaded_pages > 0:
+                        screenshots_dir.mkdir(parents=True, exist_ok=True)
+                        chosen = sample_pages or sorted({1, max(1, loaded_pages // 4), max(1, loaded_pages // 2), max(1, (3 * loaded_pages) // 4), loaded_pages})
+                        for pnum in chosen:
+                            if pnum < 1 or pnum > loaded_pages:
+                                continue
+                            rect = cdp.eval(f"""(() => {{
+                                const pg = document.querySelectorAll('section.page')[{pnum - 1}];
+                                if (!pg) return null;
+                                pg.scrollIntoView();
+                                const r = pg.getBoundingClientRect();
+                                return {{x: r.left + window.scrollX, y: r.top + window.scrollY, width: r.width, height: r.height}};
+                            }})()""")
+                            if rect:
+                                shot = cdp.call(
+                                    "Page.captureScreenshot",
+                                    {
+                                        "format": "png",
+                                        "clip": {
+                                            "x": rect["x"], "y": rect["y"],
+                                            "width": rect["width"], "height": rect["height"],
+                                            "scale": 1.2,
+                                        },
+                                        "captureBeyondViewport": True,
+                                    },
+                                )
+                                out_png = screenshots_dir / f"{html_path.stem}_p{pnum:03d}.png"
+                                out_png.write_bytes(base64.b64decode(shot["data"]))
+                                report.screenshots.append(out_png)
+            finally:
+                cdp.close()
         finally:
-            cdp.close()
-    finally:
-        proc.terminate()
-        try:
-            proc.wait(timeout=4)
-        except Exception:
-            proc.kill()
+            proc.terminate()
+            try:
+                proc.wait(timeout=4)
+            except Exception:
+                proc.kill()
 
 
 def audit_docs_dir(
