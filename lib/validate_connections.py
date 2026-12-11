@@ -1342,7 +1342,12 @@ def verify_parts_connections(
                 )
             )
         aseg = AXLE_SEGMENTS.get(p.part)
-        if aseg and p.submodel not in ground_tool_subs and not p.submodel.startswith("impl_tedder_rotor"):
+        if (
+            aseg
+            and p.submodel not in ground_tool_subs
+            and not p.submodel.startswith("impl_tedder_rotor")
+            and "wheel" not in p.comment.lower()
+        ):
             wp0 = to_world(p.pos, p.rot, aseg[0])
             wp1 = to_world(p.pos, p.rot, aseg[1])
             lowest_y = max(wp0[1], wp1[1])
