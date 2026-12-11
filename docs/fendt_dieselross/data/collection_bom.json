@@ -1,6 +1,6 @@
 {
   "title": "Classic 1950s Fendt Dieselross F24 \u2014 Complete 5-Model LEGO Collection",
-  "total_pieces": 1234,
+  "total_pieces": 1243,
   "unique_lots": 227,
   "errors": 0,
   "warnings": 2,
@@ -8,7 +8,7 @@
     {
       "key": "tractor",
       "title": "Fendt Dieselross F24 + M\u00e4hbalken",
-      "pieces": 629,
+      "pieces": 637,
       "unique_lots": 165,
       "errors": 0,
       "warnings": 2
@@ -40,7 +40,7 @@
     {
       "key": "kipper",
       "title": "Einachs-Kipper (Tipping Wooden Trailer)",
-      "pieces": 243,
+      "pieces": 244,
       "unique_lots": 52,
       "errors": 0,
       "warnings": 1
@@ -55,14 +55,14 @@
       "rb_color": 0,
       "bl_color": 11,
       "hex": "#05131D",
-      "qty": 200,
+      "qty": 196,
       "element_id": "4121715",
       "set_count": 4142,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
-        "tractor": 72,
+        "tractor": 68,
         "kreiselheuer": 47,
         "kartoffelroder": 37,
         "drehpflug": 24,
@@ -77,7 +77,7 @@
       "rb_color": 0,
       "bl_color": 11,
       "hex": "#05131D",
-      "qty": 81,
+      "qty": 82,
       "element_id": "6073231",
       "set_count": 331,
       "max_year": 2026,
@@ -88,7 +88,7 @@
         "kreiselheuer": 23,
         "kartoffelroder": 18,
         "drehpflug": 7,
-        "kipper": 12
+        "kipper": 13
       }
     },
     {
@@ -117,14 +117,14 @@
       "rb_color": 2,
       "bl_color": 6,
       "hex": "#237841",
-      "qty": 32,
+      "qty": 30,
       "element_id": "6007973",
       "set_count": 30,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
-        "tractor": 19,
+        "tractor": 17,
         "kipper": 13
       }
     },
@@ -337,6 +337,24 @@
       }
     },
     {
+      "part": "6632",
+      "ldraw_part": "6632",
+      "name": "Technic Beam 1 x 3 Thin",
+      "color": "Green",
+      "rb_color": 2,
+      "bl_color": 6,
+      "hex": "#237841",
+      "qty": 12,
+      "element_id": "6036557",
+      "set_count": 11,
+      "max_year": 2023,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 12
+      }
+    },
+    {
       "part": "3004",
       "ldraw_part": "3004",
       "name": "Brick 1 x 2",
@@ -509,25 +527,6 @@
       }
     },
     {
-      "part": "32316",
-      "ldraw_part": "32316",
-      "name": "Technic Beam 1 x 5 Thick",
-      "color": "Green",
-      "rb_color": 2,
-      "bl_color": 6,
-      "hex": "#237841",
-      "qty": 9,
-      "element_id": "6036569",
-      "set_count": 7,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 8,
-        "kipper": 1
-      }
-    },
-    {
       "part": "15573",
       "ldraw_part": "15573",
       "name": "Plate Special 1 x 2 with 1 Stud with Groove and Inside Stud Holder (Jumper)",
@@ -670,6 +669,24 @@
       "models": {
         "tractor": 2,
         "kreiselheuer": 6
+      }
+    },
+    {
+      "part": "32316",
+      "ldraw_part": "32316",
+      "name": "Technic Beam 1 x 5 Thick",
+      "color": "Green",
+      "rb_color": 2,
+      "bl_color": 6,
+      "hex": "#237841",
+      "qty": 8,
+      "element_id": "6036569",
+      "set_count": 7,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 8
       }
     },
     {
@@ -898,6 +915,26 @@
       }
     },
     {
+      "part": "43093",
+      "ldraw_part": "43093",
+      "name": "Technic Axle Pin with Friction Ridges Lengthwise",
+      "color": "Blue",
+      "rb_color": 1,
+      "bl_color": 7,
+      "hex": "#0055BF",
+      "qty": 7,
+      "element_id": "4225927",
+      "set_count": 2767,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 5,
+        "drehpflug": 1,
+        "kipper": 1
+      }
+    },
+    {
       "part": "44294",
       "ldraw_part": "44294",
       "name": "Technic Axle 7",
@@ -1086,24 +1123,6 @@
       }
     },
     {
-      "part": "6632",
-      "ldraw_part": "6632",
-      "name": "Technic Beam 1 x 3 Thin",
-      "color": "Green",
-      "rb_color": 2,
-      "bl_color": 6,
-      "hex": "#237841",
-      "qty": 6,
-      "element_id": "6036557",
-      "set_count": 11,
-      "max_year": 2023,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 6
-      }
-    },
-    {
       "part": "87087",
       "ldraw_part": "87087",
       "name": "Brick Special 1 x 1 with Stud on 1 Side",
@@ -1156,6 +1175,44 @@
       "note": "common",
       "models": {
         "tractor": 5
+      }
+    },
+    {
+      "part": "32140",
+      "ldraw_part": "32140",
+      "name": "Technic Beam 2 x 4 L-Shape Thick",
+      "color": "Dark Bluish Gray",
+      "rb_color": 72,
+      "bl_color": 85,
+      "hex": "#6C6E68",
+      "qty": 5,
+      "element_id": "6271830",
+      "set_count": 161,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "drehpflug": 4,
+        "kipper": 1
+      }
+    },
+    {
+      "part": "3706",
+      "ldraw_part": "3706",
+      "name": "Technic Axle 6",
+      "color": "Black",
+      "rb_color": 0,
+      "bl_color": 11,
+      "hex": "#05131D",
+      "qty": 5,
+      "element_id": "370626",
+      "set_count": 1459,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 3,
+        "kipper": 2
       }
     },
     {
@@ -1376,24 +1433,6 @@
         "tractor": 2,
         "drehpflug": 1,
         "kipper": 1
-      }
-    },
-    {
-      "part": "32140",
-      "ldraw_part": "32140",
-      "name": "Technic Beam 2 x 4 L-Shape Thick",
-      "color": "Dark Bluish Gray",
-      "rb_color": 72,
-      "bl_color": 85,
-      "hex": "#6C6E68",
-      "qty": 4,
-      "element_id": "6271830",
-      "set_count": 161,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "drehpflug": 4
       }
     },
     {
@@ -1841,25 +1880,6 @@
       }
     },
     {
-      "part": "3706",
-      "ldraw_part": "3706",
-      "name": "Technic Axle 6",
-      "color": "Black",
-      "rb_color": 0,
-      "bl_color": 11,
-      "hex": "#05131D",
-      "qty": 3,
-      "element_id": "370626",
-      "set_count": 1459,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 1,
-        "kipper": 2
-      }
-    },
-    {
       "part": "3710",
       "ldraw_part": "3710",
       "name": "Plate 1 x 4",
@@ -1870,6 +1890,24 @@
       "qty": 3,
       "element_id": "371024",
       "set_count": 989,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 3
+      }
+    },
+    {
+      "part": "3713",
+      "ldraw_part": "3713",
+      "name": "Technic Bush",
+      "color": "Light Bluish Gray",
+      "rb_color": 71,
+      "bl_color": 86,
+      "hex": "#A0A5A9",
+      "qty": 3,
+      "element_id": "4211622",
+      "set_count": 1013,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
@@ -1912,26 +1950,6 @@
       "models": {
         "tractor": 2,
         "drehpflug": 1
-      }
-    },
-    {
-      "part": "43093",
-      "ldraw_part": "43093",
-      "name": "Technic Axle Pin with Friction Ridges Lengthwise",
-      "color": "Blue",
-      "rb_color": 1,
-      "bl_color": 7,
-      "hex": "#0055BF",
-      "qty": 3,
-      "element_id": "4225927",
-      "set_count": 2767,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 1,
-        "drehpflug": 1,
-        "kipper": 1
       }
     },
     {
@@ -3782,24 +3800,6 @@
       "qty": 1,
       "element_id": "6167700",
       "set_count": 211,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 1
-      }
-    },
-    {
-      "part": "3713",
-      "ldraw_part": "3713",
-      "name": "Technic Bush",
-      "color": "Light Bluish Gray",
-      "rb_color": 71,
-      "bl_color": 86,
-      "hex": "#A0A5A9",
-      "qty": 1,
-      "element_id": "4211622",
-      "set_count": 1013,
       "max_year": 2026,
       "status": "OK",
       "note": "common",

@@ -154,26 +154,34 @@
 1 0 20 -134 -120 1 0 0 0 0 -1 0 1 0 15100.dat
 0 // Driveshaft rear bearing 3L lock pin
 1 0 20 -134 -110 0 0 1 0 1 0 -1 0 0 2780.dat
-0 // Green engine crank bearing 3L
-1 2 0 -174 -200 0 0 1 1 0 0 0 1 0 32523.dat
+0 // Green engine crank bearing thin 1x3
+1 2 -20 -174 -195 0 0 1 1 0 0 0 1 0 6632.dat
 0 // Crank bearing perp connector
 1 0 -20 -174 -220 -1 0 0 0 0 -1 0 -1 0 15100.dat
-0 // Crank bearing lock pin
-1 0 -20 -174 -210 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Crank bulkhead axle-pin
+1 1 -20 -174 -210 0 0 -1 0 1 0 1 0 0 43093.dat
+0 // Green engine cradle upright thin 1x3
+1 2 -20 -174 -205 1 0 0 0 0 -1 0 1 0 6632.dat
 0 // Crank bearing perp connector
 1 0 20 -174 -220 1 0 0 0 0 -1 0 1 0 15100.dat
-0 // Crank bearing lock pin
-1 0 20 -174 -210 0 0 1 0 1 0 -1 0 0 2780.dat
-0 // Green engine crank bearing 3L
-1 2 0 -174 -320 0 0 1 1 0 0 0 1 0 32523.dat
+0 // Crank bulkhead axle-pin
+1 1 20 -174 -210 0 0 -1 0 1 0 1 0 0 43093.dat
+0 // Green engine cradle upright thin 1x3
+1 2 20 -174 -205 1 0 0 0 0 -1 0 1 0 6632.dat
+0 // Green engine crank bearing thin 1x3
+1 2 -20 -174 -325 0 0 1 1 0 0 0 1 0 6632.dat
 0 // Crank bearing perp connector
 1 0 -20 -174 -340 -1 0 0 0 0 -1 0 -1 0 15100.dat
-0 // Crank bearing lock pin
-1 0 -20 -174 -330 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Crank bulkhead axle-pin
+1 1 -20 -174 -330 0 0 -1 0 1 0 1 0 0 43093.dat
+0 // Green engine cradle upright thin 1x3
+1 2 -20 -174 -315 1 0 0 0 0 -1 0 1 0 6632.dat
 0 // Crank bearing perp connector
 1 0 20 -174 -340 1 0 0 0 0 -1 0 1 0 15100.dat
-0 // Crank bearing lock pin
-1 0 20 -174 -330 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Crank bulkhead axle-pin
+1 1 20 -174 -330 0 0 -1 0 1 0 1 0 0 43093.dat
+0 // Green engine cradle upright thin 1x3
+1 2 20 -174 -315 1 0 0 0 0 -1 0 1 0 6632.dat
 0 // Green engine cradle rail 9L
 1 2 -40 -174 -260 0 -1 0 1 0 0 0 0 1 40490.dat
 0 // Engine cradle front lock pin
@@ -404,6 +412,14 @@
 1 72 -10 -256 -270 0 0 1 0 1 0 -1 0 0 2412b.dat
 0 // Valve cover cooling fins R
 1 72 10 -256 -270 0 0 1 0 1 0 -1 0 0 2412b.dat
+0 // Engine block 6L cradle tie axle
+1 0 -20 -214 -260 0 0 1 0 1 0 -1 0 0 3706.dat
+0 // Engine tie axle rear spacer bush
+1 71 -20 -214 -220 1 0 0 0 1 0 0 0 1 3713.dat
+0 // Engine block 6L cradle tie axle
+1 0 20 -214 -260 0 0 1 0 1 0 -1 0 0 3706.dat
+0 // Engine tie axle rear spacer bush
+1 71 20 -214 -220 1 0 0 0 1 0 0 0 1 3713.dat
 0 NOFILE
 
 0 FILE engine_crank.ldr

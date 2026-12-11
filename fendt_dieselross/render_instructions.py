@@ -29,7 +29,7 @@ MODELS = MODEL_DIR / "models"
 
 BOOKS: tuple[BookSpec, ...] = (
     # =========================================================================
-    # BOOK 1 — Fendt Dieselross F24 + Mähbalken (631 pcs, 42 crisp steps)
+    # BOOK 1 — Fendt Dieselross F24 + Mähbalken (637 pcs, 42 crisp steps)
     # =========================================================================
     BookSpec(
         book_id="tractor",
@@ -49,10 +49,10 @@ BOOKS: tuple[BookSpec, ...] = (
                 "Lock both green 3×5 L-beams and outer 5L rear axle trumpets directly onto the 5×7 differential frame using four black 3L friction pins.",
                 (
                     ("chassis_frame", 0, 1),
-                    ("chassis_frame", 49, 51),
-                    ("chassis_frame", 52, 54),
-                    ("chassis_frame", 57, 59),
-                    ("chassis_frame", 60, 62),
+                    ("chassis_frame", 53, 55),
+                    ("chassis_frame", 56, 58),
+                    ("chassis_frame", 61, 63),
+                    ("chassis_frame", 64, 66),
                 ),
                 214.0, 26.0,
                 title_de="Differentialrahmen & Achstrichter",
@@ -68,11 +68,11 @@ BOOKS: tuple[BookSpec, ...] = (
                 (
                     ("chassis_frame", 3, 5),
                     ("chassis_frame", 15, 17),
-                    ("chassis_frame", 51, 52),
-                    ("chassis_frame", 54, 57),
-                    ("chassis_frame", 59, 60),
-                    ("chassis_frame", 62, 65),
-                    ("chassis_frame", 44, 49),
+                    ("chassis_frame", 55, 56),
+                    ("chassis_frame", 58, 61),
+                    ("chassis_frame", 63, 64),
+                    ("chassis_frame", 66, 69),
+                    ("chassis_frame", 48, 53),
                 ),
                 -40.0, 26.0,
                 title_de="Obere 15L-Hauptträger & Querstrebe",
@@ -114,25 +114,29 @@ BOOKS: tuple[BookSpec, ...] = (
             ),
             StepSpec(
                 "tractor_s05",
-                "Upper Engine Cradle & Crankshaft Bearings",
-                "Pin both upper 9L engine cradle rails onto the front tie posts and lock the front and rear crankshaft bearing cross-bars between them.",
-                (("chassis_frame", 30, 44),),
+                "Upper Engine Cradle & U-Frame Bulkheads",
+                "Build the rear U-frame bulkhead from three thin 1×3 green beams, two blue axle-pins, and two black couplers (1). Mirror the front U-frame bulkhead (uprights facing inward) and pin both between the twin 9L green engine cradle rails onto the front tie posts.",
+                (("chassis_frame", 37, 48),),
                 -40.0, 26.0,
-                title_de="Oberer Motorträger & Kurbelwellenlager",
-                note_de="Obere 9L-Motorträger an den vorderen Stützen befestigen und vorderes sowie hinteres Kurbelwellenlager dazwischen einpinnen.",
+                title_de="Oberer Motorträger & U-Lagerböcke",
+                note_de="Hinteres U-Lager aus drei dünnen grünen 1×3-Liftarmen, zwei blauen Achspins und schwarzen Verbindern bauen (1). Vorderes U-Lager spiegelbildlich (Stützen nach innen) zwischen beiden grünen 9L-Motorträgern einpinnen.",
+                substeps=(
+                    SubStepSpec((("chassis_frame", 30, 37),), -40.0, 24.0, focus_zoom=0.72),
+                ),
                 arrow_dir=(0, 1, 0),
                 detail_cam=(-38.0, 32.0),
+                page_span=2,
             ),
             StepSpec(
                 "tractor_s06",
                 "Driver Footrests & 3L Lock Pins",
                 "Assemble two identical footrest pads and lock both directly through the lower chassis rails using black 3L friction pins.",
-                (("chassis_frame", 69, 73),),
+                (("chassis_frame", 73, 77),),
                 -44.0, 26.0,
                 title_de="Fußrasten & 3L-Haltepins",
                 note_de="Zwei identische Fußrasten aufbauen und links wie rechts mit je einem 3L-Pin fest im unteren Längsträger verankern.",
                 substeps=(
-                    SubStepSpec((("chassis_frame", 65, 69),), -45.0, 26.0, focus_zoom=0.72),
+                    SubStepSpec((("chassis_frame", 69, 73),), -45.0, 26.0, focus_zoom=0.72),
                 ),
                 callout_qty=2,
                 arrow_dir=(1, 0, 0),
@@ -142,13 +146,13 @@ BOOKS: tuple[BookSpec, ...] = (
                 "tractor_s07",
                 "Rigid 2-Pin Front Axle Bolster",
                 "Build the green front bolster with two 1×1 Technic bricks and lock it rigidly between both 9L nose spines with TWO black 3L pins (zero wobble!).",
-                (("chassis_frame", 75, 77),),
+                (("chassis_frame", 79, 81),),
                 -38.0, 22.0,
                 title_de="Verdrehsicherer Vorderachsbock (2 Pins)",
                 note_de="Den grünen Vorderachsbock vorab zusammenstecken und mit ZWEI 3L-Pins verdrehsicher zwischen den 9L-Vorderträgern befestigen.",
                 substeps=(
                     SubStepSpec(
-                        (("chassis_frame", 73, 75), ("chassis_frame", 77, 80)),
+                        (("chassis_frame", 77, 79), ("chassis_frame", 81, 84)),
                         -38.0, 22.0,
                         focus_zoom=0.76,
                     ),
@@ -182,12 +186,12 @@ BOOKS: tuple[BookSpec, ...] = (
                 "tractor_s09",
                 "Rear 3-Point Hitch Tower",
                 "Build left and right 7L hitch uprights with their upper braces and top-link ears, and pin both onto the rear upper 3L extensions.",
-                (("chassis_frame", 90, 97),),
+                (("chassis_frame", 94, 101),),
                 212.0, 24.0,
                 title_de="Heck-Kraftheber-Turm",
                 note_de="Linke und rechte 7L-Kraftheber-Stütze mit Strebe und Oberlenker-Aufnahme vorab bauen und hinten am Rahmen anpinnen.",
                 substeps=(
-                    SubStepSpec((("chassis_frame", 83, 90),), 218.0, 24.0, focus_zoom=0.78),
+                    SubStepSpec((("chassis_frame", 87, 94),), 218.0, 24.0, focus_zoom=0.78),
                 ),
                 callout_qty=2,
                 arrow_dir=(0, 1, 0),
@@ -197,7 +201,7 @@ BOOKS: tuple[BookSpec, ...] = (
                 "tractor_s10",
                 "Worm-Gear Top Bearing Box",
                 "Assemble the open upper bearing cage on top of the hitch tower to house the self-locking worm gear.",
-                (("chassis_frame", 97, 111),),
+                (("chassis_frame", 101, 115),),
                 214.0, 28.0,
                 title_de="Schneckengetriebe-Kasten oben",
                 note_de="Den oberen Lagerrahmen für das Schneckengetriebe direkt oben auf den Kraftheber-Turm setzen.",
@@ -249,12 +253,15 @@ BOOKS: tuple[BookSpec, ...] = (
             # --- 4. 2-Cylinder Dieselross Engine (Merged with 3 Inline Sub-Steps + Clear 2nd Black 4L Axle!) ---
             StepSpec(
                 "tractor_s14",
-                "Build 2-Cyl Engine Core & Lock Rear 4L Crank Axle",
-                "Build the 180° crankshaft (1), snap on both conrods and yellow pistons (2), and slide both cylinders + green valve cover over them (3). Drop the block into the cradle and slide the REAR black 4L axle + grey 16T gear through the rear bearing into cylinder 1!",
-                (("engine_crank", 3, 5),),
+                "Build 2-Cyl Engine Core, Lock Twin 6L Tie Axles & Rear 4L Crank Axle",
+                "Build the 180° crankshaft (1), snap on both conrods and yellow pistons (2), and slide both cylinders + green valve cover over them (3). Drop the engine core between the U-frame bulkheads, hold both grey bushes behind cylinder 1, slide the TWO black 6L tie axles straight through both uprights + cylinder lugs, and thread the REAR black 4L crank axle + grey 16T gear into cylinder 1!",
+                (
+                    ("engine_crank", 3, 5),
+                    ("engine_block", 5, 9),
+                ),
                 -42.0, 26.0,
-                title_de="2-Zylinder-Motor bauen & hintere 4L-Kurbelachse einfädeln",
-                note_de="Erst 180°-Kurbelwelle (1), Pleuel & Kolben (2) und Zylinder + Ventildeckel (3) zusammenbauen. Motor von oben einsetzen und die HINTERE schwarze 4L-Achse samt 16Z-Zahnrad durch das hintere Lager einschieben!",
+                title_de="2-Zylinder-Motor bauen, mit zwei 6L-Achsen sichern & hintere 4L-Achse einfädeln",
+                note_de="Erst 180°-Kurbelwelle (1), Pleuel & Kolben (2) und Zylinder + Ventildeckel (3) zusammenbauen. Motor zwischen die U-Lagerböcke setzen, beide grauen Buchsen hinter Zylinder 1 halten, ZWEI schwarze 6L-Achsen durch Stützen + Zylinderaugen schieben und die HINTERE 4L-Kurbelachse samt 16Z-Zahnrad einfädeln!",
                 substeps=(
                     SubStepSpec((("engine_crank", 0, 3),), -42.0, 24.0, focus_zoom=0.72),
                     SubStepSpec(
@@ -268,7 +275,7 @@ BOOKS: tuple[BookSpec, ...] = (
                         arrow_dir=(0, 1, 0),
                         focus_zoom=0.75,
                     ),
-                    SubStepSpec((("engine_block", None, None),), -42.0, 24.0, arrow_dir=(0, 1, 0), focus_zoom=0.78),
+                    SubStepSpec((("engine_block", 0, 5),), -42.0, 24.0, arrow_dir=(0, 1, 0), focus_zoom=0.78),
                 ),
                 arrow_dir=(0, 0, -1),
                 detail_cam=(-46.0, 28.0),
@@ -354,7 +361,7 @@ BOOKS: tuple[BookSpec, ...] = (
                 "tractor_s19",
                 "Mount Complete Front Axle & Front Tow Clevis",
                 "Slide the finished pendular front axle's 3L center pivot straight through the green bolster, and cap the front tip of the axle with the green tow clevis, blue axle-pin, and red cap.",
-                (("chassis_frame", 80, 83),),
+                (("chassis_frame", 84, 87),),
                 -38.0, 18.0,
                 title_de="Komplette Vorderachse & Front-Zugmaul anbauen",
                 note_de="Die fertige Pendel-Vorderachse mit dem 3L-Bolzen in den Vorderachsbock einschieben und vorn das grüne Zugmaul samt blauem Achspin + roter Halbbuchse aufstecken.",
@@ -1372,7 +1379,7 @@ BOOKS: tuple[BookSpec, ...] = (
     ),
 
     # =========================================================================
-    # BOOK 5 — Einachs-Kipper (Tipping Wooden Trailer — 243 pcs, 13 solid steps!)
+    # BOOK 5 — Einachs-Kipper (Tipping Wooden Trailer — 244 pcs, 13 solid steps!)
     # =========================================================================
     BookSpec(
         book_id="kipper",
@@ -1392,7 +1399,7 @@ BOOKS: tuple[BookSpec, ...] = (
                 (
                     ("impl_kipper_chassis", 0, 7),
                     ("impl_kipper_chassis", 8, 10),
-                    ("impl_kipper_chassis", 52, 55),
+                    ("impl_kipper_chassis", 53, 56),
                 ),
                 -42.0, 24.0,
                 title_de="Ackerschiene, feste Zugöse (3749) & Stützfuß",
@@ -1403,22 +1410,22 @@ BOOKS: tuple[BookSpec, ...] = (
             ),
             StepSpec(
                 "kipper_s02",
-                "Twin 15L Green Chassis Rails & Retained 6L Drawbar Cross-Axles",
-                "Build TWO mirrored 15L green main rails with rear tipping hinge ear and braced lower axle hangers (1). Place the green 3L center tongue between them and lock rails + tongue + front splice solidly together using TWO 6L cross-axles, four retainer half-bushes, and the lower 5L spreader tie!",
+                "Twin 15L Green Chassis Rails & Triangulated 6L Drawbar Tie",
+                "Build TWO mirrored 15L green main rails with rear tipping hinge ear and braced lower axle hangers (1). Place the green 3L center tongue between them and lock rails + tongue + front splice solidly together using TWO 6L cross-axles, four retainer half-bushes, three black couplers, and the dark-grey 2×4 L-beam spreader tie underneath!",
                 (
                     ("impl_kipper_chassis", 19, 28),
                     ("impl_kipper_chassis", 7, 8),
-                    ("impl_kipper_chassis", 28, 37),
+                    ("impl_kipper_chassis", 28, 38),
                 ),
                 -44.0, 26.0,
                 title_de="Beide 15L-Rahmenträger & 6L-Deichselachsen (2×)",
-                note_de="ZWEI spiegelbildliche 15L-Rahmenträger mit Kipplager & Achshaltern vorab bauen (1). Mittlere 3L-Zunge einsetzen und Rahmen + Deichsel mit ZWEI 6L-Querachsen, vier Halbbuchsen und dem 5L-Unterriegel fest verbinden!",
+                note_de="ZWEI spiegelbildliche 15L-Rahmenträger mit Kipplager & Achshaltern vorab bauen (1). Mittlere 3L-Zunge einsetzen und Rahmen + Deichsel mit ZWEI 6L-Querachsen, vier Halbbuchsen, drei schwarzen Verbindern und dem grauen 2×4-L-Unterriegel verdrehsicher verbinden!",
                 substeps=(
                     SubStepSpec((("impl_kipper_chassis", 10, 19),), 222.0, 24.0, focus_zoom=0.80),
                 ),
                 callout_qty=2,
                 arrow_dir=(1, 0, 0),
-                detail_cam=(-42.0, 28.0),
+                detail_cam=(-38.0, -28.0),
                 detail_zoom=1.15,
                 page_span=2,
             ),
@@ -1426,7 +1433,7 @@ BOOKS: tuple[BookSpec, ...] = (
                 "kipper_s03",
                 "Three Green Frame Crossbeams",
                 "Snap the front, middle, and rear green 3L crossbeams and their six black 15100 couplers squarely between both 15L chassis rails.",
-                (("impl_kipper_chassis", 37, 52),),
+                (("impl_kipper_chassis", 38, 53),),
                 218.0, 28.0,
                 title_de="Drei grüne Rahmen-Querstreben",
                 note_de="Vordere, mittlere und hintere grüne 3L-Querstreben mit schwarzen 15100-Verbindern zwischen beiden 15L-Längsträgern einsetzen.",
@@ -1438,12 +1445,12 @@ BOOKS: tuple[BookSpec, ...] = (
                 "kipper_s04",
                 "Hydraulic Tipping Cylinder & Retained 8L Hinge Axle",
                 "Build the dark-grey hydraulic cylinder base + barrel (1) and drop the telescoping 5L grey piston rod + top collar inside (2). Pin the cylinder assembly between the chassis rails and thread the rear 8L tipping hinge axle through both green hinge ears with outer retainer half-bushes.",
-                (("impl_kipper_chassis", 61, 64),),
+                (("impl_kipper_chassis", 62, 65),),
                 216.0, 26.0,
                 title_de="Hydraulikzylinder & gesicherte 8L-Kippachse",
                 note_de="Hydraulikzylinder-Sockel & Zylinderrohr (1) mit Ausfahrkolben + Buchse (2) zusammenstecken, zwischen die Träger pinnen und hinten die 8L-Kippachse mit zwei Halbbuchsen sichern.",
                 substeps=(
-                    SubStepSpec((("impl_kipper_chassis", 55, 61),), 216.0, 26.0, focus_zoom=0.72),
+                    SubStepSpec((("impl_kipper_chassis", 56, 62),), 216.0, 26.0, focus_zoom=0.72),
                     SubStepSpec((("impl_kipper_ram", None, None),), 216.0, 24.0, arrow_dir=(0, 1, 0), focus_zoom=0.74),
                 ),
                 arrow_dir=(0, 1, 0),
@@ -1455,13 +1462,13 @@ BOOKS: tuple[BookSpec, ...] = (
                 "kipper_s05",
                 "Rear Bumper, Tail Lights & White License Plate",
                 "Build TWO mirrored black rear light pods: hanger + bumper plate (1) and SNOT brick + red brake light + amber turn signal (2). Pin both onto the rear tipping hinge pins and bridge them with the white 1×3 license plate!",
-                (("impl_kipper_chassis", 75, 87),),
+                (("impl_kipper_chassis", 76, 88),),
                 210.0, 18.0,
                 title_de="Heckstoßstange, Rücklichter (2×) & Kennzeichen",
                 note_de="ZWEI spiegelbildliche Heckleuchten-Träger mit Halter (1) sowie Bremslicht & Blinker (2) bauen, hinten links und rechts anpinnen und mittig mit dem weißen 1×3-Kennzeichen verbinden.",
                 substeps=(
-                    SubStepSpec((("impl_kipper_chassis", 64, 70),), 212.0, 20.0, focus_zoom=0.74),
-                    SubStepSpec((("impl_kipper_chassis", 70, 75),), 212.0, 20.0, arrow_dir=(0, 0, 1), focus_zoom=0.76),
+                    SubStepSpec((("impl_kipper_chassis", 65, 71),), 212.0, 20.0, focus_zoom=0.74),
+                    SubStepSpec((("impl_kipper_chassis", 71, 76),), 212.0, 20.0, arrow_dir=(0, 0, 1), focus_zoom=0.76),
                 ),
                 callout_qty=2,
                 arrow_dir=(0, 0, -1),

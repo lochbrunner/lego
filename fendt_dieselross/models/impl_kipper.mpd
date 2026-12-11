@@ -77,8 +77,8 @@
 1 2 40 -74 440 0 -1 0 1 0 0 0 0 1 32523.dat
 0 // Axle brace lower lock pin
 1 0 50 -74 460 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Drawbar lower spreader tie 5L
-1 2 0 -94 300 0 0 1 0 1 0 -1 0 0 32316.dat
+0 // Drawbar lower 2x4 L-beam spreader tie
+1 72 -40 -94 300 0 0 1 0 1 0 -1 0 0 32140.dat
 0 // Drawbar-to-rails 6L lock cross-axle
 1 0 0 -114 280 1 0 0 0 1 0 0 0 1 3706.dat
 0 // Drawbar cross-axle retainer half-bush
@@ -95,6 +95,8 @@
 1 0 -20 -114 300 0 -1 0 1 0 0 0 0 1 15100.dat
 0 // Drawbar spreader vertical pin coupler
 1 0 20 -114 300 0 -1 0 1 0 0 0 0 1 15100.dat
+0 // Drawbar front spreader vertical pin coupler
+1 0 20 -114 280 0 -1 0 1 0 0 0 0 1 15100.dat
 0 // Trailer front crossbeam 3L
 1 2 0 -114 340 0 0 1 1 0 0 0 1 0 32523.dat
 0 // Trailer front crossbeam 3L perp connector

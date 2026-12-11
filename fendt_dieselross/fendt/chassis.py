@@ -116,13 +116,18 @@ def build_chassis_submodels(
 
     # Inner cross-bearings along the 3-stud channel (100% clear of gears & throws!)
     _add_perp_crossbar_z(frame, Color.GREEN, S.Y_RAIL_LOW, -100.0, z_pin_dir=-1, comment="Driveshaft rear bearing 3L")
-    # Engine crank bearings at Z=-200 (15100 at -220, 10 LDU clear of Z=-250 cyl 1!) & Z=-320 (15100 at -340, clear of Z=-290 cyl 2!)
-    for z_eng, zdir in ((-200.0, -1), (-320.0, -1)):
-        frame.add("32523", Color.GREEN, pos=(0, S.Y_CRANK, z_eng), rot=BEAM_X_HOLES_Z, comment="Green engine crank bearing 3L")
+    # Twin U-frame engine cradle bulkheads (Z=-205/-195 & Z=-325/-315) using thin 1x3 beams (6632) + snapped 43093 axle-pins:
+    # bottom horizontal 6632 holds the crank bearing at Y=-174, while vertical 6632 uprights rise 2 studs to Y=-214
+    # to lock both 2850b engine cylinders solidly into the chassis via twin 6L tie axles (zero slide / zero wobble!).
+    ROT_6632_X_HZ = ((0.0, 0.0, 1.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0))  # Hole axis +Z, beam runs +X from (0,0,0)
+    ROT_6632_Y_HZ = ((1.0, 0.0, 0.0), (0.0, 0.0, -1.0), (0.0, 1.0, 0.0))  # Hole axis +Z, beam runs UP (-Y) from (0,0,0)
+    for z_conn, z_horiz, z_vert in ((-220.0, -195.0, -205.0), (-340.0, -325.0, -315.0)):
+        frame.add("6632", Color.GREEN, pos=(-20, S.Y_CRANK, z_horiz), rot=ROT_6632_X_HZ, comment="Green engine crank bearing thin 1x3")
         for sx in (-1, 1):
             rot_c = PIN15100_PX_HZ if sx > 0 else PIN15100_NX_HZ
-            frame.add("15100", Color.BLACK, pos=(sx * 20, S.Y_CRANK, z_eng + zdir * 20), rot=rot_c, comment="Crank bearing perp connector")
-            frame.add("2780", Color.BLACK, pos=(sx * 20, S.Y_CRANK, z_eng + zdir * 10), rot=AXLE_Z, comment="Crank bearing lock pin")
+            frame.add("15100", Color.BLACK, pos=(sx * 20, S.Y_CRANK, z_conn), rot=rot_c, comment="Crank bearing perp connector")
+            frame.add("43093", Color.BLUE, pos=(sx * 20, S.Y_CRANK, z_conn + 10.0), rot=rot_y(-90), comment="Crank bulkhead axle-pin")
+            frame.add("6632", Color.GREEN, pos=(sx * 20, S.Y_CRANK, z_vert), rot=ROT_6632_Y_HZ, comment="Green engine cradle upright thin 1x3")
     for sx in (-1, 1):
         # Upper engine cradle rail at X=±40, Y=-174, Z=-260 (9L Green: Z=-340..-180 -> carries Z=-220/-340 bearings, Z=-300 post & headlights!)
         frame.add("40490", Color.GREEN, pos=(sx * S.X_FRAME_RAIL, S.Y_CRANK, -260), rot=BEAM_Z_HOLES_X, comment="Green engine cradle rail 9L")
@@ -230,6 +235,10 @@ def build_chassis_submodels(
     eng_block.add("3020", Color.GREEN, pos=(0, S.Y_CYL_TOP - PLATE, -270), rot=rot_y(90), comment="Green valve cover 2x4")
     eng_block.add("2412b", Color.DARK_BLUISH_GRAY, pos=(-10, S.Y_CYL_TOP - 2 * PLATE, -270), rot=rot_y(90), comment="Valve cover cooling fins L")
     eng_block.add("2412b", Color.DARK_BLUISH_GRAY, pos=(10, S.Y_CYL_TOP - 2 * PLATE, -270), rot=rot_y(90), comment="Valve cover cooling fins R")
+    # Twin 6L engine-mount tie axles (Z=-320..-200) locking both 2850b cylinder lug holes (Y=-214) solidly between front & rear 6632 uprights!
+    for sx in (-1, 1):
+        eng_block.add("3706", Color.BLACK, pos=(sx * 20, S.Y_CRANK - 40, -260), rot=AXLE_Z, comment="Engine block 6L cradle tie axle")
+        eng_block.add("3713", Color.LIGHT_BLUISH_GRAY, pos=(sx * 20, S.Y_CRANK - 40, -220), rot=GEAR_Z, comment="Engine tie axle rear spacer bush")
 
     eng_crank = proj.submodel("engine_crank", "Engine Crankshaft & Cooling Fan")
     subs["engine_crank"] = eng_crank

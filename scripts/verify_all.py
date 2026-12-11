@@ -236,7 +236,8 @@ def main() -> int:
     ap.add_argument("--dof", action="append", default=None, help="Limit DOF sweep to specific slider ID(s) (e.g. drive_deg, hitch_deg, steer_deg)")
     ap.add_argument("--render-sheet", type=Path, default=None, help="Render a 9-panel visual audit contact sheet PNG to this path")
     ap.add_argument("--check-insertion", action="store_true", help="Also run 2-stage trapped pre-assembly insertion advisory check")
-    ap.add_argument("--strict-shake", action="store_true", help="Fail verification if the 6-DOF Rust tree-shaker finds any hard loose clusters")
+    ap.add_argument("--strict-shake", action="store_true", help="(Default) Fail verification if the 6-DOF Rust tree-shaker finds any hard loose clusters")
+    ap.add_argument("--allow-loose", action="store_true", help="Downgrade 6-DOF tree-shaker hard loose clusters to advisory warnings during work-in-progress modeling")
     ap.add_argument("--python-only", action="store_true", help="Force legacy Python + C++ verifier path instead of Rust tools/lego-check")
     args = ap.parse_args()
 
@@ -345,14 +346,20 @@ def main() -> int:
                 for r in json.loads(proc.stdout):
                     shake_hard_total += int(r.get("hard_loose", 0))
                     shake_adv_total += int(r.get("advisories", 0))
+                    mname = Path(str(r.get("model", "standalone"))).stem
+                    for f in r.get("findings", []):
+                        if f.get("status") in ("Disconnected", "LooseSlide", "LooseFreeSpin"):
+                            shake_loose_lines.append(
+                                f"       [LOOSE] {mname}: {f['status']} ({f['parts']} pcs) subs={f['submodels']} via {f['joints']}"
+                            )
             except Exception:
                 pass
         dt_sh = time.monotonic() - t0
-        shake_ok = (shake_hard_total == 0) if args.strict_shake else True
+        shake_ok = True if args.allow_loose else (shake_hard_total == 0)
         tag = "PASS" if shake_ok else "FAIL"
         note = f"3c. 6-DOF tree-shake (9 models: {shake_hard_total} loose, {shake_adv_total} adv)"
         print(f"[{tag}] {note:48s} ({dt_sh:5.1f}s)")
-        # Deduplicate repeated tractor findings when printing advisory highlights
+        # Deduplicate repeated tractor findings when printing highlights
         seen_msg: set[str] = set()
         for ln in shake_loose_lines:
             sig = ln.split(": ", 1)[-1]

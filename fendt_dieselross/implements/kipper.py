@@ -108,8 +108,8 @@ def build_kipper(
         chassis.add("32523", Color.GREEN, pos=(sx * 40, Y_TRAILER_AXLE, Z_TRAILER_AXLE), rot=BEAM_Z_HOLES_X, comment="Trailer axle inboard bearing tie 3L")
         chassis.add("2780", Color.BLACK, pos=(sx * 50, Y_TRAILER_AXLE, Z_TRAILER_AXLE + 20), rot=AXLE_X, comment="Axle brace lower lock pin")
 
-    # Zero-Overlap Drawbar Spreader Tie Bar 1 stud BELOW rails at Y = -94, Z = +300 (20 LDU clear behind Z=240..280 splice!)
-    chassis.add("32316", Color.GREEN, pos=(0, -94, 300), rot=BEAM_X_HOLES_Y, comment="Drawbar lower spreader tie 5L")
+    # Triangulated Drawbar Spreader Tie (2x4 L-Beam 32140) 1 stud BELOW rails at Y = -94, locked to BOTH Z=280 & Z=300 cross-axles!
+    chassis.add("32140", Color.DARK_BLUISH_GRAY, pos=(-40, -94, 300), rot=rot_y(90), comment="Drawbar lower 2x4 L-beam spreader tie")
     for z_sp in (280, 300):
         # 6L Black cross-axle (3706: X=-60..+60) + twin 32123b outer retainer half-bushes (X=±55) -> ZERO slip-out!
         chassis.add("3706", Color.BLACK, pos=(0, Y_COUPLER, z_sp), rot=AXLE_X, comment="Drawbar-to-rails 6L lock cross-axle")
@@ -117,6 +117,7 @@ def build_kipper(
             chassis.add("32123b", Color.LIGHT_BLUISH_GRAY, pos=(sx * 55, Y_COUPLER, z_sp), rot=GEAR_X, comment="Drawbar cross-axle retainer half-bush")
     for sx in (-1, 1):
         chassis.add("15100", Color.BLACK, pos=(sx * 20, Y_COUPLER, 300), rot=rot_z(90), comment="Drawbar spreader vertical pin coupler")
+    chassis.add("15100", Color.BLACK, pos=(20, Y_COUPLER, 280), rot=rot_z(90), comment="Drawbar front spreader vertical pin coupler")
     # Clean 3L Green crossbars between X=±40 rails: Z=+340 faces FORWARD (15100 at Z=320 -> 40 LDU clear ahead of 3941 ram barrel!)
     _add_kipper_crossbar(chassis, Y_COUPLER, 340.0, z_pin_dir=-1, comment="Trailer front crossbeam 3L")
     _add_kipper_crossbar(chassis, Y_COUPLER, 500.0, z_pin_dir=-1, comment="Trailer mid crossbeam 3L")

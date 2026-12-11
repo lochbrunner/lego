@@ -948,6 +948,7 @@ def render_all_instructions_webgpu(
     render_heroes: bool = True,
     limit_steps: int | None = None,
     only_details: bool = False,
+    only_books: set[str] | None = None,
 ) -> dict[str, Any]:
     """Render all instruction steps (and optional pure-white hero renders) via headless WebGPU."""
     model_docs = docs_root / model_slug
@@ -1181,6 +1182,8 @@ def render_all_instructions_webgpu(
 
                 flip_ud = bool(getattr(step, "flip_upside_down", False))
 
+                book_enabled = only_books is None or book.book_id in only_books
+
                 # Render inline numbered sub-steps (progressive Baugruppe build!)
                 substeps_meta: list[dict[str, Any]] = []
                 ss_prev_slices: list[tuple[str, int | None, int | None]] = []
@@ -1193,7 +1196,7 @@ def render_all_instructions_webgpu(
                     ss_png = steps_img_dir / f"{step.step_id}_sub{s_i}.png"
                     valid_step_files.add(ss_png.name)
                     ss_rel = f"img/steps/{ss_png.name}"
-                    if (not only_details) and (limit_steps is None or rendered_total < limit_steps):
+                    if book_enabled and (not only_details) and (limit_steps is None or rendered_total < limit_steps):
                         ss_req = {
                             "mpdUrl": mpd_url,
                             "prevSlices": [[a, b, c] for a, b, c in ss_prev_slices],
@@ -1223,7 +1226,7 @@ def render_all_instructions_webgpu(
                         }
                     )
 
-                if limit_steps is None or rendered_total < limit_steps:
+                if book_enabled and (limit_steps is None or rendered_total < limit_steps):
                     pad_f = 0.04
                     if not only_details:
                         req = {
