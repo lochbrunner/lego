@@ -85,10 +85,10 @@ def build_kipper(
         rot_c = PIN15100_PX_HZ if sx > 0 else PIN15100_NX_HZ
         chassis.add("15100", Color.BLACK, pos=(sx * 40, Y_COUPLER, 200), rot=rot_c, comment="Ackerschiene tractor hitch coupler")
         chassis.add("2780", Color.BLACK, pos=(sx * 40, Y_COUPLER, 210), rot=AXLE_Z, comment="Ackerschiene coupler pin")
-    # Trailer front Red hitch ring at Z=+260 (socket Z=230..250 -> 2 LDU clear behind Z=220 Ackerschiene!)
+    # Trailer front Red hitch ring at Z=+260 coupled solidly to Ackerschiene via snapped 3749 Tan frictionless axle-pin (ZERO pull-out!)
     # coupled rigidly to 3L Green tongue (Z=+280..+320 -> 20 LDU clear ahead of Z=+340 crossbeam!) via left-side 3L Green splice (X=-20, Z=240..280)!
     chassis.add("32013", Color.RED, pos=(0, Y_COUPLER, 260), rot=IDENTITY, comment="Trailer front Red hitch ring")
-    chassis.add("32062", Color.BLACK, pos=(0, Y_COUPLER, 230), rot=AXLE_Z, comment="Ackerschiene drawbar coupling axle")
+    chassis.add("3749", Color.TAN, pos=(0, Y_COUPLER, 230), rot=rot_y(-90), comment="Ackerschiene snapped hitch axle-pin")
     chassis.add("32523", Color.GREEN, pos=(0, Y_COUPLER, 300), rot=BEAM_Z_HOLES_X, comment="Drawbar center tongue 3L")
     chassis.add("32523", Color.GREEN, pos=(-20, Y_COUPLER, 260), rot=BEAM_Z_HOLES_X, comment="Drawbar front splice strap 3L")
     chassis.add("6558", Color.BLACK, pos=(0, Y_COUPLER, 260), rot=AXLE_X, comment="Drawbar splice-ring-jack 3L pin")
@@ -111,7 +111,10 @@ def build_kipper(
     # Zero-Overlap Drawbar Spreader Tie Bar 1 stud BELOW rails at Y = -94, Z = +300 (20 LDU clear behind Z=240..280 splice!)
     chassis.add("32316", Color.GREEN, pos=(0, -94, 300), rot=BEAM_X_HOLES_Y, comment="Drawbar lower spreader tie 5L")
     for z_sp in (280, 300):
-        chassis.add("32073", Color.LIGHT_BLUISH_GRAY, pos=(0, Y_COUPLER, z_sp), rot=AXLE_X, comment="Drawbar-to-rails 5L lock cross-axle")
+        # 6L Black cross-axle (3706: X=-60..+60) + twin 32123b outer retainer half-bushes (X=±55) -> ZERO slip-out!
+        chassis.add("3706", Color.BLACK, pos=(0, Y_COUPLER, z_sp), rot=AXLE_X, comment="Drawbar-to-rails 6L lock cross-axle")
+        for sx in (-1, 1):
+            chassis.add("32123b", Color.LIGHT_BLUISH_GRAY, pos=(sx * 55, Y_COUPLER, z_sp), rot=GEAR_X, comment="Drawbar cross-axle retainer half-bush")
     for sx in (-1, 1):
         chassis.add("15100", Color.BLACK, pos=(sx * 20, Y_COUPLER, 300), rot=rot_z(90), comment="Drawbar spreader vertical pin coupler")
     # Clean 3L Green crossbars between X=±40 rails: Z=+340 faces FORWARD (15100 at Z=320 -> 40 LDU clear ahead of 3941 ram barrel!)
@@ -119,9 +122,9 @@ def build_kipper(
     _add_kipper_crossbar(chassis, Y_COUPLER, 500.0, z_pin_dir=-1, comment="Trailer mid crossbeam 3L")
     _add_kipper_crossbar(chassis, Y_COUPLER, 540.0, z_pin_dir=-1, comment="Trailer rear crossbeam 3L")
 
-    # Compact retracted front parking jack leg (top hole shares 6558 3L pin at Z=+260; side hand crank in lower X-hole clear of rails!)
+    # Compact retracted front parking jack leg (top hole shares 6558 3L pin at Z=+260; snapped 43093 crank cannot fall out!)
     chassis.add("32523", Color.DARK_BLUISH_GRAY, pos=(20, -94, 260), rot=BEAM_Y_HOLES_X, comment="Retracted parking jack leg")
-    chassis.add("32062", Color.BLACK, pos=(30, -74, 260), rot=AXLE_X, comment="Jack crank horizontal 2L stem axle")
+    chassis.add("43093", Color.BLUE, pos=(30, -74, 260), rot=IDENTITY, comment="Jack crank snapped axle-pin")
     chassis.add("3713", Color.RED, pos=(40, -74, 260), rot=GEAR_X, comment="Jack crank Red handle")
 
     # High-Clearance Hydraulic Cylinder Mount (6541 pinned directly into X=±40 Green main rails -> 3709 plate -> 3941 barrel!)
@@ -131,8 +134,10 @@ def build_kipper(
     chassis.add("3709", Color.DARK_BLUISH_GRAY, pos=(0, -132, 380), comment="Hydraulic cylinder mount plate 2x4")
     chassis.add("3941", Color.DARK_BLUISH_GRAY, pos=(0, -156, 380), comment="Tipping hydraulic cylinder barrel")
 
-    # Rear Tipping Hinge 7L Axle spanning X = -70..+70 through BOTH Green hinge ears (X=±60) AND bed 3895 Technic rails (X=±40)!
-    chassis.add("44294", Color.LIGHT_BLUISH_GRAY, pos=(0, Y_TIP_HINGE, Z_TIP_HINGE), rot=AXLE_X, comment="Rear tipping hinge 7L axle")
+    # Rear Tipping Hinge 8L Black Axle (3707: X=-80..+80) + twin 32123b retainer half-bushes (X=±75) -> ZERO slip-out!
+    chassis.add("3707", Color.BLACK, pos=(0, Y_TIP_HINGE, Z_TIP_HINGE), rot=AXLE_X, comment="Rear tipping hinge 8L axle")
+    for sx in (-1, 1):
+        chassis.add("32123b", Color.LIGHT_BLUISH_GRAY, pos=(sx * 75, Y_TIP_HINGE, Z_TIP_HINGE), rot=GEAR_X, comment="Rear tipping hinge retainer half-bush")
 
     # Low-Slung Full-Width Rear Trailer Bumper & Taillight Bar (100% real pin holes & 13-27 LDU CLEAR of tipping bed at 0-50 deg!)
     for sx in (-1, 1):
@@ -180,8 +185,13 @@ def build_kipper(
         for zj in (-30, -110, -190, -250):
             bed.add("15573", Color.DARK_BLUISH_GRAY, pos=(sx * 50, -18, zj), rot=IDENTITY, comment="Rail-to-bed half-stud jumper 1x2")
 
+    # Center longitudinal floor splice plates at X=0, Y=-18 lock ALL EIGHT 4x6 brown planks solidly across left/right & front/rear seams
+    # while leaving Z=-200..-140 completely open for the hydraulic tipping ram top collar!
+    bed.add("3795", Color.DARK_BLUISH_GRAY, pos=(0, -18, -80), rot=rot_y(90), comment="Under-bed rear center tie plate 2x6")
+    bed.add("3795", Color.DARK_BLUISH_GRAY, pos=(0, -18, -260), rot=rot_y(90), comment="Under-bed front center tie plate 2x6")
+
     y_floor = -26.0
-    # 4 transverse pairs of Reddish Brown 3032 (4x6) plates spanning X=-120..+120 -> EVERY plank clicks directly onto X=±50 jumpers!
+    # 4 transverse pairs of Reddish Brown 3032 (4x6) plates spanning X=-120..+120 -> EVERY plank locked by center ties & jumpers!
     for fz in (-40, -120, -200, -280):
         bed.add("3032", Color.REDDISH_BROWN, pos=(-60, y_floor, fz), rot=IDENTITY, comment="Wooden floor plank left 4x6")
         bed.add("3032", Color.REDDISH_BROWN, pos=(60, y_floor, fz), rot=IDENTITY, comment="Wooden floor plank right 4x6")

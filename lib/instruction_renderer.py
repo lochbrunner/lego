@@ -33,6 +33,17 @@ from lib.validate_buildability import parse_mpd_flattened
 
 
 @dataclass(frozen=True)
+class SubStepSpec:
+    """One inline numbered sub-step inside an official-LEGO Baugruppe callout box."""
+    slices: tuple[tuple[str, int | None, int | None], ...]
+    cam_az: float
+    cam_el: float
+    arrow_dir: tuple[float, float, float] | None = None
+    flip_upside_down: bool = False
+    focus_zoom: float = 0.85
+
+
+@dataclass(frozen=True)
 class StepSpec:
     step_id: str
     title: str
@@ -64,6 +75,15 @@ class StepSpec:
     inset_cam: tuple[float, float] | None = None
     # Optional second camera angle (az, el) for front + rear dual-view clarity
     alt_cam: tuple[float, float] | None = None
+    # Inline sub-steps rendered as an official-LEGO Baugruppe callout box (1 -> 2 -> 3) inside this step
+    substeps: tuple[SubStepSpec, ...] = ()
+    # Optional multiplier badge on the sub-assembly callout box (e.g. 2 for "2×" identical assemblies)
+    callout_qty: int = 1
+    # Optional zoomed-in connection detail camera (az, el) framing ONLY the new parts + mating holes
+    detail_cam: tuple[float, float] | None = None
+    detail_zoom: float = 1.0
+    alt_label: str = ""
+    alt_label_de: str = ""
 
 
 @dataclass(frozen=True)

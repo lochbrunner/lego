@@ -11,6 +11,7 @@ PART_NAME_DE: dict[str, str] = {
     "15573": "Jumper-Platte 1 × 2 mit 1 Mittelnoppe",
     "15712": "Fliese 1 × 1 mit Clip (abgerundet)",
     "18575": "Technic-Kegelzahnrad 20 Zähne (doppelt)",
+    "18654": "Technic-Pin-Verbinder rund 1L",
     "18674": "Rundplatte 2 × 2 mit 1 Mittelnoppe",
     "18946": "Technic-Kupplungszahnrad 16 Zähne",
     "18947": "Technic-Schaltring 3L",
@@ -63,6 +64,8 @@ PART_NAME_DE: dict[str, str] = {
     "32316": "Technic-Liftarm 1 × 5 dick",
     "32523": "Technic-Liftarm 1 × 3 dick",
     "32524": "Technic-Liftarm 1 × 7 dick",
+    "32526": "Technic-L-Liftarm 3 × 5 dick",
+    "32556": "Technic-Pin 3L ohne Reibung",
     "3460": "Platte 1 × 8",
     "3483": "Reifen 23 × 7 (Stützrad)",
     "3623": "Platte 1 × 3",
@@ -77,6 +80,7 @@ PART_NAME_DE: dict[str, str] = {
     "3710": "Platte 1 × 4",
     "3713": "Technic-Buchse (1L)",
     "3737": "Technic-Achse 10L",
+    "3749": "Technic-Achspin ohne Reibung (2L)",
     "3795": "Platte 2 × 6",
     "3895": "Technic-Stein 1 × 12 mit 11 Löchern",
     "3937": "Scharnierstein 1 × 2 Unterteil",
@@ -94,17 +98,20 @@ PART_NAME_DE: dict[str, str] = {
     "42135": "Technic-Achsverbinder mit Achsloch",
     "42610": "Felge 11 × 8 mit Mittelrille",
     "4274": "Technic-Pin 1/2 ohne Reibung",
+    "43093": "Technic-Achspin mit Reibung (2L)",
     "44294": "Technic-Achse 7L",
     "4477": "Platte 1 × 10",
     "4519": "Technic-Achse 3L",
     "4599b": "Wasserhahn / Auspuffrohr-Kappe 1 × 1",
     "4740": "Schüssel 2 × 2 umgekehrt (Scheinwerferglas)",
     "48729b": "Stange 1L mit Clip",
-    "49668": "Platte 1 × 1 mit Zahn (Mähmesser)",
+    "49668": "Platte 1 × 1 mit Zahn (Mähfinger)",
     "54200": "Dachstein 30° 1 × 1 × 2/3 (Käseecke)",
     "56145": "Felge 30,4 × 20 verstärkt",
+    "57585": "Technic-Achsverbinder 3-fach (120°)",
     "59443": "Technic-Achsverbinder 2L glatt",
     "60479": "Platte 1 × 12",
+    "60483": "Technic-Liftarm 1 × 2 dick (Pin & Achsloch)",
     "60485": "Technic-Achse 9L",
     "61252": "Platte 1 × 1 mit horizontalem Clip",
     "6141": "Rundplatte 1 × 1",
@@ -130,6 +137,104 @@ PART_NAME_DE: dict[str, str] = {
     "94925": "Technic-Zahnrad 16 Zähne verstärkt",
 }
 
+# Official-LEGO-style length/dimension callout badges shown in per-step parts boxes
+# (so builders immediately know exact axle/bar/beam lengths and stud counts without guessing!)
+PART_SIZE_BADGE: dict[str, str] = {
+    # Axles & Bars (circular/pill length callout like real LEGO Technic manuals!)
+    "32062": "2L",
+    "4519": "3L",
+    "3705": "4L",
+    "32073": "5L",
+    "3706": "6L",
+    "44294": "7L",
+    "3707": "8L",
+    "60485": "9L",
+    "3737": "10L",
+    "3708": "12L",
+    "87994": "3L",
+    "30374": "4L",
+    "3957a": "4L",
+    "3957b": "4L",
+    "48729b": "1L",
+    # Pins, Connectors & Hubs with explicit lengths
+    "6558": "3L",
+    "32556": "3L",
+    "18654": "1L",
+    "59443": "2L",
+    "62462": "2L",
+    "18947": "3L",
+    "61903": "3L",
+    "32016": "#3",
+    # Technic Beams / Liftarms / Frames
+    "60483": "2L",
+    "32523": "3L",
+    "6632": "3L",
+    "32316": "5L",
+    "32017": "5L",
+    "32524": "7L",
+    "40490": "9L",
+    "32525": "11L",
+    "41239": "13L",
+    "32278": "15L",
+    "32140": "2×4",
+    "32526": "3×5",
+    "64179": "5×7",
+    "31794": "5L",
+    # Gears (tooth count!)
+    "6589": "12Z",
+    "32270": "12Z",
+    "94925": "16Z",
+    "18946": "16Z",
+    "18575": "20Z",
+    "32269": "20Z",
+    "3648b": "24Z",
+    "62821b": "28Z",
+    # Long Bricks / Plates / Tiles (stud dimensions!)
+    "3700": "1×2",
+    "3701": "1×4",
+    "3895": "1×12",
+    "3010": "1×4",
+    "3009": "1×6",
+    "3008": "1×8",
+    "3623": "1×3",
+    "3710": "1×4",
+    "3666": "1×6",
+    "3460": "1×8",
+    "4477": "1×10",
+    "60479": "1×12",
+    "3021": "2×3",
+    "3020": "2×4",
+    "3709": "2×4",
+    "3795": "2×6",
+    "3034": "2×8",
+    "3032": "4×6",
+    "63864": "1×3",
+    "2431": "1×4",
+    "6636": "1×6",
+    "4162": "1×8",
+    "41747": "6×2",
+    "41748": "6×2",
+}
+
+# Larger beams, axles, plates, and frames rendered wider in per-step parts lists so studs/holes are clearly countable
+LARGE_PARTS: set[str] = {
+    "32278", "41239", "40490", "32524", "32316", "32017", "32526", "32140", "64179",
+    "3895", "3701", "60479", "4477", "3460", "3666", "3008", "3009", "3032", "3034",
+    "3795", "3020", "4162", "6636", "3737", "60485", "3707", "44294", "3706", "32073",
+    "3705", "30374", "87994", "31794", "41747", "41748", "23798", "15038",
+}
+
 
 def part_name_de(part_id: str, fallback_en: str = "") -> str:
     return PART_NAME_DE.get(str(part_id), fallback_en or str(part_id))
+
+
+def part_size_badge(part_id: str, lang: str = "en") -> str:
+    b = PART_SIZE_BADGE.get(str(part_id), "")
+    if lang == "en" and b.endswith("Z"):
+        return b[:-1] + "T"
+    return b
+
+
+def is_large_part(part_id: str) -> bool:
+    return str(part_id) in LARGE_PARTS

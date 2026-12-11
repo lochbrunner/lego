@@ -399,6 +399,13 @@ EXPLICIT_HOLES: dict[str, list[tuple[Vec3, Vec3, str]]] = {
     "6541":  [((0, 10, -10), (0, 10, 10), "pin")],
     "3701":  [((x, 10, -10), (x, 10, 10), "pin") for x in (-20, 0, 20)],
     "3895":  [((x, 10, -10), (x, 10, 10), "pin") for x in range(-100, 101, 20)],
+    "32526": (
+        [((0, -10, z), (0, 10, z), "pin") for z in (0, 20, 40, 60, 80)]
+        + [((x, -10, 80), (x, 10, 80), "pin") for x in (20, 40)]
+    ),
+    "57585": [((0, -10, 0), (0, 10, 0), "axle")],
+    "3749":  [],
+    "43093": [],
     # Straight Technic beams (LDraw local Y is hole axis, Z is beam length!)
     "32523": [((0, -10, z), (0, 10, z), "pin") for z in (-20, 0, 20)],
     "32316": [((0, -10, z), (0, 10, z), "pin") for z in (-40, -20, 0, 20, 40)],
@@ -420,13 +427,20 @@ EXPLICIT_STUDS: dict[str, list[StudPort]] = {
 }
 
 # Parts that are pure pins (do NOT treat their own internal cavities as receiving pin holes!)
-PIN_ONLY_PARTS = {"2780", "3673", "6558", "4274"}
+PIN_ONLY_PARTS = {"2780", "3673", "6558", "32556", "4274", "3749", "43093"}
 
 # Pin segments: list of (seg_center, seg_axis, seg_half_len, label)
 PIN_SEGMENTS: dict[str, list[tuple[Vec3, Vec3, float, str]]] = {
     "2780":  [((-10, 0, 0), (1, 0, 0), 9.0, "left-1L"), ((10, 0, 0), (1, 0, 0), 9.0, "right-1L")],
     "3673":  [((-10, 0, 0), (1, 0, 0), 9.0, "left-1L"), ((10, 0, 0), (1, 0, 0), 9.0, "right-1L")],
+    "3749":  [((-10, 0, 0), (1, 0, 0), 9.0, "pin-1L")],
+    "43093": [((-10, 0, 0), (1, 0, 0), 9.0, "pin-1L")],
     "6558":  [
+        ((-20, 0, 0), (1, 0, 0), 9.0, "short-1L"),
+        ((0, 0, 0),   (1, 0, 0), 9.0, "mid-1L"),
+        ((20, 0, 0),  (1, 0, 0), 9.0, "long-1L"),
+    ],
+    "32556": [
         ((-20, 0, 0), (1, 0, 0), 9.0, "short-1L"),
         ((0, 0, 0),   (1, 0, 0), 9.0, "mid-1L"),
         ((20, 0, 0),  (1, 0, 0), 9.0, "long-1L"),
@@ -449,13 +463,24 @@ AXLE_SEGMENTS: dict[str, tuple[Vec3, Vec3]] = {
     "3737":  ((-99.5, 0, 0), (99.5, 0, 0)),
     "3708":  ((-119.5, 0, 0), (119.5, 0, 0)),
     "2736":  ((0.0, 0, 0), (17.5, 0, 0)),
+    "3749":  ((0.0, 0, 0), (19.5, 0, 0)),
+    "43093": ((0.0, 0, 0), (19.5, 0, 0)),
+}
+
+# Multi-axle hubs (e.g. 57585 with 3 radial 120-deg male axles)
+MULTI_AXLE_SEGMENTS: dict[str, list[tuple[Vec3, Vec3]]] = {
+    "57585": [
+        ((0.0, 0.0, 10.0), (0.0, 0.0, 29.5)),
+        ((8.66025, 0.0, -5.0), (25.5477, 0.0, -14.75)),
+        ((-8.66025, 0.0, -5.0), (-25.5477, 0.0, -14.75)),
+    ],
 }
 
 # Axle-driven parts that MUST have a coaxial axle passing through their axle hole
 AXLE_REQUIRED_PARTS = {
     "94925", "3648b", "32270", "32269", "6589", "10928", "27938", "32072",
     "3713", "32123b", "2819", "15038", "56145", "42610", "86652",
-    "18948", "59443", "2853a",
+    "18948", "59443", "2853a", "57585",
 }
 
 # Bars: list of (p0, p1, is_structural_bar)
@@ -888,12 +913,15 @@ def verify_parts_connections(
     # -------------------------------------------------------------------------
     part_has_axle: set[int] = set()
     axle_hits_map: dict[int, set[int]] = {}
+    axle_hole_matches: dict[int, list[tuple[int, str, float, float]]] = defaultdict(list)
     for p in parts:
         aseg = AXLE_SEGMENTS.get(p.part)
         if not aseg:
             continue
         wp0 = to_world(p.pos, p.rot, aseg[0])
         wp1 = to_world(p.pos, p.rot, aseg[1])
+        ax_len = max(v_dist(wp0, wp1), 1e-6)
+        ax_dir = v_norm(v_sub(wp1, wp0))
         hits: set[int] = set()
         for hi, hp0, hp1, hax, hkind in world_holes:
             if hi == p.idx:
@@ -903,7 +931,33 @@ def verify_parts_connections(
                 hits.add(hi)
                 part_has_axle.add(hi)
                 add_edge(p.idx, hi, "AXLE", f"{p.part}->{parts[hi].part}({hkind})", rad)
+                # Record overlap interval along [0..1] of the axle for axial retention check
+                _, t0, _ = point_to_segment_radial_and_t(hp0, wp0, wp1)
+                _, t1, _ = point_to_segment_radial_and_t(hp1, wp0, wp1)
+                lo = max(0.0, min(t0, t1)) / ax_len
+                hi_t = min(ax_len, max(t0, t1)) / ax_len
+                axle_hole_matches[p.idx].append((hi, hkind, lo, hi_t))
         axle_hits_map[p.idx] = hits
+        if p.part in ("3749", "43093") and not any(k == "axle" for _, k, _, _ in axle_hole_matches[p.idx]):
+            report.findings.append(
+                Finding("ERROR", "AXLE_PIN_NO_AXLE_GRIP", p.idx, f"{_part_label(p)} axle half does NOT engage any axle hole!")
+            )
+
+    # Multi-axle hubs (e.g. 57585 radial male axles)
+    for p in parts:
+        msegs = MULTI_AXLE_SEGMENTS.get(p.part)
+        if not msegs:
+            continue
+        for s_idx, (sp0, sp1) in enumerate(msegs):
+            wp0 = to_world(p.pos, p.rot, sp0)
+            wp1 = to_world(p.pos, p.rot, sp1)
+            for hi, hp0, hp1, hax, hkind in world_holes:
+                if hi == p.idx:
+                    continue
+                ok, rad, ov = segments_coaxial_overlap(wp0, wp1, hp0, hp1, max_radial=2.0, min_cos=0.98)
+                if ok and ov >= 3.5:
+                    part_has_axle.add(hi)
+                    add_edge(p.idx, hi, "AXLE", f"{p.part}[arm{s_idx}]->{parts[hi].part}({hkind})", rad)
 
     # Built-in differential spider cross-pin inside 62821 cage (holds 6589 spider bevel without an external axle!)
     for dpart in parts:
@@ -1043,6 +1097,9 @@ def verify_parts_connections(
                     add_edge(uj.idx, ap.idx, "UJOINT", f"61903<->{ap.part} bend={math.degrees(math.acos(min(1.0, cos_ang))):.1f}deg", rad)
                     if ap.idx in axle_hits_map:
                         axle_hits_map[ap.idx].add(uj.idx)
+                    if L > 1e-6:
+                        tc = max(0.0, min(L, t)) / L
+                        axle_hole_matches[ap.idx].append((uj.idx, "axle", max(0.0, tc - 0.1), min(1.0, tc + 0.1)))
 
     # Articulated 3L Universal Joint subparts (62519 spider <-> twin 62520 yokes sharing exact pivot center!)
     spiders = [p for p in parts if p.part == "62519"]
@@ -1075,7 +1132,7 @@ def verify_parts_connections(
             report.findings.append(
                 Finding("ERROR", "AXLE_UNMOUNTED", p.idx, f"{_part_label(p)} does NOT pass through ANY aligned hole!")
             )
-        elif len(hits) == 1 and p.part != "2736":
+        elif len(hits) == 1 and p.part not in ("2736", "3749", "43093"):
             only_p = parts[next(iter(hits))]
             if "tow pin" in p.comment.lower() or (only_p.part == "32013" and p.part == "32062"):
                 report.findings.append(
@@ -1085,6 +1142,59 @@ def verify_parts_connections(
                 report.findings.append(
                     Finding("WARN", "AXLE_SINGLE_PART", p.idx, f"{_part_label(p)} only engages 1 part ({only_p.part} {only_p.comment})")
                 )
+
+    # -------------------------------------------------------------------------
+    # 7c. AXIAL RETENTION & SLIP-OUT AUDIT (Prevents wheels/arms/axles falling off!)
+    # -------------------------------------------------------------------------
+    for p_idx, matches in axle_hole_matches.items():
+        p = parts[p_idx]
+        # Skip towballs, snap-in axle-pins (already retained by snap-pin collar!), and intentional telescoping hydraulic piston ram
+        if p.part in ("2736", "3749", "43093") or "piston rod" in p.comment.lower():
+            continue
+        grips = [(lo, hi_t, hi) for hi, k, lo, hi_t in matches if k == "axle"]
+        frees = [(lo, hi_t, hi) for hi, k, lo, hi_t in matches if k == "pin"]
+        if not frees:
+            continue  # Pure axle-to-axle-hole shaft (e.g. firewood logs, steering bevels) — gripped along entire length
+        if len(grips) == 0:
+            report.findings.append(
+                Finding(
+                    "ERROR",
+                    "AXLE_NO_RETENTION",
+                    p.idx,
+                    f"{_part_label(p)} sits ONLY in round pin holes with ZERO axle-hole retainers/bushes — will slide right out!",
+                )
+            )
+            continue
+        gmin = min(lo for lo, _, _ in grips)
+        gmax = max(hi_t for _, hi_t, _ in grips)
+        # Check if ALL free bearings sit strictly outside one side of the ONLY grip (e.g., wheel on 2L axle in round beam -> slips out!)
+        if len(grips) == 1:
+            g0, g1, _ = grips[0]
+            if all(f1 <= g0 + 0.05 for _, f1, _ in frees) or all(f0 >= g1 - 0.05 for f0, _, _ in frees):
+                report.findings.append(
+                    Finding(
+                        "ERROR",
+                        "AXLE_ONE_SIDED_SLIP",
+                        p.idx,
+                        f"{_part_label(p)} only grips 1 axle-hole on one side of round bearing(s) — use 3749/43093 axle-pin or add a retainer bush on the far side!",
+                    )
+                )
+                continue
+        # Check if any rotating/free part sits cleanly outside [gmin, gmax] with nothing retaining it axially
+        unretained = []
+        for f0, f1, hi in frees:
+            mid = 0.5 * (f0 + f1)
+            if mid < gmin - 0.04 or mid > gmax + 0.04:
+                unretained.append(f"{parts[hi].part}({parts[hi].comment})")
+        if unretained:
+            report.findings.append(
+                Finding(
+                    "ERROR",
+                    "AXLE_UNRETAINED_END",
+                    p.idx,
+                    f"{_part_label(p)} has free round-hole part(s) outside axial retainers ({', '.join(unretained)}) — add a bush/half-bush or axle-locked beam!",
+                )
+            )
 
     # -------------------------------------------------------------------------
     # 8. ENGINE INTERNALS (2850b cylinder, 2851 piston, 2852 conrod, 2853a crank)

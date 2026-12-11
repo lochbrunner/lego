@@ -146,7 +146,8 @@ def build_kartoffelroder(
     frame.add("32524", Color.DARK_BLUISH_GRAY, pos=(-60, -74, 280), rot=BEAM_Y_HOLES_X, comment="Depth wheel 2-pin vertical strut 7L")
     frame.add("2780", Color.BLACK, pos=(-50, Y_PTO, 280), rot=AXLE_X, comment="Depth wheel strut upper spine pin")
     frame.add("2780", Color.BLACK, pos=(-50, Y_SPINNER, 280), rot=AXLE_X, comment="Depth wheel strut lower spine pin")
-    frame.add("32062", Color.BLACK, pos=(-70, -34, 280), rot=AXLE_X, comment="Depth wheel 2L stub axle")
+    # 3749 Tan frictionless axle-pin: pin half snaps into -60 strut (cannot fall out!), axle half grips -80 rim!
+    frame.add("3749", Color.TAN, pos=(-70, -34, 280), rot=rot_y(180), comment="Depth wheel frictionless axle-pin")
     frame.add("42610", Color.RED, pos=(-80, -34, 280), rot=GEAR_X, comment="Depth wheel Red rim (outboard clear)")
     frame.add("61254", Color.RUBBER_BLACK, pos=(-80, -34, 280), rot=GEAR_X, comment="Depth wheel tire (R=30, outboard clear)")
 
@@ -170,65 +171,60 @@ def build_kartoffelroder(
 
     pto = proj.submodel("impl_roder_pto", "Schleuderradroder PTO Gearbox Input Shaft & Upper 16T Gear")
     subs["impl_roder_pto"] = pto
-    # 6L Black axle (3706: global Z=230..350) spans rear U-joint (228..246) + both bearings (280 & 340)!
-    pto.add("3706", Color.BLACK, pos=(0, 0, -20), rot=AXLE_Z, comment="PTO gearbox input 6L shaft (dual-bearing)")
+    # 7L LBG axle (44294: global Z=225..365) spans rear U-joint (228..246) + both bearings (280 & 340) + rear 32123b retainer (355)!
+    pto.add("44294", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, -15), rot=AXLE_Z, comment="PTO gearbox input 7L shaft (dual-bearing)")
     pto.add("94925", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 0), rot=GEAR_Z, comment="Upper 16T PTO drive gear")
+    pto.add("32123b", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 45), rot=GEAR_Z, comment="PTO input shaft rear retainer half-bush")
 
     # =========================================================================
-    # 3. LARGE 6-SPOKED RADIAL TINED SPINNER WHEEL ("SCHLEUDERRAD") AT Z = +400
-    #    Twin 4185 pulley hubs (Z=400 & Z=428) carry 3+3 evenly spaced 60° radial digging forks via real
-    #    4274 stud-pins at R=20 LDU -> 6 LDU clear around the center axle & 14.6 LDU clear between clips!
+    # 3. RIGID AXLE-LOCKED 6-SPOKED SPINNER WHEEL ("SCHLEUDERRAD") AT Z = +400
+    #    Two 57585 (3-Axle 120° Hubs at Z=0 & Z=24, rotated 180° = exact 60° 6-spoke wheel!) ->
+    #    59443 2L axle joiners -> 32062 2L spoke axles -> 6536 curved digging claw tips!
+    #    100% AXLE-LOCKED at every single joint (ZERO free-spinning clips, 16 LDU ground clearance)!
     # =========================================================================
-    spinner = proj.submodel("impl_roder_spinner", "Schleuderradroder 6-Spoked Radial Tined Spinner Wheel")
+    spinner = proj.submodel("impl_roder_spinner", "Schleuderradroder Rigid 6-Spoked Axle-Locked Spinner Wheel")
     subs["impl_roder_spinner"] = spinner
-    # 10L Black axle (3737: length 200 -> local Z = -144..+56 = global Z = +256..+456 -> spans BOTH bearings, both 4185 hubs & rear retainer!)
+    # 10L Black axle (3737: global Z=+256..+456) retained at front by 32123b (-135 = global 265) & rear by Red 3713 (+44)!
     spinner.add("3737", Color.BLACK, pos=(0, 0, -44), rot=AXLE_Z, comment="Spinner hub 10L shaft (dual-bearing)")
+    spinner.add("32123b", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, -135), rot=GEAR_Z, comment="Spinner shaft front retainer half-bush")
     spinner.add("94925", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, -90), rot=rot_z(11.25), comment="Lower 16T driven gear")
-    spinner.add("4185", Color.RED, pos=(0, 0, 0), rot=GEAR_Z, comment="Spinner Red front spoke hub wheel")
-    spinner.add("4185", Color.YELLOW, pos=(0, 0, 28), rot=GEAR_Z, comment="Spinner Yellow rear spoke hub wheel")
+    spinner.add("57585", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 0), rot=rot_x(90), comment="Spinner front 3-axle 120-deg hub")
+    spinner.add("57585", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 24), rot=mat_mul(rot_z(180), rot_x(90)), comment="Spinner rear 3-axle 120-deg hub (60-deg phased)")
     spinner.add("3713", Color.RED, pos=(0, 0, 44), rot=GEAR_Z, comment="Red spinner hub rear retainer bush")
 
-    # Two spaced 4185 hubs (Z=0 & Z=28), each carrying 3 radial forks 120° apart on real R=20 pin holes (60° interleaved -> 6 spokes!)
-    for plane_idx, (z_hub, angles_deg, col) in enumerate((
-        (0.0, (90.0, 210.0, 330.0), Color.RED),
-        (28.0, (30.0, 150.0, 270.0), Color.LIGHT_BLUISH_GRAY),
+    # Hub 1 (local Z=0): 3 radial axles at (-90°, +30°, +150°); Hub 2 (local Z=24): 3 radial axles at (+90°, -150°, -30°)!
+    for plane_idx, (z_hub, angles_deg, join_col, axle_col) in enumerate((
+        (0.0, (-90.0, 30.0, 150.0), Color.RED, Color.RED),
+        (24.0, (90.0, -150.0, -30.0), Color.DARK_BLUISH_GRAY, Color.BLACK),
     )):
         for j, ang_deg in enumerate(angles_deg):
             arad = math.radians(ang_deg)
             ux, uy = math.cos(arad), math.sin(arad)
-            hx, hy = 20.0 * ux, 20.0 * uy
-            # 4274 stud-pin: pin enters 4185 hole along -Z (z_hub-12..z_hub+6); stud faces +Z at z_hub+6!
+            # 59443 (local Z along spoke) centered at R=30 -> spans R=10..50 (grips 57585 radial axle 10..29.5 & spoke 30..50!)
+            rot_z_spoke = mat_mul(rot_z(ang_deg), rot_y(-90))
             spinner.add(
-                "4274",
-                Color.LIGHT_BLUISH_GRAY,
-                pos=(hx, hy, z_hub + 6.0),
-                rot=rot_y(-90),
-                comment=f"Spinner hub stud-pin #{plane_idx*3+j+1}",
+                "59443",
+                join_col,
+                pos=(30.0 * ux, 30.0 * uy, z_hub),
+                rot=rot_z_spoke,
+                comment=f"Spinner radial axle joiner #{plane_idx*3+j+1}",
             )
-            # 61252 clip clicks directly onto 4274 stud at z_hub+6 (bottom anti-stud Y=+8 -> -Z -> local Z=z_hub+14);
-            # rot_z(ang_deg)*rot_x(-90) maps stud normal -Y -> +Z (away from 4274) and local +X radially outward!
-            c_rot = mat_mul(rot_z(ang_deg), rot_x(-90))
-            z_clip = z_hub + 14.0
-            spinner.add("61252", col, pos=(hx, hy, z_clip), rot=c_rot, comment=f"Spinner hub clip #{plane_idx*3+j+1}")
-            # Transform 61252 jaw center (0, +2, -20) and outward radial bar axis (+1, 0, 0) via exact c_rot!
-            jx = hx + c_rot[0][1] * 2.0 + c_rot[0][2] * (-20.0)
-            jy = hy + c_rot[1][1] * 2.0 + c_rot[1][2] * (-20.0)
-            jz = z_clip + c_rot[2][1] * 2.0 + c_rot[2][2] * (-20.0)
-            dx, dy, dz = c_rot[0][0], c_rot[1][0], c_rot[2][0]
+            # 32062 2L axle (local X along spoke) centered at R=50 -> spans R=30..70 (grips 59443 & outer 6536 claw!)
+            rot_x_spoke = rot_z(ang_deg)
             spinner.add(
-                "87994",
-                col,
-                pos=(jx - 4.0 * dx, jy - 4.0 * dy, jz - 4.0 * dz),
-                rot=mat_mul(c_rot, rot_z(-90)),
-                comment=f"Spinner radial tine spoke #{plane_idx*3+j+1}",
+                "32062",
+                axle_col,
+                pos=(50.0 * ux, 50.0 * uy, z_hub),
+                rot=rot_x_spoke,
+                comment=f"Spinner radial spoke 2L axle #{plane_idx*3+j+1}",
             )
-            tx, ty, tz = jx + 50.0 * dx, jy + 50.0 * dy, jz + 50.0 * dz
+            # 6536 LBG perpendicular axle/pin claw tip at R=60 (axle hole R=50..70, curved digging scoop offset tangentially!)
             spinner.add(
-                "48729b",
+                "6536",
                 Color.LIGHT_BLUISH_GRAY,
-                pos=(tx, ty, tz),
-                rot=mat_mul(c_rot, rot_y(90)),
-                comment=f"Spinner digging fork clip #{plane_idx*3+j+1}",
+                pos=(60.0 * ux, 60.0 * uy, z_hub),
+                rot=rot_x_spoke,
+                comment=f"Spinner rigid digging claw tip #{plane_idx*3+j+1}",
             )
 
     if attach_to_main:

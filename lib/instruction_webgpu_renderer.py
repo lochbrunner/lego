@@ -40,7 +40,7 @@ if str(ROOT) not in sys.path:
 
 from lib.bom_validator import DB_PATH, validate_bom
 from lib.colors import BY_LDRAW
-from lib.part_names_de import part_name_de
+from lib.part_names_de import is_large_part, part_name_de, part_size_badge
 from lib.part_thumbnails import ensure_part_thumbnails
 from lib.validate_buildability import parse_mpd_flattened
 
@@ -511,14 +511,6 @@ class ManualRenderer {
     const visBox = flip ? bboxOfMapped(allVis) : rawVisBox;
     const newBox = newParts.length ? (flip ? bboxOfMapped(newParts) : this._bboxOf(newParts)) : visBox;
 
-    // Camera framing: tightly frame active region while keeping context visible
-    const hasPrev = prevParts.length > 0;
-    const focusBlend = (hasPrev && req.focusZoom > 1.02) ? Math.min(0.50, (req.focusZoom - 1.0) * 1.65) : 0.0;
-    const target = [
-      visBox.center[0] * (1 - focusBlend) + newBox.center[0] * focusBlend,
-      visBox.center[1] * (1 - focusBlend) + newBox.center[1] * focusBlend,
-      visBox.center[2] * (1 - focusBlend) + newBox.center[2] * focusBlend,
-    ];
     // Convert Blender-convention cam_az/cam_el (from StepSpec) into our Y-up WebGPU viewer camera
     // In ldrawToWorldMatrix: LDraw (x, y, z) -> WebGPU (x*s, -y*s, -z*s), so Front (-Z LDraw) is +Z world, Left (-X LDraw) is -X world
     const az = ((req.camAz) * Math.PI) / 180;
@@ -529,6 +521,43 @@ class ManualRenderer {
     const dirX = Math.cos(el) * Math.sin(az);
     const dirY = Math.sin(el);
     const dirZ = Math.cos(el) * Math.cos(az);
+
+    // Camera framing: tightly frame active region while keeping context visible
+    const hasPrev = prevParts.length > 0;
+    const detailMode = Boolean(req.detailMode && hasPrev && newParts.length > 0);
+
+    // In detailMode, if newParts is a symmetric Left+Right pair (e.g. both headlights, both rotors, both rails),
+    // zoom tightly onto the camera-facing side's connection joint instead of framing both sides wide!
+    let detailBox = newBox;
+    if (detailMode) {
+      const lp = newParts.filter(p => (matMap.get(p) || p.worldMat)[12] < -0.02);
+      const rp = newParts.filter(p => (matMap.get(p) || p.worldMat)[12] > 0.02);
+      const cp = newParts.filter(p => Math.abs((matMap.get(p) || p.worldMat)[12]) <= 0.02);
+      if (lp.length >= 2 && rp.length >= 2 && cp.length === 0 && Math.abs(lp.length - rp.length) <= 2) {
+        const chosen = dirX <= 0 ? lp : rp;
+        detailBox = flip ? bboxOfMapped(chosen) : this._bboxOf(chosen);
+      }
+    }
+
+    const focusBlend = detailMode
+      ? 1.0
+      : ((hasPrev && req.focusZoom > 1.02) ? Math.min(0.50, (req.focusZoom - 1.0) * 1.65) : 0.0);
+    const target = [
+      visBox.center[0] * (1 - focusBlend) + detailBox.center[0] * focusBlend,
+      visBox.center[1] * (1 - focusBlend) + detailBox.center[1] * focusBlend,
+      visBox.center[2] * (1 - focusBlend) + detailBox.center[2] * focusBlend,
+    ];
+    // Note: 1 stud = 20 LDU = 0.008 m in WebGPU world space! Keep ~2.5 studs of surrounding context around the joint.
+    let fitBox = visBox;
+    if (detailMode) {
+      const pad = Math.max(0.018, Math.min(0.045, detailBox.radius * 0.25));
+      fitBox = {
+        min: [detailBox.min[0] - pad, detailBox.min[1] - pad, detailBox.min[2] - pad],
+        max: [detailBox.max[0] + pad, detailBox.max[1] + pad, detailBox.max[2] + pad],
+        center: detailBox.center,
+        radius: detailBox.radius + pad,
+      };
+    }
 
     // Build orthonormal camera basis (right, up, fwd=dir) and fit the 8 AABB corners tightly to ~86% of frame
     const fwd = [dirX, dirY, dirZ];
@@ -541,12 +570,12 @@ class ManualRenderer {
 
     const tanHalfY = Math.tan(fovY * 0.5);
     const tanHalfX = tanHalfY * aspect;
-    const fillTarget = 0.86;
-    let reqDist = 0.25;
+    const fillTarget = detailMode ? 0.90 : 0.86;
+    let reqDist = 0.04;
     for (let cx = 0; cx < 2; cx++) for (let cy = 0; cy < 2; cy++) for (let cz = 0; cz < 2; cz++) {
-      const px = (cx ? visBox.max[0] : visBox.min[0]) - target[0];
-      const py = (cy ? visBox.max[1] : visBox.min[1]) - target[1];
-      const pz = (cz ? visBox.max[2] : visBox.min[2]) - target[2];
+      const px = (cx ? fitBox.max[0] : fitBox.min[0]) - target[0];
+      const py = (cy ? fitBox.max[1] : fitBox.min[1]) - target[1];
+      const pz = (cz ? fitBox.max[2] : fitBox.min[2]) - target[2];
       const dxC = Math.abs(px*rx + py*ry + pz*rz);
       const dyC = Math.abs(px*ux + py*uy + pz*uz);
       const dzC = px*fwd[0] + py*fwd[1] + pz*fwd[2]; // positive toward camera
@@ -555,10 +584,12 @@ class ManualRenderer {
       if (dX > reqDist) reqDist = dX;
       if (dY > reqDist) reqDist = dY;
     }
-    const dist = Math.max(0.28, reqDist / Math.max(1.0, req.focusZoom || 1.0));
+    const zf = detailMode ? Math.max(1.05, req.detailZoom || 1.1) : Math.max(0.55, req.focusZoom || 1.0);
+    const minDist = detailMode ? 0.08 : 0.14;
+    const dist = Math.max(minDist, reqDist / zf);
     const eye = [target[0] + dirX * dist, target[1] + dirY * dist, target[2] + dirZ * dist];
 
-    const near = Math.max(0.05, dist * 0.05);
+    const near = Math.max(0.005, dist * 0.04);
     const far = Math.max(25, dist * 8.0);
     const proj = mat4Persp(fovY, aspect, near, far);
     const view = mat4LookAt(eye, target, [0, 1, 0]);
@@ -743,7 +774,7 @@ class ManualRenderer {
 
     let bin = "";
     for (let i = 0; i < rgba.length; i += 8192) bin += String.fromCharCode(...rgba.subarray(i, i + 8192));
-    return { b64: btoa(bin), arrows };
+    return { b64: btoa(bin), arrows, visRadius: visBox.radius };
   }
 }
 
@@ -916,6 +947,7 @@ def render_all_instructions_webgpu(
     height: int = 780,
     render_heroes: bool = True,
     limit_steps: int | None = None,
+    only_details: bool = False,
 ) -> dict[str, Any]:
     """Render all instruction steps (and optional pure-white hero renders) via headless WebGPU."""
     model_docs = docs_root / model_slug
@@ -1019,47 +1051,104 @@ def render_all_instructions_webgpu(
             bom_covered_count = 0
             sub_step_counter: dict[str, int] = {}
 
+            def _collapse_ujoints(cnt: Counter[tuple[str, int]]) -> None:
+                for col in list({c for p, c in cnt if p in ("62520", "62519")}):
+                    n_ends = cnt.get(("62520", col), 0)
+                    n_ctr = cnt.get(("62519", col), 0)
+                    n_complete = min(n_ends // 2, n_ctr)
+                    if n_complete > 0:
+                        cnt[("61903", col)] += n_complete
+                        cnt[("62520", col)] -= n_complete * 2
+                        cnt[("62519", col)] -= n_complete
+                        if cnt[("62520", col)] == 0:
+                            del cnt[("62520", col)]
+                        if cnt[("62519", col)] == 0:
+                            del cnt[("62519", col)]
+
+            def _format_lots(cnt: Counter[tuple[str, int]]) -> list[dict[str, Any]]:
+                if not cnt:
+                    return []
+                lots = validate_bom(cnt, conn)
+                out_lots = []
+                for l in sorted(lots, key=lambda x: (-x.qty, x.rebrickable_part, x.color_label)):
+                    tkey = f"{l.rebrickable_part}:{l.rb_color}"
+                    out_lots.append(
+                        {
+                            "part": l.rebrickable_part,
+                            "name": l.part_name,
+                            "name_de": part_name_de(l.rebrickable_part, l.part_name),
+                            "color": l.color_label,
+                            "color_de": color_de(l.color_label),
+                            "rb_color": l.rb_color,
+                            "hex": hex_for_ldraw(l.ldraw_color),
+                            "qty": l.qty,
+                            "element_id": l.element_id,
+                            "img": thumb_manifest.get(tkey, ""),
+                            "size_badge": part_size_badge(l.rebrickable_part, "en"),
+                            "size_badge_de": part_size_badge(l.rebrickable_part, "de"),
+                            "large": is_large_part(l.rebrickable_part),
+                        }
+                    )
+                return out_lots
+
             for idx, step in enumerate(book.steps, start=1):
-                step_counts: Counter[tuple[str, int]] = Counter()
+                subspecs = tuple(getattr(step, "substeps", ()) or ())
+                callout_qty = int(getattr(step, "callout_qty", 1) or 1)
+
+                # Tally total parts (for exact book coverage) + separate substep vs main parts
+                total_step_counts: Counter[tuple[str, int]] = Counter()
+                main_only_counts: Counter[tuple[str, int]] = Counter()
+                sub_all_counts: Counter[tuple[str, int]] = Counter()
+                sub_all_slices: list[tuple[str, int | None, int | None]] = []
                 raw_step_count = 0
+
+                for ss in subspecs:
+                    for sname, s0, s1 in ss.slices:
+                        p_slice = by_sub_parsed[sname][s0:s1]
+                        for p in p_slice:
+                            total_step_counts[(p.part, p.color)] += 1
+                            sub_all_counts[(p.part, p.color)] += 1
+                        raw_step_count += len(p_slice)
+                        sub_all_slices.append((sname, s0, s1))
+
                 for sname, s0, s1 in step.slices:
                     p_slice = by_sub_parsed[sname][s0:s1]
                     for p in p_slice:
-                        step_counts[(p.part, p.color)] += 1
+                        total_step_counts[(p.part, p.color)] += 1
+                        main_only_counts[(p.part, p.color)] += 1
                     raw_step_count += len(p_slice)
+
                 raw_covered_count += raw_step_count
+                _collapse_ujoints(total_step_counts)
+                _collapse_ujoints(main_only_counts)
+                _collapse_ujoints(sub_all_counts)
 
-                # Collapse articulated 3L U-joint LDraw subparts (2x 62520 + 1x 62519 -> 1x 61903)
-                for col in list({c for p, c in step_counts if p in ("62520", "62519")}):
-                    n_ends = step_counts.get(("62520", col), 0)
-                    n_ctr = step_counts.get(("62519", col), 0)
-                    n_complete = min(n_ends // 2, n_ctr)
-                    if n_complete > 0:
-                        step_counts[("61903", col)] += n_complete
-                        step_counts[("62520", col)] -= n_complete * 2
-                        step_counts[("62519", col)] -= n_complete
-                        if step_counts[("62520", col)] == 0:
-                            del step_counts[("62520", col)]
-                        if step_counts[("62519", col)] == 0:
-                            del step_counts[("62519", col)]
-
-                step_new_count = sum(step_counts.values())
+                step_new_count = sum(total_step_counts.values())
                 bom_covered_count += step_new_count
 
+                # If callout_qty == 2 and main_only_counts contains an identical 2nd copy of sub_all_counts,
+                # subtract that 2nd copy from the main parts bar because the "2×" badge on the Baugruppe callout accounts for it!
+                display_main_counts = main_only_counts
+                if subspecs and callout_qty > 1 and sub_all_counts and all(
+                    main_only_counts.get(k, 0) >= v for k, v in sub_all_counts.items()
+                ):
+                    display_main_counts = main_only_counts - sub_all_counts
+                elif not subspecs:
+                    display_main_counts = total_step_counts
+
                 # Determine what was previously visible vs newly added in THIS step (supports nested sub-assemblies!)
+                all_added_slices = list(sub_all_slices) + list(step.slices)
                 if step.subassembly:
-                    # Isolated sub-assembly build step (can also combine a child sub-assembly!)
                     prev_s = list(sub_slices.get(step.subassembly, []))
-                    new_s = list(step.slices)
+                    new_s = list(all_added_slices)
                     for cid in step.combines:
                         new_s.extend(sub_slices.pop(cid, []))
                     sub_slices.setdefault(step.subassembly, []).extend(new_s)
                     sub_step_counter[step.subassembly] = sub_step_counter.get(step.subassembly, 0) + 1
                     sub_step_idx = sub_step_counter[step.subassembly]
                 else:
-                    # Main model step (possibly combining one or more finished sub-assemblies!)
                     prev_s = list(main_slices)
-                    new_s = list(step.slices)
+                    new_s = list(all_added_slices)
                     for cid in step.combines:
                         new_s.extend(sub_slices.pop(cid, []))
                     main_slices.extend(new_s)
@@ -1068,8 +1157,8 @@ def render_all_instructions_webgpu(
                 out_png = steps_img_dir / f"{step.step_id}.png"
                 valid_step_files.add(out_png.name)
 
-                # Decide whether to render an isolated "new part / sub-assembly" inset preview
-                want_inset = bool(getattr(step, "show_inset", False) or (step.combines and prev_s))
+                # Decide whether to render an isolated "new part / sub-assembly" inset preview (skip if substeps already show it!)
+                want_inset = bool((getattr(step, "show_inset", False) or (step.combines and prev_s)) and not subspecs)
                 inset_rel = ""
                 if want_inset and new_s:
                     inset_png = steps_img_dir / f"{step.step_id}_inset.png"
@@ -1083,71 +1172,147 @@ def render_all_instructions_webgpu(
                     valid_step_files.add(alt_png.name)
                     alt_rel = f"img/steps/{alt_png.name}"
 
+                detail_cam = getattr(step, "detail_cam", None)
+                detail_rel = ""
+                if detail_cam is not None and prev_s:
+                    detail_png = steps_img_dir / f"{step.step_id}_detail.png"
+                    valid_step_files.add(detail_png.name)
+                    detail_rel = f"img/steps/{detail_png.name}"
+
                 flip_ud = bool(getattr(step, "flip_upside_down", False))
 
-                if limit_steps is None or rendered_total < limit_steps:
-                    req = {
-                        "mpdUrl": mpd_url,
-                        "prevSlices": [[a, b, c] for a, b, c in prev_s],
-                        "newSlices": [[a, b, c] for a, b, c in new_s],
-                        "camAz": float(step.cam_az),
-                        "camEl": float(step.cam_el),
-                        "focusZoom": float(step.focus_zoom),
-                        "arrowDir": list(step.arrow_dir) if step.arrow_dir else None,
-                        "flipUpsideDown": flip_ud,
-                        "noDim": False,
-                        "noArrows": False,
-                    }
-                    res = cdp.eval_async(f"window.__renderer.renderStep({json.dumps(req)})")
-                    raw = base64.b64decode(res["b64"])
-                    im = Image.frombytes("RGBA", (width, height), raw).convert("RGB")
-                    _draw_dotted_arrows(im, res.get("arrows", []))
-                    im = _tight_crop_white(im, pad_frac=0.04)
-                    im.save(out_png, format="PNG", optimize=True)
-
-                    if inset_rel:
-                        ic = getattr(step, "inset_cam", None) or (step.cam_az, step.cam_el)
-                        ireq = {
+                # Render inline numbered sub-steps (progressive Baugruppe build!)
+                substeps_meta: list[dict[str, Any]] = []
+                ss_prev_slices: list[tuple[str, int | None, int | None]] = []
+                for s_i, ss in enumerate(subspecs, start=1):
+                    ss_counts: Counter[tuple[str, int]] = Counter()
+                    for sname, s0, s1 in ss.slices:
+                        for p in by_sub_parsed[sname][s0:s1]:
+                            ss_counts[(p.part, p.color)] += 1
+                    _collapse_ujoints(ss_counts)
+                    ss_png = steps_img_dir / f"{step.step_id}_sub{s_i}.png"
+                    valid_step_files.add(ss_png.name)
+                    ss_rel = f"img/steps/{ss_png.name}"
+                    if (not only_details) and (limit_steps is None or rendered_total < limit_steps):
+                        ss_req = {
                             "mpdUrl": mpd_url,
-                            "prevSlices": [],
-                            "newSlices": [[a, b, c] for a, b, c in new_s],
-                            "camAz": float(ic[0]),
-                            "camEl": float(ic[1]),
-                            "focusZoom": 1.0,
-                            "arrowDir": None,
-                            "flipUpsideDown": flip_ud,
-                            "noDim": True,
-                            "noArrows": True,
+                            "prevSlices": [[a, b, c] for a, b, c in ss_prev_slices],
+                            "newSlices": [[a, b, c] for a, b, c in ss.slices],
+                            "camAz": float(ss.cam_az),
+                            "camEl": float(ss.cam_el),
+                            "focusZoom": float(ss.focus_zoom),
+                            "arrowDir": list(ss.arrow_dir) if ss.arrow_dir else None,
+                            "flipUpsideDown": bool(ss.flip_upside_down),
+                            "noDim": False,
+                            "noArrows": not bool(ss_prev_slices),
                         }
-                        ires = cdp.eval_async(f"window.__renderer.renderStep({json.dumps(ireq)})")
-                        iim = Image.frombytes("RGBA", (width, height), base64.b64decode(ires["b64"])).convert("RGB")
-                        iim = _tight_crop_white(iim, pad_frac=0.06, min_aspect=0.85, max_aspect=1.8)
-                        iim.thumbnail((520, 420), Image.Resampling.LANCZOS)
-                        iim.save(steps_img_dir / f"{step.step_id}_inset.png", format="PNG", optimize=True)
+                        ss_res = cdp.eval_async(f"window.__renderer.renderStep({json.dumps(ss_req)})")
+                        ss_im = Image.frombytes("RGBA", (width, height), base64.b64decode(ss_res["b64"])).convert("RGB")
+                        _draw_dotted_arrows(ss_im, ss_res.get("arrows", []))
+                        vr = float(ss_res.get("visRadius", 0.5))
+                        ss_pad = 0.14 if vr < 0.08 else (0.09 if vr < 0.14 else 0.06)
+                        ss_im = _tight_crop_white(ss_im, pad_frac=ss_pad, min_aspect=0.85, max_aspect=1.85)
+                        ss_im.thumbnail((560, 420), Image.Resampling.LANCZOS)
+                        ss_im.save(ss_png, format="PNG", optimize=True)
+                    ss_prev_slices.extend(ss.slices)
+                    substeps_meta.append(
+                        {
+                            "sub_num": s_i,
+                            "image": ss_rel,
+                            "parts": _format_lots(ss_counts),
+                        }
+                    )
 
-                    if alt_rel and alt_cam is not None:
-                        areq = {
+                if limit_steps is None or rendered_total < limit_steps:
+                    pad_f = 0.04
+                    if not only_details:
+                        req = {
                             "mpdUrl": mpd_url,
                             "prevSlices": [[a, b, c] for a, b, c in prev_s],
                             "newSlices": [[a, b, c] for a, b, c in new_s],
-                            "camAz": float(alt_cam[0]),
-                            "camEl": float(alt_cam[1]),
+                            "camAz": float(step.cam_az),
+                            "camEl": float(step.cam_el),
                             "focusZoom": float(step.focus_zoom),
                             "arrowDir": list(step.arrow_dir) if step.arrow_dir else None,
                             "flipUpsideDown": flip_ud,
                             "noDim": False,
                             "noArrows": False,
                         }
-                        ares = cdp.eval_async(f"window.__renderer.renderStep({json.dumps(areq)})")
-                        aim = Image.frombytes("RGBA", (width, height), base64.b64decode(ares["b64"])).convert("RGB")
-                        _draw_dotted_arrows(aim, ares.get("arrows", []))
-                        aim = _tight_crop_white(aim, pad_frac=0.04)
-                        aim.save(steps_img_dir / f"{step.step_id}_alt.png", format="PNG", optimize=True)
+                        res = cdp.eval_async(f"window.__renderer.renderStep({json.dumps(req)})")
+                        raw = base64.b64decode(res["b64"])
+                        im = Image.frombytes("RGBA", (width, height), raw).convert("RGB")
+                        _draw_dotted_arrows(im, res.get("arrows", []))
+                        vr = float(res.get("visRadius", 0.14))
+                        # Avoid over-zooming tiny isolated builds; keep large builds tightly cropped to fill page space!
+                        pad_f = 0.16 if (not prev_s and vr < 0.06) else (0.10 if (not prev_s and vr < 0.11) else 0.04)
+                        im = _tight_crop_white(im, pad_frac=pad_f)
+                        im.save(out_png, format="PNG", optimize=True)
+
+                        if inset_rel:
+                            ic = getattr(step, "inset_cam", None) or (step.cam_az, step.cam_el)
+                            ireq = {
+                                "mpdUrl": mpd_url,
+                                "prevSlices": [],
+                                "newSlices": [[a, b, c] for a, b, c in new_s],
+                                "camAz": float(ic[0]),
+                                "camEl": float(ic[1]),
+                                "focusZoom": 0.85,
+                                "arrowDir": None,
+                                "flipUpsideDown": flip_ud,
+                                "noDim": True,
+                                "noArrows": True,
+                            }
+                            ires = cdp.eval_async(f"window.__renderer.renderStep({json.dumps(ireq)})")
+                            iim = Image.frombytes("RGBA", (width, height), base64.b64decode(ires["b64"])).convert("RGB")
+                            iim = _tight_crop_white(iim, pad_frac=0.08, min_aspect=0.85, max_aspect=1.8)
+                            iim.thumbnail((520, 420), Image.Resampling.LANCZOS)
+                            iim.save(steps_img_dir / f"{step.step_id}_inset.png", format="PNG", optimize=True)
+
+                        if alt_rel and alt_cam is not None:
+                            areq = {
+                                "mpdUrl": mpd_url,
+                                "prevSlices": [[a, b, c] for a, b, c in prev_s],
+                                "newSlices": [[a, b, c] for a, b, c in new_s],
+                                "camAz": float(alt_cam[0]),
+                                "camEl": float(alt_cam[1]),
+                                "focusZoom": float(step.focus_zoom),
+                                "arrowDir": list(step.arrow_dir) if step.arrow_dir else None,
+                                "flipUpsideDown": flip_ud,
+                                "noDim": False,
+                                "noArrows": False,
+                            }
+                            ares = cdp.eval_async(f"window.__renderer.renderStep({json.dumps(areq)})")
+                            aim = Image.frombytes("RGBA", (width, height), base64.b64decode(ares["b64"])).convert("RGB")
+                            _draw_dotted_arrows(aim, ares.get("arrows", []))
+                            aim = _tight_crop_white(aim, pad_frac=pad_f)
+                            aim.save(steps_img_dir / f"{step.step_id}_alt.png", format="PNG", optimize=True)
+
+                    if detail_rel and detail_cam is not None:
+                        dreq = {
+                            "mpdUrl": mpd_url,
+                            "prevSlices": [[a, b, c] for a, b, c in prev_s],
+                            "newSlices": [[a, b, c] for a, b, c in new_s],
+                            "camAz": float(detail_cam[0]),
+                            "camEl": float(detail_cam[1]),
+                            "detailMode": True,
+                            "detailZoom": float(getattr(step, "detail_zoom", 1.0)),
+                            "arrowDir": list(step.arrow_dir) if step.arrow_dir else None,
+                            "flipUpsideDown": flip_ud,
+                            "noDim": False,
+                            "noArrows": False,
+                        }
+                        dres = cdp.eval_async(f"window.__renderer.renderStep({json.dumps(dreq)})")
+                        dim = Image.frombytes("RGBA", (width, height), base64.b64decode(dres["b64"])).convert("RGB")
+                        _draw_dotted_arrows(dim, dres.get("arrows", []))
+                        dim = _tight_crop_white(dim, pad_frac=0.03)
+                        dim.save(steps_img_dir / f"{step.step_id}_detail.png", format="PNG", optimize=True)
 
                     rendered_total += 1
                     flags = []
                     if step.subassembly:
                         flags.append(f"SUB:{step.subassembly} #{sub_step_idx}")
+                    if subspecs:
+                        flags.append(f"CALLOUT:{len(subspecs)}sub" + (f"x{callout_qty}" if callout_qty > 1 else ""))
                     if step.combines:
                         flags.append(f"COMBINE:{','.join(step.combines)}")
                     if flip_ud:
@@ -1156,28 +1321,12 @@ def render_all_instructions_webgpu(
                         flags.append("INSET")
                     if alt_rel:
                         flags.append("DUAL")
+                    if detail_rel:
+                        flags.append("DETAIL")
                     tag = f" [{' | '.join(flags)}]" if flags else ""
                     print(f"  Step {idx:02d}/{len(book.steps):02d} (+{step_new_count:2d} pcs){tag} -> {out_png.name}")
 
-                lots = validate_bom(step_counts, conn)
-                callout_lots = []
-                for l in sorted(lots, key=lambda x: (-x.qty, x.rebrickable_part, x.color_label)):
-                    tkey = f"{l.rebrickable_part}:{l.rb_color}"
-                    callout_lots.append(
-                        {
-                            "part": l.rebrickable_part,
-                            "name": l.part_name,
-                            "name_de": part_name_de(l.rebrickable_part, l.part_name),
-                            "color": l.color_label,
-                            "color_de": color_de(l.color_label),
-                            "rb_color": l.rb_color,
-                            "hex": hex_for_ldraw(l.ldraw_color),
-                            "qty": l.qty,
-                            "element_id": l.element_id,
-                            "img": thumb_manifest.get(tkey, ""),
-                        }
-                    )
-
+                callout_lots = _format_lots(display_main_counts)
                 steps_meta.append(
                     {
                         "step_num": idx,
@@ -1189,6 +1338,9 @@ def render_all_instructions_webgpu(
                         "image": f"img/steps/{step.step_id}.png",
                         "inset_image": inset_rel,
                         "alt_image": alt_rel,
+                        "detail_image": detail_rel,
+                        "alt_label": getattr(step, "alt_label", ""),
+                        "alt_label_de": getattr(step, "alt_label_de", ""),
                         "flip_upside_down": flip_ud,
                         "flip_badge": getattr(step, "flip_badge", ""),
                         "pieces_added": step_new_count,
@@ -1198,6 +1350,8 @@ def render_all_instructions_webgpu(
                         "subassembly_label": step.subassembly_label,
                         "subassembly_label_de": step.subassembly_label_de or step.subassembly_label,
                         "combines": list(step.combines),
+                        "callout_qty": callout_qty,
+                        "substeps": substeps_meta,
                         "page_span": int(step.page_span),
                         "parts": callout_lots,
                     }
@@ -1305,13 +1459,16 @@ if __name__ == "__main__":
     sys.path.insert(0, str(ROOT / "fendt_dieselross"))
     import render_instructions as ri
 
-    limit = int(sys.argv[1]) if len(sys.argv) > 1 else None
+    only_det = "--only-details" in sys.argv
+    pos_args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    limit = int(pos_args[0]) if pos_args else None
     render_all_instructions_webgpu(
         ri.BOOKS,
         docs_root=ROOT / "docs",
         model_slug="fendt_dieselross",
         project_title="Classic 1950s Fendt Dieselross F24 — LEGO Technic & System Collection",
         project_title_de="Klassischer 1950er Fendt Dieselross F24 — LEGO Technic & System Kollektion",
-        render_heroes=(limit is None),
+        render_heroes=(limit is None and not only_det),
         limit_steps=limit,
+        only_details=only_det,
     )

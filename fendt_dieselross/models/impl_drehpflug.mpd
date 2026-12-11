@@ -65,8 +65,8 @@
 1 4 -40 -174 260 1 0 0 0 0 -1 0 1 0 32523.dat
 0 // Turnover latch pivot pin
 1 0 -40 -154 250 0 0 1 0 1 0 -1 0 0 2780.dat
-0 // Turnover latch handle stub axle
-1 0 -40 -194 270 0 0 1 0 1 0 -1 0 0 32062.dat
+0 // Turnover latch handle snapped axle-pin
+1 1 -40 -194 270 0 0 -1 0 1 0 1 0 0 43093.dat
 0 // Red turnover latch grip knob
 1 4 -40 -194 280 1 0 0 0 1 0 0 0 1 3713.dat
 0 NOFILE
@@ -170,18 +170,20 @@
 1 0 41.1666 -20 217.7788 0.9239 0 0.3827 0 1 0 -0.3827 0 0.9239 2780.dat
 0 // Coulter shank twin-beam pin
 1 0 41.1666 20 217.7788 0.9239 0 0.3827 0 1 0 -0.3827 0 0.9239 2780.dat
-0 // Disc coulter hub axle
-1 0 20.8413 60 226.1979 0.9239 0 0.3827 0 1 0 -0.3827 0 0.9239 32062.dat
+0 // Disc coulter frictionless axle-pin
+1 19 22.689 60 225.4325 -0.9239 0 -0.3827 0 1 0 0.3827 0 -0.9239 3749.dat
 0 // Spinning steel disc coulter
 1 72 17.1458 60 227.7286 -0.3827 0 0.9239 0 1 0 -0.9239 0 -0.3827 4185.dat
+0 // Disc coulter outer retainer half-bush
+1 71 7.907 60 231.5554 -0.3827 0 0.9239 0 1 0 -0.9239 0 -0.3827 32123b.dat
 0 // Rear depth wheel 2-pin fork 7L
 1 1 122.4587 20 335.6415 0.3827 -0.9239 0 0 0 -1 0.9239 0.3827 0 32524.dat
 0 // Depth wheel fork twin-beam pin
 1 0 113.2199 -20 339.4683 0.9239 0 0.3827 0 1 0 -0.3827 0 0.9239 2780.dat
 0 // Depth wheel fork twin-beam pin
 1 0 113.2199 20 339.4683 0.9239 0 0.3827 0 1 0 -0.3827 0 0.9239 2780.dat
-0 // Depth wheel 2L stub axle
-1 0 113.2199 80 339.4683 0.9239 0 0.3827 0 1 0 -0.3827 0 0.9239 32062.dat
+0 // Depth wheel frictionless axle-pin
+1 19 113.2199 80 339.4683 -0.9239 0 -0.3827 0 1 0 0.3827 0 -0.9239 3749.dat
 0 // Depth wheel Red rim (inboard clear)
 1 4 103.9811 80 343.2951 -0.3827 0 0.9239 0 1 0 -0.9239 0 -0.3827 42610.dat
 0 // Depth wheel tire (R=30, inboard clear)

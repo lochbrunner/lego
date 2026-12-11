@@ -9,8 +9,8 @@
   "hero_img": "img/hero/fendt_v2_ref_front_left.png",
   "pdf_filename": "fendt_dieselross_instructions.pdf",
   "pdf_filename_de": "fendt_dieselross_bauanleitung_de.pdf",
-  "total_pieces": 1212,
-  "unique_lots": 216,
+  "total_pieces": 1234,
+  "unique_lots": 227,
   "total_books": 5,
-  "total_steps": 114
+  "total_steps": 84
 }

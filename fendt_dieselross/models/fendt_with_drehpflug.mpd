@@ -101,7 +101,7 @@
 0 // Green lower front 3L rail
 1 2 -40 -134 -280 0 -1 0 1 0 0 0 0 1 32523.dat
 0 // Green upper main 15L rail
-1 2 -40 -154 -140 0 -1 0 1 0 0 0 0 1 32278.dat
+1 2 -40 -154 -160 0 -1 0 1 0 0 0 0 1 32278.dat
 0 // Green upper rear 3L rail
 1 2 -40 -154 40 0 -1 0 1 0 0 0 0 1 32523.dat
 0 // Green inner front nose spine 9L
@@ -110,6 +110,8 @@
 1 2 -60 -154 -300 0 -1 0 0 0 -1 1 0 0 32523.dat
 0 // Nose-rail-post 3L lock pin
 1 0 -40 -134 -300 1 0 0 0 1 0 0 0 1 6558.dat
+0 // Upper rail front tie lock pin
+1 0 -50 -154 -300 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Green lower rail splice 3L
 1 2 -60 -134 -260 0 -1 0 1 0 0 0 0 1 32523.dat
 0 // Nose-rail-splice 3L lock pin
@@ -123,7 +125,7 @@
 0 // Green lower front 3L rail
 1 2 40 -134 -280 0 -1 0 1 0 0 0 0 1 32523.dat
 0 // Green upper main 15L rail
-1 2 40 -154 -140 0 -1 0 1 0 0 0 0 1 32278.dat
+1 2 40 -154 -160 0 -1 0 1 0 0 0 0 1 32278.dat
 0 // Green upper rear 3L rail
 1 2 40 -154 40 0 -1 0 1 0 0 0 0 1 32523.dat
 0 // Green inner front nose spine 9L
@@ -132,6 +134,8 @@
 1 2 60 -154 -300 0 -1 0 0 0 -1 1 0 0 32523.dat
 0 // Nose-rail-post 3L lock pin
 1 0 40 -134 -300 1 0 0 0 1 0 0 0 1 6558.dat
+0 // Upper rail front tie lock pin
+1 0 50 -154 -300 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Green lower rail splice 3L
 1 2 60 -134 -260 0 -1 0 1 0 0 0 0 1 32523.dat
 0 // Nose-rail-splice 3L lock pin
@@ -188,8 +192,8 @@
 1 0 20 -154 -80 1 0 0 0 0 -1 0 1 0 15100.dat
 0 // Steering box rear cross-tie 3L lock pin
 1 0 20 -154 -70 0 0 1 0 1 0 -1 0 0 2780.dat
-0 // Green rear axle trumpet inner 5L
-1 2 -60 -134 0 0 -1 0 1 0 0 0 0 1 32316.dat
+0 // Green rear axle trumpet inner L-beam 3x5
+1 2 -60 -134 40 0 -1 0 -1 0 0 0 0 -1 32526.dat
 0 // Green rear axle trumpet outer 5L
 1 2 -80 -134 0 0 -1 0 1 0 0 0 0 1 32316.dat
 0 // Green rear axle trumpet cap 3L
@@ -198,12 +202,14 @@
 1 0 -60 -134 -40 1 0 0 0 1 0 0 0 1 6558.dat
 0 // Trumpet 3-layer 3L lock pin
 1 0 -60 -134 40 1 0 0 0 1 0 0 0 1 6558.dat
+0 // Trumpet L-beam to upper rail lock pin
+1 0 -50 -154 -40 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Trumpet cap lock pin
 1 0 -50 -154 -20 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Trumpet cap lock pin
 1 0 -50 -154 20 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Green rear axle trumpet inner 5L
-1 2 60 -134 0 0 -1 0 1 0 0 0 0 1 32316.dat
+0 // Green rear axle trumpet inner L-beam 3x5
+1 2 60 -134 40 0 -1 0 -1 0 0 0 0 -1 32526.dat
 0 // Green rear axle trumpet outer 5L
 1 2 80 -134 0 0 -1 0 1 0 0 0 0 1 32316.dat
 0 // Green rear axle trumpet cap 3L
@@ -212,6 +218,8 @@
 1 0 60 -134 -40 1 0 0 0 1 0 0 0 1 6558.dat
 0 // Trumpet 3-layer 3L lock pin
 1 0 60 -134 40 1 0 0 0 1 0 0 0 1 6558.dat
+0 // Trumpet L-beam to upper rail lock pin
+1 0 50 -154 -40 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Trumpet cap lock pin
 1 0 50 -154 -20 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Trumpet cap lock pin
@@ -232,20 +240,26 @@
 1 2 70 -152 -80 1 0 0 0 1 0 0 0 1 3023.dat
 0 // Footplate perforated grip
 1 72 70 -160 -80 1 0 0 0 1 0 0 0 1 2412b.dat
-0 // Green bolster top Technic brick 1x1
+0 // Green bolster top front Technic brick 1x1
 1 2 0 -144 -440 0 0 1 0 1 0 -1 0 0 6541.dat
-0 // Bolster-to-spine 3L lock axle
-1 71 0 -134 -440 1 0 0 0 1 0 0 0 1 4519.dat
-0 // Green front bolster mid 1x1
-1 2 0 -120 -440 1 0 0 0 1 0 0 0 1 3005.dat
+0 // Green bolster top rear Technic brick 1x1
+1 2 0 -144 -420 0 0 1 0 1 0 -1 0 0 6541.dat
+0 // Bolster-to-spine front 3L lock pin
+1 0 0 -134 -440 1 0 0 0 1 0 0 0 1 6558.dat
+0 // Bolster-to-spine rear 3L lock pin
+1 0 0 -134 -420 1 0 0 0 1 0 0 0 1 6558.dat
+0 // Green front bolster mid 1x2 brick
+1 2 0 -120 -430 0 0 1 0 1 0 -1 0 0 3004.dat
 0 // Green front bolster 1x2 jumper spacer
 1 2 0 -96 -440 1 0 0 0 1 0 0 0 1 15573.dat
 0 // Green front axle pivot bolster (hole at Y=-78.0)
 1 2 0 -88 -440 1 0 0 0 1 0 0 0 1 3700.dat
 0 // Green front tow clevis
 1 2 0 -78 -480 0 1 0 1 0 0 0 0 -1 32013.dat
-0 // Front tow pin
-1 0 0 -78 -480 0 -1 0 1 0 0 0 0 1 32062.dat
+0 // Front tow snapped axle-pin
+1 1 0 -88 -480 0 1 0 -1 0 0 0 0 1 43093.dat
+0 // Front tow pin red cap
+1 4 0 -93 -480 1 0 0 0 0 -1 0 1 0 32123b.dat
 0 // Green rear hitch tower 7L
 1 2 -40 -174 80 0 -1 0 0 0 -1 1 0 0 32524.dat
 0 // Hitch tower upper brace 3L
@@ -474,10 +488,10 @@
 1 0 -60 0 0 0 0 1 1 0 0 0 1 0 15100.dat
 0 // Lower clevis ear lock pin
 1 0 -60 0 -10 0 0 1 0 1 0 -1 0 0 2780.dat
-0 // Outer clevis 3L vertical lock axle
-1 71 -100 0 0 0 -1 0 1 0 0 0 0 1 4519.dat
-0 // Outer clevis spacer bush
-1 0 -100 0 0 1 0 0 0 0 -1 0 1 0 3713.dat
+0 // Outer clevis 3L vertical lock pin
+1 0 -100 0 0 0 -1 0 1 0 0 0 0 1 6558.dat
+0 // Outer clevis 1L round spacer
+1 0 -100 0 0 1 0 0 0 1 0 0 0 1 18654.dat
 0 // DBG upper kingpin clevis ear 5L thin
 1 72 80 -18 0 0 0 1 0 1 0 -1 0 0 32017.dat
 0 // Green lower kingpin clevis ear 5L
@@ -490,10 +504,10 @@
 1 0 60 0 0 0 0 1 1 0 0 0 1 0 15100.dat
 0 // Lower clevis ear lock pin
 1 0 60 0 -10 0 0 1 0 1 0 -1 0 0 2780.dat
-0 // Outer clevis 3L vertical lock axle
-1 71 100 0 0 0 -1 0 1 0 0 0 0 1 4519.dat
-0 // Outer clevis spacer bush
-1 0 100 0 0 1 0 0 0 0 -1 0 1 0 3713.dat
+0 // Outer clevis 3L vertical lock pin
+1 0 100 0 0 0 -1 0 1 0 0 0 0 1 6558.dat
+0 // Outer clevis 1L round spacer
+1 0 100 0 0 1 0 0 0 1 0 0 0 1 18654.dat
 0 NOFILE
 
 0 FILE front_knuckle_left.ldr
@@ -501,8 +515,10 @@
 0 Name: front_knuckle_left.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
-0 // Kingpin vertical 6L axle
-1 0 0 -35 0 0 -1 0 1 0 0 0 0 1 3706.dat
+0 // Kingpin vertical 7L axle
+1 71 0 -30 0 0 -1 0 1 0 0 0 0 1 44294.dat
+0 // Kingpin lower retainer half-bush
+1 71 0 35 0 1 0 0 0 0 -1 0 1 0 32123b.dat
 0 // Offset steering knuckle hub 32039
 1 72 -20 0 0 0 0 -1 1 0 0 0 -1 0 32039.dat
 0 // Axle-locked Green tie-rod steering arm 3L
@@ -519,12 +535,12 @@
 1 256 -50 0 0 0 0 -1 0 1 0 1 0 0 32019.dat
 0 // Front red hub cap
 1 4 -72 0 0 0 0 -1 0 1 0 1 0 0 3713.dat
-0 // Front mudguard kingpin arm 3L
-1 2 -20 -90 0 0 0 1 0 1 0 -1 0 0 32523.dat
+0 // Front mudguard axle-locked arm 2L
+1 2 0 -90 0 0 0 -1 0 1 0 1 0 0 60483.dat
 0 // Mudguard mounting stud pin
-1 71 -40 -100 0 0 1 0 -1 0 0 0 0 1 4274.dat
-0 // Front mudguard top base 2x2
-1 2 -50 -108 10 1 0 0 0 1 0 0 0 1 3022.dat
+1 71 -20 -100 0 0 1 0 -1 0 0 0 0 1 4274.dat
+0 // Front mudguard top base 2x3
+1 2 -40 -108 10 1 0 0 0 1 0 0 0 1 3021.dat
 0 // Slim curved Green front mudguard crown
 1 2 -50 -108 10 1 0 0 0 1 0 0 0 1 15068.dat
 0 // Front mudguard rear hinge bar
@@ -542,8 +558,10 @@
 0 Name: front_knuckle_right.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
-0 // Kingpin vertical 6L axle
-1 0 0 -35 0 0 -1 0 1 0 0 0 0 1 3706.dat
+0 // Kingpin vertical 7L axle
+1 71 0 -30 0 0 -1 0 1 0 0 0 0 1 44294.dat
+0 // Kingpin lower retainer half-bush
+1 71 0 35 0 1 0 0 0 0 -1 0 1 0 32123b.dat
 0 // Offset steering knuckle hub 32039
 1 72 20 0 0 0 0 1 1 0 0 0 1 0 32039.dat
 0 // Axle-locked Green tie-rod steering arm 3L
@@ -556,12 +574,12 @@
 1 256 50 0 0 0 0 1 0 1 0 -1 0 0 32019.dat
 0 // Front red hub cap
 1 4 72 0 0 0 0 1 0 1 0 -1 0 0 3713.dat
-0 // Front mudguard kingpin arm 3L
-1 2 20 -90 0 0 0 1 0 1 0 -1 0 0 32523.dat
+0 // Front mudguard axle-locked arm 2L
+1 2 0 -90 0 0 0 1 0 1 0 -1 0 0 60483.dat
 0 // Mudguard mounting stud pin
-1 71 40 -100 0 0 1 0 -1 0 0 0 0 1 4274.dat
-0 // Front mudguard top base 2x2
-1 2 50 -108 10 1 0 0 0 1 0 0 0 1 3022.dat
+1 71 20 -100 0 0 1 0 -1 0 0 0 0 1 4274.dat
+0 // Front mudguard top base 2x3
+1 2 40 -108 10 1 0 0 0 1 0 0 0 1 3021.dat
 0 // Slim curved Green front mudguard crown
 1 2 50 -108 10 1 0 0 0 1 0 0 0 1 15068.dat
 0 // Front mudguard rear hinge bar
@@ -581,10 +599,10 @@
 0 !LDRAW_ORG Model
 0 // Rigid 13L steering tie-rod
 1 72 0 -14 0 0 0 1 0 1 0 -1 0 0 41239.dat
-0 // Tie-rod kingpin pivot axle 2L
-1 0 -120 -19 0 0 -1 0 1 0 0 0 0 1 32062.dat
-0 // Tie-rod kingpin pivot axle 2L
-1 0 120 -19 0 0 -1 0 1 0 0 0 0 1 32062.dat
+0 // Tie-rod kingpin frictionless axle-pin
+1 19 -120 -24 0 0 1 0 -1 0 0 0 0 1 3749.dat
+0 // Tie-rod kingpin frictionless axle-pin
+1 19 120 -24 0 0 1 0 -1 0 0 0 0 1 3749.dat
 0 NOFILE
 
 0 FILE steering_pitman.ldr
@@ -675,8 +693,10 @@
 0 Name: hitch_worm_lever.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
-0 // Worm gear 4L shaft
-1 0 0 0 10 0 0 1 0 1 0 -1 0 0 3705.dat
+0 // Worm gear 5L shaft
+1 71 0 0 0 0 0 1 0 1 0 -1 0 0 32073.dat
+0 // Worm shaft front retainer half-bush
+1 71 0 0 -35 1 0 0 0 1 0 0 0 1 32123b.dat
 0 // 1L self-locking worm gear
 1 72 0 0 0 1 0 0 0 1 0 0 0 1 27938.dat
 0 // Yellow hitch lift worm handwheel
@@ -688,18 +708,22 @@
 0 Name: hitch_rockshaft.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
-0 // Rockshaft 7L axle
-1 71 0 0 0 1 0 0 0 1 0 0 0 1 44294.dat
+0 // Rockshaft 8L axle
+1 0 0 0 0 1 0 0 0 1 0 0 0 1 3707.dat
 0 // Rockshaft 24T driven gear
 1 72 0 0 0 0 0 1 0 1 0 -1 0 0 3648b.dat
-0 // Upper rockshaft lift arm 3L
-1 2 -60 0 20 0 -1 0 1 0 0 0 0 1 32523.dat
-0 // Upper lift rod pivot pin
-1 71 -70 0 40 1 0 0 0 1 0 0 0 1 3673.dat
-0 // Upper rockshaft lift arm 3L
-1 2 60 0 20 0 -1 0 1 0 0 0 0 1 32523.dat
-0 // Upper lift rod pivot pin
-1 71 70 0 40 1 0 0 0 1 0 0 0 1 3673.dat
+0 // Axle-locked Green upper rockshaft lift arm 3L
+1 2 -65 0 0 0 -1 0 1 0 0 0 0 1 6632.dat
+0 // Rockshaft outer retainer half-bush
+1 71 -75 0 0 0 0 1 0 1 0 -1 0 0 32123b.dat
+0 // Upper lift rod frictionless axle-pin
+1 19 -70 0 40 1 0 0 0 1 0 0 0 1 3749.dat
+0 // Axle-locked Green upper rockshaft lift arm 3L
+1 2 65 0 0 0 -1 0 1 0 0 0 0 1 6632.dat
+0 // Rockshaft outer retainer half-bush
+1 71 75 0 0 0 0 1 0 1 0 -1 0 0 32123b.dat
+0 // Upper lift rod frictionless axle-pin
+1 19 70 0 40 -1 0 0 0 1 0 0 0 -1 3749.dat
 0 NOFILE
 
 0 FILE hitch_lower_arms.ldr
@@ -707,14 +731,18 @@
 0 Name: hitch_lower_arms.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
-0 // Lower hitch pivot 7L axle
-1 71 0 0 0 1 0 0 0 1 0 0 0 1 44294.dat
+0 // Lower hitch pivot 8L axle
+1 0 0 0 0 1 0 0 0 1 0 0 0 1 3707.dat
 0 // Lower 3-point draft arm 7L
 1 72 -60 0 60 0 -1 0 1 0 0 0 0 1 32524.dat
+0 // Lower hitch axle outer retainer half-bush
+1 71 -75 0 0 0 0 1 0 1 0 -1 0 0 32123b.dat
 0 // Lower lift rod pivot pin
 1 71 -70 0 40 1 0 0 0 1 0 0 0 1 3673.dat
 0 // Lower 3-point draft arm 7L
 1 72 60 0 60 0 -1 0 1 0 0 0 0 1 32524.dat
+0 // Lower hitch axle outer retainer half-bush
+1 71 75 0 0 0 0 1 0 1 0 -1 0 0 32123b.dat
 0 // Lower lift rod pivot pin
 1 71 70 0 40 1 0 0 0 1 0 0 0 1 3673.dat
 0 NOFILE
@@ -737,8 +765,12 @@
 0 !LDRAW_ORG Model
 0 // 3-point hitch top link 5L
 1 71 0 0 40 0 -1 0 1 0 0 0 0 1 32316.dat
-0 // Top link rear ear 3L pivot axle
-1 71 0 0 0 1 0 0 0 1 0 0 0 1 4519.dat
+0 // Top link rear ear 4L pivot axle
+1 0 0 0 0 1 0 0 0 1 0 0 0 1 3705.dat
+0 // Top link pivot retainer half-bush
+1 71 -35 0 0 0 0 1 0 1 0 -1 0 0 32123b.dat
+0 // Top link pivot retainer half-bush
+1 71 35 0 0 0 0 1 0 1 0 -1 0 0 32123b.dat
 0 NOFILE
 
 0 FILE mower_mount.ldr
@@ -754,10 +786,10 @@
 1 0 50 -154 -160 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Mower hinge clevis coupler
 1 0 80 -34 -160 -1 0 0 0 0 -1 0 -1 0 15100.dat
-0 // Mower fold hinge 3L axle
-1 71 80 -34 -180 0 0 1 0 1 0 -1 0 0 4519.dat
-0 // Red mower hinge spacer bush
-1 4 80 -34 -180 1 0 0 0 1 0 0 0 1 3713.dat
+0 // Mower fold hinge 3L frictionless pin
+1 19 80 -34 -180 0 0 1 0 1 0 -1 0 0 32556.dat
+0 // Red mower hinge 1L round spacer
+1 4 80 -34 -180 1 0 0 0 0 -1 0 1 0 18654.dat
 0 // Mower drive shaft rear bearing 5L
 1 72 0 -94 -100 0 0 1 1 0 0 0 1 0 32316.dat
 0 // Mower rear bearing hanger 3L
@@ -851,7 +883,9 @@
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
 0 // Mower eccentric 7L cantilevered drive axle
-1 71 0 0 65 0 0 1 0 1 0 -1 0 0 44294.dat
+1 71 0 0 67 0 0 1 0 1 0 -1 0 0 44294.dat
+0 // Mower drive shaft rear retainer half-bush
+1 71 0 0 136 1 0 0 0 1 0 0 0 1 32123b.dat
 0 // White 3L driving ring connector hub
 1 15 0 0 80 1 0 0 0 1 0 0 0 1 18948.dat
 0 // Mower eccentric flywheel pulley
@@ -1624,8 +1658,8 @@
 1 4 -40 -174 260 1 0 0 0 0 -1 0 1 0 32523.dat
 0 // Turnover latch pivot pin
 1 0 -40 -154 250 0 0 1 0 1 0 -1 0 0 2780.dat
-0 // Turnover latch handle stub axle
-1 0 -40 -194 270 0 0 1 0 1 0 -1 0 0 32062.dat
+0 // Turnover latch handle snapped axle-pin
+1 1 -40 -194 270 0 0 -1 0 1 0 1 0 0 43093.dat
 0 // Red turnover latch grip knob
 1 4 -40 -194 280 1 0 0 0 1 0 0 0 1 3713.dat
 0 NOFILE
@@ -1729,18 +1763,20 @@
 1 0 41.1666 -20 217.7788 0.9239 0 0.3827 0 1 0 -0.3827 0 0.9239 2780.dat
 0 // Coulter shank twin-beam pin
 1 0 41.1666 20 217.7788 0.9239 0 0.3827 0 1 0 -0.3827 0 0.9239 2780.dat
-0 // Disc coulter hub axle
-1 0 20.8413 60 226.1979 0.9239 0 0.3827 0 1 0 -0.3827 0 0.9239 32062.dat
+0 // Disc coulter frictionless axle-pin
+1 19 22.689 60 225.4325 -0.9239 0 -0.3827 0 1 0 0.3827 0 -0.9239 3749.dat
 0 // Spinning steel disc coulter
 1 72 17.1458 60 227.7286 -0.3827 0 0.9239 0 1 0 -0.9239 0 -0.3827 4185.dat
+0 // Disc coulter outer retainer half-bush
+1 71 7.907 60 231.5554 -0.3827 0 0.9239 0 1 0 -0.9239 0 -0.3827 32123b.dat
 0 // Rear depth wheel 2-pin fork 7L
 1 1 122.4587 20 335.6415 0.3827 -0.9239 0 0 0 -1 0.9239 0.3827 0 32524.dat
 0 // Depth wheel fork twin-beam pin
 1 0 113.2199 -20 339.4683 0.9239 0 0.3827 0 1 0 -0.3827 0 0.9239 2780.dat
 0 // Depth wheel fork twin-beam pin
 1 0 113.2199 20 339.4683 0.9239 0 0.3827 0 1 0 -0.3827 0 0.9239 2780.dat
-0 // Depth wheel 2L stub axle
-1 0 113.2199 80 339.4683 0.9239 0 0.3827 0 1 0 -0.3827 0 0.9239 32062.dat
+0 // Depth wheel frictionless axle-pin
+1 19 113.2199 80 339.4683 -0.9239 0 -0.3827 0 1 0 0.3827 0 -0.9239 3749.dat
 0 // Depth wheel Red rim (inboard clear)
 1 4 103.9811 80 343.2951 -0.3827 0 0.9239 0 1 0 -0.9239 0 -0.3827 42610.dat
 0 // Depth wheel tire (R=30, inboard clear)

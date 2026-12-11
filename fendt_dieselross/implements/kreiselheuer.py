@@ -148,7 +148,8 @@ def build_kreiselheuer(
         frame.add("32524", Color.DARK_BLUISH_GRAY, pos=(sx * 80, -94, 420), rot=BEAM_Y_HOLES_X, comment="Gauge wheel 2-pin caster strut 7L")
         frame.add("2780", Color.BLACK, pos=(sx * 70, Y_PTO, 420), rot=AXLE_X, comment="Caster strut lower outrigger pin")
         frame.add("2780", Color.BLACK, pos=(sx * 70, Y_TOP, 420), rot=AXLE_X, comment="Caster strut upper outrigger pin")
-        frame.add("32062", Color.BLACK, pos=(sx * 90, -34, 420), rot=AXLE_X, comment="Gauge wheel 2L stub axle")
+        # 3749 Tan frictionless axle-pin: pin half snaps into 32524 caster strut (cannot fall out!), axle half grips 42610 wheel rim!
+        frame.add("3749", Color.TAN, pos=(sx * 90, -34, 420), rot=IDENTITY if sx > 0 else rot_y(180), comment="Gauge wheel frictionless axle-pin")
         frame.add("42610", Color.RED, pos=(sx * 100, -34, 420), rot=GEAR_X, comment="Gauge wheel Red rim (outboard clear)")
         frame.add("61254", Color.RUBBER_BLACK, pos=(sx * 100, -34, 420), rot=GEAR_X, comment="Gauge wheel tire (R=30, outboard clear)")
 

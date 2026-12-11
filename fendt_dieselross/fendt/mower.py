@@ -59,10 +59,11 @@ def build_mower_submodels(
     mount.add("32524", Color.GREEN, pos=(60, -94, S.Z_MOWER + 40), rot=BEAM_Y_HOLES_X, comment="Mower vertical drop bracket 7L")
     mount.add("2780", Color.BLACK, pos=(50, S.Y_RAIL_LOW, S.Z_MOWER + 40), rot=AXLE_X, comment="Mower mount lower rail pin")
     mount.add("2780", Color.BLACK, pos=(50, S.Y_RAIL_HIGH, S.Z_MOWER + 40), rot=AXLE_X, comment="Mower mount upper rail pin")
-    # 15100 clevis pins INWARD (-X) directly into Green 7L drop arm bottom hole (60,-34,-160); 3L axle (4519) + Red 3713 spacer bridges cleanly to Z=-200 bar!
+    # 15100 clevis pins INWARD (-X) directly into Green 7L drop arm bottom hole (60,-34,-160); 3L Tan frictionless pin (32556) + Red 18654 1L spacer
+    # snaps flush at Z=-210..-150 -> smooth folding, ZERO slip-out, and 100% CLEAR of the reciprocating knife blade!
     mount.add("15100", Color.BLACK, pos=(S.X_MOWER_HINGE, S.Y_MOWER_HINGE, S.Z_MOWER + 40), rot=mat_mul(rot_y(180), rot_x(90)), comment="Mower hinge clevis coupler")
-    mount.add("4519", Color.LIGHT_BLUISH_GRAY, pos=(S.X_MOWER_HINGE, S.Y_MOWER_HINGE, S.Z_MOWER + 20), rot=AXLE_Z, comment="Mower fold hinge 3L axle")
-    mount.add("3713", Color.RED, pos=(S.X_MOWER_HINGE, S.Y_MOWER_HINGE, S.Z_MOWER + 20), rot=GEAR_Z, comment="Red mower hinge spacer bush")
+    mount.add("32556", Color.TAN, pos=(S.X_MOWER_HINGE, S.Y_MOWER_HINGE, S.Z_MOWER + 20), rot=AXLE_Z, comment="Mower fold hinge 3L frictionless pin")
+    mount.add("18654", Color.RED, pos=(S.X_MOWER_HINGE, S.Y_MOWER_HINGE, S.Z_MOWER + 20), rot=rot_x(90), comment="Red mower hinge 1L round spacer")
 
     # Dual under-belly eccentric shaft bearings BOTH BEHIND the Z=-220 flywheel (textbook cantilevered crank — ZERO Pitman clash!):
     # 1) Rear bearing at Z = -100 (hanger Z=-80)
@@ -127,8 +128,9 @@ def build_mower_submodels(
     subs["mower_eccentric"] = ecc
     # Origin at world (0, -94, -220) — coplanar with 6541 knife head at world Z=-220!
     # 7L LBG axle (44294) centered at local Z=+65 -> spans global Z = -225 .. -85 through BOTH bearings (-100 & -200),
-    # ending FLUSH at the front face of 4185 (Z=-225) so the entire Z=-240 Pitman rod 360° orbit is 100% clear!
-    ecc.add("44294", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 65), rot=AXLE_Z, comment="Mower eccentric 7L cantilevered drive axle")
+    # retained in front by 4185 flywheel (Z=-220) & behind rear bearing by 32123b half-bush (Z=-86)!
+    ecc.add("44294", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 67), rot=AXLE_Z, comment="Mower eccentric 7L cantilevered drive axle")
+    ecc.add("32123b", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 136), rot=GEAR_Z, comment="Mower drive shaft rear retainer half-bush")
     ecc.add("18948", Color.WHITE, pos=(0, 0, 80), rot=GEAR_Z, comment="White 3L driving ring connector hub")
     # 4185 rotated rot_z(90) places a REAL circular pin hole dead-on local (+20, 0, 0) while keeping cross axle hole aligned!
     ecc.add("4185", Color.DARK_BLUISH_GRAY, pos=(0, 0, 0), rot=rot_z(90), comment="Mower eccentric flywheel pulley")

@@ -7,7 +7,7 @@
       "slug": "fendt_dieselross",
       "title": "Fendt Dieselross F24 + M\u00e4hbalken",
       "subtitle": "589 pcs \u00b7 Working Steering, Engine, PTO, Hitch & Clutched Mower",
-      "pieces": 614,
+      "pieces": 631,
       "mpd": "../fendt_dieselross/models/fendt_dieselross.mpd",
       "rig": "../fendt_dieselross/data/rig_tractor.json",
       "default_cam": [
@@ -20,7 +20,7 @@
       "slug": "fendt_dieselross",
       "title": "Fendt + Kreiselheuer (Hay Tedder)",
       "subtitle": "737 pcs \u00b7 Coupled Articulating Zapfwelle Twin-Rotor Tedder",
-      "pieces": 762,
+      "pieces": 779,
       "mpd": "../fendt_dieselross/models/fendt_with_kreiselheuer.mpd",
       "rig": "../fendt_dieselross/data/rig_kreiselheuer.json",
       "default_cam": [
@@ -33,7 +33,7 @@
       "slug": "fendt_dieselross",
       "title": "Fendt + Kartoffelroder (Potato Digger)",
       "subtitle": "724 pcs \u00b7 Coupled Articulating Zapfwelle 6-Spoked Digger",
-      "pieces": 749,
+      "pieces": 762,
       "mpd": "../fendt_dieselross/models/fendt_with_kartoffelroder.mpd",
       "rig": "../fendt_dieselross/data/rig_kartoffelroder.json",
       "default_cam": [
@@ -46,7 +46,7 @@
       "slug": "fendt_dieselross",
       "title": "Fendt + Zweischar-Volldrehpflug",
       "subtitle": "671 pcs \u00b7 Coupled 180\u00b0 Reversible Moldboard Plow",
-      "pieces": 696,
+      "pieces": 714,
       "mpd": "../fendt_dieselross/models/fendt_with_drehpflug.mpd",
       "rig": "../fendt_dieselross/data/rig_drehpflug.json",
       "default_cam": [
@@ -59,7 +59,7 @@
       "slug": "fendt_dieselross",
       "title": "Fendt + Einachs-Kipper (Tipping Trailer)",
       "subtitle": "829 pcs \u00b7 Coupled Hydraulic Tipping Wooden Trailer",
-      "pieces": 849,
+      "pieces": 874,
       "mpd": "../fendt_dieselross/models/fendt_with_kipper.mpd",
       "rig": "../fendt_dieselross/data/rig_kipper.json",
       "default_cam": [
@@ -85,7 +85,7 @@
       "slug": "fendt_dieselross",
       "title": "Standalone: Kartoffelroder",
       "subtitle": "135 pcs \u00b7 Book 3 Implement",
-      "pieces": 135,
+      "pieces": 131,
       "mpd": "../fendt_dieselross/models/impl_kartoffelroder.mpd",
       "rig": "",
       "default_cam": [
@@ -98,7 +98,7 @@
       "slug": "fendt_dieselross",
       "title": "Standalone: Volldrehpflug",
       "subtitle": "82 pcs \u00b7 Book 4 Implement",
-      "pieces": 82,
+      "pieces": 83,
       "mpd": "../fendt_dieselross/models/impl_drehpflug.mpd",
       "rig": "",
       "default_cam": [
@@ -111,7 +111,7 @@
       "slug": "fendt_dieselross",
       "title": "Standalone: Einachs-Kipper",
       "subtitle": "240 pcs \u00b7 Book 5 Implement",
-      "pieces": 235,
+      "pieces": 243,
       "mpd": "../fendt_dieselross/models/impl_kipper.mpd",
       "rig": "",
       "default_cam": [

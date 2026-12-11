@@ -217,8 +217,8 @@
 1 0 -50 -134 280 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Depth wheel strut lower spine pin
 1 0 -50 -94 280 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Depth wheel 2L stub axle
-1 0 -70 -34 280 1 0 0 0 1 0 0 0 1 32062.dat
+0 // Depth wheel frictionless axle-pin
+1 19 -70 -34 280 -1 0 0 0 1 0 0 0 -1 3749.dat
 0 // Depth wheel Red rim (outboard clear)
 1 4 -80 -34 280 0 0 1 0 1 0 -1 0 0 42610.dat
 0 // Depth wheel tire (R=30, outboard clear)
@@ -259,73 +259,65 @@
 0 Name: impl_roder_pto.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
-0 // PTO gearbox input 6L shaft (dual-bearing)
-1 0 0 0 -20 0 0 1 0 1 0 -1 0 0 3706.dat
+0 // PTO gearbox input 7L shaft (dual-bearing)
+1 71 0 0 -15 0 0 1 0 1 0 -1 0 0 44294.dat
 0 // Upper 16T PTO drive gear
 1 71 0 0 0 1 0 0 0 1 0 0 0 1 94925.dat
+0 // PTO input shaft rear retainer half-bush
+1 71 0 0 45 1 0 0 0 1 0 0 0 1 32123b.dat
 0 NOFILE
 
 0 FILE impl_roder_spinner.ldr
-0 Schleuderradroder 6-Spoked Radial Tined Spinner Wheel
+0 Schleuderradroder Rigid 6-Spoked Axle-Locked Spinner Wheel
 0 Name: impl_roder_spinner.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
 0 // Spinner hub 10L shaft (dual-bearing)
 1 0 0 0 -44 0 0 1 0 1 0 -1 0 0 3737.dat
+0 // Spinner shaft front retainer half-bush
+1 71 0 0 -135 1 0 0 0 1 0 0 0 1 32123b.dat
 0 // Lower 16T driven gear
 1 71 0 0 -90 0.9808 -0.1951 0 0.1951 0.9808 0 0 0 1 94925.dat
-0 // Spinner Red front spoke hub wheel
-1 4 0 0 0 1 0 0 0 1 0 0 0 1 4185.dat
-0 // Spinner Yellow rear spoke hub wheel
-1 14 0 0 28 1 0 0 0 1 0 0 0 1 4185.dat
+0 // Spinner front 3-axle 120-deg hub
+1 71 0 0 0 1 0 0 0 0 -1 0 1 0 57585.dat
+0 // Spinner rear 3-axle 120-deg hub (60-deg phased)
+1 71 0 0 24 -1 0 0 0 0 1 0 1 0 57585.dat
 0 // Red spinner hub rear retainer bush
 1 4 0 0 44 1 0 0 0 1 0 0 0 1 3713.dat
-0 // Spinner hub stud-pin #1
-1 71 0 20 6 0 0 -1 0 1 0 1 0 0 4274.dat
-0 // Spinner hub clip #1
-1 4 0 20 14 0 0 -1 1 0 0 0 -1 0 61252.dat
-0 // Spinner radial tine spoke #1
-1 4 20 16 12 0 0 -1 0 1 0 1 0 0 87994.dat
-0 // Spinner digging fork clip #1
-1 71 20 70 12 1 0 0 0 0 1 0 -1 0 48729b.dat
-0 // Spinner hub stud-pin #2
-1 71 -17.3205 -10 6 0 0 -1 0 1 0 1 0 0 4274.dat
-0 // Spinner hub clip #2
-1 4 -17.3205 -10 14 -0.866 0 0.5 -0.5 0 -0.866 0 -1 0 61252.dat
-0 // Spinner radial tine spoke #2
-1 4 -23.8564 9.3205 12 0 -0.866 0.5 0 -0.5 -0.866 1 0 0 87994.dat
-0 // Spinner digging fork clip #2
-1 71 -70.6218 -17.6795 12 -0.5 0 -0.866 0.866 0 -0.5 0 -1 0 48729b.dat
-0 // Spinner hub stud-pin #3
-1 71 17.3205 -10 6 0 0 -1 0 1 0 1 0 0 4274.dat
-0 // Spinner hub clip #3
-1 4 17.3205 -10 14 0.866 0 0.5 -0.5 0 0.866 0 -1 0 61252.dat
-0 // Spinner radial tine spoke #3
-1 4 3.8564 -25.3205 12 0 0.866 0.5 0 -0.5 0.866 1 0 0 87994.dat
-0 // Spinner digging fork clip #3
-1 71 50.6218 -52.3205 12 -0.5 0 0.866 -0.866 0 -0.5 0 -1 0 48729b.dat
-0 // Spinner hub stud-pin #4
-1 71 17.3205 10 34 0 0 -1 0 1 0 1 0 0 4274.dat
-0 // Spinner hub clip #4
-1 71 17.3205 10 42 0.866 0 -0.5 0.5 0 0.866 0 -1 0 61252.dat
-0 // Spinner radial tine spoke #4
-1 71 23.8564 -9.3205 40 0 0.866 -0.5 0 0.5 0.866 1 0 0 87994.dat
-0 // Spinner digging fork clip #4
-1 71 70.6218 17.6795 40 0.5 0 0.866 -0.866 0 0.5 0 -1 0 48729b.dat
-0 // Spinner hub stud-pin #5
-1 71 -17.3205 10 34 0 0 -1 0 1 0 1 0 0 4274.dat
-0 // Spinner hub clip #5
-1 71 -17.3205 10 42 -0.866 0 -0.5 0.5 0 -0.866 0 -1 0 61252.dat
-0 // Spinner radial tine spoke #5
-1 71 -3.8564 25.3205 40 0 -0.866 -0.5 0 0.5 -0.866 1 0 0 87994.dat
-0 // Spinner digging fork clip #5
-1 71 -50.6218 52.3205 40 0.5 0 -0.866 0.866 0 0.5 0 -1 0 48729b.dat
-0 // Spinner hub stud-pin #6
-1 71 0 -20 34 0 0 -1 0 1 0 1 0 0 4274.dat
-0 // Spinner hub clip #6
-1 71 0 -20 42 0 0 1 -1 0 0 0 -1 0 61252.dat
-0 // Spinner radial tine spoke #6
-1 71 -20 -16 40 0 0 1 0 -1 0 1 0 0 87994.dat
-0 // Spinner digging fork clip #6
-1 71 -20 -70 40 -1 0 0 0 0 -1 0 -1 0 48729b.dat
+0 // Spinner radial axle joiner #1
+1 4 0 -30 0 0 1 0 0 0 1 1 0 0 59443.dat
+0 // Spinner radial spoke 2L axle #1
+1 4 0 -50 0 0 1 0 -1 0 0 0 0 1 32062.dat
+0 // Spinner rigid digging claw tip #1
+1 71 0 -60 0 0 1 0 -1 0 0 0 0 1 6536.dat
+0 // Spinner radial axle joiner #2
+1 4 25.9808 15 0 0 -0.5 -0.866 0 0.866 -0.5 1 0 0 59443.dat
+0 // Spinner radial spoke 2L axle #2
+1 4 43.3013 25 0 0.866 -0.5 0 0.5 0.866 0 0 0 1 32062.dat
+0 // Spinner rigid digging claw tip #2
+1 71 51.9615 30 0 0.866 -0.5 0 0.5 0.866 0 0 0 1 6536.dat
+0 // Spinner radial axle joiner #3
+1 4 -25.9808 15 0 0 -0.5 0.866 0 -0.866 -0.5 1 0 0 59443.dat
+0 // Spinner radial spoke 2L axle #3
+1 4 -43.3013 25 0 -0.866 -0.5 0 0.5 -0.866 0 0 0 1 32062.dat
+0 // Spinner rigid digging claw tip #3
+1 71 -51.9615 30 0 -0.866 -0.5 0 0.5 -0.866 0 0 0 1 6536.dat
+0 // Spinner radial axle joiner #4
+1 72 0 30 24 0 -1 0 0 0 -1 1 0 0 59443.dat
+0 // Spinner radial spoke 2L axle #4
+1 0 0 50 24 0 -1 0 1 0 0 0 0 1 32062.dat
+0 // Spinner rigid digging claw tip #4
+1 71 0 60 24 0 -1 0 1 0 0 0 0 1 6536.dat
+0 // Spinner radial axle joiner #5
+1 72 -25.9808 -15 24 0 0.5 0.866 0 -0.866 0.5 1 0 0 59443.dat
+0 // Spinner radial spoke 2L axle #5
+1 0 -43.3013 -25 24 -0.866 0.5 0 -0.5 -0.866 0 0 0 1 32062.dat
+0 // Spinner rigid digging claw tip #5
+1 71 -51.9615 -30 24 -0.866 0.5 0 -0.5 -0.866 0 0 0 1 6536.dat
+0 // Spinner radial axle joiner #6
+1 72 25.9808 -15 24 0 0.5 -0.866 0 0.866 0.5 1 0 0 59443.dat
+0 // Spinner radial spoke 2L axle #6
+1 0 43.3013 -25 24 0.866 0.5 0 -0.5 0.866 0 0 0 1 32062.dat
+0 // Spinner rigid digging claw tip #6
+1 71 51.9615 -30 24 0.866 0.5 0 -0.5 0.866 0 0 0 1 6536.dat
 0 NOFILE

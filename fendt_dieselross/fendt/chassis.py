@@ -95,17 +95,18 @@ def build_chassis_submodels(
         # Lower rail (Y = -134): 9L Green (Z = -240..-80, ends cleanly before 64179!) + 3L Green (Z = -300..-260)
         frame.add("40490", Color.GREEN, pos=(x, S.Y_RAIL_LOW, -160), rot=BEAM_Z_HOLES_X, comment="Green lower 9L engine rail")
         frame.add("32523", Color.GREEN, pos=(x, S.Y_RAIL_LOW, -280), rot=BEAM_Z_HOLES_X, comment="Green lower front 3L rail")
-        # Upper rail (Y = -154): 15L Green (Z = -280..0) + 3L Green (Z = +20..+60) -> ZERO overlap with Z=+80 hitch tower!
-        frame.add("32278", Color.GREEN, pos=(x, S.Y_RAIL_HIGH, -140), rot=BEAM_Z_HOLES_X, comment="Green upper main 15L rail")
+        # Upper rail (Y = -154): 15L Green (Z = -300..-20, locks directly into Z=-300 vertical tie post!) + 3L Green (Z = +20..+60)
+        frame.add("32278", Color.GREEN, pos=(x, S.Y_RAIL_HIGH, -160), rot=BEAM_Z_HOLES_X, comment="Green upper main 15L rail")
         frame.add("32523", Color.GREEN, pos=(x, S.Y_RAIL_HIGH, 40), rot=BEAM_Z_HOLES_X, comment="Green upper rear 3L rail")
 
         # Narrow INNER Green Front Nose Spine at X = ±20, Y = -134 (100% INSIDE X=±50 deep radiator cheeks!)
         # 9L Green (40490) centered at Z = -360 spans Z = -440 .. -280 (shares 6558 3L pin at Z=-280 with rail & splice!)
         frame.add("40490", Color.GREEN, pos=(sx * 20, S.Y_RAIL_LOW, -360), rot=BEAM_Z_HOLES_X, comment="Green inner front nose spine 9L")
 
-        # Vertical 3L Green side splice post at Z=-300 (outboard X=±60): single 6558 3L pin locks nose spine + lower rail + post; top locks cradle!
+        # Vertical 3L Green side splice post at Z=-300 (outboard X=±60): locks nose spine + lower rail + upper 15L rail + engine cradle!
         frame.add("32523", Color.GREEN, pos=(sx * 60, S.Y_RAIL_HIGH, -300), rot=BEAM_Y_HOLES_X, comment="Green front rail tie post 3L")
         frame.add("6558", Color.BLACK, pos=(sx * 40, S.Y_RAIL_LOW, -300), rot=AXLE_X, comment="Nose-rail-post 3L lock pin")
+        frame.add("2780", Color.BLACK, pos=(sx * 50, S.Y_RAIL_HIGH, -300), rot=AXLE_X, comment="Upper rail front tie lock pin")
 
         # 3L Green side splice beam at X = ±60, Y = -134, Z = -260 (spans -280..-240 -> 20 LDU clear ahead of folded mower teeth!)
         frame.add("32523", Color.GREEN, pos=(sx * 60, S.Y_RAIL_LOW, -260), rot=BEAM_Z_HOLES_X, comment="Green lower rail splice 3L")
@@ -130,13 +131,15 @@ def build_chassis_submodels(
     # Compact Steering Box Rear Cross-Tie at Z = -60 (15100 forward at Z=-80 -> 100% clear of Z=-140 bevel, Z=-100 cowl & Z=-60 seat pins!)
     _add_perp_crossbar_z(frame, Color.GREEN, S.Y_PITMAN, -60.0, z_pin_dir=-1, comment="Steering box rear cross-tie 3L")
 
-    # Green Cast-Iron Rear Axle Trumpets ("Achstrichter") — 5L 32316 beams pinned into 64179's REAL horizontal X-holes at Z = ±40!
+    # Green Cast-Iron Rear Axle Trumpets ("Achstrichter") — 3x5 L-Beam 32526 ties 64179 DIRECTLY to upper 15L rail at Z=-40!
+    ROT_L35_UP_FRONT = ((0.0, -1.0, 0.0), (-1.0, 0.0, 0.0), (0.0, 0.0, -1.0))
     for sx in (-1, 1):
-        frame.add("32316", Color.GREEN, pos=(sx * 60, S.Y_RAIL_LOW, 0), rot=BEAM_Z_HOLES_X, comment="Green rear axle trumpet inner 5L")
+        frame.add("32526", Color.GREEN, pos=(sx * 60, S.Y_RAIL_LOW, 40), rot=ROT_L35_UP_FRONT, comment="Green rear axle trumpet inner L-beam 3x5")
         frame.add("32316", Color.GREEN, pos=(sx * 80, S.Y_RAIL_LOW, 0), rot=BEAM_Z_HOLES_X, comment="Green rear axle trumpet outer 5L")
         frame.add("32523", Color.GREEN, pos=(sx * 60, S.Y_RAIL_HIGH, 0), rot=BEAM_Z_HOLES_X, comment="Green rear axle trumpet cap 3L")
         for zp in (-40, 40):
             frame.add("6558", Color.BLACK, pos=(sx * 60, S.Y_RAIL_LOW, zp), rot=AXLE_X, comment="Trumpet 3-layer 3L lock pin")
+        frame.add("2780", Color.BLACK, pos=(sx * 50, S.Y_RAIL_HIGH, -40), rot=AXLE_X, comment="Trumpet L-beam to upper rail lock pin")
         for zp in (-20, 20):
             frame.add("2780", Color.BLACK, pos=(sx * 50, S.Y_RAIL_HIGH, zp), rot=AXLE_X, comment="Trumpet cap lock pin")
 
@@ -147,16 +150,19 @@ def build_chassis_submodels(
         frame.add("3023", Color.GREEN, pos=(sx * 70, S.Y_RAIL_LOW - 18, -80), rot=IDENTITY, comment="Driver footplate 1x2")
         frame.add("2412b", Color.DARK_BLUISH_GRAY, pos=(sx * 70, S.Y_RAIL_LOW - 26, -80), rot=IDENTITY, comment="Footplate perforated grip")
 
-    # Rock-Solid Pinned Green Cast-Iron Front Axle Bolster & Forward Tow Jaw (at Z = -440!)
-    # Captive 6541 (sandwiched cleanly between X=±20 nose spines!) -> 3005 -> 15573 jumper -> 3700 bolster (100% exact studs!)
-    frame.add("6541", Color.GREEN, pos=(0, -144, -440), rot=rot_y(90), comment="Green bolster top Technic brick 1x1")
-    frame.add("4519", Color.LIGHT_BLUISH_GRAY, pos=(0, S.Y_RAIL_LOW, -440), rot=AXLE_X, comment="Bolster-to-spine 3L lock axle")
-    frame.add("3005", Color.GREEN, pos=(0, -120, -440), comment="Green front bolster mid 1x1")
+    # Rock-Solid 2-Pin Anti-Rotation Green Cast-Iron Front Axle Bolster & Forward Tow Jaw (at Z = -440..-420!)
+    # Twin captive 6541 bricks locked by TWO 6558 3L friction pins into both X=±20 nose spines -> ZERO rotation & ZERO slip-out!
+    frame.add("6541", Color.GREEN, pos=(0, -144, -440), rot=rot_y(90), comment="Green bolster top front Technic brick 1x1")
+    frame.add("6541", Color.GREEN, pos=(0, -144, -420), rot=rot_y(90), comment="Green bolster top rear Technic brick 1x1")
+    frame.add("6558", Color.BLACK, pos=(0, S.Y_RAIL_LOW, -440), rot=AXLE_X, comment="Bolster-to-spine front 3L lock pin")
+    frame.add("6558", Color.BLACK, pos=(0, S.Y_RAIL_LOW, -420), rot=AXLE_X, comment="Bolster-to-spine rear 3L lock pin")
+    frame.add("3004", Color.GREEN, pos=(0, -120, -430), rot=rot_y(90), comment="Green front bolster mid 1x2 brick")
     frame.add("15573", Color.GREEN, pos=(0, -96, -440), comment="Green front bolster 1x2 jumper spacer")
     frame.add("3700", Color.GREEN, pos=(0, -88, -440), comment="Green front axle pivot bolster (hole at Y=-78.0)")
-    # Forward-facing Green front tow clevis at Z=-480 (rot_y(180)*rot_z(90): vertical tow eye along Y, socket ends flush at Z=-450 bolster face!)
+    # Forward-facing Green front tow clevis at Z=-480 with snapped 43093 axle-pin + Red 32123b cap (cannot fall out!)
     frame.add("32013", Color.GREEN, pos=(0, -78, -480), rot=mat_mul(rot_y(180), rot_z(90)), comment="Green front tow clevis")
-    frame.add("32062", Color.BLACK, pos=(0, -78, -480), rot=AXLE_Y, comment="Front tow pin")
+    frame.add("43093", Color.BLUE, pos=(0, -88, -480), rot=rot_z(-90), comment="Front tow snapped axle-pin")
+    frame.add("32123b", Color.RED, pos=(0, -93, -480), rot=GEAR_Y, comment="Front tow pin red cap")
 
     # Open, Lightweight Rear Hitch Support Tower (slim 7L Green beams at X = ±40, Z = +80)
     for sx in (-1, 1):
@@ -275,16 +281,17 @@ def build_chassis_submodels(
         front_axle.add("2780", Color.BLACK, pos=(sx * 40, 0, -10), rot=AXLE_Z, comment="Upper clevis ear lock pin")
         front_axle.add("15100", Color.BLACK, pos=(sx * 60, 0, 0), rot=PIN15100_PY_HZ, comment="Lower clevis ear perp coupler")
         front_axle.add("2780", Color.BLACK, pos=(sx * 60, 0, -10), rot=AXLE_Z, comment="Lower clevis ear lock pin")
-        # 3L LBG axle (4519: Y=-30..+30) ties upper clevis ear (-18) + 3713 spacer bush (0) + lower clevis ear (+20) solidly!
-        front_axle.add("4519", Color.LIGHT_BLUISH_GRAY, pos=(sx * 100, 0, 0), rot=AXLE_Y, comment="Outer clevis 3L vertical lock axle")
-        front_axle.add("3713", Color.BLACK, pos=(sx * 100, 0, 0), rot=GEAR_Y, comment="Outer clevis spacer bush")
+        # 3L Black friction pin (6558) + 1L Black pin spacer (18654) lock upper clevis (-18) & lower clevis (+20) flush with ZERO drag-link clash!
+        front_axle.add("6558", Color.BLACK, pos=(sx * 100, 0, 0), rot=AXLE_Y, comment="Outer clevis 3L vertical lock pin")
+        front_axle.add("18654", Color.BLACK, pos=(sx * 100, 0, 0), rot=IDENTITY, comment="Outer clevis 1L round spacer")
 
     # Left & Right Steerable Front Knuckles — REAL 1-stud outboard offset 32039 hubs (ZERO kingpin-vs-stub axle collision!)
     for side, sx in (("left", -1), ("right", 1)):
         ksub = proj.submodel(f"front_knuckle_{side}", f"Steerable Front Knuckle, Option B Wheel & Mudguard ({side.title()})")
         subs[f"front_knuckle_{side}"] = ksub
-        # Vertical 6L Black kingpin axle (3706: local Y = -95..+25) ends flush inside lower clevis (+28) — ZERO hanging overhang!
-        ksub.add("3706", Color.BLACK, pos=(0, -35, 0), rot=AXLE_Y, comment="Kingpin vertical 6L axle")
+        # Vertical 7L LBG kingpin axle (44294: local Y = -100..+40) locked at top by axle-locked 60483 mudguard arm & at bottom by 32123b half-bush!
+        ksub.add("44294", Color.LIGHT_BLUISH_GRAY, pos=(0, -30, 0), rot=AXLE_Y, comment="Kingpin vertical 7L axle")
+        ksub.add("32123b", Color.LIGHT_BLUISH_GRAY, pos=(0, 35, 0), rot=GEAR_Y, comment="Kingpin lower retainer half-bush")
         # 32039 at pos=(sx*20,0,0), rot=rot_y(90*sx)*rot_z(90):
         #   - Thru-bush ((0,0,-20), X-axis) maps to (0,0,0) axis Y -> vertical kingpin passes straight through!
         #   - Perpendicular socket ((0,0,0), Z-axis) sits at (sx*20,0,0) axis X -> outboard stub axle exits cleanly at X=sx*20!
@@ -306,12 +313,12 @@ def build_chassis_submodels(
         ksub.add("32019", Color.RUBBER_BLACK, pos=(w_off, 0, 0), rot=rim_rot, comment="Slim tall 62.4x20 vintage front rubber tire")
         ksub.add("3713", Color.RED, pos=(w_off + sx * 22, 0, 0), rot=rim_rot, comment="Front red hub cap")
 
-        # PHYSICALLY ATTACHED Slim Curved Green Front Mini-Mudguard (centered over X=±170 wheel!)
-        ksub.add("32523", Color.GREEN, pos=(sx * 20, -90, 0), rot=BEAM_X_HOLES_Y, comment="Front mudguard kingpin arm 3L")
-        ksub.add("4274", Color.LIGHT_BLUISH_GRAY, pos=(sx * 40, -100, 0), rot=rot_z(-90), comment="Mudguard mounting stud pin")
+        # PHYSICALLY AXLE-LOCKED Slim Curved Green Front Mini-Mudguard (60483 locks rigidly onto kingpin -> turns with wheel, ZERO free spin!)
+        ksub.add("60483", Color.GREEN, pos=(0, -90, 0), rot=rot_y(90 * sx), comment="Front mudguard axle-locked arm 2L")
+        ksub.add("4274", Color.LIGHT_BLUISH_GRAY, pos=(sx * 20, -100, 0), rot=rot_z(-90), comment="Mudguard mounting stud pin")
         w_mud = sx * 50.0
-        # 3022 (2x2) bottom cell (sx*40, -100, 0) clicks DEAD-ON 4274 stud pin; 15068 crown clicks on all 4 top studs; 2540 hangs under rear studs!
-        ksub.add("3022", Color.GREEN, pos=(w_mud, -108, 10), rot=IDENTITY, comment="Front mudguard top base 2x2")
+        # 3021 (2x3 at sx*40) bottom cell (sx*20, -100, 0) clicks DEAD-ON 4274 stud pin; 15068 crown clicks on outer 4 studs; 2540 hangs under rear studs!
+        ksub.add("3021", Color.GREEN, pos=(sx * 40, -108, 10), rot=IDENTITY, comment="Front mudguard top base 2x3")
         ksub.add("15068", Color.GREEN, pos=(w_mud, -108, 10), rot=IDENTITY, comment="Slim curved Green front mudguard crown")
         ksub.add("2540", Color.GREEN, pos=(w_mud, -100, 20), rot=rot_y(180), comment="Front mudguard rear hinge bar")
         # 2540 bar centerline at (w_mud, -98.0, 40.0); twin 61252 clips at rot_x(-45) grip bar with 0.00 LDU error & seat 15068 rear lip flush!
@@ -324,7 +331,8 @@ def build_chassis_submodels(
     subs["steering_tierod"] = tie_sub
     tie_sub.add("41239", Color.DARK_BLUISH_GRAY, pos=(0, -14, 0), rot=BEAM_X_HOLES_Y, comment="Rigid 13L steering tie-rod")
     for sx in (-1, 1):
-        tie_sub.add("32062", Color.BLACK, pos=(sx * S.X_KINGPIN, -19, 0), rot=AXLE_Y, comment="Tie-rod kingpin pivot axle 2L")
+        # 3749 Tan frictionless axle-pin: pin half (+Y: -24..-4) snaps into 41239 tie-rod; axle half (-Y: -24..-44) grips 6632 steering arm!
+        tie_sub.add("3749", Color.TAN, pos=(sx * S.X_KINGPIN, -24, 0), rot=rot_z(-90), comment="Tie-rod kingpin frictionless axle-pin")
 
     # EXPOSED LEFT-SIDE AXLE-LOCKED STEERING PITMAN ARM ("Lenkhebel") — pivots around X at (-62, -154, -140), 9 LDU clear of rails!
     pitman = proj.submodel("steering_pitman", "Axle-Locked Left-Side Steering Pitman Arm (Lenkhebel)")
@@ -377,24 +385,31 @@ def build_chassis_submodels(
     # =========================================================================
     hitch_worm = proj.submodel("hitch_worm_lever", "Self-Locking Worm Gear & Rear Hitch Handwheel")
     subs["hitch_worm_lever"] = hitch_worm
-    hitch_worm.add("3705", Color.BLACK, pos=(0, 0, 10), rot=AXLE_Z, comment="Worm gear 4L shaft")
+    # 5L LBG shaft (32073: Z=-50..+50) retained in front by 32123b half-bush (-35) and in rear by yellow handwheel (+42)!
+    hitch_worm.add("32073", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 0), rot=AXLE_Z, comment="Worm gear 5L shaft")
+    hitch_worm.add("32123b", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, -35), rot=GEAR_Z, comment="Worm shaft front retainer half-bush")
     hitch_worm.add("27938", Color.DARK_BLUISH_GRAY, pos=(0, 0, 0), rot=GEAR_Z, comment="1L self-locking worm gear")
     # Classic Yellow 4-spoke handwheel knob at local Z=+42 (world Z=112..132 -> 4 LDU clear of bearing & 13+ LDU clear above raised top link!)
     hitch_worm.add("32072", Color.YELLOW, pos=(0, 0, 42), rot=GEAR_Z, comment="Yellow hitch lift worm handwheel")
 
     rockshaft = proj.submodel("hitch_rockshaft", "3-Point Hitch Rockshaft & Lift Arms")
     subs["hitch_rockshaft"] = rockshaft
-    rockshaft.add("44294", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 0), rot=AXLE_X, comment="Rockshaft 7L axle")
+    # 8L Black rockshaft (3707: X=-80..+80) positively drives AXLE-LOCKED Green 6632 upper lift arms + retained by outer 32123b half-bushes!
+    rockshaft.add("3707", Color.BLACK, pos=(0, 0, 0), rot=AXLE_X, comment="Rockshaft 8L axle")
     rockshaft.add("3648b", Color.DARK_BLUISH_GRAY, pos=(0, 0, 0), rot=GEAR_X, comment="Rockshaft 24T driven gear")
     for sx in (-1, 1):
-        rockshaft.add("32523", Color.GREEN, pos=(sx * 60, 0, 20), rot=BEAM_Z_HOLES_X, comment="Upper rockshaft lift arm 3L")
-        rockshaft.add("3673", Color.LIGHT_BLUISH_GRAY, pos=(sx * 70, 0, 40), rot=AXLE_X, comment="Upper lift rod pivot pin")
+        rockshaft.add("6632", Color.GREEN, pos=(sx * 65, 0, 0), rot=rot_z(90), comment="Axle-locked Green upper rockshaft lift arm 3L")
+        rockshaft.add("32123b", Color.LIGHT_BLUISH_GRAY, pos=(sx * 75, 0, 0), rot=GEAR_X, comment="Rockshaft outer retainer half-bush")
+        # 3749 Tan frictionless axle-pin: axle half grips 6632 (X=sx*50..sx*70), pin half snaps into 32316 vertical lift rod (X=sx*70..sx*90)!
+        rockshaft.add("3749", Color.TAN, pos=(sx * 70, 0, 40), rot=rot_y(180) if sx > 0 else IDENTITY, comment="Upper lift rod frictionless axle-pin")
 
     lower_arms = proj.submodel("hitch_lower_arms", "3-Point Hitch Lower Draft Arms")
     subs["hitch_lower_arms"] = lower_arms
-    lower_arms.add("44294", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 0), rot=AXLE_X, comment="Lower hitch pivot 7L axle")
+    # 8L Black lower pivot axle (3707: X=-80..+80) retained on BOTH sides by 32123b half-bushes outside the draft arms!
+    lower_arms.add("3707", Color.BLACK, pos=(0, 0, 0), rot=AXLE_X, comment="Lower hitch pivot 8L axle")
     for sx in (-1, 1):
         lower_arms.add("32524", Color.DARK_BLUISH_GRAY, pos=(sx * 60, 0, 60), rot=BEAM_Z_HOLES_X, comment="Lower 3-point draft arm 7L")
+        lower_arms.add("32123b", Color.LIGHT_BLUISH_GRAY, pos=(sx * 75, 0, 0), rot=GEAR_X, comment="Lower hitch axle outer retainer half-bush")
         lower_arms.add("3673", Color.LIGHT_BLUISH_GRAY, pos=(sx * 70, 0, 40), rot=AXLE_X, comment="Lower lift rod pivot pin")
 
     # Dedicated True Parallel 4-Bar Vertical Lift Rods (at X = ±80 -> 2 LDU clear outboard of X=±60 arms, NEVER detaches!)
@@ -405,9 +420,11 @@ def build_chassis_submodels(
 
     top_link = proj.submodel("hitch_top_link", "3-Point Hitch Top Link")
     subs["hitch_top_link"] = top_link
-    # High Category-1 5L LBG top link pivoted at (0, -174, +120) -> spans Z=+120..+200 (100% clear of 3648b AND PTO across full stroke!)
+    # High Category-1 5L LBG top link pivoted on 4L Black axle (3705: X=-40..+40) + twin 32123b retainer half-bushes!
     top_link.add("32316", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 40), rot=BEAM_Z_HOLES_X, comment="3-point hitch top link 5L")
-    top_link.add("4519", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 0), rot=AXLE_X, comment="Top link rear ear 3L pivot axle")
+    top_link.add("3705", Color.BLACK, pos=(0, 0, 0), rot=AXLE_X, comment="Top link rear ear 4L pivot axle")
+    for sx in (-1, 1):
+        top_link.add("32123b", Color.LIGHT_BLUISH_GRAY, pos=(sx * 35, 0, 0), rot=GEAR_X, comment="Top link pivot retainer half-bush")
 
     # =========================================================================
     # ASSEMBLE ALL CHASSIS SUBMODELS INTO MAIN PROJECT

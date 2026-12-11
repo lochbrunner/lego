@@ -147,7 +147,7 @@ def build_drehpflug(
     # Real Pinned Red Manual Turnover Latch Lever pinned via real Z-hole on left headstock strut (-40, -154, Z=+240)!
     head.add("32523", Color.RED, pos=(-40, -174, Z_HITCH + 40), rot=BEAM_Y_HOLES_Z, comment="Red manual turnover latch lever 3L")
     head.add("2780", Color.BLACK, pos=(-40, -154, Z_HITCH + 30), rot=AXLE_Z, comment="Turnover latch pivot pin")
-    head.add("32062", Color.BLACK, pos=(-40, -194, Z_HITCH + 50), rot=AXLE_Z, comment="Turnover latch handle stub axle")
+    head.add("43093", Color.BLUE, pos=(-40, -194, Z_HITCH + 50), rot=rot_y(-90), comment="Turnover latch handle snapped axle-pin")
     head.add("3713", Color.RED, pos=(-40, -194, Z_HITCH + 60), rot=GEAR_Z, comment="Red turnover latch grip knob")
 
     # =========================================================================
@@ -181,18 +181,19 @@ def build_drehpflug(
     _add_reversible_furrow_pair(body, s_along=120.0, idx=1)
     _add_reversible_furrow_pair(body, s_along=240.0, idx=2)
 
-    # Classic Steel Spinning Disc Coulter at s = 180 (inboard d=-40, 4740 disc cleanly outboard at d=-62 -> ZERO shank clash!)
+    # Classic Steel Spinning Disc Coulter at s = 180 (3749 Tan frictionless axle-pin snaps into shank -> spins smoothly, NEVER falls out!)
     body.add("32524", Color.DARK_BLUISH_GRAY, pos=_beam_pt(180.0, -40.0, 20.0), rot=mat_mul(beam_rot, BEAM_Y_HOLES_X), comment="Disc coulter 7L 2-pin shank")
     for y_b in (-20.0, 20.0):
         body.add("2780", Color.BLACK, pos=_beam_pt(180.0, -30.0, y_b), rot=mat_mul(beam_rot, AXLE_X), comment="Coulter shank twin-beam pin")
-    body.add("32062", Color.BLACK, pos=_beam_pt(180.0, -52.0, 60.0), rot=mat_mul(beam_rot, AXLE_X), comment="Disc coulter hub axle")
+    body.add("3749", Color.TAN, pos=_beam_pt(180.0, -50.0, 60.0), rot=mat_mul(beam_rot, rot_y(180)), comment="Disc coulter frictionless axle-pin")
     body.add("4185", Color.DARK_BLUISH_GRAY, pos=_beam_pt(180.0, -56.0, 60.0), rot=mat_mul(beam_rot, GEAR_X), comment="Spinning steel disc coulter")
+    body.add("32123b", Color.LIGHT_BLUISH_GRAY, pos=_beam_pt(180.0, -66.0, 60.0), rot=mat_mul(beam_rot, GEAR_X), comment="Disc coulter outer retainer half-bush")
 
-    # Rear Depth Control Wheel at tail of 15L twin beams (s = 320, 2-pin locked fork at d=0, wheel 1 stud inboard at d=-20!)
+    # Rear Depth Control Wheel at tail of 15L twin beams (3749 Tan frictionless axle-pin snaps into fork -> NEVER falls out!)
     body.add("32524", Color.BLUE, pos=_beam_pt(320.0, 0.0, 20.0), rot=mat_mul(beam_rot, BEAM_Y_HOLES_X), comment="Rear depth wheel 2-pin fork 7L")
     for y_b in (-20.0, 20.0):
         body.add("2780", Color.BLACK, pos=_beam_pt(320.0, -10.0, y_b), rot=mat_mul(beam_rot, AXLE_X), comment="Depth wheel fork twin-beam pin")
-    body.add("32062", Color.BLACK, pos=_beam_pt(320.0, -10.0, 80.0), rot=mat_mul(beam_rot, AXLE_X), comment="Depth wheel 2L stub axle")
+    body.add("3749", Color.TAN, pos=_beam_pt(320.0, -10.0, 80.0), rot=mat_mul(beam_rot, rot_y(180)), comment="Depth wheel frictionless axle-pin")
     body.add("42610", Color.RED, pos=_beam_pt(320.0, -20.0, 80.0), rot=mat_mul(beam_rot, GEAR_X), comment="Depth wheel Red rim (inboard clear)")
     body.add("61254", Color.RUBBER_BLACK, pos=_beam_pt(320.0, -20.0, 80.0), rot=mat_mul(beam_rot, GEAR_X), comment="Depth wheel tire (R=30, inboard clear)")
 

@@ -181,8 +181,8 @@
 1 0 -70 -134 420 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Caster strut upper outrigger pin
 1 0 -70 -154 420 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Gauge wheel 2L stub axle
-1 0 -90 -34 420 1 0 0 0 1 0 0 0 1 32062.dat
+0 // Gauge wheel frictionless axle-pin
+1 19 -90 -34 420 -1 0 0 0 1 0 0 0 -1 3749.dat
 0 // Gauge wheel Red rim (outboard clear)
 1 4 -100 -34 420 0 0 1 0 1 0 -1 0 0 42610.dat
 0 // Gauge wheel tire (R=30, outboard clear)
@@ -233,8 +233,8 @@
 1 0 70 -134 420 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Caster strut upper outrigger pin
 1 0 70 -154 420 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Gauge wheel 2L stub axle
-1 0 90 -34 420 1 0 0 0 1 0 0 0 1 32062.dat
+0 // Gauge wheel frictionless axle-pin
+1 19 90 -34 420 1 0 0 0 1 0 0 0 1 3749.dat
 0 // Gauge wheel Red rim (outboard clear)
 1 4 100 -34 420 0 0 1 0 1 0 -1 0 0 42610.dat
 0 // Gauge wheel tire (R=30, outboard clear)

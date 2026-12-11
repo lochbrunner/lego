@@ -24,7 +24,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from lib.instruction_webgpu_renderer import COLOR_DE
-from lib.part_names_de import part_name_de
+from lib.part_names_de import is_large_part, part_name_de, part_size_badge
 
 
 def esc(val: object) -> str:
@@ -508,7 +508,7 @@ code {
   color: var(--muted); cursor: pointer; user-select: none; white-space: nowrap;
 }
 
-/* Official-LEGO Image-Only Parts Callout Box (NO text descriptions or serial numbers!) */
+/* Official-LEGO Image-Only Parts Callout Box (official photo + qty + length badge; NO descriptions/serials!) */
 .step-parts-bar {
   background: #fafbf9;
   border-bottom: 1px solid var(--surface-alt);
@@ -519,15 +519,75 @@ code {
   background: #ffffff;
   border: 1px solid var(--border);
   border-radius: 9px;
-  padding: 0.25rem 0.42rem 0.25rem 0.3rem;
-  display: inline-flex; align-items: center; gap: 0.32rem;
+  padding: 0.25rem 0.46rem 0.25rem 0.32rem;
+  display: inline-flex; align-items: center; gap: 0.35rem;
 }
 .part-tile img {
   width: 44px; height: 44px; object-fit: contain; display: block; background: #ffffff;
 }
+.part-tile.lg img {
+  width: 82px; height: 52px;
+}
+.part-tile-meta {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0.16rem; line-height: 1;
+}
 .part-tile-qty {
   font-family: var(--font-sans); font-weight: 800; font-size: 0.88rem; color: var(--ink);
   letter-spacing: -0.01em;
+}
+.part-size-pill {
+  font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700; line-height: 1.1;
+  background: #161a17; color: #ffffff;
+  padding: 0.1rem 0.36rem; border-radius: 999px; white-space: nowrap;
+}
+
+/* Official-LEGO Inline Baugruppe Sub-Steps Box */
+.step-substeps-box {
+  background: #f6faf7;
+  border: 1.5px solid #bfd3c6;
+  border-radius: 12px;
+  padding: 0.65rem 0.8rem;
+  display: flex; flex-direction: column; gap: 0.55rem;
+}
+.substeps-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+}
+.substeps-lbl {
+  font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent);
+}
+.substeps-qty-badge {
+  font-family: var(--font-sans); font-size: 0.88rem; font-weight: 900;
+  background: var(--crimson); color: #ffffff;
+  padding: 0.14rem 0.6rem; border-radius: 999px; letter-spacing: -0.01em;
+}
+.substeps-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.6rem;
+}
+.substep-card {
+  background: #ffffff; border: 1px solid #d5e2da; border-radius: 10px;
+  padding: 0.48rem 0.55rem; display: flex; flex-direction: column; gap: 0.4rem;
+}
+.substep-top {
+  display: flex; align-items: flex-start; gap: 0.4rem;
+}
+.substep-num {
+  width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+  background: var(--accent); color: #ffffff;
+  font-family: var(--font-sans); font-weight: 800; font-size: 0.76rem;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.substep-parts {
+  display: flex; flex-wrap: wrap; gap: 0.28rem; align-items: center; flex: 1;
+}
+.substep-parts .part-tile { padding: 0.14rem 0.3rem 0.14rem 0.2rem; border-radius: 7px; gap: 0.24rem; }
+.substep-parts .part-tile img { width: 32px; height: 32px; }
+.substep-parts .part-tile.lg img { width: 58px; height: 38px; }
+.substep-parts .part-tile-qty { font-size: 0.76rem; }
+.substep-parts .part-size-pill { font-size: 0.6rem; padding: 0.06rem 0.28rem; }
+.substep-img {
+  width: 100%; max-height: 165px; object-fit: contain; cursor: zoom-in; display: block;
+  margin: auto 0; background: #ffffff;
 }
 
 .step-visual {
@@ -562,9 +622,15 @@ code {
 .step-dual-grid {
   display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; width: 100%; align-items: center;
 }
+.step-dual-grid.cols-3 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
 .step-dual-pane {
   display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
   border: 1px solid var(--surface-alt); border-radius: 10px; padding: 0.45rem; background: #ffffff;
+}
+.step-dual-pane.is-detail {
+  border: 1.5px solid #e6b8b3; background: #fffdfc;
 }
 .step-dual-pane img {
   width: 100%; max-height: 380px; object-fit: contain; cursor: zoom-in; display: block;
@@ -573,6 +639,7 @@ code {
   font-family: var(--font-mono); font-size: 0.66rem; font-weight: 600;
   color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em;
 }
+.step-dual-pane.is-detail .step-dual-tag { color: var(--crimson); font-weight: 700; }
 .step-note {
   margin: 0; font-size: 0.84rem; color: var(--ink-secondary); line-height: 1.48;
   background: var(--surface-alt); border-left: 3px solid var(--accent);
@@ -989,7 +1056,7 @@ def _build_index_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lang: str,
 {gal_html}
   </div>
 </main>
-<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')"><img id="lbImg" alt=""></div>
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')"><img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""></div>
 <footer>{esc(_cfg_field(cfg, 'site_footer_text', lang))}</footer>
 <script>
 function openLightbox(src) {{
@@ -1000,6 +1067,42 @@ function openLightbox(src) {{
 </body>
 </html>
 """
+
+
+def _part_badge_val(p: dict, lang: str) -> str:
+    if lang == "de":
+        return str(p.get("size_badge_de") or part_size_badge(p["part"], "de") or "")
+    return str(p.get("size_badge") or part_size_badge(p["part"], "en") or "")
+
+
+def _part_is_large(p: dict) -> bool:
+    return bool(p.get("large") or is_large_part(p["part"]))
+
+
+def _web_part_tile(p: dict, lang: str) -> str:
+    img_src = p.get("img") or f"img/parts/{p['part']}_{p['rb_color']}.png"
+    badge = _part_badge_val(p, lang)
+    lg_cls = " lg" if _part_is_large(p) else ""
+    pill = f'<span class="part-size-pill">{esc(badge)}</span>' if badge else ""
+    return (
+        f'<div class="part-tile{lg_cls}">'
+        f'<img src="{esc(img_src)}" alt="" loading="lazy">'
+        f'<div class="part-tile-meta"><span class="part-tile-qty">{p["qty"]}×</span>{pill}</div>'
+        f'</div>'
+    )
+
+
+def _pdf_part_tile(p: dict, lang: str) -> str:
+    img_src = p.get("img") or f"img/parts/{p['part']}_{p['rb_color']}.png"
+    badge = _part_badge_val(p, lang)
+    lg_cls = " lg" if _part_is_large(p) else ""
+    pill = f'<span class="pt-size">{esc(badge)}</span>' if badge else ""
+    return (
+        f'<div class="pt{lg_cls}">'
+        f'<img src="{esc(img_src)}" alt="">'
+        f'<div class="pt-meta"><span class="pt-qty">{p["qty"]}×</span>{pill}</div>'
+        f'</div>'
+    )
 
 
 def _build_instructions_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lang: str) -> str:
@@ -1034,10 +1137,15 @@ def _build_instructions_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lan
             snote = _step_note(s, lang)
             sub_id = s.get("subassembly", "")
             combines = s.get("combines", [])
+            substeps = s.get("substeps", []) or []
+            callout_qty = int(s.get("callout_qty", 1) or 1)
             page_span = int(s.get("page_span", 1))
+            alt_img = s.get("alt_image", "")
+            detail_img = s.get("detail_image", "")
+            inset_img = s.get("inset_image", "")
 
             card_classes = ["step-card"]
-            if page_span >= 2:
+            if page_span >= 2 or len(substeps) >= 2 or (substeps and (alt_img or detail_img)) or (alt_img and detail_img):
                 card_classes.append("span-2")
             if sub_id:
                 card_classes.append("is-subassembly")
@@ -1075,32 +1183,87 @@ def _build_instructions_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lan
                 )
             badge_html = " ".join(badge_parts)
 
-            # Official LEGO style: ONLY official part picture + bold quantity (NO text description or serial number!)
-            tiles = []
-            for p in s["parts"]:
-                img_src = p.get("img") or f"img/parts/{p['part']}_{p['rb_color']}.png"
-                tiles.append(
-                    f"""\
-          <div class="part-tile">
-            <img src="{esc(img_src)}" alt="" loading="lazy">
-            <span class="part-tile-qty">{p['qty']}×</span>
-          </div>"""
-                )
-
+            # Official LEGO style: official part picture + bold qty + length/size badge (NO descriptions/serials!)
+            tiles = [_web_part_tile(p, lang) for p in s["parts"]]
             parts_bar_html = (
                 f"""\
         <div class="step-parts-bar">
-{chr(10).join(tiles)}
+          {chr(10).join(tiles)}
         </div>"""
                 if tiles
                 else ""
             )
 
-            alt_img = s.get("alt_image", "")
-            inset_img = s.get("inset_image", "")
-            if alt_img:
-                lbl_v1 = "Ansicht 1" if is_de else "View 1"
-                lbl_v2 = "↻ Rück- / Gegenansicht" if is_de else "↻ Alternate / Rear View"
+            # Optional inline numbered Baugruppe sub-steps callout box
+            substeps_html = ""
+            if substeps:
+                ss_cards = []
+                for ss in substeps:
+                    ss_tiles = "".join(_web_part_tile(p, lang) for p in ss.get("parts", []))
+                    ss_cards.append(
+                        f"""\
+            <div class="substep-card">
+              <div class="substep-top">
+                <span class="substep-num">{ss['sub_num']}</span>
+                <div class="substep-parts">{ss_tiles}</div>
+              </div>
+              <img class="substep-img" src="{esc(ss['image'])}" alt="" loading="lazy" onclick="openLightbox(this.src)">
+            </div>"""
+                    )
+                ss_title = "Baugruppe vorab bauen" if is_de else "Build Sub-Assembly First"
+                qty_badge = (
+                    f'<span class="substeps-qty-badge">{callout_qty}×</span>'
+                    if callout_qty > 1
+                    else ""
+                )
+                substeps_html = f"""\
+          <div class="step-substeps-box">
+            <div class="substeps-head">
+              <span class="substeps-lbl">{ss_title}</span>
+              {qty_badge}
+            </div>
+            <div class="substeps-grid">
+{chr(10).join(ss_cards)}
+            </div>
+          </div>"""
+
+            lbl_v1 = "Ansicht 1" if is_de else "View 1"
+            lbl_alt = (
+                (s.get("alt_label_de") or "↻ Rück- / Gegenansicht")
+                if is_de
+                else (s.get("alt_label") or "↻ Alternate / Rear View")
+            )
+            lbl_det = "🔍 Detail: Verbindung" if is_de else "🔍 Connection Detail"
+
+            if alt_img and detail_img:
+                visual_stage = f"""\
+          <div class="step-dual-grid cols-3">
+            <div class="step-dual-pane">
+              <span class="step-dual-tag">{lbl_v1}</span>
+              <img src="{esc(s['image'])}" alt="{book_lbl} {s['step_num']}: {esc(stitle)}" loading="lazy" onclick="openLightbox(this.src)">
+            </div>
+            <div class="step-dual-pane">
+              <span class="step-dual-tag">{esc(lbl_alt)}</span>
+              <img src="{esc(alt_img)}" alt="{book_lbl} {s['step_num']} ({esc(lbl_alt)})" loading="lazy" onclick="openLightbox(this.src)">
+            </div>
+            <div class="step-dual-pane is-detail">
+              <span class="step-dual-tag">{lbl_det}</span>
+              <img src="{esc(detail_img)}" alt="{book_lbl} {s['step_num']} ({lbl_det})" loading="lazy" onclick="openLightbox(this.src)">
+            </div>
+          </div>"""
+            elif detail_img:
+                visual_stage = f"""\
+          <div class="step-dual-grid">
+            <div class="step-dual-pane">
+              <span class="step-dual-tag">{'Übersicht' if is_de else 'Overview'}</span>
+              <img src="{esc(s['image'])}" alt="{book_lbl} {s['step_num']}: {esc(stitle)}" loading="lazy" onclick="openLightbox(this.src)">
+            </div>
+            <div class="step-dual-pane is-detail">
+              <span class="step-dual-tag">{lbl_det}</span>
+              <img src="{esc(detail_img)}" alt="{book_lbl} {s['step_num']} ({lbl_det})" loading="lazy" onclick="openLightbox(this.src)">
+            </div>
+          </div>"""
+            elif alt_img:
                 visual_stage = f"""\
           <div class="step-dual-grid">
             <div class="step-dual-pane">
@@ -1108,8 +1271,8 @@ def _build_instructions_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lan
               <img src="{esc(s['image'])}" alt="{book_lbl} {s['step_num']}: {esc(stitle)}" loading="lazy" onclick="openLightbox(this.src)">
             </div>
             <div class="step-dual-pane">
-              <span class="step-dual-tag">{lbl_v2}</span>
-              <img src="{esc(alt_img)}" alt="{book_lbl} {s['step_num']} ({lbl_v2})" loading="lazy" onclick="openLightbox(this.src)">
+              <span class="step-dual-tag">{esc(lbl_alt)}</span>
+              <img src="{esc(alt_img)}" alt="{book_lbl} {s['step_num']} ({esc(lbl_alt)})" loading="lazy" onclick="openLightbox(this.src)">
             </div>
           </div>"""
             elif inset_img:
@@ -1145,6 +1308,7 @@ def _build_instructions_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lan
         </div>
 {parts_bar_html}
         <div class="step-visual">
+{substeps_html}
 {visual_stage}
           <p class="step-note">{esc(snote)}</p>
         </div>
@@ -1261,7 +1425,7 @@ def _build_instructions_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lan
     </div>
   </section>
 </main>
-<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')"><img id="lbImg" alt=""></div>
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')"><img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""></div>
 <footer>{foot_txt}</footer>
 <script>
 const STORAGE_PREFIX = {json.dumps(cfg.slug + "_step_")};
@@ -1529,26 +1693,39 @@ def _pack_steps_into_pages(steps: list[dict]) -> list[tuple[str, list[dict]]]:
     """Pack book steps into official-LEGO multi-step A4 landscape spreads.
 
     Returns list of `(layout, chunk)` where `layout` is:
-      - `"grid1"`: full-page 1-up showcase (for `page_span >= 2` finale / major combine steps)
-      - `"grid4"`: 2x2 quad page (4 compact steps with <= 6 unique parts & no combine)
+      - `"grid1"`: full-page 1-up showcase (for `page_span >= 2`, multi-substep Baugruppen, or 3-view steps)
+      - `"grid4"`: 2x2 quad page (4 compact steps with <= 5 unique parts & no substeps/detail/alt/combine)
       - `"grid2"`: 2-up side-by-side page (2 standard steps)
     """
     pages: list[tuple[str, list[dict]]] = []
     n = len(steps)
     i = 0
 
+    def needs_full_page(s: dict) -> bool:
+        subs = s.get("substeps") or []
+        has_alt = bool(s.get("alt_image"))
+        has_det = bool(s.get("detail_image"))
+        return (
+            int(s.get("page_span", 1)) >= 2
+            or len(subs) >= 2
+            or (bool(subs) and (has_alt or has_det))
+            or (has_alt and has_det)
+        )
+
     def is_compact(s: dict) -> bool:
         return (
-            int(s.get("page_span", 1)) == 1
-            and len(s.get("parts", [])) <= 6
+            not needs_full_page(s)
+            and len(s.get("parts", [])) <= 5
             and not s.get("combines")
             and not s.get("alt_image")
+            and not s.get("detail_image")
             and not s.get("inset_image")
+            and not s.get("substeps")
         )
 
     while i < n:
         s = steps[i]
-        if int(s.get("page_span", 1)) >= 2:
+        if needs_full_page(s):
             pages.append(("grid1", [s]))
             i += 1
             continue
@@ -1557,8 +1734,8 @@ def _pack_steps_into_pages(steps: list[dict]) -> list[tuple[str, list[dict]]]:
             pages.append(("grid4", steps[i : i + 4]))
             i += 4
             continue
-        # Pair 2 steps side-by-side when next step is also page_span == 1
-        if i + 1 < n and int(steps[i + 1].get("page_span", 1)) == 1:
+        # Pair 2 steps side-by-side when next step also fits in grid2
+        if i + 1 < n and not needs_full_page(steps[i + 1]):
             pages.append(("grid2", steps[i : i + 2]))
             i += 2
             continue
@@ -1573,8 +1750,8 @@ def _build_print_manual_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lan
     Features:
       - Pure #FFFFFF white canvas (zero heavy dark-green slabs)
       - Multi-step packing: 2-up side-by-side & 2x2 quad pages, plus full-page 1-up major showcases
-      - Official-LEGO image-only step parts boxes (ONLY official part photo + bold quantity)
-      - Isolated sub-assembly framing, isolated "New Part" inset windows, dual front/rear views & 180° flip badges
+      - Official-LEGO image-only step parts boxes with length/size badges (4L, 15L, 2x6, 16Z) & larger beam thumbnails
+      - Inline numbered Baugruppe sub-step boxes (1 -> 2 -> 3 + 2x badges), zoomed Connection Detail panes & 180° flip badges
       - Full visual Parts Glossary / Teileglossar at the end (with pure German part names in DE)
     """
     is_de = lang == "de"
@@ -1671,6 +1848,11 @@ def _build_print_manual_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lan
                 snote = _step_note(s, lang)
                 sub_id = s.get("subassembly", "")
                 combines = s.get("combines", [])
+                substeps = s.get("substeps", []) or []
+                callout_qty = int(s.get("callout_qty", 1) or 1)
+                alt_img = s.get("alt_image", "")
+                detail_img = s.get("detail_image", "")
+                inset_img = s.get("inset_image", "")
 
                 cell_cls = ["step-cell"]
                 if sub_id:
@@ -1709,24 +1891,66 @@ def _build_print_manual_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lan
                     )
                 badge_html = " ".join(badges)
 
-                # Image-ONLY step parts callout (official photo + bold qty; ZERO text descriptions or serial numbers!)
-                ptiles = []
-                for p in s["parts"]:
-                    img_src = p.get("img") or f"img/parts/{p['part']}_{p['rb_color']}.png"
-                    ptiles.append(
-                        f'<div class="pt"><img src="{esc(img_src)}" alt=""><span>{p["qty"]}×</span></div>'
-                    )
+                # Image-ONLY step parts callout (official photo + bold qty + length/size badge!)
+                ptiles = [_pdf_part_tile(p, lang) for p in s["parts"]]
                 parts_box = f'<div class="c-parts">{"".join(ptiles)}</div>' if ptiles else ""
 
-                alt_img = s.get("alt_image", "")
-                inset_img = s.get("inset_image", "")
-                if alt_img:
-                    v1 = "Ansicht 1" if is_de else "View 1"
-                    v2 = "↻ Rück- / Gegenansicht" if is_de else "↻ Rear / Alt View"
+                # Optional inline numbered Baugruppe sub-steps callout strip
+                substeps_box = ""
+                if substeps:
+                    ss_items = []
+                    for ss in substeps:
+                        ss_pt = "".join(_pdf_part_tile(p, lang) for p in ss.get("parts", []))
+                        ss_items.append(
+                            f"""\
+          <div class="c-ss-card">
+            <div class="c-ss-top">
+              <span class="c-ss-num">{ss['sub_num']}</span>
+              <div class="c-ss-parts">{ss_pt}</div>
+            </div>
+            <div class="c-ss-img"><img src="{esc(ss['image'])}" alt=""></div>
+          </div>"""
+                        )
+                    ss_lbl = "BAUGRUPPE VORAB BAUEN" if is_de else "BUILD SUB-ASSEMBLY FIRST"
+                    qty_html = f'<span class="c-ss-qty">{callout_qty}×</span>' if callout_qty > 1 else ""
+                    ncols = min(3, len(substeps))
+                    substeps_box = f"""\
+        <div class="c-substeps">
+          <div class="c-ss-head">
+            <span class="c-ss-lbl">{ss_lbl}</span>
+            {qty_html}
+          </div>
+          <div class="c-ss-grid cols-{ncols}">
+{chr(10).join(ss_items)}
+          </div>
+        </div>"""
+
+                v1 = "Ansicht 1" if is_de else "View 1"
+                v_alt = (
+                    (s.get("alt_label_de") or "↻ Rück- / Gegenansicht")
+                    if is_de
+                    else (s.get("alt_label") or "↻ Rear / Alt View")
+                )
+                v_det = "🔍 Detail: Verbindung" if is_de else "🔍 Connection Detail"
+
+                if alt_img and detail_img:
+                    img_area = f"""\
+        <div class="c-dual cols-3">
+          <div class="c-dual-pane"><span>{v1}</span><img src="{esc(s['image'])}" alt=""></div>
+          <div class="c-dual-pane"><span>{esc(v_alt)}</span><img src="{esc(alt_img)}" alt=""></div>
+          <div class="c-dual-pane is-detail"><span>{v_det}</span><img src="{esc(detail_img)}" alt=""></div>
+        </div>"""
+                elif detail_img:
+                    img_area = f"""\
+        <div class="c-dual">
+          <div class="c-dual-pane"><span>{'Übersicht' if is_de else 'Overview'}</span><img src="{esc(s['image'])}" alt=""></div>
+          <div class="c-dual-pane is-detail"><span>{v_det}</span><img src="{esc(detail_img)}" alt=""></div>
+        </div>"""
+                elif alt_img:
                     img_area = f"""\
         <div class="c-dual">
           <div class="c-dual-pane"><span>{v1}</span><img src="{esc(s['image'])}" alt=""></div>
-          <div class="c-dual-pane"><span>{v2}</span><img src="{esc(alt_img)}" alt=""></div>
+          <div class="c-dual-pane"><span>{esc(v_alt)}</span><img src="{esc(alt_img)}" alt=""></div>
         </div>"""
                 elif inset_img and layout != "grid4":
                     ins_lbl = "Neues Bauteil →" if is_de else "New Part →"
@@ -1748,6 +1972,22 @@ def _build_print_manual_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lan
 
                 note_html = f'<div class="c-note">{esc(snote)}</div>' if layout != "grid4" else ""
 
+                if substeps_box:
+                    body_inner = f"""\
+      <div class="c-body has-substeps">
+        {substeps_box}
+        <div class="c-main-row">
+          {parts_box}
+          {img_area}
+        </div>
+      </div>"""
+                else:
+                    body_inner = f"""\
+      <div class="c-body">
+        {parts_box}
+        {img_area}
+      </div>"""
+
                 cells_html.append(
                     f"""\
     <div class="{' '.join(cell_cls)}">
@@ -1758,10 +1998,7 @@ def _build_print_manual_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lan
           <span class="c-title">{esc(stitle)}</span>
         </div>
       </div>
-      <div class="c-body">
-        {parts_box}
-        {img_area}
-      </div>
+{body_inner}
       {note_html}
     </div>"""
                 )
@@ -1960,30 +2197,89 @@ def _build_print_manual_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lan
     }}
     .grid4 .c-title {{ font-size: 7pt; }}
 
-    /* Step Content: Compact Image-only Parts Box + Full-Space Model Render + Inset / Dual View */
+    /* Step Content: Image-only Parts Box with Length Badges + Larger Beams + Sub-Steps + Detail Views */
     .c-body {{
-      flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 1.4mm;
+      flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 1.4mm; overflow: hidden;
     }}
-    .grid1 .c-body {{ flex-direction: row; align-items: stretch; gap: 3mm; }}
+    .grid1 .c-body:not(.has-substeps) {{ flex-direction: row; align-items: stretch; gap: 3mm; }}
+    .c-main-row {{
+      flex: 1; min-height: 0; min-width: 0; display: flex; gap: 2.2mm; align-items: stretch; overflow: hidden;
+    }}
+    .grid2 .c-main-row {{ flex-direction: column; gap: 1.2mm; }}
     .c-parts {{
-      display: flex; flex-wrap: wrap; gap: 1.2mm; align-content: flex-start;
+      display: flex; flex-wrap: wrap; gap: 1.1mm; align-content: flex-start;
       background: #fafbf9; border: 0.25mm solid #e5e8e3; border-radius: 1.8mm;
       padding: 1.1mm 1.5mm; flex-shrink: 0;
     }}
     .grid1 .c-parts {{
-      width: 48mm; flex-direction: row; align-content: flex-start; gap: 1.6mm; padding: 2mm;
+      width: 56mm; flex-direction: row; align-content: flex-start; gap: 1.4mm; padding: 1.8mm;
     }}
     .pt {{
       background: #ffffff; border: 0.25mm solid #e5e8e3; border-radius: 1.4mm;
-      padding: 0.5mm 1.2mm 0.5mm 0.6mm;
+      padding: 0.45mm 1.1mm 0.45mm 0.55mm;
       display: inline-flex; align-items: center; gap: 0.8mm;
     }}
-    .pt img {{ width: 8.8mm; height: 8.8mm; object-fit: contain; display: block; }}
-    .pt span {{ font-size: 7.4pt; font-weight: 800; color: #161a17; }}
-    .grid4 .pt img {{ width: 6.8mm; height: 6.8mm; }}
-    .grid4 .pt span {{ font-size: 6.5pt; }}
-    .grid1 .pt img {{ width: 10.2mm; height: 10.2mm; }}
-    .grid1 .pt span {{ font-size: 8.2pt; }}
+    .pt img {{ width: 8.6mm; height: 8.6mm; object-fit: contain; display: block; }}
+    .pt.lg img {{ width: 15.5mm; height: 10.2mm; }}
+    .pt-meta {{ display: flex; flex-direction: column; align-items: flex-start; gap: 0.35mm; line-height: 1; }}
+    .pt-qty {{ font-size: 7.4pt; font-weight: 800; color: #161a17; }}
+    .pt-size {{
+      font-size: 5.4pt; font-weight: 800; color: #ffffff; background: #161a17;
+      padding: 0.25mm 1.15mm; border-radius: 99px; white-space: nowrap;
+    }}
+    .grid4 .pt img {{ width: 6.6mm; height: 6.6mm; }}
+    .grid4 .pt.lg img {{ width: 11.8mm; height: 7.8mm; }}
+    .grid4 .pt-qty {{ font-size: 6.4pt; }}
+    .grid4 .pt-size {{ font-size: 4.8pt; padding: 0.18mm 0.9mm; }}
+    .grid1 .pt img {{ width: 10mm; height: 10mm; }}
+    .grid1 .pt.lg img {{ width: 18.5mm; height: 11.5mm; }}
+    .grid1 .pt-qty {{ font-size: 8pt; }}
+    .grid1 .pt-size {{ font-size: 5.8pt; }}
+
+    /* Inline Numbered Baugruppe Sub-Steps Strip */
+    .c-substeps {{
+      background: #f6faf7; border: 0.4mm solid #bfd3c6; border-radius: 2mm;
+      padding: 1.3mm 1.8mm; display: flex; flex-direction: column; gap: 1mm;
+      flex-shrink: 0; height: 58mm; overflow: hidden;
+    }}
+    .grid2 .c-substeps {{ height: 48mm; }}
+    .c-ss-head {{
+      display: flex; align-items: center; justify-content: space-between; gap: 2mm; flex-shrink: 0;
+    }}
+    .c-ss-lbl {{
+      font-size: 6pt; font-weight: 800; letter-spacing: 0.05em; color: #2c6e49;
+    }}
+    .c-ss-qty {{
+      font-size: 7.6pt; font-weight: 900; color: #ffffff; background: #c93326;
+      padding: 0.25mm 2mm; border-radius: 99px; line-height: 1.1;
+    }}
+    .c-ss-grid {{
+      flex: 1; min-height: 0; display: grid; gap: 1.6mm;
+    }}
+    .c-ss-grid.cols-1 {{ grid-template-columns: 1fr; }}
+    .c-ss-grid.cols-2 {{ grid-template-columns: 1fr 1fr; }}
+    .c-ss-grid.cols-3 {{ grid-template-columns: 1fr 1fr 1fr; }}
+    .c-ss-card {{
+      background: #ffffff; border: 0.25mm solid #d5e2da; border-radius: 1.5mm;
+      padding: 1mm 1.4mm; display: flex; flex-direction: column; gap: 0.8mm;
+      min-height: 0; min-width: 0; overflow: hidden;
+    }}
+    .c-ss-top {{ display: flex; align-items: flex-start; gap: 1.2mm; flex-shrink: 0; }}
+    .c-ss-num {{
+      width: 4.6mm; height: 4.6mm; border-radius: 50%; flex-shrink: 0;
+      background: #2c6e49; color: #ffffff; font-size: 6.8pt; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center;
+    }}
+    .c-ss-parts {{ display: flex; flex-wrap: wrap; gap: 0.7mm; flex: 1; min-width: 0; }}
+    .c-ss-parts .pt {{ padding: 0.3mm 0.8mm 0.3mm 0.4mm; gap: 0.5mm; border-radius: 1.1mm; }}
+    .c-ss-parts .pt img {{ width: 6.4mm; height: 6.4mm; }}
+    .c-ss-parts .pt.lg img {{ width: 11.5mm; height: 7.4mm; }}
+    .c-ss-parts .pt-qty {{ font-size: 6.2pt; }}
+    .c-ss-parts .pt-size {{ font-size: 4.6pt; padding: 0.15mm 0.8mm; }}
+    .c-ss-img {{
+      flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }}
+    .c-ss-img img {{ max-width: 100%; max-height: 100%; object-fit: contain; display: block; }}
 
     .c-img-wrap {{
       flex: 1; min-height: 0; min-width: 0; display: flex; align-items: center; justify-content: center;
@@ -2014,20 +2310,27 @@ def _build_print_manual_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lan
     }}
     .grid1 .c-inset img {{ max-height: 46mm; }}
 
-    /* Side-by-Side Front + Rear Dual Views */
+    /* Side-by-Side Dual / Detail / Triple Views */
     .c-dual {{
       flex: 1; min-height: 0; min-width: 0;
-      display: grid; grid-template-columns: 1fr 1fr; gap: 2.2mm; align-items: stretch;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2mm; align-items: stretch;
+    }}
+    .c-dual.cols-3 {{
+      grid-template-columns: 1fr 1fr 1fr;
     }}
     .c-dual-pane {{
       min-height: 0; min-width: 0; border: 0.25mm solid #ecefe9; border-radius: 1.8mm;
-      padding: 1.2mm; display: flex; flex-direction: column; align-items: center; gap: 0.8mm;
-      background: #ffffff;
+      padding: 1.1mm; display: flex; flex-direction: column; align-items: center; gap: 0.7mm;
+      background: #ffffff; overflow: hidden;
+    }}
+    .c-dual-pane.is-detail {{
+      border: 0.45mm solid #e6b8b3; background: #fffdfc;
     }}
     .c-dual-pane span {{
-      font-size: 6.2pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+      font-size: 6pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
       color: #6c7670; flex-shrink: 0;
     }}
+    .c-dual-pane.is-detail span {{ color: #c93326; font-weight: 800; }}
     .c-dual-pane img {{
       flex: 1; min-height: 0; width: 100%; height: 100%; object-fit: contain; display: block;
     }}

@@ -393,7 +393,7 @@ code {
   color: var(--muted); cursor: pointer; user-select: none; white-space: nowrap;
 }
 
-/* Official-LEGO Image-Only Parts Callout Box (NO text descriptions or serial numbers!) */
+/* Official-LEGO Image-Only Parts Callout Box (official photo + qty + length badge; NO descriptions/serials!) */
 .step-parts-bar {
   background: #fafbf9;
   border-bottom: 1px solid var(--surface-alt);
@@ -404,15 +404,75 @@ code {
   background: #ffffff;
   border: 1px solid var(--border);
   border-radius: 9px;
-  padding: 0.25rem 0.42rem 0.25rem 0.3rem;
-  display: inline-flex; align-items: center; gap: 0.32rem;
+  padding: 0.25rem 0.46rem 0.25rem 0.32rem;
+  display: inline-flex; align-items: center; gap: 0.35rem;
 }
 .part-tile img {
   width: 44px; height: 44px; object-fit: contain; display: block; background: #ffffff;
 }
+.part-tile.lg img {
+  width: 82px; height: 52px;
+}
+.part-tile-meta {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0.16rem; line-height: 1;
+}
 .part-tile-qty {
   font-family: var(--font-sans); font-weight: 800; font-size: 0.88rem; color: var(--ink);
   letter-spacing: -0.01em;
+}
+.part-size-pill {
+  font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700; line-height: 1.1;
+  background: #161a17; color: #ffffff;
+  padding: 0.1rem 0.36rem; border-radius: 999px; white-space: nowrap;
+}
+
+/* Official-LEGO Inline Baugruppe Sub-Steps Box */
+.step-substeps-box {
+  background: #f6faf7;
+  border: 1.5px solid #bfd3c6;
+  border-radius: 12px;
+  padding: 0.65rem 0.8rem;
+  display: flex; flex-direction: column; gap: 0.55rem;
+}
+.substeps-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+}
+.substeps-lbl {
+  font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent);
+}
+.substeps-qty-badge {
+  font-family: var(--font-sans); font-size: 0.88rem; font-weight: 900;
+  background: var(--crimson); color: #ffffff;
+  padding: 0.14rem 0.6rem; border-radius: 999px; letter-spacing: -0.01em;
+}
+.substeps-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.6rem;
+}
+.substep-card {
+  background: #ffffff; border: 1px solid #d5e2da; border-radius: 10px;
+  padding: 0.48rem 0.55rem; display: flex; flex-direction: column; gap: 0.4rem;
+}
+.substep-top {
+  display: flex; align-items: flex-start; gap: 0.4rem;
+}
+.substep-num {
+  width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+  background: var(--accent); color: #ffffff;
+  font-family: var(--font-sans); font-weight: 800; font-size: 0.76rem;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.substep-parts {
+  display: flex; flex-wrap: wrap; gap: 0.28rem; align-items: center; flex: 1;
+}
+.substep-parts .part-tile { padding: 0.14rem 0.3rem 0.14rem 0.2rem; border-radius: 7px; gap: 0.24rem; }
+.substep-parts .part-tile img { width: 32px; height: 32px; }
+.substep-parts .part-tile.lg img { width: 58px; height: 38px; }
+.substep-parts .part-tile-qty { font-size: 0.76rem; }
+.substep-parts .part-size-pill { font-size: 0.6rem; padding: 0.06rem 0.28rem; }
+.substep-img {
+  width: 100%; max-height: 165px; object-fit: contain; cursor: zoom-in; display: block;
+  margin: auto 0; background: #ffffff;
 }
 
 .step-visual {
@@ -447,9 +507,15 @@ code {
 .step-dual-grid {
   display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; width: 100%; align-items: center;
 }
+.step-dual-grid.cols-3 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
 .step-dual-pane {
   display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
   border: 1px solid var(--surface-alt); border-radius: 10px; padding: 0.45rem; background: #ffffff;
+}
+.step-dual-pane.is-detail {
+  border: 1.5px solid #e6b8b3; background: #fffdfc;
 }
 .step-dual-pane img {
   width: 100%; max-height: 380px; object-fit: contain; cursor: zoom-in; display: block;
@@ -458,6 +524,7 @@ code {
   font-family: var(--font-mono); font-size: 0.66rem; font-weight: 600;
   color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em;
 }
+.step-dual-pane.is-detail .step-dual-tag { color: var(--crimson); font-weight: 700; }
 .step-note {
   margin: 0; font-size: 0.84rem; color: var(--ink-secondary); line-height: 1.48;
   background: var(--surface-alt); border-left: 3px solid var(--accent);

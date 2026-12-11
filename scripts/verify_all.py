@@ -88,69 +88,136 @@ def _run_cmd(cmd: list[str], label: str) -> tuple[bool, float, str]:
 
 
 def check_instruction_and_viewer_coverage() -> tuple[bool, list[str]]:
-    """Verify 100% 5-book instruction submodel/slice coverage and 100% viewer .bin + catalog coverage."""
+    """Verify 100% 5-book instruction slice coverage, step-by-step physical connectivity (zero floating parts),
+    and 100% viewer .bin + catalog coverage."""
     errors: list[str] = []
 
-    # 1) 5-book instruction step slice coverage (stub bpy/instruction_renderer so no Blender needed)
-    stub = types.ModuleType("lib.instruction_renderer")
+    # 1) 5-book instruction step slice coverage + step-by-step physical connectivity audit
+    sys.path.insert(0, str(ROOT / "fendt_dieselross"))
+    import importlib
+    import render_instructions as ri  # type: ignore
 
-    class _StepSpec:
-        def __init__(self, *a, **kw):
-            self.submodels = kw.get("submodels", a[3] if len(a) > 3 else [])
+    importlib.reload(ri)
+    books = getattr(ri, "BOOKS", None) or ri.build_books()
 
-    class _BookSpec:
-        def __init__(self, *a, **kw):
-            self.name = kw.get("title", kw.get("name", a[0] if a else ""))
-            self.mpd = kw.get("mpd_path", kw.get("mpd", a[1] if len(a) > 1 else ""))
-            self.steps = kw.get("steps", [])
+    def _count_components(node_ids: set[int], adj: dict[int, set[int]], ignore_ids: set[int]) -> list[list[int]]:
+        active = node_ids - ignore_ids
+        seen: set[int] = set()
+        comps: list[list[int]] = []
+        for start in sorted(active):
+            if start in seen:
+                continue
+            stack = [start]
+            comp: list[int] = []
+            seen.add(start)
+            while stack:
+                u = stack.pop()
+                comp.append(u)
+                for v in adj.get(u, ()):
+                    if v in active and v not in seen:
+                        seen.add(v)
+                        stack.append(v)
+            comps.append(comp)
+        comps.sort(key=len, reverse=True)
+        return comps
 
-    stub.StepSpec = _StepSpec
-    stub.BookSpec = _BookSpec
-    stub.render_instruction_books = lambda *a, **kw: None
-    prev = sys.modules.get("lib.instruction_renderer")
-    sys.modules["lib.instruction_renderer"] = stub
-    try:
-        sys.path.insert(0, str(ROOT / "fendt_dieselross"))
-        import importlib
-        import render_instructions as ri  # type: ignore
+    for b in books:
+        mpd = Path(b.mpd_path)
+        parts = vc.parse_mpd(mpd)
+        rep = vc.verify_parts_connections(parts, model_name=mpd.name, is_standalone_impl=mpd.name.startswith("impl_"))
 
-        importlib.reload(ri)
-        books = getattr(ri, "BOOKS", None) or ri.build_books()
-        for b in books:
-            mpd = Path(b.mpd)
-            counts: dict[str, int] = {}
-            cur: str | None = None
-            for line in mpd.read_text(encoding="utf-8").splitlines():
-                if line.startswith("0 FILE "):
-                    cur = line[7:].strip().replace(".ldr", "")
-                elif line.startswith("1 ") and cur and cur != mpd.stem:
-                    counts[cur] = counts.get(cur, 0) + 1
-            by_sub: dict[str, list[tuple[int | None, int | None]]] = {}
-            for st in b.steps:
-                for s, lo, hi in st.submodels:
-                    by_sub.setdefault(s, []).append((lo, hi))
-            missing = sorted(set(counts) - set(by_sub))
-            extra = sorted(set(by_sub) - set(counts))
-            if missing:
-                errors.append(f"Book '{b.name}': missing submodels from instructions: {missing}")
-            if extra:
-                errors.append(f"Book '{b.name}': unknown submodels in instructions: {extra}")
-            for s, ranges in by_sub.items():
-                n = counts.get(s, 0)
-                cov: set[int] = set()
-                for lo, hi in ranges:
-                    a = 0 if lo is None else lo
-                    e = n if hi is None else hi
-                    if a < 0 or e > n or a >= e:
-                        errors.append(f"Book '{b.name}' submodel '{s}': invalid slice [{lo}:{hi}] for {n} parts")
-                    cov.update(range(a, e))
-                if len(cov) != n:
-                    errors.append(f"Book '{b.name}' submodel '{s}': covered {len(cov)}/{n} parts")
-    finally:
-        if prev is not None:
-            sys.modules["lib.instruction_renderer"] = prev
-        else:
-            sys.modules.pop("lib.instruction_renderer", None)
+        # Build physical connection adjacency graph (excluding intentional loose firewood cargo)
+        adj: dict[int, set[int]] = {p.idx: set() for p in parts}
+        for e in rep.edges:
+            adj[e.a].add(e.b)
+            adj[e.b].add(e.a)
+        loose_cargo_ids = {
+            p.idx
+            for p in parts
+            if p.submodel == "impl_kipper_cargo" or "firewood log" in (p.comment or "").lower()
+        }
+
+        by_sub: dict[str, list] = {}
+        for p in parts:
+            by_sub.setdefault(p.submodel, []).append(p)
+        counts = {sn: len(lst) for sn, lst in by_sub.items()}
+
+        cov_by_sub: dict[str, set[int]] = {sn: set() for sn in counts}
+        main_vis: set[int] = set()
+        sub_vis: dict[str, set[int]] = {}
+
+        def _collect_ids(slice_list: tuple | list, ctx_label: str) -> set[int]:
+            ids: set[int] = set()
+            for sn, lo, hi in slice_list:
+                if sn not in by_sub:
+                    errors.append(f"Book '{b.book_id}' {ctx_label}: unknown submodel '{sn}'")
+                    continue
+                n = counts[sn]
+                a = 0 if lo is None else lo
+                e = n if hi is None else hi
+                if a < 0 or e > n or a >= e:
+                    errors.append(f"Book '{b.book_id}' {ctx_label}: invalid slice '{sn}[{lo}:{hi}]' (len={n})")
+                    continue
+                for k in range(a, e):
+                    if k in cov_by_sub[sn]:
+                        errors.append(f"Book '{b.book_id}' {ctx_label}: duplicate part '{sn}[{k}]'")
+                    cov_by_sub[sn].add(k)
+                    ids.add(by_sub[sn][k].idx)
+            return ids
+
+        for s_idx, st in enumerate(b.steps, start=1):
+            subspecs = tuple(getattr(st, "substeps", ()) or ())
+            ss_all_ids: set[int] = set()
+            ss_cum_ids: set[int] = set()
+            for ss_i, ss in enumerate(subspecs, start=1):
+                new_ss = _collect_ids(ss.slices, f"step {s_idx} ({st.step_id}) sub{ss_i}")
+                ss_cum_ids |= new_ss
+                ss_all_ids |= new_ss
+                comps = _count_components(ss_cum_ids, adj, loose_cargo_ids)
+                if len(comps) > 1:
+                    sample = [f"{parts[i].submodel}:{parts[i].part}" for i in comps[1][:3]]
+                    errors.append(
+                        f"Book '{b.book_id}' step {s_idx} ({st.step_id}) sub{ss_i}: "
+                        f"{len(comps)} disconnected islands (floating: {sample})"
+                    )
+
+            main_new_ids = _collect_ids(st.slices, f"step {s_idx} ({st.step_id})")
+            all_new = ss_all_ids | main_new_ids
+
+            if st.subassembly:
+                vis = sub_vis.setdefault(st.subassembly, set())
+                vis |= all_new
+                for cid in st.combines:
+                    if cid not in sub_vis:
+                        errors.append(f"Book '{b.book_id}' step {s_idx} ({st.step_id}): combines unknown subassembly '{cid}'")
+                    else:
+                        vis |= sub_vis.pop(cid)
+                check_set = vis
+            else:
+                main_vis |= all_new
+                for cid in st.combines:
+                    if cid not in sub_vis:
+                        errors.append(f"Book '{b.book_id}' step {s_idx} ({st.step_id}): combines unknown subassembly '{cid}'")
+                    else:
+                        main_vis |= sub_vis.pop(cid)
+                check_set = main_vis
+
+            comps = _count_components(check_set, adj, loose_cargo_ids)
+            if len(comps) > 1:
+                sample = [f"{parts[i].submodel}:{parts[i].part}@{tuple(round(v) for v in parts[i].pos)}" for i in comps[1][:3]]
+                errors.append(
+                    f"Book '{b.book_id}' step {s_idx} ({st.step_id}): "
+                    f"{len(comps)} disconnected islands (floating: {sample})"
+                )
+
+        if sub_vis:
+            errors.append(f"Book '{b.book_id}': uncombined subassemblies left over: {sorted(sub_vis)}")
+        for sn, n in counts.items():
+            if len(cov_by_sub[sn]) != n:
+                missing_idx = sorted(set(range(n)) - cov_by_sub[sn])
+                errors.append(
+                    f"Book '{b.book_id}' submodel '{sn}': covered {len(cov_by_sub[sn])}/{n} parts (missing {missing_idx[:8]})"
+                )
 
     # 2) Viewer .bin meshes & parts_catalog.json coverage across all published models
     cat_path = ROOT / "docs" / "viewer" / "parts_catalog.json"
