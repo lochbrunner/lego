@@ -23,5 +23,6 @@ data/downloads/
 
 # Compiled local dev binaries & temporary visual audit sheets
 tools/bin/
+tools/lego-check/target/
 audit_sheet*.png
 tmp_*.png

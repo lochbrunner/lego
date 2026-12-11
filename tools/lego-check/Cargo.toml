@@ -1,0 +1,10 @@
+[package]
+name = "lego-check"
+version = "0.1.0"
+edition = "2021"
+description = "Fast zero-dependency Rust 6-DOF structural tree-shaker, connection realism verifier & 3D collision engine for LDraw LEGO models."
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
