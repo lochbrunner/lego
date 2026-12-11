@@ -28,7 +28,7 @@ Guidance for designing, validating, documenting, and publishing programmatic LDr
   - Lock every rigid same-submodel joint with **at least 2 separated pins**, an **axle-hole (`+` cross)**, or **multi-stud clamping**.
   - Reserve frictionless pins (`3673`, `32556`, `4274`) strictly for intentional **cross-submodel** kinematic hinges, cranks, rollers, and linkages. Use friction pins (`2780`, `6558`, `89678`) for rigid attachments.
   - Never insert two pins into the same pin-hole cavity (`DOUBLE_PIN_HOLE`).
-- **How to spot:** `lib/validate_connections.py` flags same-submodel frictionless-pin bridges as hard `ERROR` (`FRICTIONLESS_PIN_FREE_SPIN`). Run with `--strict-rigidity` during development to also surface single-half-pin stud mounts (`SINGLE_HALF_PIN_STUD_MOUNT`) and large single-friction-pin swivel risks (`SINGLE_PIN_SWIVEL_RISK`).
+- **How to spot:** `tools/lego-check` (`lego-check shake <model.mpd> --rig <rig.json>`) runs a **6-DOF screw-twist structural tree-shaker** (connector-pin projection + pairwise 6×6 + triangle 12×12 + global Block-Jacobi PCGLS nullspace contraction) that exposes undeclared `Disconnected`, `LooseSlide`, `LooseFreeSpin`, `SwivelRisk`, and `WeakStudTension` clusters—even across non-clamping `GEAR_MESH` or piston-bore links. `lib/validate_connections.py` / `lego-check check` also flags same-submodel frictionless-pin bridges as hard `ERROR` (`FRICTIONLESS_PIN_FREE_SPIN`); run with `--strict-rigidity` to surface single-half-pin stud mounts (`SINGLE_HALF_PIN_STUD_MOUNT`) and large single-friction-pin swivel risks (`SINGLE_PIN_SWIVEL_RISK`).
 
 ### 2.3 Axial Retention on Every Shaft, Wheel, Gear & Lever
 - **Failure mode:** A plain Technic axle seated through a round pin hole has zero axial friction—wheels, rotors, gears, and pivoting arms slide straight off the axle in real life.
@@ -117,12 +117,13 @@ Guidance for designing, validating, documenting, and publishing programmatic LDr
 Run these checks progressively during development and **always** before committing or pushing:
 
 ```bash
-# 1. Fast inner-loop during modeling (rebuild + strict BOM + buildability + DRC + rest 3D collisions + coverage)
+# 1. Fast inner-loop during modeling (rebuild + strict BOM + buildability + DRC + rest 3D clashes + 6-DOF tree-shake)
 python3 scripts/verify_all.py --fast
 
-# 2. Targeted mechanism check while tuning one linkage/slider (seconds, not minutes!)
-python3 lib/validate_connections.py <model>.mpd --rig <rig.json> --sweep-dof --collide --dof <slider_id>
-python3 lib/validate_connections.py <model>.mpd --strict-rigidity --verbose
+# 2. Fast Rust 6-DOF structural tree-shaker & targeted kinematic DOF collision sweep (<0.5s per slider!)
+tools/bin/lego-check shake <model>.mpd --rig <rig.json> --verbose
+tools/bin/lego-check sweep <model>.mpd --rig <rig.json> --collide --dof <slider_id>
+tools/bin/lego-check check <model>.mpd --collide --strict-rigidity --verbose
 
 # 3. Instruction partition, step/substep connectivity, trapped pre-assembly & render framing audit
 python3 lib/validate_instructions.py <model_dir>/render_instructions.py \
@@ -134,7 +135,8 @@ python3 lib/audit_docs.py docs/<model_slug> --screenshots /tmp/manual_qa
 # 5. Fast CPU 9-panel labeled visual contact sheet (no Blender required!)
 python3 scripts/verify_all.py --no-build --no-dof --render-sheet /tmp/audit_sheet.png
 
-# 6. Full pre-push verification (parallel full-DOF strict 3D collision sweep + instructions + docs)
+# 6. Full pre-push verification (Rust unit tests + 148-pose parallel strict 3D collision sweep + instructions + Chrome docs)
+cargo test --manifest-path tools/lego-check/Cargo.toml
 python3 scripts/verify_all.py
 ```
 

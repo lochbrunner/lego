@@ -2,6 +2,8 @@ mod joints;
 mod json;
 mod ldraw;
 mod math;
+mod mesh;
+mod rig;
 mod shake;
 
 use std::collections::HashSet;
@@ -9,12 +11,15 @@ use std::env;
 use std::fs;
 use std::path::PathBuf;
 use std::process::ExitCode;
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::thread;
 use std::time::Instant;
 
 use joints::{analyze_connections, Severity};
 use json::{json_escape, parse_json};
 use ldraw::{MpdDoc, PlacedPart, PortDb};
+use mesh::{collide_parts, run_inspector_scene, MeshDb};
+use rig::{build_dof_sweep_poses, RigDef, RigScene};
 use shake::{extract_declared_mobile_submodels, run_tree_shake, ClusterStatus};
 
 fn default_ldraw_dir() -> PathBuf {
@@ -43,13 +48,31 @@ fn default_ports_path() -> PathBuf {
     local
 }
 
+fn default_parts_dir() -> PathBuf {
+    let local = PathBuf::from("docs/viewer/parts");
+    if local.exists() {
+        return local;
+    }
+    if let Ok(exe) = env::current_exe() {
+        for anc in exe.ancestors() {
+            let cand = anc.join("docs/viewer/parts");
+            if cand.exists() {
+                return cand;
+            }
+        }
+    }
+    local
+}
+
 fn print_usage() {
     eprintln!(
-        "lego-check — Fast Rust 6-DOF LEGO structural tree-shaker & connection verifier\n\n\
+        "lego-check — Fast Rust 6-DOF LEGO structural tree-shaker, kinematic DOF sweeper & 3D mesh collider\n\n\
          Usage:\n  \
            lego-check shake <model.mpd>... [--rig <rig.json>] [--ldraw-dir <dir>] [--ports <json>] [--strict] [--verbose] [--json]\n  \
-           lego-check check <model.mpd>... [--ldraw-dir <dir>] [--ports <json>] [--strict-rigidity] [--verbose]\n  \
-           lego-check shake-steps <model.mpd> --steps <steps.json> [--ldraw-dir <dir>] [--ports <json>]\n"
+           lego-check check <model.mpd>... [--collide] [--parts-dir <dir>] [--inset <ldu>] [--ldraw-dir <dir>] [--ports <json>] [--strict-rigidity] [--verbose]\n  \
+           lego-check sweep <model.mpd> --rig <rig.json> [--collide] [--shake] [--dof <id>]... [--parts-dir <dir>] [--inset <ldu>] [--ldraw-dir <dir>] [--ports <json>] [--strict-rigidity]\n  \
+           lego-check shake-steps <model.mpd> --steps <steps.json> [--ldraw-dir <dir>] [--ports <json>]\n  \
+           lego-check inspect <parts_dir> <scene.txt> [--inset <ldu>]\n"
     );
 }
 
@@ -301,6 +324,9 @@ fn cmd_check(args: &[String]) -> ExitCode {
     let mut models: Vec<PathBuf> = Vec::new();
     let mut ldraw_dir = default_ldraw_dir();
     let mut ports_path = default_ports_path();
+    let mut parts_dir = default_parts_dir();
+    let mut do_collide = false;
+    let mut inset: f32 = 1.4;
     let mut strict_rigidity = false;
     let mut verbose = false;
 
@@ -314,6 +340,18 @@ fn cmd_check(args: &[String]) -> ExitCode {
             "--ports" if i + 1 < args.len() => {
                 ports_path = PathBuf::from(&args[i + 1]);
                 i += 2;
+            }
+            "--parts-dir" if i + 1 < args.len() => {
+                parts_dir = PathBuf::from(&args[i + 1]);
+                i += 2;
+            }
+            "--inset" if i + 1 < args.len() => {
+                inset = args[i + 1].parse().unwrap_or(1.4);
+                i += 2;
+            }
+            "--collide" => {
+                do_collide = true;
+                i += 1;
             }
             "--strict-rigidity" => {
                 strict_rigidity = true;
@@ -347,11 +385,9 @@ fn cmd_check(args: &[String]) -> ExitCode {
         }
     };
 
-    let mut total_errs = 0usize;
-    let mut total_warns = 0usize;
-
+    // Parse all models up front so we can load all LMSH .bin meshes once if --collide is set
+    let mut loaded: Vec<(String, Vec<PlacedPart>)> = Vec::with_capacity(models.len());
     for mpath in &models {
-        let t0 = Instant::now();
         let doc = match MpdDoc::parse_file(mpath) {
             Ok(d) => d,
             Err(e) => {
@@ -359,19 +395,42 @@ fn cmd_check(args: &[String]) -> ExitCode {
                 return ExitCode::from(1);
             }
         };
-        let parts = doc.flatten();
         let mname = mpath
             .file_name()
             .and_then(|s| s.to_str())
-            .unwrap_or("model.mpd");
-        let rep = analyze_connections(&parts, &db, mname, mname.starts_with("impl_"), strict_rigidity);
+            .unwrap_or("model.mpd")
+            .to_string();
+        loaded.push((mname, doc.flatten()));
+    }
+
+    let mesh_db = if do_collide {
+        let all_pids = loaded
+            .iter()
+            .flat_map(|(_, ps)| ps.iter().map(|p| p.part.clone()));
+        Some(MeshDb::load_for_parts(&parts_dir, all_pids))
+    } else {
+        None
+    };
+
+    let mut total_errs = 0usize;
+    let mut total_warns = 0usize;
+    let mut total_clashes = 0usize;
+
+    for (mname, parts) in &loaded {
+        let t0 = Instant::now();
+        let rep = analyze_connections(parts, &db, mname, mname.starts_with("impl_"), strict_rigidity);
+        let clashes = match &mesh_db {
+            Some(mdb) => collide_parts(parts, mdb, &rep.verified_pairs, inset, 8),
+            None => Vec::new(),
+        };
         let dt_ms = t0.elapsed().as_secs_f64() * 1000.0;
         let errs = rep.errors();
         let warns = rep.warnings();
         total_errs += errs.len();
         total_warns += warns.len();
+        total_clashes += clashes.len();
 
-        let status = if errs.is_empty() && warns.is_empty() {
+        let status = if errs.is_empty() && warns.is_empty() && clashes.is_empty() {
             "PASS"
         } else {
             "FAIL"
@@ -390,18 +449,35 @@ fn cmd_check(args: &[String]) -> ExitCode {
             .collect::<Vec<_>>()
             .join(", ");
         println!("  Verified joints ({} total): {}", rep.edges.len(), jc_str);
-        println!(
-            "  Structural main body: {}/{} pcs | Findings: {} ERROR(s), {} WARN(s)",
-            rep.islands.first().map(|c| c.len()).unwrap_or(0),
-            rep.part_count,
-            errs.len(),
-            warns.len()
-        );
+        if do_collide {
+            println!(
+                "  Structural main body: {}/{} pcs | Findings: {} ERROR(s), {} WARN(s) | 3D clashes: {}",
+                rep.islands.first().map(|c| c.len()).unwrap_or(0),
+                rep.part_count,
+                errs.len(),
+                warns.len(),
+                clashes.len()
+            );
+        } else {
+            println!(
+                "  Structural main body: {}/{} pcs | Findings: {} ERROR(s), {} WARN(s)",
+                rep.islands.first().map(|c| c.len()).unwrap_or(0),
+                rep.part_count,
+                errs.len(),
+                warns.len()
+            );
+        }
         for f in &errs {
             println!("  [ERROR] {:22}: {}", f.code, f.message);
         }
         for f in &warns {
             println!("  [WARN]  {:22}: {}", f.code, f.message);
+        }
+        for c in &clashes {
+            println!(
+                "  [CLASH] {} <-> {} (tris={} @ {:.1},{:.1},{:.1})",
+                c.a_desc, c.b_desc, c.tris, c.pt.x, c.pt.y, c.pt.z
+            );
         }
         if verbose {
             for f in &rep.findings {
@@ -413,17 +489,18 @@ fn cmd_check(args: &[String]) -> ExitCode {
     }
 
     println!("{}", "=".repeat(80));
-    if total_errs == 0 && total_warns == 0 {
+    if total_errs == 0 && total_warns == 0 && total_clashes == 0 {
         println!(
-            "SUMMARY: ALL {} AUDIT(S) PASSED WITH 0 ERRORS, 0 WARNINGS!",
+            "SUMMARY: ALL {} AUDIT(S) PASSED WITH 0 ERRORS, 0 WARNINGS, 0 COLLISIONS!",
             models.len()
         );
         ExitCode::SUCCESS
     } else {
         println!(
-            "SUMMARY: {} ERROR(s), {} WARN(s) across {} audit(s).",
+            "SUMMARY: {} ERROR(s), {} WARN(s), {} COLLISION(s) across {} audit(s).",
             total_errs,
             total_warns,
+            total_clashes,
             models.len()
         );
         ExitCode::from(1)
@@ -594,6 +671,348 @@ fn cmd_shake_steps(args: &[String]) -> ExitCode {
     }
 }
 
+/// Parallel kinematic multi-pose DOF sweep + exact 3D LMSH mesh collision verifier!
+fn cmd_sweep(args: &[String]) -> ExitCode {
+    let mut mpd_path: Option<PathBuf> = None;
+    let mut rig_path: Option<PathBuf> = None;
+    let mut ldraw_dir = default_ldraw_dir();
+    let mut ports_path = default_ports_path();
+    let mut parts_dir = default_parts_dir();
+    let mut do_collide = false;
+    let mut do_shake = false;
+    let mut strict_rigidity = false;
+    let mut inset: f32 = 1.4;
+    let mut only_dofs: Vec<String> = Vec::new();
+
+    let mut i = 0;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--rig" if i + 1 < args.len() => {
+                rig_path = Some(PathBuf::from(&args[i + 1]));
+                i += 2;
+            }
+            "--ldraw-dir" if i + 1 < args.len() => {
+                ldraw_dir = PathBuf::from(&args[i + 1]);
+                i += 2;
+            }
+            "--ports" if i + 1 < args.len() => {
+                ports_path = PathBuf::from(&args[i + 1]);
+                i += 2;
+            }
+            "--parts-dir" if i + 1 < args.len() => {
+                parts_dir = PathBuf::from(&args[i + 1]);
+                i += 2;
+            }
+            "--inset" if i + 1 < args.len() => {
+                inset = args[i + 1].parse().unwrap_or(1.4);
+                i += 2;
+            }
+            "--dof" if i + 1 < args.len() => {
+                only_dofs.push(args[i + 1].clone());
+                i += 2;
+            }
+            "--collide" => {
+                do_collide = true;
+                i += 1;
+            }
+            "--shake" => {
+                do_shake = true;
+                i += 1;
+            }
+            "--strict-rigidity" => {
+                strict_rigidity = true;
+                i += 1;
+            }
+            s if !s.starts_with('-') && mpd_path.is_none() => {
+                mpd_path = Some(PathBuf::from(s));
+                i += 1;
+            }
+            s => {
+                eprintln!("Unknown/extra arg: {}", s);
+                return ExitCode::from(2);
+            }
+        }
+    }
+
+    let (Some(mpd), Some(rp)) = (mpd_path, rig_path) else {
+        print_usage();
+        return ExitCode::from(2);
+    };
+
+    let t_total = Instant::now();
+    let db = match PortDb::load(&ports_path, ldraw_dir) {
+        Ok(d) => d,
+        Err(e) => {
+            eprintln!("ERROR: {}", e);
+            return ExitCode::from(1);
+        }
+    };
+    let doc = match MpdDoc::parse_file(&mpd) {
+        Ok(d) => d,
+        Err(e) => {
+            eprintln!("ERROR: {}", e);
+            return ExitCode::from(1);
+        }
+    };
+    let rig_json = match fs::read_to_string(&rp).and_then(|s| {
+        parse_json(&s).map_err(|e| std::io::Error::new(std::io::ErrorKind::InvalidData, e))
+    }) {
+        Ok(v) => v,
+        Err(e) => {
+            eprintln!("ERROR reading rig {}: {}", rp.display(), e);
+            return ExitCode::from(1);
+        }
+    };
+    let rig_def = match RigDef::from_json(&rig_json) {
+        Ok(r) => r,
+        Err(e) => {
+            eprintln!("ERROR parsing rig {}: {}", rp.display(), e);
+            return ExitCode::from(1);
+        }
+    };
+    let declared_mobile = extract_declared_mobile_submodels(&rig_json);
+
+    let mut scene = RigScene::from_mpd(&doc);
+    scene.apply_reparenting(&rig_def);
+
+    // Prewarm LDraw .dat port cache and LMSH .bin mesh cache ONCE before parallel pose sweep!
+    let rest_parts = scene.eval_pose(&rig_def, &std::collections::HashMap::new());
+    db.prewarm(&rest_parts);
+    let mesh_db = if do_collide {
+        Some(MeshDb::load_for_parts(
+            &parts_dir,
+            rest_parts.iter().map(|p| p.part.clone()),
+        ))
+    } else {
+        None
+    };
+
+    let only_slice = if only_dofs.is_empty() {
+        None
+    } else {
+        Some(only_dofs.as_slice())
+    };
+    let poses = build_dof_sweep_poses(&rig_def, only_slice);
+    let n_poses = poses.len();
+    let mname = mpd
+        .file_name()
+        .and_then(|s| s.to_str())
+        .unwrap_or("model.mpd");
+    let rname = rp
+        .file_name()
+        .and_then(|s| s.to_str())
+        .unwrap_or("rig.json");
+
+    struct PoseOutcome {
+        idx: usize,
+        label: String,
+        joints: usize,
+        err_lines: Vec<String>,
+        warn_lines: Vec<String>,
+        clash_lines: Vec<String>,
+        shake_loose: usize,
+        shake_lines: Vec<String>,
+    }
+
+    let next_idx = AtomicUsize::new(0);
+    let n_threads = thread::available_parallelism()
+        .map(|n| n.get())
+        .unwrap_or(4)
+        .min(n_poses.max(1));
+
+    let mut outcomes: Vec<PoseOutcome> = thread::scope(|scope| {
+        let mut handles = Vec::with_capacity(n_threads);
+        for _ in 0..n_threads {
+            let db_ref = &db;
+            let scene_ref = &scene;
+            let rig_ref = &rig_def;
+            let poses_ref = &poses;
+            let mesh_ref = &mesh_db;
+            let dm_ref = &declared_mobile;
+            let ctr = &next_idx;
+            handles.push(scope.spawn(move || {
+                let mut local = Vec::new();
+                loop {
+                    let pi = ctr.fetch_add(1, Ordering::Relaxed);
+                    if pi >= poses_ref.len() {
+                        break;
+                    }
+                    let (label, overrides) = &poses_ref[pi];
+                    let posed = scene_ref.eval_pose(rig_ref, overrides);
+                    let rep = analyze_connections(
+                        &posed,
+                        db_ref,
+                        &format!("{}[{}]", mname, label),
+                        false,
+                        strict_rigidity,
+                    );
+                    let clashes = match mesh_ref {
+                        Some(mdb) => collide_parts(&posed, mdb, &rep.verified_pairs, inset, 8),
+                        None => Vec::new(),
+                    };
+                    let (shake_loose, shake_lines) = if do_shake {
+                        let sr = run_tree_shake(&posed, &rep, db_ref, Some(dm_ref));
+                        let hard = sr.hard_loose();
+                        let lines = hard
+                            .iter()
+                            .map(|c| {
+                                format!(
+                                    "         [LOOSE] {:16?} ({} pcs) subs=[{}] via {} :: {}",
+                                    c.status,
+                                    c.parts.len(),
+                                    c.submodels.join(","),
+                                    c.joint_summary,
+                                    c.sample_parts.join(", ")
+                                )
+                            })
+                            .collect();
+                        (hard.len(), lines)
+                    } else {
+                        (0, Vec::new())
+                    };
+                    let err_lines = rep
+                        .errors()
+                        .iter()
+                        .map(|f| format!("         [ERROR] {:20}: {}", f.code, f.message))
+                        .collect();
+                    let warn_lines = rep
+                        .warnings()
+                        .iter()
+                        .map(|f| format!("         [WARN]  {:20}: {}", f.code, f.message))
+                        .collect();
+                    let clash_lines = clashes
+                        .iter()
+                        .map(|c| {
+                            format!(
+                                "         [CLASH] {} <-> {} (tris={} @ {:.1},{:.1},{:.1})",
+                                c.a_desc, c.b_desc, c.tris, c.pt.x, c.pt.y, c.pt.z
+                            )
+                        })
+                        .collect();
+                    local.push(PoseOutcome {
+                        idx: pi,
+                        label: label.clone(),
+                        joints: rep.edges.len(),
+                        err_lines,
+                        warn_lines,
+                        clash_lines,
+                        shake_loose,
+                        shake_lines,
+                    });
+                }
+                local
+            }));
+        }
+        let mut all = Vec::with_capacity(n_poses);
+        for h in handles {
+            all.extend(h.join().unwrap());
+        }
+        all
+    });
+    outcomes.sort_by_key(|o| o.idx);
+
+    let dt_s = t_total.elapsed().as_secs_f64();
+    println!("{}", "=".repeat(80));
+    println!(
+        "RUST KINEMATIC DOF SWEEP: {} + {} ({} poses, {:.2}s)",
+        mname, rname, n_poses, dt_s
+    );
+    println!("{}", "=".repeat(80));
+
+    let mut total_errs = 0usize;
+    let mut total_warns = 0usize;
+    let mut total_clashes = 0usize;
+    let mut total_loose = 0usize;
+
+    for o in &outcomes {
+        total_errs += o.err_lines.len();
+        total_warns += o.warn_lines.len();
+        total_clashes += o.clash_lines.len();
+        total_loose += o.shake_loose;
+        let ok = o.err_lines.is_empty()
+            && o.warn_lines.is_empty()
+            && o.clash_lines.is_empty()
+            && (!do_shake || o.shake_loose == 0);
+        let status = if ok { "PASS" } else { "FAIL" };
+        let col_str = if do_collide {
+            format!(" | clashes={}", o.clash_lines.len())
+        } else {
+            String::new()
+        };
+        let shake_str = if do_shake {
+            format!(" | loose={}", o.shake_loose)
+        } else {
+            String::new()
+        };
+        println!(
+            "  [{}] {:22}: {} ERR, {} WARN, joints={}{}{}",
+            status,
+            o.label,
+            o.err_lines.len(),
+            o.warn_lines.len(),
+            o.joints,
+            col_str,
+            shake_str
+        );
+        for l in &o.err_lines {
+            println!("{}", l);
+        }
+        for l in &o.warn_lines {
+            println!("{}", l);
+        }
+        for l in &o.clash_lines {
+            println!("{}", l);
+        }
+        for l in &o.shake_lines {
+            println!("{}", l);
+        }
+    }
+
+    println!("{}", "=".repeat(80));
+    if total_errs == 0 && total_warns == 0 && total_clashes == 0 && (!do_shake || total_loose == 0)
+    {
+        println!(
+            "SUMMARY: ALL {} POSES PASSED WITH 0 ERRORS, 0 WARNINGS, 0 COLLISIONS ({:.2}s)!",
+            n_poses, dt_s
+        );
+        ExitCode::SUCCESS
+    } else {
+        println!(
+            "SUMMARY: {} ERROR(s), {} WARN(s), {} COLLISION(s), {} LOOSE across {} poses.",
+            total_errs, total_warns, total_clashes, total_loose, n_poses
+        );
+        ExitCode::from(1)
+    }
+}
+
+/// Drop-in CLI replacement for `tools/lego_inspector`:
+/// `lego-check inspect <parts_dir> <scene.txt> [--inset LDU]`
+fn cmd_inspect(args: &[String]) -> ExitCode {
+    if args.len() < 2 {
+        eprintln!("Usage: lego-check inspect <parts_dir> <scene.txt> [--inset LDU]");
+        return ExitCode::from(2);
+    }
+    let parts_dir = PathBuf::from(&args[0]);
+    let scene_path = PathBuf::from(&args[1]);
+    let mut inset: f32 = 1.25;
+    let mut i = 2;
+    while i < args.len() {
+        if args[i] == "--inset" && i + 1 < args.len() {
+            inset = args[i + 1].parse().unwrap_or(1.25);
+            i += 2;
+        } else {
+            i += 1;
+        }
+    }
+    match run_inspector_scene(&parts_dir, &scene_path, inset) {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(e) => {
+            eprintln!("ERROR: {}", e);
+            ExitCode::from(1)
+        }
+    }
+}
+
 fn main() -> ExitCode {
     let args: Vec<String> = env::args().collect();
     if args.len() < 2 {
@@ -603,7 +1022,9 @@ fn main() -> ExitCode {
     match args[1].as_str() {
         "shake" => cmd_shake(&args[2..]),
         "check" => cmd_check(&args[2..]),
+        "sweep" => cmd_sweep(&args[2..]),
         "shake-steps" => cmd_shake_steps(&args[2..]),
+        "inspect" => cmd_inspect(&args[2..]),
         "-h" | "--help" => {
             print_usage();
             ExitCode::SUCCESS
@@ -760,5 +1181,78 @@ mod tests {
         assert!(root_has_both_beams, "Global PCGLS must lock both beams bridged by 2 spinning cross-axles! clusters={:?}", s_br.clusters);
         assert!(s_br.hard_loose().is_empty(), "Expected 0 hard loose, got {:?}", s_br.hard_loose());
         assert!(s_br.advisories().is_empty(), "Expected 0 advisories, got {:?}", s_br.advisories());
+    }
+
+    #[test]
+    fn test_lmsh_mesh_collision_detects_overlap_and_clears_valid_stack() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .parent()
+            .unwrap()
+            .parent()
+            .unwrap();
+        let parts_dir = root.join("docs/viewer/parts");
+        let mdb = MeshDb::load_for_parts(&parts_dir, vec!["3020".to_string()]);
+        assert!(mdb.meshes.contains_key("3020"), "Expected 3020.bin LMSH mesh");
+
+        // 1. Two 2x4 plates cleanly side-by-side (X=0 and X=80) -> 0 clashes even with empty verified_pairs!
+        let beside = vec![
+            PlacedPart { idx: 0, submodel: "s".into(), part: "3020".into(), color: 2, pos: Vec3::new(0.0, 0.0, 0.0), rot: Mat3::IDENTITY, comment: "left".into() },
+            PlacedPart { idx: 1, submodel: "s".into(), part: "3020".into(), color: 4, pos: Vec3::new(80.0, 0.0, 0.0), rot: Mat3::IDENTITY, comment: "right".into() },
+        ];
+        assert!(collide_parts(&beside, &mdb, &HashSet::new(), 1.4, 8).is_empty());
+
+        // 2. Two 2x4 plates cleanly stacked on studs (Y=0 and Y=-8) -> verified legal STUD joint -> 0 clashes!
+        let db = test_db();
+        let clean = vec![
+            PlacedPart { idx: 0, submodel: "s".into(), part: "3020".into(), color: 2, pos: Vec3::new(0.0, 0.0, 0.0), rot: Mat3::IDENTITY, comment: "bot".into() },
+            PlacedPart { idx: 1, submodel: "s".into(), part: "3020".into(), color: 4, pos: Vec3::new(0.0, -8.0, 0.0), rot: Mat3::IDENTITY, comment: "top".into() },
+        ];
+        let a_clean = analyze_connections(&clean, &db, "clean_stack", false, false);
+        let hits_clean = collide_parts(&clean, &mdb, &a_clean.verified_pairs, 1.4, 8);
+        assert!(hits_clean.is_empty(), "Valid stack should have 0 clashes, got {:?}", hits_clean);
+
+        // 3. Two 2x4 plates interpenetrating off-grid -> NOT verified -> MUST clash!
+        let overlap = vec![
+            PlacedPart { idx: 0, submodel: "s".into(), part: "3020".into(), color: 2, pos: Vec3::new(0.0, 0.0, 0.0), rot: Mat3::IDENTITY, comment: "a".into() },
+            PlacedPart { idx: 1, submodel: "s".into(), part: "3020".into(), color: 4, pos: Vec3::new(10.0, -2.0, 5.0), rot: Mat3::IDENTITY, comment: "b".into() },
+        ];
+        let a_ov = analyze_connections(&overlap, &db, "overlap", false, false);
+        let hits_ov = collide_parts(&overlap, &mdb, &a_ov.verified_pairs, 1.4, 8);
+        assert!(!hits_ov.is_empty(), "Interpenetrating plates MUST trigger a 3D mesh clash!");
+    }
+
+    #[test]
+    fn test_rig_scene_evaluates_kinematic_poses_cleanly() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .parent()
+            .unwrap()
+            .parent()
+            .unwrap();
+        let mpd = root.join("fendt_dieselross/models/fendt_dieselross.mpd");
+        let rig_p = root.join("docs/fendt_dieselross/data/rig_tractor.json");
+        let doc = MpdDoc::parse_file(&mpd).expect("parse tractor mpd");
+        let rj = parse_json(&fs::read_to_string(&rig_p).expect("read rig")).expect("parse rig json");
+        let rdef = RigDef::from_json(&rj).expect("RigDef");
+        let mut scene = RigScene::from_mpd(&doc);
+        scene.apply_reparenting(&rdef);
+
+        let poses = build_dof_sweep_poses(&rdef, None);
+        assert!(poses.len() >= 25, "Expected >= 25 tractor poses, got {}", poses.len());
+        let db = test_db();
+        let mdb = MeshDb::load_for_parts(
+            &root.join("docs/viewer/parts"),
+            scene
+                .eval_pose(&rdef, &std::collections::HashMap::new())
+                .into_iter()
+                .map(|p| p.part),
+        );
+        // Check extreme combined stress pose (steer + drive + hood + hitch + mower fold!)
+        let (_, combo) = poses.iter().find(|(lbl, _)| lbl == "combo_all_max").expect("combo_all_max");
+        let posed = scene.eval_pose(&rdef, combo);
+        let audit = analyze_connections(&posed, &db, "tractor[combo_all_max]", false, false);
+        assert!(audit.errors().is_empty(), "Unexpected errors: {:?}", audit.errors());
+        assert!(audit.warnings().is_empty(), "Unexpected warns: {:?}", audit.warnings());
+        let clashes = collide_parts(&posed, &mdb, &audit.verified_pairs, 1.4, 8);
+        assert!(clashes.is_empty(), "Unexpected clashes on combo_all_max: {:?}", clashes);
     }
 }

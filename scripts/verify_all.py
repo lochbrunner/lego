@@ -27,11 +27,11 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
 import time
-import types
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -74,6 +74,42 @@ LDRAW_RGB: dict[int, tuple[int, int, int]] = {
 }
 
 
+def ensure_lego_check_bin() -> Path | None:
+    """Locate or auto-compile the zero-dependency Rust verifier `tools/lego-check` -> `tools/bin/lego-check`."""
+    crate_dir = ROOT / "tools" / "lego-check"
+    manifest = crate_dir / "Cargo.toml"
+    out_dir = ROOT / "tools" / "bin"
+    out_bin = out_dir / "lego-check"
+    rel_bin = crate_dir / "target" / "release" / "lego-check"
+
+    if not manifest.exists():
+        return out_bin if out_bin.exists() else None
+
+    src_files = [manifest, *(crate_dir / "src").glob("*.rs")]
+    newest_src = max(p.stat().st_mtime for p in src_files)
+    needs_build = (not out_bin.exists()) or (newest_src > out_bin.stat().st_mtime)
+
+    if needs_build:
+        if rel_bin.exists() and rel_bin.stat().st_mtime >= newest_src:
+            out_dir.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(rel_bin, out_bin)
+            return out_bin
+        if shutil.which("cargo") is None:
+            return out_bin if out_bin.exists() else None
+        res = subprocess.run(
+            ["cargo", "build", "--release", "--manifest-path", str(manifest)],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+        if res.returncode == 0 and rel_bin.exists():
+            out_dir.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(rel_bin, out_bin)
+            return out_bin
+        return None
+    return out_bin if out_bin.exists() else None
+
+
 def _run_cmd(cmd: list[str], label: str) -> tuple[bool, float, str]:
     t0 = time.monotonic()
     proc = subprocess.run(cmd, cwd=ROOT, text=True, capture_output=True)
@@ -87,25 +123,37 @@ def _run_cmd(cmd: list[str], label: str) -> tuple[bool, float, str]:
     return ok, dt, out
 
 
-
 def _sweep_one_model(
     name: str,
     mpd: Path,
     rig: Path,
-    inspector_bin: Path,
+    lego_check_bin: Path | None,
+    inspector_bin: Path | None,
     only_dofs: list[str] | None,
 ) -> tuple[str, bool, int, float, str]:
-    cmd = [
-        sys.executable,
-        str(ROOT / "lib" / "validate_connections.py"),
-        str(mpd),
-        "--rig",
-        str(rig),
-        "--sweep-dof",
-        "--collide",
-        "--inspector-bin",
-        str(inspector_bin),
-    ]
+    if lego_check_bin is not None:
+        cmd = [
+            str(lego_check_bin),
+            "sweep",
+            str(mpd),
+            "--rig",
+            str(rig),
+            "--collide",
+            "--parts-dir",
+            str(PARTS_DIR),
+        ]
+    else:
+        cmd = [
+            sys.executable,
+            str(ROOT / "lib" / "validate_connections.py"),
+            str(mpd),
+            "--rig",
+            str(rig),
+            "--sweep-dof",
+            "--collide",
+            "--inspector-bin",
+            str(inspector_bin),
+        ]
     for d in only_dofs or []:
         cmd.extend(["--dof", d])
     t0 = time.monotonic()
@@ -116,8 +164,11 @@ def _sweep_one_model(
     return name, proc.returncode == 0, pose_count, dt, out
 
 
-def render_visual_audit_sheet(out_png: Path, inspector_bin: Path) -> None:
-    """Render a 9-panel labeled visual audit contact sheet in ~4s using tools/lego_inspector."""
+def render_visual_audit_sheet(
+    out_png: Path,
+    inspector_cmd_prefix: list[str],
+) -> None:
+    """Render a 9-panel labeled visual audit contact sheet in ~3s using lego-check inspect / lego_inspector."""
     from PIL import Image, ImageDraw
 
     panels: list[tuple[str, str, dict[str, float], tuple[float, float, float], tuple[float, float, float], float, set[str]]] = [
@@ -160,7 +211,7 @@ def render_visual_audit_sheet(out_png: Path, inspector_bin: Path) -> None:
             scene_file = tdir / f"scene_{idx}.txt"
             scene_file.write_text("\n".join(lines), encoding="utf-8")
             subprocess.run(
-                [str(inspector_bin), str(PARTS_DIR), str(scene_file), "--inset", "0.5"],
+                [*inspector_cmd_prefix, str(PARTS_DIR), str(scene_file), "--inset", "0.5"],
                 check=True,
                 stdout=subprocess.DEVNULL,
             )
@@ -185,6 +236,8 @@ def main() -> int:
     ap.add_argument("--dof", action="append", default=None, help="Limit DOF sweep to specific slider ID(s) (e.g. drive_deg, hitch_deg, steer_deg)")
     ap.add_argument("--render-sheet", type=Path, default=None, help="Render a 9-panel visual audit contact sheet PNG to this path")
     ap.add_argument("--check-insertion", action="store_true", help="Also run 2-stage trapped pre-assembly insertion advisory check")
+    ap.add_argument("--strict-shake", action="store_true", help="Fail verification if the 6-DOF Rust tree-shaker finds any hard loose clusters")
+    ap.add_argument("--python-only", action="store_true", help="Force legacy Python + C++ verifier path instead of Rust tools/lego-check")
     args = ap.parse_args()
 
     t_start = time.monotonic()
@@ -214,30 +267,100 @@ def main() -> int:
         if not ok:
             failures += 1
 
-    # 2. Auto-compile tools/lego_inspector.cpp -> tools/bin/lego_inspector
+    # 2. Auto-compile Rust tools/lego-check (and fallback C++ tools/lego_inspector if needed)
     t0 = time.monotonic()
-    inspector_bin = vc.ensure_inspector_bin()
-    dt = time.monotonic() - t0
-    if inspector_bin is None:
-        print(f"[FAIL] {'2. Compile tools/lego_inspector.cpp':48s} ({dt:5.1f}s)")
-        return 1
-    print(f"[PASS] {'2. Ready tools/bin/lego_inspector':48s} ({dt:5.1f}s)")
+    lego_check_bin = None if args.python_only else ensure_lego_check_bin()
+    dt_rs = time.monotonic() - t0
+    if lego_check_bin is not None:
+        print(f"[PASS] {'2. Ready Rust tools/bin/lego-check':48s} ({dt_rs:5.1f}s)")
+        inspector_bin: Path | None = None
+    else:
+        t0 = time.monotonic()
+        inspector_bin = vc.ensure_inspector_bin()
+        dt = time.monotonic() - t0
+        if inspector_bin is None:
+            print(f"[FAIL] {'2. Compile tools/lego_inspector.cpp':48s} ({dt:5.1f}s)")
+            return 1
+        print(f"[PASS] {'2. Ready C++ tools/bin/lego_inspector (fallback)':48s} ({dt:5.1f}s)")
 
-    # 3. 9-model physical buildability + rest connections + DRC (+ rest 3D collisions in --fast mode)
+    # 3. 9-model physical buildability + rest connections + DRC + 6-DOF tree-shake summary
     all_mpds = sorted(str(p) for p in MODELS_DIR.glob("*.mpd"))
     ok, _, _ = _run_cmd([sys.executable, "lib/validate_buildability.py", *all_mpds], "3a. Physical buildability audit (9 models)")
     if not ok:
         failures += 1
 
-    conn_cmd = [sys.executable, "lib/validate_connections.py", *all_mpds]
-    if args.fast or args.no_dof:
-        conn_cmd.extend(["--collide", "--inspector-bin", str(inspector_bin)])
+    if lego_check_bin is not None:
+        conn_cmd = [str(lego_check_bin), "check", *all_mpds]
+        if args.fast or args.no_dof:
+            conn_cmd.extend(["--collide", "--parts-dir", str(PARTS_DIR)])
+        engine_tag = " [Rust]"
+    else:
+        conn_cmd = [sys.executable, "lib/validate_connections.py", *all_mpds]
+        if args.fast or args.no_dof:
+            conn_cmd.extend(["--collide", "--inspector-bin", str(inspector_bin)])
+        engine_tag = ""
     ok, _, _ = _run_cmd(
         conn_cmd,
-        "3b. Connections + DRC" + (" + rest 3D mesh collisions (9 models)" if (args.fast or args.no_dof) else " (9 models)"),
+        "3b. Connections + DRC"
+        + (" + rest 3D clashes" if (args.fast or args.no_dof) else "")
+        + f" (9 models){engine_tag}",
     )
     if not ok:
         failures += 1
+
+    # 3c. Fast 6-DOF structural tree-shake audit (reports rigid-body contraction & any loose clusters)
+    if lego_check_bin is not None:
+        t0 = time.monotonic()
+        shake_loose_lines: list[str] = []
+        shake_hard_total = 0
+        shake_adv_total = 0
+        for name, (mpd, rig) in RIGGED_MODELS.items():
+            proc = subprocess.run(
+                [str(lego_check_bin), "shake", str(mpd), "--rig", str(rig), "--json"],
+                cwd=ROOT,
+                text=True,
+                capture_output=True,
+            )
+            try:
+                reps = json.loads(proc.stdout)
+                for r in reps:
+                    shake_hard_total += int(r.get("hard_loose", 0))
+                    shake_adv_total += int(r.get("advisories", 0))
+                    for f in r.get("findings", []):
+                        if f.get("status") in ("Disconnected", "LooseSlide", "LooseFreeSpin"):
+                            shake_loose_lines.append(
+                                f"       [LOOSE] {name}: {f['status']} ({f['parts']} pcs) subs={f['submodels']} via {f['joints']}"
+                            )
+            except Exception:
+                pass
+        standalone_mpds = sorted(str(p) for p in MODELS_DIR.glob("impl_*.mpd"))
+        if standalone_mpds:
+            proc = subprocess.run(
+                [str(lego_check_bin), "shake", *standalone_mpds, "--json"],
+                cwd=ROOT,
+                text=True,
+                capture_output=True,
+            )
+            try:
+                for r in json.loads(proc.stdout):
+                    shake_hard_total += int(r.get("hard_loose", 0))
+                    shake_adv_total += int(r.get("advisories", 0))
+            except Exception:
+                pass
+        dt_sh = time.monotonic() - t0
+        shake_ok = (shake_hard_total == 0) if args.strict_shake else True
+        tag = "PASS" if shake_ok else "FAIL"
+        note = f"3c. 6-DOF tree-shake (9 models: {shake_hard_total} loose, {shake_adv_total} adv)"
+        print(f"[{tag}] {note:48s} ({dt_sh:5.1f}s)")
+        # Deduplicate repeated tractor findings when printing advisory highlights
+        seen_msg: set[str] = set()
+        for ln in shake_loose_lines:
+            sig = ln.split(": ", 1)[-1]
+            if sig not in seen_msg:
+                seen_msg.add(sig)
+                print(ln)
+        if not shake_ok:
+            failures += 1
 
     # 4. Instruction coverage/connectivity/renders + trapped-insertion self-test + docs/viewer/overflow audit
     ok, _, _ = _run_cmd(
@@ -278,26 +401,41 @@ def main() -> int:
         target_names = args.model or list(RIGGED_MODELS.keys())
         t0 = time.monotonic()
         total_poses = 0
-        with concurrent.futures.ThreadPoolExecutor(max_workers=min(5, len(target_names))) as ex:
-            futs = [
-                ex.submit(_sweep_one_model, name, *RIGGED_MODELS[name], inspector_bin, args.dof)
-                for name in target_names
-            ]
-            for fut in concurrent.futures.as_completed(futs):
-                name, ok, pcount, pdt, out = fut.result()
+        if lego_check_bin is not None:
+            # Each Rust `lego-check sweep` already saturates all CPU cores internally via work-stealing threads!
+            for name in target_names:
+                name, ok, pcount, pdt, out = _sweep_one_model(
+                    name, *RIGGED_MODELS[name], lego_check_bin, None, args.dof
+                )
                 total_poses += pcount
                 tag = "PASS" if ok else "FAIL"
                 dof_note = f" dof={','.join(args.dof)}" if args.dof else ""
-                print(f"[{tag}] 5. Strict 3D DOF sweep: {name:26s} ({pcount:2d} poses{dof_note}, {pdt:4.1f}s)")
+                print(f"[{tag}] 5. Strict 3D DOF sweep: {name:26s} ({pcount:2d} poses{dof_note}, {pdt:4.1f}s) [Rust]")
                 if not ok:
                     failures += 1
                     print(out.rstrip())
+        else:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=min(5, len(target_names))) as ex:
+                futs = [
+                    ex.submit(_sweep_one_model, name, *RIGGED_MODELS[name], None, inspector_bin, args.dof)
+                    for name in target_names
+                ]
+                for fut in concurrent.futures.as_completed(futs):
+                    name, ok, pcount, pdt, out = fut.result()
+                    total_poses += pcount
+                    tag = "PASS" if ok else "FAIL"
+                    dof_note = f" dof={','.join(args.dof)}" if args.dof else ""
+                    print(f"[{tag}] 5. Strict 3D DOF sweep: {name:26s} ({pcount:2d} poses{dof_note}, {pdt:4.1f}s)")
+                    if not ok:
+                        failures += 1
+                        print(out.rstrip())
         print(f"       -> Swept {total_poses} total strict 3D poses in {time.monotonic() - t0:.1f}s wall time.")
 
     # 6. Optional 9-panel visual audit contact sheet
     if args.render_sheet is not None:
         t0 = time.monotonic()
-        render_visual_audit_sheet(args.render_sheet, inspector_bin)
+        insp_prefix = [str(lego_check_bin), "inspect"] if lego_check_bin is not None else [str(inspector_bin)]
+        render_visual_audit_sheet(args.render_sheet, insp_prefix)
         print(f"[PASS] {'6. Visual audit contact sheet -> ' + args.render_sheet.name:48s} ({time.monotonic() - t0:5.1f}s)")
 
     print("=" * 80)

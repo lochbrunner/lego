@@ -93,7 +93,6 @@ pub struct ConnectionAudit {
     pub part_count: usize,
     pub edges: Vec<JointEdge>,
     pub constraints: Vec<StructuralConstraint>,
-    #[allow(dead_code)]
     pub verified_pairs: HashSet<(usize, usize)>,
     pub findings: Vec<Finding>,
     pub islands: Vec<Vec<usize>>,
