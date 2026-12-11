@@ -323,50 +323,59 @@ def _audit_pages_chrome(
         s.bind(("127.0.0.1", 0))
         cdp_port = s.getsockname()[1]
 
+    no_proxy_opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     with tempfile.TemporaryDirectory(prefix="lego_audit_chrome_") as tmp_profile:
+        err_log_path = Path(tmp_profile) / "chrome_stderr.log"
+        err_f = err_log_path.open("w+", encoding="utf-8")
         proc = subprocess.Popen(
             [
                 chrome_bin,
                 "--headless=new",
                 "--no-sandbox",
+                "--disable-setuid-sandbox",
                 "--disable-gpu",
                 "--disable-dev-shm-usage",
+                "--disable-extensions",
+                "--disable-background-networking",
+                "--disable-sync",
                 "--no-first-run",
                 "--no-default-browser-check",
                 f"--user-data-dir={tmp_profile}",
+                "--remote-debugging-address=127.0.0.1",
+                f"--remote-debugging-port={cdp_port}",
                 "--remote-allow-origins=*",
                 "--window-size=1280,900",
-                f"--remote-debugging-port={cdp_port}",
                 "about:blank",
             ],
             stdout=subprocess.DEVNULL,
-            stderr=subprocess.PIPE,
-            text=True,
+            stderr=err_f,
         )
         try:
             ws_url = None
-            for _ in range(60):
+            last_err = ""
+            for _ in range(125):  # up to 25s for cold-start Chrome on CI runners
                 if proc.poll() is not None:
+                    last_err = f"chrome exited early rc={proc.returncode}"
                     break
                 try:
-                    tabs = json.loads(urllib.request.urlopen(f"http://127.0.0.1:{cdp_port}/json", timeout=2).read())
+                    with no_proxy_opener.open(f"http://127.0.0.1:{cdp_port}/json/list", timeout=2) as resp:
+                        tabs = json.loads(resp.read().decode("utf-8"))
                     matches = [t["webSocketDebuggerUrl"] for t in tabs if t.get("type") == "page" and t.get("webSocketDebuggerUrl")]
                     if matches:
                         ws_url = matches[0]
                         break
-                except Exception:
-                    pass
+                    last_err = f"no page targets yet ({len(tabs)} targets)"
+                except Exception as exc:
+                    last_err = f"{type(exc).__name__}: {exc}"
                 time.sleep(0.2)
             if not ws_url:
-                err_tail = ""
-                try:
-                    proc.terminate()
-                    _, stderr_txt = proc.communicate(timeout=3)
-                    err_tail = f" ({stderr_txt.strip()[:220]})" if stderr_txt else ""
-                except Exception:
-                    pass
+                err_f.flush()
+                err_tail = err_log_path.read_text(encoding="utf-8", errors="ignore").strip()[-400:]
                 report.findings.append(
-                    DocsFinding("ERROR", "CHROME_CDP_FAILED", "chrome", f"Could not attach CDP to headless Chrome{err_tail}")
+                    DocsFinding(
+                        "ERROR", "CHROME_CDP_FAILED", "chrome",
+                        f"Could not attach CDP to headless Chrome ({last_err}; stderr={err_tail!r})",
+                    )
                 )
                 return
 
@@ -520,6 +529,7 @@ def _audit_pages_chrome(
                 proc.wait(timeout=4)
             except Exception:
                 proc.kill()
+            err_f.close()
 
 
 def audit_docs_dir(
