@@ -164,8 +164,10 @@ def build_mower_submodels(
     bar.add("3623", Color.DARK_BLUISH_GRAY, pos=(290, -2, 0), comment="Mähbalken steel cutter spine outer 1x3")
     bar.add("3623", Color.RED, pos=(90, -10, 0), comment="Bright Red Mähbalken bar cover inner 1x3")
     bar.add("4477", Color.RED, pos=(220, -10, 0), comment="Bright Red Mähbalken bar cover outer 1x10")
-    bar.add("4162", Color.RED, pos=(180, -18, 0), comment="Bright Red smooth top tile inner 1x8")
-    bar.add("3069b", Color.RED, pos=(280, -18, 0), comment="Bright Red smooth top tile outer 1x2")
+    # Smooth Red cover tiles between the two Messerhalter knife-keeper guides (X=110, 170..230, 290):
+    bar.add("3070b", Color.RED, pos=(110, -18, 0), comment="Bright Red bar top inner tile 1x1")
+    bar.add("2431", Color.RED, pos=(200, -18, 0), comment="Bright Red bar top mid tile 1x4")
+    bar.add("3070b", Color.RED, pos=(290, -18, 0), comment="Bright Red bar top outer tile 1x1")
 
     # Row of 13 Flat Silver Metallic Mower Finger Guards (49668: teeth jutting forward along -Z!)
     for idx in range(13):
@@ -184,6 +186,18 @@ def build_mower_submodels(
     bar.add("11090", Color.RED, pos=(335, -24, 60), rot=rod_rot, comment="Swath guide stick bar holder")
     bar.add("30374", Color.RED, pos=(335, -33.397, 63.420), rot=rod_rot, comment="Red swath guide rod sweeping up-back")
 
+    # Twin Real Flip-Up Red "Messerhalter" Knife Keepers (X=140 & X=260) — added in Step 27 AFTER laying the knife blade in place!
+    # Each keeper forms a 4-sided enclosed sliding track (top Y=-18 2540 plate, bottom Y=+8 silver fingers, back Z=-10 spine,
+    # front Z=-34 hinged 61252 clasp with 4 LDU smooth air gap in front of Z=-30 knife teeth!) so the knife glides effortlessly
+    # across its entire reciprocating & 65° fold stroke and can NEVER droop or fall off (flip clasps up to remove blade for sharpening!).
+    keeper_clip_rot = mat_mul(rot_x(90), rot_y(180))
+    for idx_k, kx in enumerate((140.0, 260.0), start=1):
+        bar.add("3023", Color.RED, pos=(kx, -18, 0), comment=f"Knife keeper #{idx_k} lower riser 1x2")
+        bar.add("3023", Color.RED, pos=(kx, -26, 0), comment=f"Knife keeper #{idx_k} upper riser 1x2")
+        bar.add("2540", Color.RED, pos=(kx, -26, -20), rot=IDENTITY, comment=f"Knife keeper #{idx_k} hinged bar bridge 1x2")
+        bar.add("3068b", Color.RED, pos=(kx, -34, -10), comment=f"Knife keeper #{idx_k} smooth bridge tile 2x2")
+        bar.add("61252", Color.RED, pos=(kx, -4, -42), rot=keeper_clip_rot, comment=f"Knife keeper #{idx_k} flip-up front clasp")
+
     # =========================================================================
     # 5. LONG 14-STUD RECIPROCATING SERRATED KNIFE BAR (Pinned directly to Pitman rod!)
     # =========================================================================
@@ -197,8 +211,8 @@ def build_mower_submodels(
     knife.add("3023", Color.LIGHT_BLUISH_GRAY, pos=(301.647, -2, -20), comment="Sliding steel knife bar outer extension 1x2")
     for idx in range(10):
         kx = 71.647 + idx * 20.0
-        knife.add("54200", Color.LIGHT_BLUISH_GRAY, pos=(kx, -2, -20), rot=rot_y(180), comment=f"Reciprocating knife tooth #{idx+1}")
-    knife.add("85984", Color.LIGHT_BLUISH_GRAY, pos=(281.647, -2, -20), rot=rot_y(180), comment="Reciprocating knife double tooth & seam bridge 1x2")
+        knife.add("54200", Color.LIGHT_BLUISH_GRAY, pos=(kx, -2, -20), rot=IDENTITY, comment=f"Reciprocating knife tooth #{idx+1}")
+    knife.add("85984", Color.LIGHT_BLUISH_GRAY, pos=(281.647, -2, -20), rot=IDENTITY, comment="Reciprocating knife double tooth & seam bridge 1x2")
 
     # =========================================================================
     # ASSEMBLE MÄHBALKEN SUBMODELS INTO MAIN PROJECT

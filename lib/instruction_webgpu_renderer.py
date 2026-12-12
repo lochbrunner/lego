@@ -528,6 +528,7 @@ class ManualRenderer {
 
     // In detailMode, if newParts is a symmetric Left+Right pair (e.g. both headlights, both rotors, both rails),
     // zoom tightly onto the camera-facing side's connection joint instead of framing both sides wide!
+    let detailParts = newParts;
     let detailBox = newBox;
     if (detailMode) {
       const lp = newParts.filter(p => (matMap.get(p) || p.worldMat)[12] < -0.02);
@@ -535,6 +536,7 @@ class ManualRenderer {
       const cp = newParts.filter(p => Math.abs((matMap.get(p) || p.worldMat)[12]) <= 0.02);
       if (lp.length >= 2 && rp.length >= 2 && cp.length === 0 && Math.abs(lp.length - rp.length) <= 2) {
         const chosen = dirX <= 0 ? lp : rp;
+        detailParts = chosen;
         detailBox = flip ? bboxOfMapped(chosen) : this._bboxOf(chosen);
       }
     }
@@ -547,10 +549,10 @@ class ManualRenderer {
       visBox.center[1] * (1 - focusBlend) + detailBox.center[1] * focusBlend,
       visBox.center[2] * (1 - focusBlend) + detailBox.center[2] * focusBlend,
     ];
-    // Note: 1 stud = 20 LDU = 0.008 m in WebGPU world space! Keep ~2.5 studs of surrounding context around the joint.
+    // Note: 1 stud = 20 LDU = 0.008 m in WebGPU world space! Keep ~2 studs of surrounding context around the joint.
     let fitBox = visBox;
     if (detailMode) {
-      const pad = Math.max(0.018, Math.min(0.045, detailBox.radius * 0.25));
+      const pad = Math.max(0.014, Math.min(0.036, detailBox.radius * 0.22));
       fitBox = {
         min: [detailBox.min[0] - pad, detailBox.min[1] - pad, detailBox.min[2] - pad],
         max: [detailBox.max[0] + pad, detailBox.max[1] + pad, detailBox.max[2] + pad],
@@ -559,7 +561,7 @@ class ManualRenderer {
       };
     }
 
-    // Build orthonormal camera basis (right, up, fwd=dir) and fit the 8 AABB corners tightly to ~86% of frame
+    // Build orthonormal camera basis (right, up, fwd=dir) and fit the 8 AABB corners tightly to ~86-90% of frame
     const fwd = [dirX, dirY, dirZ];
     let rx = fwd[2], ry = 0, rz = -fwd[0]; // cross([0,1,0], fwd)
     const rl = Math.hypot(rx, ry, rz) || 1;
@@ -584,8 +586,8 @@ class ManualRenderer {
       if (dX > reqDist) reqDist = dX;
       if (dY > reqDist) reqDist = dY;
     }
-    const zf = detailMode ? Math.max(1.05, req.detailZoom || 1.1) : Math.max(0.55, req.focusZoom || 1.0);
-    const minDist = detailMode ? 0.08 : 0.14;
+    const zf = detailMode ? Math.max(1.05, req.detailZoom || 1.12) : Math.max(0.55, req.focusZoom || 1.0);
+    const minDist = detailMode ? 0.065 : 0.14;
     const dist = Math.max(minDist, reqDist / zf);
     const eye = [target[0] + dirX * dist, target[1] + dirY * dist, target[2] + dirZ * dist];
 
@@ -595,8 +597,9 @@ class ManualRenderer {
     const view = mat4LookAt(eye, target, [0, 1, 0]);
     const viewProj = mat4Mul(proj, view);
 
-    // Key light aligned nicely with camera-upper-left for crisp studio modeling
-    const kdir = [dirX * 0.45 + 0.52, 0.95, dirZ * 0.45 + 0.48];
+    // Key light aligned nicely with camera-upper-left for crisp studio modeling (flip light Y slightly when viewing from underneath!)
+    const lightY = dirY < -0.15 ? -0.45 : 0.95;
+    const kdir = [dirX * 0.45 + 0.52, lightY, dirZ * 0.45 + 0.48];
     const kl = Math.hypot(...kdir) || 1;
     const lx = kdir[0]/kl, ly = kdir[1]/kl, lz = kdir[2]/kl;
     const sr = Math.max(visBox.radius * 1.4, 0.25);
@@ -607,20 +610,24 @@ class ManualRenderer {
     u.set(viewProj, 0);
     u.set(lightVP, 16);
     u.set([eye[0], eye[1], eye[2], req.exposure || 1.12], 32);
-    u.set([lx, ly, lz, 0.36], 36); // soft crisp shadows on pure white
+    u.set([lx, ly, lz, req.ghostExisting ? 0.22 : 0.36], 36); // softer shadow in X-Ray ghost mode
     u.set([1, 1, 0, visBox.radius], 40);
     this.device.queue.writeBuffer(this.uniformBuf, 0, u);
 
-    // Build instance buffers grouped by partId
-    const opG = new Map(), trG = new Map();
+    // Build instance buffers grouped by partId (separate opaque, X-Ray ghost context, and regular translucent parts)
+    const opG = new Map(), ghostG = new Map(), trG = new Map();
     const highlightRed = hex2lin("#D93829");
+    const ghostEdgeCol = hex2lin("#748078");
     const dimMode = (hasPrev && !req.noDim) ? 1.0 : 0.0;
+    const ghostExisting = Boolean(req.ghostExisting && hasPrev);
     for (const p of allVis) {
       if (!this.gpuParts.has(p.partId)) continue;
       const cinfo = this.colors[String(p.colorId)] || this.colors["7"] || { hex: "#9BA19D", edge: "#333333", alpha: 1.0, roughness: 0.18, metallic: 0.02 };
-      const map = (cinfo.alpha ?? 1.0) < 0.99 ? trG : opG;
+      const isNew = newSet.has(p);
+      const isGhost = ghostExisting && !isNew;
+      const map = isGhost ? ghostG : ((cinfo.alpha ?? 1.0) < 0.99 ? trG : opG);
       if (!map.has(p.partId)) map.set(p.partId, []);
-      map.get(p.partId).push({ part: p, cinfo, isNew: newSet.has(p) });
+      map.get(p.partId).push({ part: p, cinfo, isNew, isGhost });
     }
     const bufsToDestroy = [];
     const buildBatches = (gmap) => {
@@ -628,17 +635,18 @@ class ManualRenderer {
       for (const [pid, items] of gmap.entries()) {
         const cpu = new Float32Array(items.length * 28);
         for (let k = 0; k < items.length; k++) {
-          const { part, cinfo, isNew } = items[k];
+          const { part, cinfo, isNew, isGhost } = items[k];
           const b = k * 28;
           cpu.set(matMap.get(part) || part.worldMat, b);
           const rgb = hex2lin(cinfo.hex);
-          cpu[b+16] = rgb[0]; cpu[b+17] = rgb[1]; cpu[b+18] = rgb[2]; cpu[b+19] = cinfo.alpha ?? 1.0;
+          cpu[b+16] = rgb[0]; cpu[b+17] = rgb[1]; cpu[b+18] = rgb[2];
+          cpu[b+19] = isGhost ? 0.15 : (cinfo.alpha ?? 1.0);
           const isHighlight = isNew && dimMode > 0.5;
-          const ergb = isHighlight ? highlightRed : hex2lin(cinfo.edge || "#2a2e2b");
+          const ergb = isGhost ? ghostEdgeCol : (isHighlight ? highlightRed : hex2lin(cinfo.edge || "#2a2e2b"));
           cpu[b+20] = ergb[0]; cpu[b+21] = ergb[1]; cpu[b+22] = ergb[2]; cpu[b+23] = cinfo.roughness ?? 0.18;
           cpu[b+24] = cinfo.metallic ?? 0.02;
           cpu[b+25] = isNew ? 0.0 : dimMode; // dimFactor
-          cpu[b+26] = isHighlight ? 0.85 : (isNew ? 0.48 : 0.28); // edge alpha
+          cpu[b+26] = isGhost ? 0.16 : (isHighlight ? 0.88 : (isNew ? 0.48 : 0.28)); // edge alpha
           cpu[b+27] = 0;
         }
         const buf = this.device.createBuffer({ size: Math.max(256, cpu.byteLength), usage: GPUBufferUsage.VERTEX | GPUBufferUsage.COPY_DST });
@@ -649,10 +657,11 @@ class ManualRenderer {
       return list;
     };
     const opBatches = buildBatches(opG);
+    const ghostBatches = buildBatches(ghostG);
     const trBatches = buildBatches(trG);
 
     const enc = this.device.createCommandEncoder();
-    // Pass 1: Shadow map
+    // Pass 1: Shadow map (opaque parts only — ghosted context parts never darken recessed interior new parts!)
     const sp = enc.beginRenderPass({
       colorAttachments: [],
       depthStencilAttachment: { view: this.shadowView, depthClearValue: 1.0, depthLoadOp: "clear", depthStoreOp: "store" },
@@ -692,6 +701,23 @@ class ManualRenderer {
       rp.setVertexBuffer(0, b.gpuPart.ebuf); rp.setVertexBuffer(1, b.buf);
       rp.draw(b.gpuPart.edgeVerts, b.count);
     }
+    if (ghostBatches.length) {
+      rp.setPipeline(this.transPipe);
+      rp.setBindGroup(0, this.frameBG);
+      for (const b of ghostBatches) {
+        if (!b.gpuPart.indexCount) continue;
+        rp.setVertexBuffer(0, b.gpuPart.vbuf); rp.setVertexBuffer(1, b.buf);
+        rp.setIndexBuffer(b.gpuPart.ibuf, b.gpuPart.indexFormat);
+        rp.drawIndexed(b.gpuPart.indexCount, b.count);
+      }
+      rp.setPipeline(this.edgePipe);
+      rp.setBindGroup(0, this.frameBG);
+      for (const b of ghostBatches) {
+        if (!b.gpuPart.ebuf || !b.gpuPart.edgeVerts) continue;
+        rp.setVertexBuffer(0, b.gpuPart.ebuf); rp.setVertexBuffer(1, b.buf);
+        rp.draw(b.gpuPart.edgeVerts, b.count);
+      }
+    }
     if (trBatches.length) {
       rp.setPipeline(this.transPipe);
       rp.setBindGroup(0, this.frameBG);
@@ -728,23 +754,26 @@ class ManualRenderer {
     };
 
     const arrows = [];
-    if (hasPrev && !req.noArrows && newParts.length > 0) {
+    // Only draw red insertion arrows when arrowDir is explicitly specified (never invent ambiguous default arrows!)
+    if (hasPrev && !req.noArrows && req.arrowDir && detailParts.length > 0) {
       // ldrawToWorldMatrix maps LDraw (x, y, z) -> WebGPU (x*s, -y*s, -z*s); flip rotates 180° around X (y -> -y, z -> -z)
-      const ad = req.arrowDir || [0, 1, 0];
+      const ad = req.arrowDir;
       const wDirBase = flip ? [ad[0], ad[1], ad[2]] : [ad[0], -ad[1], -ad[2]];
       const dl = Math.hypot(...wDirBase) || 1;
       const bdx = wDirBase[0]/dl, bdy = wDirBase[1]/dl, bdz = wDirBase[2]/dl;
 
-      // Only split into Left/Right symmetric arrows when parts are genuinely disjoint across X (no central bridge)
-      const leftP = newParts.filter(p => (matMap.get(p) || p.worldMat)[12] < -0.05);
-      const rightP = newParts.filter(p => (matMap.get(p) || p.worldMat)[12] > 0.05);
-      const centerP = newParts.filter(p => Math.abs((matMap.get(p) || p.worldMat)[12]) <= 0.05);
+      // Only split into Left/Right symmetric arrows when parts are genuinely disjoint across X (and not already narrowed in detailMode)
+      const leftP = detailParts.filter(p => (matMap.get(p) || p.worldMat)[12] < -0.05);
+      const rightP = detailParts.filter(p => (matMap.get(p) || p.worldMat)[12] > 0.05);
+      const centerP = detailParts.filter(p => Math.abs((matMap.get(p) || p.worldMat)[12]) <= 0.05);
       const isSymmetricSplit = (
+        !detailMode &&
         leftP.length >= 1 && rightP.length >= 1 &&
         (centerP.length === 0 || Math.abs(bdx) > 0.7) &&
-        Math.abs(leftP.length - rightP.length) <= Math.max(2, newParts.length * 0.25)
+        Math.abs(leftP.length - rightP.length) <= Math.max(2, detailParts.length * 0.25)
       );
-      const clusters = isSymmetricSplit ? [leftP, rightP] : [newParts];
+      const clusters = isSymmetricSplit ? [leftP, rightP] : [detailParts];
+      const refRadius = detailMode ? detailBox.radius : visBox.radius;
 
       for (const cl of clusters) {
         const cb = flip ? bboxOfMapped(cl) : this._bboxOf(cl);
@@ -759,8 +788,8 @@ class ManualRenderer {
         const hy = Math.max(0.01, (cb.max[1] - cb.min[1]) * 0.5);
         const hz = Math.max(0.01, (cb.max[2] - cb.min[2]) * 0.5);
         const surfOff = Math.abs(dx)*hx + Math.abs(dy)*hy + Math.abs(dz)*hz;
-        const gap = Math.max(0.015, visBox.radius * 0.032);
-        const arrowLen = Math.max(0.10, visBox.radius * 0.24);
+        const gap = Math.max(0.012, refRadius * 0.032);
+        const arrowLen = Math.max(0.075, refRadius * 0.24);
         const head = [cx - dx * (surfOff + gap), cy - dy * (surfOff + gap), cz - dz * (surfOff + gap)];
         const tail = [head[0] - dx * arrowLen, head[1] - dy * arrowLen, head[2] - dz * arrowLen];
         const p0 = proj2d(tail), p1 = proj2d(head);
@@ -949,6 +978,8 @@ def render_all_instructions_webgpu(
     limit_steps: int | None = None,
     only_details: bool = False,
     only_books: set[str] | None = None,
+    only_steps: set[str] | None = None,
+    only_heroes: set[str] | None = None,
 ) -> dict[str, Any]:
     """Render all instruction steps (and optional pure-white hero renders) via headless WebGPU."""
     model_docs = docs_root / model_slug
@@ -1096,21 +1127,32 @@ def render_all_instructions_webgpu(
                 subspecs = tuple(getattr(step, "substeps", ()) or ())
                 callout_qty = int(getattr(step, "callout_qty", 1) or 1)
 
-                # Tally total parts (for exact book coverage) + separate substep vs main parts
+                # Tally total parts (for exact book coverage) + separate per-Baugruppe-group vs main parts
                 total_step_counts: Counter[tuple[str, int]] = Counter()
                 main_only_counts: Counter[tuple[str, int]] = Counter()
                 sub_all_counts: Counter[tuple[str, int]] = Counter()
                 sub_all_slices: list[tuple[str, int | None, int | None]] = []
+                group_records: list[tuple[Counter[tuple[str, int]], int]] = []
                 raw_step_count = 0
 
-                for ss in subspecs:
+                cur_grp_counts: Counter[tuple[str, int]] = Counter()
+                cur_grp_qty = 1
+                for s_i, ss in enumerate(subspecs, start=1):
+                    if s_i > 1 and bool(getattr(ss, "reset_substeps", False)):
+                        group_records.append((cur_grp_counts, cur_grp_qty))
+                        cur_grp_counts = Counter()
+                        cur_grp_qty = 1
+                    cur_grp_qty = max(cur_grp_qty, int(getattr(ss, "qty", 1) or 1))
                     for sname, s0, s1 in ss.slices:
                         p_slice = by_sub_parsed[sname][s0:s1]
                         for p in p_slice:
                             total_step_counts[(p.part, p.color)] += 1
                             sub_all_counts[(p.part, p.color)] += 1
+                            cur_grp_counts[(p.part, p.color)] += 1
                         raw_step_count += len(p_slice)
                         sub_all_slices.append((sname, s0, s1))
+                if subspecs:
+                    group_records.append((cur_grp_counts, cur_grp_qty))
 
                 for sname, s0, s1 in step.slices:
                     p_slice = by_sub_parsed[sname][s0:s1]
@@ -1123,17 +1165,25 @@ def render_all_instructions_webgpu(
                 _collapse_ujoints(total_step_counts)
                 _collapse_ujoints(main_only_counts)
                 _collapse_ujoints(sub_all_counts)
+                for gc, _ in group_records:
+                    _collapse_ujoints(gc)
 
                 step_new_count = sum(total_step_counts.values())
                 bom_covered_count += step_new_count
 
-                # If callout_qty == 2 and main_only_counts contains an identical 2nd copy of sub_all_counts,
-                # subtract that 2nd copy from the main parts bar because the "2×" badge on the Baugruppe callout accounts for it!
-                display_main_counts = main_only_counts
-                if subspecs and callout_qty > 1 and sub_all_counts and all(
-                    main_only_counts.get(k, 0) >= v for k, v in sub_all_counts.items()
-                ):
-                    display_main_counts = main_only_counts - sub_all_counts
+                # Subtract extra identical copies covered by Baugruppe qty badges (either step-level callout_qty or per-group qty)
+                display_main_counts = Counter(main_only_counts)
+                has_group_qty = any(gq > 1 for _, gq in group_records)
+                if subspecs and has_group_qty:
+                    for gc, gq in group_records:
+                        if gq > 1 and gc:
+                            extra = Counter({k: v * (gq - 1) for k, v in gc.items()})
+                            if all(display_main_counts.get(k, 0) >= v for k, v in extra.items()):
+                                display_main_counts -= extra
+                elif subspecs and callout_qty > 1 and sub_all_counts:
+                    extra = Counter({k: v * (callout_qty - 1) for k, v in sub_all_counts.items()})
+                    if all(display_main_counts.get(k, 0) >= v for k, v in extra.items()):
+                        display_main_counts -= extra
                 elif not subspecs:
                     display_main_counts = total_step_counts
 
@@ -1182,12 +1232,23 @@ def render_all_instructions_webgpu(
 
                 flip_ud = bool(getattr(step, "flip_upside_down", False))
 
-                book_enabled = only_books is None or book.book_id in only_books
+                book_enabled = (only_books is None or book.book_id in only_books) and (
+                    only_steps is None or step.step_id in only_steps
+                )
 
-                # Render inline numbered sub-steps (progressive Baugruppe build!)
+                # Render inline numbered sub-steps (supports single or multiple independent Baugruppen via reset_substeps!)
                 substeps_meta: list[dict[str, Any]] = []
                 ss_prev_slices: list[tuple[str, int | None, int | None]] = []
+                grp_idx = 0
+                grp_step = 0
                 for s_i, ss in enumerate(subspecs, start=1):
+                    is_reset = bool(s_i > 1 and getattr(ss, "reset_substeps", False))
+                    if is_reset:
+                        ss_prev_slices = []
+                        grp_idx += 1
+                        grp_step = 1
+                    else:
+                        grp_step += 1
                     ss_counts: Counter[tuple[str, int]] = Counter()
                     for sname, s0, s1 in ss.slices:
                         for p in by_sub_parsed[sname][s0:s1]:
@@ -1218,9 +1279,17 @@ def render_all_instructions_webgpu(
                         ss_im.thumbnail((560, 420), Image.Resampling.LANCZOS)
                         ss_im.save(ss_png, format="PNG", optimize=True)
                     ss_prev_slices.extend(ss.slices)
+                    ss_lbl = str(getattr(ss, "label", "") or "")
+                    ss_lbl_de = str(getattr(ss, "label_de", "") or ss_lbl)
+                    ss_qty = int(getattr(ss, "qty", 1) or 1)
                     substeps_meta.append(
                         {
-                            "sub_num": s_i,
+                            "sub_num": grp_step,
+                            "group_idx": grp_idx,
+                            "reset_substeps": is_reset,
+                            "label": ss_lbl,
+                            "label_de": ss_lbl_de,
+                            "qty": ss_qty,
                             "image": ss_rel,
                             "parts": _format_lots(ss_counts),
                         }
@@ -1272,13 +1341,19 @@ def render_all_instructions_webgpu(
                             iim.save(steps_img_dir / f"{step.step_id}_inset.png", format="PNG", optimize=True)
 
                         if alt_rel and alt_cam is not None:
+                            alt_focus = bool(getattr(step, "alt_focus_new", False))
+                            alt_z = float(getattr(step, "alt_zoom", 1.0) or 1.0)
+                            alt_ghost = bool(getattr(step, "alt_ghost_existing", False))
                             areq = {
                                 "mpdUrl": mpd_url,
                                 "prevSlices": [[a, b, c] for a, b, c in prev_s],
                                 "newSlices": [[a, b, c] for a, b, c in new_s],
                                 "camAz": float(alt_cam[0]),
                                 "camEl": float(alt_cam[1]),
-                                "focusZoom": float(step.focus_zoom),
+                                "focusZoom": float(step.focus_zoom * alt_z) if not alt_focus else float(step.focus_zoom),
+                                "detailMode": alt_focus,
+                                "detailZoom": alt_z,
+                                "ghostExisting": alt_ghost,
                                 "arrowDir": list(step.arrow_dir) if step.arrow_dir else None,
                                 "flipUpsideDown": flip_ud,
                                 "noDim": False,
@@ -1287,7 +1362,7 @@ def render_all_instructions_webgpu(
                             ares = cdp.eval_async(f"window.__renderer.renderStep({json.dumps(areq)})")
                             aim = Image.frombytes("RGBA", (width, height), base64.b64decode(ares["b64"])).convert("RGB")
                             _draw_dotted_arrows(aim, ares.get("arrows", []))
-                            aim = _tight_crop_white(aim, pad_frac=pad_f)
+                            aim = _tight_crop_white(aim, pad_frac=0.03 if alt_focus else pad_f)
                             aim.save(steps_img_dir / f"{step.step_id}_alt.png", format="PNG", optimize=True)
 
                     if detail_rel and detail_cam is not None:
@@ -1299,6 +1374,7 @@ def render_all_instructions_webgpu(
                             "camEl": float(detail_cam[1]),
                             "detailMode": True,
                             "detailZoom": float(getattr(step, "detail_zoom", 1.0)),
+                            "ghostExisting": bool(getattr(step, "detail_ghost_existing", False)),
                             "arrowDir": list(step.arrow_dir) if step.arrow_dir else None,
                             "flipUpsideDown": flip_ud,
                             "noDim": False,
@@ -1325,7 +1401,7 @@ def render_all_instructions_webgpu(
                     if alt_rel:
                         flags.append("DUAL")
                     if detail_rel:
-                        flags.append("DETAIL")
+                        flags.append("DETAIL-XRAY" if getattr(step, "detail_ghost_existing", False) else "DETAIL")
                     tag = f" [{' | '.join(flags)}]" if flags else ""
                     print(f"  Step {idx:02d}/{len(book.steps):02d} (+{step_new_count:2d} pcs){tag} -> {out_png.name}")
 
@@ -1344,6 +1420,8 @@ def render_all_instructions_webgpu(
                         "detail_image": detail_rel,
                         "alt_label": getattr(step, "alt_label", ""),
                         "alt_label_de": getattr(step, "alt_label_de", ""),
+                        "detail_ghost_existing": bool(getattr(step, "detail_ghost_existing", False)),
+                        "alt_focus_new": bool(getattr(step, "alt_focus_new", False)),
                         "flip_upside_down": flip_ud,
                         "flip_badge": getattr(step, "flip_badge", ""),
                         "pieces_added": step_new_count,
@@ -1398,6 +1476,8 @@ def render_all_instructions_webgpu(
                 ("fendt_v2_action_hood_hitch.png", "fendt_with_kipper.mpd", -42.0, 22.0),
             ]
             for fname, mpd_name, az, el in hero_specs:
+                if only_heroes is not None and fname not in only_heroes:
+                    continue
                 mpd_path = model_docs / "models" / mpd_name
                 if not mpd_path.exists():
                     continue

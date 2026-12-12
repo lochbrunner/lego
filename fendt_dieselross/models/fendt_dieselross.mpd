@@ -31,13 +31,13 @@
 1 16 0 -204 -290 1 0 0 0 1 0 0 0 1 engine_piston_2.ldr
 0 STEP
 0 // Slim Green front axle
-1 16 0 -78 -400 1 0 0 0 1 0 0 0 1 front_axle_beam.ldr
+1 16 0 -74 -400 1 0 0 0 1 0 0 0 1 front_axle_beam.ldr
 0 // Front left steerable wheel & mini mudguard
-1 16 -120 -78 -400 1 0 0 0 1 0 0 0 1 front_knuckle_left.ldr
+1 16 -120 -74 -400 1 0 0 0 1 0 0 0 1 front_knuckle_left.ldr
 0 // Front right steerable wheel & mini mudguard
-1 16 120 -78 -400 1 0 0 0 1 0 0 0 1 front_knuckle_right.ldr
+1 16 120 -74 -400 1 0 0 0 1 0 0 0 1 front_knuckle_right.ldr
 0 // Rear tie-rod
-1 16 0 -78 -360 1 0 0 0 1 0 0 0 1 steering_tierod.ldr
+1 16 0 -74 -360 1 0 0 0 1 0 0 0 1 steering_tierod.ldr
 0 // Axle-locked exposed left-side Green Pitman arm
 1 16 -62 -154 -140 1 0 0 0 1 0 0 0 1 steering_pitman.ldr
 0 // Exposed left-side Green towball steering drag-link
@@ -243,26 +243,44 @@
 1 2 70 -152 -80 1 0 0 0 1 0 0 0 1 3023.dat
 0 // Footplate perforated grip
 1 72 70 -160 -80 1 0 0 0 1 0 0 0 1 2412b.dat
-0 // Green bolster top front Technic brick 1x1
-1 2 0 -144 -440 0 0 1 0 1 0 -1 0 0 6541.dat
-0 // Green bolster top rear Technic brick 1x1
-1 2 0 -144 -420 0 0 1 0 1 0 -1 0 0 6541.dat
-0 // Bolster-to-spine front 3L lock pin
-1 0 0 -134 -440 1 0 0 0 1 0 0 0 1 6558.dat
-0 // Bolster-to-spine rear 3L lock pin
-1 0 0 -134 -420 1 0 0 0 1 0 0 0 1 6558.dat
-0 // Green front bolster mid 1x2 brick
-1 2 0 -120 -430 0 0 1 0 1 0 -1 0 0 3004.dat
-0 // Green front bolster 1x2 jumper spacer
-1 2 0 -96 -440 1 0 0 0 1 0 0 0 1 15573.dat
-0 // Green front axle pivot bolster (hole at Y=-78.0)
-1 2 0 -88 -440 1 0 0 0 1 0 0 0 1 3700.dat
+0 // Green bolster side L-beam 2x4
+1 2 -40 -74 -440 0 -1 0 0 0 -1 1 0 0 32140.dat
+0 // Bolster-to-spine front lock pin
+1 0 -30 -134 -440 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Bolster-to-spine rear lock pin
+1 0 -30 -134 -420 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Bolster upper perp coupler
+1 0 -20 -114 -440 -1 0 0 0 0 -1 0 -1 0 15100.dat
+0 // Bolster upper beam lock pin
+1 0 -20 -114 -430 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Bolster lower axle-locked perp coupler
+1 0 -20 -74 -440 -1 0 0 0 0 1 0 1 0 22961.dat
+0 // Bolster lower beam lock pin
+1 0 -20 -74 -430 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Green bolster side L-beam 2x4
+1 2 40 -74 -440 0 -1 0 0 0 -1 1 0 0 32140.dat
+0 // Bolster-to-spine front lock pin
+1 0 30 -134 -440 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Bolster-to-spine rear lock pin
+1 0 30 -134 -420 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Bolster upper perp coupler
+1 0 20 -114 -440 1 0 0 0 0 -1 0 1 0 15100.dat
+0 // Bolster upper beam lock pin
+1 0 20 -114 -430 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Bolster lower axle-locked perp coupler
+1 0 20 -74 -440 1 0 0 0 0 -1 0 1 0 22961.dat
+0 // Bolster lower beam lock pin
+1 0 20 -74 -430 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Green front bolster upper tie 3L
+1 2 0 -114 -420 0 0 1 1 0 0 0 1 0 32523.dat
+0 // Green front axle pivot bolster 3L
+1 2 0 -74 -420 0 0 1 1 0 0 0 1 0 32523.dat
 0 // Green front tow clevis
-1 2 0 -78 -480 0 1 0 1 0 0 0 0 -1 32013.dat
+1 2 0 -74 -480 0 1 0 1 0 0 0 0 -1 32013.dat
 0 // Front tow snapped axle-pin
-1 1 0 -88 -480 0 1 0 -1 0 0 0 0 1 43093.dat
+1 1 0 -84 -480 0 1 0 -1 0 0 0 0 1 43093.dat
 0 // Front tow pin red cap
-1 4 0 -93 -480 1 0 0 0 0 -1 0 1 0 32123b.dat
+1 4 0 -89 -480 1 0 0 0 0 -1 0 1 0 32123b.dat
 0 // Green rear hitch tower 7L
 1 2 -40 -174 80 0 -1 0 0 0 -1 1 0 0 32524.dat
 0 // Hitch tower upper brace 3L
@@ -482,39 +500,43 @@
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
 0 // Green front axle main 9L girder
-1 2 0 0 -20 0 0 1 1 0 0 0 1 0 40490.dat
-0 // Front axle pendular 3L pivot axle
-1 71 0 0 -30 0 0 1 0 1 0 -1 0 0 4519.dat
-0 // Pivot axle rear retainer bush
+1 2 0 0 20 0 0 1 1 0 0 0 1 0 40490.dat
+0 // Front axle pendular 6L pivot axle
+1 0 0 0 -10 0 0 1 0 1 0 -1 0 0 3706.dat
+0 // Pivot axle front spacer bush
+1 71 0 0 -40 1 0 0 0 1 0 0 0 1 3713.dat
+0 // Pivot axle center spacer bush
 1 71 0 0 0 1 0 0 0 1 0 0 0 1 3713.dat
+0 // Pivot axle rear retainer bush
+1 71 0 0 40 1 0 0 0 1 0 0 0 1 3713.dat
 0 // DBG upper kingpin clevis ear 5L thin
-1 72 -80 -18 0 0 0 1 0 1 0 -1 0 0 32017.dat
+1 72 -80 -20 0 0 0 1 0 1 0 -1 0 0 32017.dat
 0 // Green lower kingpin clevis ear 5L
 1 2 -80 20 0 0 0 1 0 1 0 -1 0 0 32316.dat
 0 // Upper clevis ear perp coupler
 1 0 -40 0 0 0 0 1 -1 0 0 0 -1 0 15100.dat
 0 // Upper clevis ear lock pin
-1 0 -40 0 -10 0 0 1 0 1 0 -1 0 0 2780.dat
+1 0 -40 0 10 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Lower clevis ear perp coupler
 1 0 -60 0 0 0 0 1 1 0 0 0 1 0 15100.dat
 0 // Lower clevis ear lock pin
-1 0 -60 0 -10 0 0 1 0 1 0 -1 0 0 2780.dat
+1 0 -60 0 10 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Outer clevis 3L vertical lock pin
 1 0 -100 0 0 0 -1 0 1 0 0 0 0 1 6558.dat
 0 // Outer clevis 1L round spacer
 1 0 -100 0 0 1 0 0 0 1 0 0 0 1 18654.dat
 0 // DBG upper kingpin clevis ear 5L thin
-1 72 80 -18 0 0 0 1 0 1 0 -1 0 0 32017.dat
+1 72 80 -20 0 0 0 1 0 1 0 -1 0 0 32017.dat
 0 // Green lower kingpin clevis ear 5L
 1 2 80 20 0 0 0 1 0 1 0 -1 0 0 32316.dat
 0 // Upper clevis ear perp coupler
 1 0 40 0 0 0 0 1 -1 0 0 0 -1 0 15100.dat
 0 // Upper clevis ear lock pin
-1 0 40 0 -10 0 0 1 0 1 0 -1 0 0 2780.dat
+1 0 40 0 10 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Lower clevis ear perp coupler
 1 0 60 0 0 0 0 1 1 0 0 0 1 0 15100.dat
 0 // Lower clevis ear lock pin
-1 0 60 0 -10 0 0 1 0 1 0 -1 0 0 2780.dat
+1 0 60 0 10 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Outer clevis 3L vertical lock pin
 1 0 100 0 0 0 -1 0 1 0 0 0 0 1 6558.dat
 0 // Outer clevis 1L round spacer
@@ -527,41 +549,41 @@
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
 0 // Kingpin vertical 7L axle
-1 71 0 -30 0 0 -1 0 1 0 0 0 0 1 44294.dat
+1 71 0 -32 0 0 -1 0 1 0 0 0 0 1 44294.dat
 0 // Kingpin lower retainer half-bush
 1 71 0 35 0 1 0 0 0 0 -1 0 1 0 32123b.dat
 0 // Offset steering knuckle hub 32039
-1 72 -20 0 0 0 0 -1 1 0 0 0 -1 0 32039.dat
+1 72 -20 -4 0 0 0 -1 1 0 0 0 -1 0 32039.dat
 0 // Axle-locked Green tie-rod steering arm 3L
-1 2 0 -29 0 1 0 0 0 1 0 0 0 1 6632.dat
+1 2 0 -36 0 1 0 0 0 1 0 0 0 1 6632.dat
 0 // Left knuckle lateral inward steering horn 3L
-1 2 0 -54 0 0 0 1 0 1 0 -1 0 0 6632.dat
+1 2 0 -58 0 0 0 1 0 1 0 -1 0 0 6632.dat
 0 // Front steering horn vertical towball
-1 71 40 -48 0 0 1 0 -1 0 0 0 0 1 2736.dat
+1 71 40 -52 0 0 1 0 -1 0 0 0 0 1 2736.dat
 0 // Front wheel outboard 3L stub axle
-1 71 -40 0 0 1 0 0 0 1 0 0 0 1 4519.dat
+1 71 -40 -4 0 1 0 0 0 1 0 0 0 1 4519.dat
 0 // Bright Red 43.2x18 6-lug vintage front rim
-1 4 -50 0 0 0 0 -1 0 1 0 1 0 0 86652.dat
+1 4 -50 -4 0 0 0 -1 0 1 0 1 0 0 86652.dat
 0 // Slim tall 62.4x20 vintage front rubber tire
-1 256 -50 0 0 0 0 -1 0 1 0 1 0 0 32019.dat
+1 256 -50 -4 0 0 0 -1 0 1 0 1 0 0 32019.dat
 0 // Front red hub cap
-1 4 -72 0 0 0 0 -1 0 1 0 1 0 0 3713.dat
+1 4 -72 -4 0 0 0 -1 0 1 0 1 0 0 3713.dat
 0 // Front mudguard axle-locked arm 2L
-1 2 0 -90 0 0 0 -1 0 1 0 1 0 0 60483.dat
+1 2 0 -94 0 0 0 -1 0 1 0 1 0 0 60483.dat
 0 // Mudguard mounting stud pin
-1 71 -20 -100 0 0 1 0 -1 0 0 0 0 1 4274.dat
+1 71 -20 -104 0 0 1 0 -1 0 0 0 0 1 4274.dat
 0 // Front mudguard top base 2x3
-1 2 -40 -108 10 1 0 0 0 1 0 0 0 1 3021.dat
+1 2 -40 -112 10 1 0 0 0 1 0 0 0 1 3021.dat
 0 // Slim curved Green front mudguard crown
-1 2 -50 -108 10 1 0 0 0 1 0 0 0 1 15068.dat
+1 2 -50 -112 10 1 0 0 0 1 0 0 0 1 15068.dat
 0 // Front mudguard rear hinge bar
-1 2 -50 -100 20 -1 0 0 0 1 0 0 0 -1 2540.dat
+1 2 -50 -104 20 -1 0 0 0 1 0 0 0 -1 2540.dat
 0 // Front mudguard rear hinge clip
-1 2 -40 -85.272 55.556 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 61252.dat
+1 2 -40 -89.272 55.556 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 61252.dat
 0 // Front mudguard rear hinge clip
-1 2 -60 -85.272 55.556 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 61252.dat
+1 2 -60 -89.272 55.556 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 61252.dat
 0 // Slim curved Green front mudguard rear lip
-1 2 -50 -78.201 62.627 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 15068.dat
+1 2 -50 -82.201 62.627 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 15068.dat
 0 NOFILE
 
 0 FILE front_knuckle_right.ldr
@@ -570,37 +592,37 @@
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
 0 // Kingpin vertical 7L axle
-1 71 0 -30 0 0 -1 0 1 0 0 0 0 1 44294.dat
+1 71 0 -32 0 0 -1 0 1 0 0 0 0 1 44294.dat
 0 // Kingpin lower retainer half-bush
 1 71 0 35 0 1 0 0 0 0 -1 0 1 0 32123b.dat
 0 // Offset steering knuckle hub 32039
-1 72 20 0 0 0 0 1 1 0 0 0 1 0 32039.dat
+1 72 20 -4 0 0 0 1 1 0 0 0 1 0 32039.dat
 0 // Axle-locked Green tie-rod steering arm 3L
-1 2 0 -29 0 1 0 0 0 1 0 0 0 1 6632.dat
+1 2 0 -36 0 1 0 0 0 1 0 0 0 1 6632.dat
 0 // Front wheel outboard 3L stub axle
-1 71 40 0 0 1 0 0 0 1 0 0 0 1 4519.dat
+1 71 40 -4 0 1 0 0 0 1 0 0 0 1 4519.dat
 0 // Bright Red 43.2x18 6-lug vintage front rim
-1 4 50 0 0 0 0 1 0 1 0 -1 0 0 86652.dat
+1 4 50 -4 0 0 0 1 0 1 0 -1 0 0 86652.dat
 0 // Slim tall 62.4x20 vintage front rubber tire
-1 256 50 0 0 0 0 1 0 1 0 -1 0 0 32019.dat
+1 256 50 -4 0 0 0 1 0 1 0 -1 0 0 32019.dat
 0 // Front red hub cap
-1 4 72 0 0 0 0 1 0 1 0 -1 0 0 3713.dat
+1 4 72 -4 0 0 0 1 0 1 0 -1 0 0 3713.dat
 0 // Front mudguard axle-locked arm 2L
-1 2 0 -90 0 0 0 1 0 1 0 -1 0 0 60483.dat
+1 2 0 -94 0 0 0 1 0 1 0 -1 0 0 60483.dat
 0 // Mudguard mounting stud pin
-1 71 20 -100 0 0 1 0 -1 0 0 0 0 1 4274.dat
+1 71 20 -104 0 0 1 0 -1 0 0 0 0 1 4274.dat
 0 // Front mudguard top base 2x3
-1 2 40 -108 10 1 0 0 0 1 0 0 0 1 3021.dat
+1 2 40 -112 10 1 0 0 0 1 0 0 0 1 3021.dat
 0 // Slim curved Green front mudguard crown
-1 2 50 -108 10 1 0 0 0 1 0 0 0 1 15068.dat
+1 2 50 -112 10 1 0 0 0 1 0 0 0 1 15068.dat
 0 // Front mudguard rear hinge bar
-1 2 50 -100 20 -1 0 0 0 1 0 0 0 -1 2540.dat
+1 2 50 -104 20 -1 0 0 0 1 0 0 0 -1 2540.dat
 0 // Front mudguard rear hinge clip
-1 2 40 -85.272 55.556 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 61252.dat
+1 2 40 -89.272 55.556 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 61252.dat
 0 // Front mudguard rear hinge clip
-1 2 60 -85.272 55.556 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 61252.dat
+1 2 60 -89.272 55.556 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 61252.dat
 0 // Slim curved Green front mudguard rear lip
-1 2 50 -78.201 62.627 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 15068.dat
+1 2 50 -82.201 62.627 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 15068.dat
 0 NOFILE
 
 0 FILE steering_tierod.ldr
@@ -609,11 +631,11 @@
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
 0 // Rigid 13L steering tie-rod
-1 72 0 -14 0 0 0 1 0 1 0 -1 0 0 41239.dat
+1 72 0 -21 0 0 0 1 0 1 0 -1 0 0 41239.dat
 0 // Tie-rod kingpin frictionless axle-pin
-1 19 -120 -24 0 0 1 0 -1 0 0 0 0 1 3749.dat
+1 19 -120 -31 0 0 1 0 -1 0 0 0 0 1 3749.dat
 0 // Tie-rod kingpin frictionless axle-pin
-1 19 120 -24 0 0 1 0 -1 0 0 0 0 1 3749.dat
+1 19 120 -31 0 0 1 0 -1 0 0 0 0 1 3749.dat
 0 NOFILE
 
 0 FILE steering_pitman.ldr
@@ -937,10 +959,12 @@
 1 4 90 -10 0 1 0 0 0 1 0 0 0 1 3623.dat
 0 // Bright Red Mähbalken bar cover outer 1x10
 1 4 220 -10 0 1 0 0 0 1 0 0 0 1 4477.dat
-0 // Bright Red smooth top tile inner 1x8
-1 4 180 -18 0 1 0 0 0 1 0 0 0 1 4162.dat
-0 // Bright Red smooth top tile outer 1x2
-1 4 280 -18 0 1 0 0 0 1 0 0 0 1 3069b.dat
+0 // Bright Red bar top inner tile 1x1
+1 4 110 -18 0 1 0 0 0 1 0 0 0 1 3070b.dat
+0 // Bright Red bar top mid tile 1x4
+1 4 200 -18 0 1 0 0 0 1 0 0 0 1 2431.dat
+0 // Bright Red bar top outer tile 1x1
+1 4 290 -18 0 1 0 0 0 1 0 0 0 1 3070b.dat
 0 // Mower metallic finger guard #1
 1 179 70 8 0 1 0 0 0 1 0 0 0 1 49668.dat
 0 // Mower metallic finger guard #2
@@ -981,6 +1005,26 @@
 1 4 335 -24 60 0 0 1 0.342 -0.9397 0 0.9397 0.342 0 11090.dat
 0 // Red swath guide rod sweeping up-back
 1 4 335 -33.397 63.42 0 0 1 0.342 -0.9397 0 0.9397 0.342 0 30374.dat
+0 // Knife keeper #1 lower riser 1x2
+1 4 140 -18 0 1 0 0 0 1 0 0 0 1 3023.dat
+0 // Knife keeper #1 upper riser 1x2
+1 4 140 -26 0 1 0 0 0 1 0 0 0 1 3023.dat
+0 // Knife keeper #1 hinged bar bridge 1x2
+1 4 140 -26 -20 1 0 0 0 1 0 0 0 1 2540.dat
+0 // Knife keeper #1 smooth bridge tile 2x2
+1 4 140 -34 -10 1 0 0 0 1 0 0 0 1 3068b.dat
+0 // Knife keeper #1 flip-up front clasp
+1 4 140 -4 -42 -1 0 0 0 0 1 0 1 0 61252.dat
+0 // Knife keeper #2 lower riser 1x2
+1 4 260 -18 0 1 0 0 0 1 0 0 0 1 3023.dat
+0 // Knife keeper #2 upper riser 1x2
+1 4 260 -26 0 1 0 0 0 1 0 0 0 1 3023.dat
+0 // Knife keeper #2 hinged bar bridge 1x2
+1 4 260 -26 -20 1 0 0 0 1 0 0 0 1 2540.dat
+0 // Knife keeper #2 smooth bridge tile 2x2
+1 4 260 -34 -10 1 0 0 0 1 0 0 0 1 3068b.dat
+0 // Knife keeper #2 flip-up front clasp
+1 4 260 -4 -42 -1 0 0 0 0 1 0 1 0 61252.dat
 0 NOFILE
 
 0 FILE mower_knife_blade.ldr
@@ -997,27 +1041,27 @@
 0 // Sliding steel knife bar outer extension 1x2
 1 71 301.647 -2 -20 1 0 0 0 1 0 0 0 1 3023.dat
 0 // Reciprocating knife tooth #1
-1 71 71.647 -2 -20 -1 0 0 0 1 0 0 0 -1 54200.dat
+1 71 71.647 -2 -20 1 0 0 0 1 0 0 0 1 54200.dat
 0 // Reciprocating knife tooth #2
-1 71 91.647 -2 -20 -1 0 0 0 1 0 0 0 -1 54200.dat
+1 71 91.647 -2 -20 1 0 0 0 1 0 0 0 1 54200.dat
 0 // Reciprocating knife tooth #3
-1 71 111.647 -2 -20 -1 0 0 0 1 0 0 0 -1 54200.dat
+1 71 111.647 -2 -20 1 0 0 0 1 0 0 0 1 54200.dat
 0 // Reciprocating knife tooth #4
-1 71 131.647 -2 -20 -1 0 0 0 1 0 0 0 -1 54200.dat
+1 71 131.647 -2 -20 1 0 0 0 1 0 0 0 1 54200.dat
 0 // Reciprocating knife tooth #5
-1 71 151.647 -2 -20 -1 0 0 0 1 0 0 0 -1 54200.dat
+1 71 151.647 -2 -20 1 0 0 0 1 0 0 0 1 54200.dat
 0 // Reciprocating knife tooth #6
-1 71 171.647 -2 -20 -1 0 0 0 1 0 0 0 -1 54200.dat
+1 71 171.647 -2 -20 1 0 0 0 1 0 0 0 1 54200.dat
 0 // Reciprocating knife tooth #7
-1 71 191.647 -2 -20 -1 0 0 0 1 0 0 0 -1 54200.dat
+1 71 191.647 -2 -20 1 0 0 0 1 0 0 0 1 54200.dat
 0 // Reciprocating knife tooth #8
-1 71 211.647 -2 -20 -1 0 0 0 1 0 0 0 -1 54200.dat
+1 71 211.647 -2 -20 1 0 0 0 1 0 0 0 1 54200.dat
 0 // Reciprocating knife tooth #9
-1 71 231.647 -2 -20 -1 0 0 0 1 0 0 0 -1 54200.dat
+1 71 231.647 -2 -20 1 0 0 0 1 0 0 0 1 54200.dat
 0 // Reciprocating knife tooth #10
-1 71 251.647 -2 -20 -1 0 0 0 1 0 0 0 -1 54200.dat
+1 71 251.647 -2 -20 1 0 0 0 1 0 0 0 1 54200.dat
 0 // Reciprocating knife double tooth & seam bridge 1x2
-1 71 281.647 -2 -20 -1 0 0 0 1 0 0 0 -1 85984.dat
+1 71 281.647 -2 -20 1 0 0 0 1 0 0 0 1 85984.dat
 0 NOFILE
 
 0 FILE hood_hinged.ldr

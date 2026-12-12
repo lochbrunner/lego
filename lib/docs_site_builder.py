@@ -568,14 +568,28 @@ code {
   background: #ffffff; border: 1px solid #d5e2da; border-radius: 10px;
   padding: 0.48rem 0.55rem; display: flex; flex-direction: column; gap: 0.4rem;
 }
+.substep-card.is-new-group {
+  border-left: 3px solid var(--accent);
+}
 .substep-top {
-  display: flex; align-items: flex-start; gap: 0.4rem;
+  display: flex; align-items: flex-start; gap: 0.36rem; flex-wrap: wrap;
 }
 .substep-num {
   width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
   background: var(--accent); color: #ffffff;
   font-family: var(--font-sans); font-weight: 800; font-size: 0.76rem;
   display: inline-flex; align-items: center; justify-content: center;
+}
+.substep-lbl {
+  font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.04em;
+  background: #e8f3ec; color: var(--accent);
+  padding: 0.14rem 0.42rem; border-radius: 999px; white-space: nowrap; align-self: center;
+}
+.substep-qty {
+  font-family: var(--font-sans); font-size: 0.74rem; font-weight: 900;
+  background: var(--crimson); color: #ffffff;
+  padding: 0.1rem 0.44rem; border-radius: 999px; white-space: nowrap; align-self: center;
 }
 .substep-parts {
   display: flex; flex-wrap: wrap; gap: 0.28rem; align-items: center; flex: 1;
@@ -1228,26 +1242,36 @@ def _build_instructions_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lan
                 else ""
             )
 
-            # Optional inline numbered Baugruppe sub-steps callout box
+            # Optional inline numbered Baugruppe sub-steps callout box (supports 1 or multiple independent Baugruppen)
             substeps_html = ""
             if substeps:
+                has_multi_grp = any(ss.get("reset_substeps") for ss in substeps)
                 ss_cards = []
                 for ss in substeps:
                     ss_tiles = "".join(_web_part_tile(p, lang) for p in ss.get("parts", []))
+                    ss_lbl_txt = (ss.get("label_de") or ss.get("label") or "") if is_de else (ss.get("label") or "")
+                    ss_lbl_html = f'<span class="substep-lbl">{esc(ss_lbl_txt)}</span>' if ss_lbl_txt else ""
+                    ss_qty_n = int(ss.get("qty", 1) or 1)
+                    ss_qty_html = f'<span class="substep-qty">{ss_qty_n}×</span>' if ss_qty_n > 1 else ""
+                    ss_cls = "substep-card is-new-group" if ss.get("reset_substeps") else "substep-card"
                     ss_cards.append(
                         f"""\
-            <div class="substep-card">
+            <div class="{ss_cls}">
               <div class="substep-top">
                 <span class="substep-num">{ss['sub_num']}</span>
+                {ss_lbl_html}{ss_qty_html}
                 <div class="substep-parts">{ss_tiles}</div>
               </div>
               <img class="substep-img" src="{esc(ss['image'])}" alt="" loading="lazy" onclick="openLightbox(this.src)">
             </div>"""
                     )
-                ss_title = "Baugruppe vorab bauen" if is_de else "Build Sub-Assembly First"
+                if has_multi_grp:
+                    ss_title = "Baugruppen vorab bauen" if is_de else "Build Sub-Assemblies First"
+                else:
+                    ss_title = "Baugruppe vorab bauen" if is_de else "Build Sub-Assembly First"
                 qty_badge = (
                     f'<span class="substeps-qty-badge">{callout_qty}×</span>'
-                    if callout_qty > 1
+                    if callout_qty > 1 and not has_multi_grp
                     else ""
                 )
                 substeps_html = f"""\
@@ -2010,25 +2034,39 @@ def _build_print_manual_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lan
                 ptiles = [_pdf_part_tile(p, lang) for p in s["parts"]]
                 parts_box = f'<div class="c-parts">{"".join(ptiles)}</div>' if ptiles else ""
 
-                # Optional inline numbered Baugruppe sub-steps callout strip
+                # Optional inline numbered Baugruppe sub-steps callout strip (supports 1 or multiple independent Baugruppen)
                 substeps_box = ""
                 if substeps:
+                    has_multi_grp = any(ss.get("reset_substeps") for ss in substeps)
                     ss_items = []
                     for ss in substeps:
                         ss_pt = "".join(_pdf_part_tile(p, lang) for p in ss.get("parts", []))
+                        ss_lbl_txt = (ss.get("label_de") or ss.get("label") or "") if is_de else (ss.get("label") or "")
+                        ss_lbl_html = f'<span class="c-ss-tag">{esc(ss_lbl_txt)}</span>' if ss_lbl_txt else ""
+                        ss_qty_n = int(ss.get("qty", 1) or 1)
+                        ss_qty_html = f'<span class="c-ss-subqty">{ss_qty_n}×</span>' if ss_qty_n > 1 else ""
+                        ss_cls = "c-ss-card is-new-group" if ss.get("reset_substeps") else "c-ss-card"
                         ss_items.append(
                             f"""\
-          <div class="c-ss-card">
+          <div class="{ss_cls}">
             <div class="c-ss-top">
               <span class="c-ss-num">{ss['sub_num']}</span>
+              {ss_lbl_html}{ss_qty_html}
               <div class="c-ss-parts">{ss_pt}</div>
             </div>
             <div class="c-ss-img"><img src="{esc(ss['image'])}" alt=""></div>
           </div>"""
                         )
-                    ss_lbl = "BAUGRUPPE VORAB BAUEN" if is_de else "BUILD SUB-ASSEMBLY FIRST"
-                    qty_html = f'<span class="c-ss-qty">{callout_qty}×</span>' if callout_qty > 1 else ""
-                    ncols = min(3, len(substeps))
+                    if has_multi_grp:
+                        ss_lbl = "BAUGRUPPEN VORAB BAUEN" if is_de else "BUILD SUB-ASSEMBLIES FIRST"
+                    else:
+                        ss_lbl = "BAUGRUPPE VORAB BAUEN" if is_de else "BUILD SUB-ASSEMBLY FIRST"
+                    qty_html = (
+                        f'<span class="c-ss-qty">{callout_qty}×</span>'
+                        if callout_qty > 1 and not has_multi_grp
+                        else ""
+                    )
+                    ncols = min(4, len(substeps))
                     substeps_box = f"""\
         <div class="c-substeps">
           <div class="c-ss-head">
@@ -2374,16 +2412,27 @@ def _build_print_manual_html(cfg: ModelSiteConfig, inst: dict, bom: dict, *, lan
     .c-ss-grid.cols-1 {{ grid-template-columns: 1fr; }}
     .c-ss-grid.cols-2 {{ grid-template-columns: 1fr 1fr; }}
     .c-ss-grid.cols-3 {{ grid-template-columns: 1fr 1fr 1fr; }}
+    .c-ss-grid.cols-4 {{ grid-template-columns: 1fr 1fr 1fr 1fr; }}
     .c-ss-card {{
       background: #ffffff; border: 0.25mm solid #d5e2da; border-radius: 1.5mm;
       padding: 1mm 1.4mm; display: flex; flex-direction: column; gap: 0.8mm;
       min-height: 0; min-width: 0; overflow: hidden;
     }}
-    .c-ss-top {{ display: flex; align-items: flex-start; gap: 1.2mm; flex-shrink: 0; }}
+    .c-ss-card.is-new-group {{ border-left: 0.7mm solid #2c6e49; }}
+    .c-ss-top {{ display: flex; align-items: flex-start; gap: 1mm; flex-shrink: 0; flex-wrap: wrap; }}
     .c-ss-num {{
       width: 4.6mm; height: 4.6mm; border-radius: 50%; flex-shrink: 0;
       background: #2c6e49; color: #ffffff; font-size: 6.8pt; font-weight: 800;
       display: inline-flex; align-items: center; justify-content: center;
+    }}
+    .c-ss-tag {{
+      font-size: 5.5pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em;
+      background: #e8f3ec; color: #2c6e49; padding: 0.35mm 1.4mm; border-radius: 99px;
+      white-space: nowrap; align-self: center;
+    }}
+    .c-ss-subqty {{
+      font-size: 6.4pt; font-weight: 900; color: #ffffff; background: #c93326;
+      padding: 0.2mm 1.4mm; border-radius: 99px; white-space: nowrap; align-self: center;
     }}
     .c-ss-parts {{ display: flex; flex-wrap: wrap; gap: 0.7mm; flex: 1; min-width: 0; }}
     .c-ss-parts .pt {{ padding: 0.3mm 0.8mm 0.3mm 0.4mm; gap: 0.5mm; border-radius: 1.1mm; }}

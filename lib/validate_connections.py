@@ -343,6 +343,7 @@ EXPLICIT_HOLES: dict[str, list[tuple[Vec3, Vec3, str]]] = {
     "62462": [((-20, 0, 0), (20, 0, 0), "pin")],
     "6641":  [((-10, 0, -20), (10, 0, -20), "axle"), ((0, 0, -11), (0, 0, 6), "axle")],
     "15100": [((0, -10, 0), (0, 10, 0), "pin")],
+    "22961": [((0, -10, 0), (0, 10, 0), "pin")],
     "87082": [((0, -10, 0), (0, 10, 0), "pin")],
     "3709":  [((-20, 0, 0), (-20, 8, 0), "pin"), ((0, 0, 0), (0, 8, 0), "pin"), ((20, 0, 0), (20, 8, 0), "pin")],
     "3709b": [((-20, 0, 0), (-20, 8, 0), "pin"), ((0, 0, 0), (0, 8, 0), "pin"), ((20, 0, 0), (20, 8, 0), "pin")],
@@ -467,6 +468,7 @@ AXLE_SEGMENTS: dict[str, tuple[Vec3, Vec3]] = {
     "2736":  ((0.0, 0, 0), (17.5, 0, 0)),
     "3749":  ((0.0, 0, 0), (19.5, 0, 0)),
     "43093": ((0.0, 0, 0), (19.5, 0, 0)),
+    "22961": ((10.5, 0, 0), (29.5, 0, 0)),
 }
 
 # Multi-axle hubs (e.g. 57585 with 3 radial 120-deg male axles)
@@ -1141,7 +1143,7 @@ def verify_parts_connections(
             report.findings.append(
                 Finding("ERROR", "AXLE_UNMOUNTED", p.idx, f"{_part_label(p)} does NOT pass through ANY aligned hole!")
             )
-        elif len(hits) == 1 and p.part not in ("2736", "3749", "43093"):
+        elif len(hits) == 1 and p.part not in ("2736", "3749", "43093", "22961"):
             only_p = parts[next(iter(hits))]
             if "tow pin" in p.comment.lower() or (only_p.part == "32013" and p.part == "32062"):
                 report.findings.append(
@@ -1157,9 +1159,9 @@ def verify_parts_connections(
     # -------------------------------------------------------------------------
     for p_idx, matches in axle_hole_matches.items():
         p = parts[p_idx]
-        # Skip towballs, snap-in axle-pins (already retained by snap-pin collar!), and intentional telescoping piston/ram rods
+        # Skip towballs, snap-in axle-pins/hubs (already retained by snap-pin collar!), and intentional telescoping piston/ram rods
         cmt_lo = p.comment.lower()
-        if p.part in ("2736", "3749", "43093") or any(k in cmt_lo for k in ("piston rod", "telescoping", "sliding ram")):
+        if p.part in ("2736", "3749", "43093", "22961") or any(k in cmt_lo for k in ("piston rod", "telescoping", "sliding ram")):
             continue
         grips = [(lo, hi_t, hi) for hi, k, lo, hi_t in matches if k == "axle"]
         frees = [(lo, hi_t, hi) for hi, k, lo, hi_t in matches if k == "pin"]

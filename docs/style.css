@@ -453,14 +453,28 @@ code {
   background: #ffffff; border: 1px solid #d5e2da; border-radius: 10px;
   padding: 0.48rem 0.55rem; display: flex; flex-direction: column; gap: 0.4rem;
 }
+.substep-card.is-new-group {
+  border-left: 3px solid var(--accent);
+}
 .substep-top {
-  display: flex; align-items: flex-start; gap: 0.4rem;
+  display: flex; align-items: flex-start; gap: 0.36rem; flex-wrap: wrap;
 }
 .substep-num {
   width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
   background: var(--accent); color: #ffffff;
   font-family: var(--font-sans); font-weight: 800; font-size: 0.76rem;
   display: inline-flex; align-items: center; justify-content: center;
+}
+.substep-lbl {
+  font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.04em;
+  background: #e8f3ec; color: var(--accent);
+  padding: 0.14rem 0.42rem; border-radius: 999px; white-space: nowrap; align-self: center;
+}
+.substep-qty {
+  font-family: var(--font-sans); font-size: 0.74rem; font-weight: 900;
+  background: var(--crimson); color: #ffffff;
+  padding: 0.1rem 0.44rem; border-radius: 999px; white-space: nowrap; align-self: center;
 }
 .substep-parts {
   display: flex; flex-wrap: wrap; gap: 0.28rem; align-items: center; flex: 1;

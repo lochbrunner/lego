@@ -19,7 +19,7 @@ X_REAR_WHEEL = 152.0   # Inner tire wall at ±97 (8 LDU clear of X=±80 trumpets
 
 # Front wheels: Option B — slim tall 32019 Tyre 62.4 x 20 (R = 78.3 LDU, W = 50 LDU) on bright Red 86652 Rim
 Z_FRONT_AXLE = -400.0  # Wheelbase = 400 LDU = 20 studs = 160 mm
-Y_FRONT_AXLE = -78.0   # Exact 1-plate (8 LDU) step up for R=78.3 LDU tire -> dead-level stance on Y = 0.0!
+Y_FRONT_AXLE = -74.0   # Exact 3-stud (60 LDU) Technic grid below Y_RAIL_LOW=-134 (pure Technic bolster; wheel hub at local -4 -> Y=-78.0!)
 X_KINGPIN = 120.0      # Widened steering kingpins at ±120 LDU -> 20+ LDU extra wheel-to-frame lock clearance!
 X_FRONT_WHEEL = 170.0  # Real 3L outboard stub hub (zero kingpin-vs-stub clash, 13+ LDU clear of tie-rod & drag-link!)
 

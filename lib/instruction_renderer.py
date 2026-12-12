@@ -41,6 +41,13 @@ class SubStepSpec:
     arrow_dir: tuple[float, float, float] | None = None
     flip_upside_down: bool = False
     focus_zoom: float = 0.85
+    # Start a new independent Baugruppe inside the same step's callout strip (e.g. mirrored Left/Right or 2 distinct modules)
+    reset_substeps: bool = False
+    # Optional short label pill on this substep card (e.g. "Left" / "Right", "Front" / "Rear")
+    label: str = ""
+    label_de: str = ""
+    # Optional per-Baugruppe multiplier badge (e.g. 4 for "4×" identical logs; applies to the Baugruppe ending/starting here)
+    qty: int = 1
 
 
 @dataclass(frozen=True)
@@ -73,15 +80,20 @@ class StepSpec:
     # Render an isolated zoomed-in inset window showing ONLY the new parts / combined sub-assembly
     show_inset: bool = False
     inset_cam: tuple[float, float] | None = None
-    # Optional second camera angle (az, el) for front + rear dual-view clarity
+    # Optional second camera angle (az, el) for front + rear / underside dual-view clarity
     alt_cam: tuple[float, float] | None = None
+    alt_zoom: float = 1.0
+    alt_focus_new: bool = False
+    alt_ghost_existing: bool = False
     # Inline sub-steps rendered as an official-LEGO Baugruppe callout box (1 -> 2 -> 3) inside this step
     substeps: tuple[SubStepSpec, ...] = ()
-    # Optional multiplier badge on the sub-assembly callout box (e.g. 2 for "2×" identical assemblies)
+    # Optional multiplier badge on the sub-assembly callout box (e.g. 2 for "2×" truly rotationally identical assemblies)
     callout_qty: int = 1
     # Optional zoomed-in connection detail camera (az, el) framing ONLY the new parts + mating holes
     detail_cam: tuple[float, float] | None = None
     detail_zoom: float = 1.0
+    # Render existing context parts translucent (X-Ray glass) in detail_cam so recessed interior joints are unmistakable!
+    detail_ghost_existing: bool = False
     alt_label: str = ""
     alt_label_de: str = ""
 

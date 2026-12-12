@@ -22,21 +22,23 @@ Guidance for designing, validating, documenting, and publishing programmatic LDr
 - **How to avoid:** Before using any unfamiliar part, run `python3 lib/part_lookup.py info <part>` and inspect its LDraw `.dat` bounding box and local axes (e.g., curved/cheese slopes often have their origin at the *bottom* `Y = 0` rather than the top; Technic frames only have perpendicular holes at specific spacings; connector pins/axles have asymmetric segment offsets).
 - **How to spot:** `lib/validate_connections.py` checks exact extracted LDraw studs, pin holes, axle holes, clips, and sockets (`PIN_EMPTY_SEGMENT`, `STUD_CLASH`, `CLIP_EMPTY`).
 
-### 2.2 Rigid Mounts vs. Intentional Pivots (No Unintended Rotation)
-- **Failure mode:** Mounting a structural bracket, fender, frame section, or sub-assembly on a single frictionless pin (`3673`, `32556`, `4274`)—or a single friction pin under heavy torque—causes the assembly to flop or swivel unintentionally.
+### 2.2 Rigid Mounts, Load-Bearing Trusses & Intentional Pivots (No Unintended Rotation)
+- **Failure mode:** Mounting a structural bracket, fender, frame section, or sub-assembly on a single frictionless pin (`3673`, `32556`, `4274`)—or hanging a heavy axle bolster / suspension mount on single-stud tension, 1-stud jumper plates, or thin cantilevered plates—causes the assembly to flop, swivel, or snap off under load.
 - **How to avoid:**
   - Lock every rigid same-submodel joint with **at least 2 separated pins**, an **axle-hole (`+` cross)**, or **multi-stud clamping**.
+  - Support load-bearing axles, bolsters, and heavy chassis joints with **pure-Technic double-shear box trusses** (twin vertical L-beams/frames cross-braced with Technic beams and pinned in double shear with `>= 4` friction pins across both chassis rails) rather than relying on stud pull-out tension.
   - Reserve frictionless pins (`3673`, `32556`, `4274`) strictly for intentional **cross-submodel** kinematic hinges, cranks, rollers, and linkages. Use friction pins (`2780`, `6558`, `89678`) for rigid attachments.
   - Never insert two pins into the same pin-hole cavity (`DOUBLE_PIN_HOLE`).
 - **How to spot:** `tools/lego-check` (`lego-check shake <model.mpd> --rig <rig.json>`) runs a **6-DOF screw-twist structural tree-shaker** (connector-pin projection + pairwise 6×6 + triangle 12×12 + global Block-Jacobi PCGLS nullspace contraction) that exposes undeclared `Disconnected`, `LooseSlide`, `LooseFreeSpin`, `SwivelRisk`, and `WeakStudTension` clusters—even across non-clamping `GEAR_MESH` or piston-bore links. `lib/validate_connections.py` / `lego-check check` also flags same-submodel frictionless-pin bridges as hard `ERROR` (`FRICTIONLESS_PIN_FREE_SPIN`); run with `--strict-rigidity` to surface single-half-pin stud mounts (`SINGLE_HALF_PIN_STUD_MOUNT`) and large single-friction-pin swivel risks (`SINGLE_PIN_SWIVEL_RISK`).
 
-### 2.3 Axial Retention on Every Shaft, Wheel, Gear & Lever
-- **Failure mode:** A plain Technic axle seated through a round pin hole has zero axial friction—wheels, rotors, gears, and pivoting arms slide straight off the axle in real life.
+### 2.3 Axial Retention & Enclosed Sliding Guides on Every Shaft, Wheel, Gear, Lever & Reciprocating Blade
+- **Failure mode:** A plain Technic axle seated through a round pin hole has zero axial friction—wheels, rotors, gears, and pivoting arms slide straight off the axle in real life. Likewise, a reciprocating blade, sliding rail, or oscillating bar resting loosely on a flat track will drop straight off when folded upright or tilted.
 - **How to avoid:**
   - Never leave a rotating wheel, gear, or arm on an open-ended axle outside its retainers.
   - Use a snapped axle-pin (`3749` / `43093`), sandwich every rotating part between two axle-gripping retainers (`32123b` half-bush, `3713` bush, gear, or axle-locked beam) on **both** sides of the round bearing, or cap a 3L pin flush inside a `18654` round connector.
+  - Enclose every reciprocating or sliding bar/blade inside a **multi-sided smooth track or keeper clasp** (e.g., tiled channel guides or flip-up bar-and-clip keepers) at `>= 2` spaced locations along its travel, maintaining positive smooth air clearance (`>= 2–4 LDU`) across the entire stroke **and** fold/tilt envelope so it glides freely without ever falling off.
   - Tag intentional sliding/telescoping hydraulic rams with `"telescoping"` or `"piston rod"` in the part comment so they are explicitly distinguished from accidental unretained axles.
-- **How to spot:** `lib/validate_connections.py` Section 7c (`AXLE_NO_RETENTION`, `AXLE_ONE_SIDED_SLIP`, `AXLE_UNRETAINED_END`).
+- **How to spot:** `lib/validate_connections.py` Section 7c (`AXLE_NO_RETENTION`, `AXLE_ONE_SIDED_SLIP`, `AXLE_UNRETAINED_END`) plus full-DOF sweep + visual inspection of gravity retention in folded/tilted poses.
 
 ### 2.4 Structural Continuity & Seam Bridging
 - **Failure mode:** Adjacent plates or beams placed edge-to-edge without an overlapping spanning plate/beam split cleanly apart under gravity, or upper/lower rails flex without vertical ties at both ends.
@@ -74,7 +76,7 @@ Guidance for designing, validating, documenting, and publishing programmatic LDr
 - **How to avoid:**
   - Order steps strictly so every part added in a step—and every cumulative piece inside an inline `substep`—attaches immediately via a real LEGO joint to already-placed parts.
   - Postpone sub-assemblies (e.g., shafts, columns, panels) until their mounting bearings/towers are in place.
-  - For roofs, hoods, and multi-plate undersides, build **upside-down** (`flip_upside_down=True` with `flip_badge="flip_down"` / `"flip_up"`) so every plate stacks naturally onto studs below.
+  - For roofs, hoods, and multi-plate undersides, build **upside-down** (`flip_upside_down=True` with `flip_badge="flip_down"` / `"flip_up"`) starting from the flat roof/base plates first and growing vertically layer-by-layer so every plate stacks naturally onto studs below.
 - **How to spot:** `lib/validate_instructions.py` verifies 1 connected component on every single step AND every cumulative inline `substep` (`DISCONNECTED_STEP`, `DISCONNECTED_SUBSTEP`).
 
 ### 3.2 Physically Buildable Assembly Order (No Trapped Pre-Assemblies)
@@ -87,18 +89,26 @@ Guidance for designing, validating, documenting, and publishing programmatic LDr
      - *Fix:* Hold the closed-hole sub-assembly in alignment and slide the cross-axle + outer retainers through chassis and sub-assembly together.
 - **How to spot:** Run `python3 lib/validate_instructions.py <render_instructions.py> --check-insertion` (or `--strict-insertion` on new models) which tests 2-stage axis-constrained rigid extraction using exact 3D mesh collision via `tools/lego_inspector`.
 
-### 3.3 Official-LEGO Clarity, Step Granularity & Visual Polish
+### 3.3 Official-LEGO Clarity, Step Granularity, Chirality & Secondary-View Discipline
 - **No trivial 1-piece steps:** Never spend a full step adding 1 loose part (unless combining a completed `subassembly`); merge single pieces into an adjacent step (`TRIVIAL_SINGLE_PIECE_STEP`).
-- **Break down dense builds into numbered inline `substeps` (Baugruppe callout boxes):** Whenever a step assembles a complex sub-unit before mounting it, show `1 → 2 → 3` inline callout sub-steps. When two identical symmetric modules are needed, show one Baugruppe with `callout_qty=2` (`2×`) rather than duplicating steps.
-- **Every new piece must be visible:** Never hide new parts on the backside or inside a congested frame. Add a secondary angle (`alt_cam` + `alt_label`) and/or a zoomed connection macro (`detail_cam` + `detail_zoom`) plus an explicit insertion arrow (`arrow_dir`) whenever a joint is recessed or non-obvious.
+- **Chirality check on `callout_qty=2` (`2×`):** Never label left/right **mirrored (enantiomorphic)** modules as `callout_qty=2`! Reserve `2×` strictly for truly SO(3)-congruent (rotationally identical) copies. Whenever a step builds two mirrored L/R modules or two distinct sub-units (or multiple copies of distinct modular cargo types), display both side-by-side in the callout bar using `SubStepSpec(..., reset_substeps=True, label=..., label_de=..., qty=N)`.
+- **Build complete side modules & trim in isolation:** Build symmetric multi-step side assemblies (e.g., left and right fenders/pods) and front trim/grilles completely inside their `subassembly=...` before combining onto the main frame rather than scattering small pieces onto an already-crowded model.
+- **Never hide new pieces underneath other new pieces (or behind the frame):**
+  - Never add structural riser/sub-layer plates and their covering smooth top tiles in the same step—place the visible base/riser plates first, then cover with top tiles in the next step.
+  - Rotate individual `substep` cameras (including underside angles `cam_el < 0`) whenever a substep adds parts on the backside or bottom of a sub-unit.
+- **Every secondary view (`alt_cam` / `detail_cam`) must earn its space:**
+  - Never place a `detail_cam` or `alt_cam` at nearly the same angle as the main `cam`! Always rotate meaningfully (`>= 20–25°` away, or flip to an underside elevation `el < 0` for under-chassis joints) and frame/zoom tightly onto the new assembly (`detail_zoom >= 1.20` or `alt_focus_new=True`) so the majority of the new `Baugruppe` and its connection points are clearly visible.
+  - Whenever existing chassis beams, gears, or body panels occlude a recessed interior connection, enable **X-Ray translucency** (`detail_ghost_existing=True` / `alt_ghost_existing=True`) so already-built context renders faint and translucent around the vivid opaque new parts.
+  - If a secondary view adds no new angle or clarity, **drop it** rather than repeating the main camera.
+- **Arrow hygiene:** Only specify `arrow_dir` when a single unambiguous linear insertion axis applies to the step or substep. Never emit arbitrary or ambiguous arrows on multi-axis steps; in zoomed detail views, arrows must point only at the framed connection cluster.
 - **Pure-white `#FFFFFF` backgrounds & clean framing:** Render all instruction images on pure white (`RGB >= 250` corners), tune `focus_zoom` so small builds fill the frame generously without touching/clipping any edge.
 - **Image-only per-step parts boxes + Glossary at end:** Show clean part thumbnails with quantity (`2×`) and explicit **length/dimension/tooth badges** (`PART_SIZE_BADGE` in `lib/part_names_de.py` — e.g., `4L`, `1×12`, `16T`/`16Z`) on every axle, bar, beam, gear, and long plate/brick/tile. Render long/large parts wider (`LARGE_PARTS`) so builders can count holes and studs directly from the thumbnail. Place full part names, serial/element IDs, and images in an end-of-manual **Parts Glossary**.
-- **How to spot:** `lib/validate_instructions.py --docs-dir docs/<slug> --check-renders` verifies exact 100% part coverage, zero 1-piece steps, `PART_SIZE_BADGE` & `PART_NAME_DE` completeness, thumbnail existence, pure-white corners, framing fill, and zero border clipping.
+- **How to spot:** `lib/validate_instructions.py --docs-dir docs/<slug> --check-renders` verifies exact 100% part coverage, zero 1-piece steps, **exact SO(3) chirality (`MIRRORED_CALLOUT_QTY2`)**, **secondary-view angular/zoom/X-Ray value (`REDUNDANT_SECONDARY_VIEW`)**, `PART_SIZE_BADGE` & `PART_NAME_DE` completeness, thumbnail existence, pure-white corners, framing fill, and zero border clipping.
 
 ### 3.4 Pure Bilingual Manuals & Zero Print-Layout Overflows
 - **Failure mode:** Mixed EN/DE headings, untranslated glossary names, broken lazy images, or multi-step A4 pages overflowing past the page margin when printed to PDF.
 - **How to avoid:**
-  - Populate `title_de`, `note_de`, `alt_label_de`, `subassembly_label_de` on every step, add all new part IDs to `lib/part_names_de.py` (`PART_NAME_DE`, `PART_SIZE_BADGE`, `LARGE_PARTS`), and configure all `*_de` fields in `ModelSiteConfig`.
+  - Populate `title_de`, `note_de`, `alt_label_de`, `subassembly_label_de`, and per-group `SubStepSpec.label_de` on every step, add all new part IDs to `lib/part_names_de.py` (`PART_NAME_DE`, `PART_SIZE_BADGE`, `LARGE_PARTS`), and configure all `*_de` fields in `ModelSiteConfig`.
   - Pack compact steps onto shared A4-landscape pages (`page_span=1`, reserving `page_span=2` for wide showcase/dual-view steps) and verify layout in headless Chrome before generating final PDFs.
 - **How to spot:** `python3 lib/audit_docs.py docs/<slug>` validates every local HTML/image/PDF link, strict EN/DE language purity, WebGPU viewer catalog coverage, and runs headless Chrome CDP to verify **0 broken DOM images** and **0 A4 page/cell/substep overflows**.
 
@@ -106,7 +116,7 @@ Guidance for designing, validating, documenting, and publishing programmatic LDr
 
 ## 4. 3D WebGPU Viewer, Rendering & Infrastructure Hygiene
 
-- **Keep all published artifacts in sync:** Whenever any `.mpd` or rig changes, rebuild `.mpd` → strict BOM → WebGPU `.bin` meshes + `parts_catalog.json` + `models_catalog.json` → part thumbnails → step PNGs → EN/DE HTML + PDFs together. Never leave stale `.bin` meshes or missing catalog keys.
+- **Keep all published artifacts in sync:** Whenever any `.mpd` or rig changes, rebuild `.mpd` → strict BOM → sync `docs/<slug>/models/*.mpd` + WebGPU `.bin` meshes + `parts_catalog.json` + `models_catalog.json` (via `build_docs.py --skip-pdf`) **before** rendering step PNGs (`render_instructions.py`), then regenerate final EN/DE HTML + PDFs (`build_docs.py`). Never leave stale `.mpd` copies, `.bin` meshes, or mismatched piece counts in catalogs.
 - **Check studio floor & lighting shaders visually:** Whenever modifying viewer lighting, shadows, or studio floor planes, inspect rendered frames with `Studio Floor` enabled to catch shadow-acne bands, depth-bias artifacts, or clipped ground shadows.
 - **Strict cloud GPU VM hygiene:** When offloading Blender OptiX renders to GCP Spot GPU instances (`scripts/render_on_g2.sh`), always ensure trap-based auto-deletion runs and verify zero stale VMs remain (`--cleanup-stale`).
 
@@ -125,7 +135,7 @@ tools/bin/lego-check shake <model>.mpd --rig <rig.json> --verbose
 tools/bin/lego-check sweep <model>.mpd --rig <rig.json> --collide --dof <slider_id>
 tools/bin/lego-check check <model>.mpd --collide --strict-rigidity --verbose
 
-# 3. Instruction partition, step/substep connectivity, trapped pre-assembly & render framing audit
+# 3. Instruction partition, step/substep connectivity, chirality, secondary-view value, trapped pre-assembly & framing audit
 python3 lib/validate_instructions.py <model_dir>/render_instructions.py \
     --docs-dir docs/<model_slug> --check-renders --check-insertion
 
@@ -143,8 +153,9 @@ python3 scripts/verify_all.py
 ### Mandatory Visual Self-Review Checklist
 Automated geometry checks catch structural and collision errors, but **never declare a model or manual finished without visually inspecting** rendered contact sheets (`/tmp/audit_sheet.png`) and sampled A4 manual pages (`/tmp/manual_qa/*.png`):
 1. **Assemblability:** Can a real builder assemble each step with fingers in the order shown, or must parts be assembled inside an open frame first?
-2. **Visibility:** Is every single newly added piece clearly visible in at least one view (main, `substep`, `alt_cam`, or `detail_cam`)?
-3. **Rigidity & Retention:** Does every attached module stay firmly connected without slipping off an axle or rotating unintentionally?
-4. **Clarity:** Are axles, bars, beams, gears, and long plates immediately identifiable via length/size badges and large countable thumbnails?
-5. **Framing & Layout:** Are backgrounds pure white, subjects well-framed without clipping, and A4 pages balanced with zero text/card overflow?
-6. **Mechanism Realism:** At extreme DOF poses (steering lock, lift, fold, tip, crank rotation), do linkages, U-joints, and clearances look clean and physically plausible?
+2. **Visibility & X-Ray Clarity:** Is every single newly added piece clearly visible (never buried beneath top tiles or blocked by chassis beams) in at least one view (main, `substep`, `alt_cam`, or X-Ray `detail_cam`)?
+3. **Secondary-View Value & Chirality:** Does every `detail_cam`/`alt_cam` show a genuinely different, zoomed, unobstructed view covering the new assembly and its joints, and are mirrored L/R Baugruppen shown separately rather than labeled `2×`?
+4. **Rigidity & Retention:** Does every load-bearing mount use double-shear Technic trusses (zero weak stud tension), and does every rotating or reciprocating element stay captured without slipping off or falling out when tilted/folded?
+5. **Clarity & Arrow Hygiene:** Are axles, bars, beams, gears, and long plates immediately identifiable via length/size badges and large countable thumbnails, and is every insertion arrow unambiguous?
+6. **Framing & Layout:** Are backgrounds pure white, subjects well-framed without clipping, and A4 pages balanced with zero text/card overflow?
+7. **Mechanism Realism:** At extreme DOF poses (steering lock, lift, fold, tip, crank rotation), do linkages, U-joints, and clearances look clean and physically plausible?

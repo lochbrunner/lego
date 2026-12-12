@@ -982,7 +982,7 @@ pub fn analyze_connections(
                 part_idx: Some(p.idx),
                 message: format!("{} does NOT pass through ANY aligned hole!", part_label(p)),
             });
-        } else if hits.len() == 1 && !matches!(p.part.as_str(), "2736" | "3749" | "43093") {
+        } else if hits.len() == 1 && !matches!(p.part.as_str(), "2736" | "3749" | "43093" | "22961") {
             let only_idx = *hits.iter().next().unwrap();
             let only_p = &parts[only_idx];
             if p.comment.to_ascii_lowercase().contains("tow pin")
@@ -1014,7 +1014,7 @@ pub fn analyze_connections(
             continue;
         };
         let cmt_lo = p.comment.to_ascii_lowercase();
-        let is_snap_or_tele = matches!(p.part.as_str(), "2736" | "3749" | "43093")
+        let is_snap_or_tele = matches!(p.part.as_str(), "2736" | "3749" | "43093" | "22961")
             || cmt_lo.contains("piston rod")
             || cmt_lo.contains("telescoping")
             || cmt_lo.contains("sliding ram");

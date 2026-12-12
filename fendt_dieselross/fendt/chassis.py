@@ -155,19 +155,28 @@ def build_chassis_submodels(
         frame.add("3023", Color.GREEN, pos=(sx * 70, S.Y_RAIL_LOW - 18, -80), rot=IDENTITY, comment="Driver footplate 1x2")
         frame.add("2412b", Color.DARK_BLUISH_GRAY, pos=(sx * 70, S.Y_RAIL_LOW - 26, -80), rot=IDENTITY, comment="Footplate perforated grip")
 
-    # Rock-Solid 2-Pin Anti-Rotation Green Cast-Iron Front Axle Bolster & Forward Tow Jaw (at Z = -440..-420!)
-    # Twin captive 6541 bricks locked by TWO 6558 3L friction pins into both X=±20 nose spines -> ZERO rotation & ZERO slip-out!
-    frame.add("6541", Color.GREEN, pos=(0, -144, -440), rot=rot_y(90), comment="Green bolster top front Technic brick 1x1")
-    frame.add("6541", Color.GREEN, pos=(0, -144, -420), rot=rot_y(90), comment="Green bolster top rear Technic brick 1x1")
-    frame.add("6558", Color.BLACK, pos=(0, S.Y_RAIL_LOW, -440), rot=AXLE_X, comment="Bolster-to-spine front 3L lock pin")
-    frame.add("6558", Color.BLACK, pos=(0, S.Y_RAIL_LOW, -420), rot=AXLE_X, comment="Bolster-to-spine rear 3L lock pin")
-    frame.add("3004", Color.GREEN, pos=(0, -120, -430), rot=rot_y(90), comment="Green front bolster mid 1x2 brick")
-    frame.add("15573", Color.GREEN, pos=(0, -96, -440), comment="Green front bolster 1x2 jumper spacer")
-    frame.add("3700", Color.GREEN, pos=(0, -88, -440), comment="Green front axle pivot bolster (hole at Y=-78.0)")
-    # Forward-facing Green front tow clevis at Z=-480 with snapped 43093 axle-pin + Red 32123b cap (cannot fall out!)
-    frame.add("32013", Color.GREEN, pos=(0, -78, -480), rot=mat_mul(rot_y(180), rot_z(90)), comment="Green front tow clevis")
-    frame.add("43093", Color.BLUE, pos=(0, -88, -480), rot=rot_z(-90), comment="Front tow snapped axle-pin")
-    frame.add("32123b", Color.RED, pos=(0, -93, -480), rot=GEAR_Y, comment="Front tow pin red cap")
+    # Rock-Solid Pure-Technic Double-Shear Front Axle Bolster & Forward Tow Jaw (ZERO stud tension!)
+    # Twin Green 2x4 L-beams (32140: axle hole at origin (0,0,0) -> Y=-74; corner (0,0,60) & foot (20,0,60) -> Y=-134, Z=-440/-420)
+    # pin to BOTH 9L nose spines via 4 shear pins, bridged across by twin 15100 (Y=-114) + twin 22961 axle-locked couplers (Y=-74) + twin 3L Green beams (32523 at Z=-420)!
+    L_BOLSTER_ROT = ((0, -1, 0), (0, 0, -1), (1, 0, 0))  # holes along X, local +Z -> -Y (up), local +X -> +Z (rear)
+    AXLE22961_PX_HZ = ((1, 0, 0), (0, 0, -1), (0, 1, 0))
+    AXLE22961_NX_HZ = ((-1, 0, 0), (0, 0, 1), (0, 1, 0))
+    for sx in (-1, 1):
+        frame.add("32140", Color.GREEN, pos=(sx * 40, S.Y_FRONT_AXLE, -440), rot=L_BOLSTER_ROT, comment="Green bolster side L-beam 2x4")
+        frame.add("2780", Color.BLACK, pos=(sx * 30, S.Y_RAIL_LOW, -440), rot=AXLE_X, comment="Bolster-to-spine front lock pin")
+        frame.add("2780", Color.BLACK, pos=(sx * 30, S.Y_RAIL_LOW, -420), rot=AXLE_X, comment="Bolster-to-spine rear lock pin")
+        rot_c = PIN15100_PX_HZ if sx > 0 else PIN15100_NX_HZ
+        frame.add("15100", Color.BLACK, pos=(sx * 20, S.Y_RAIL_LOW + 20, -440), rot=rot_c, comment="Bolster upper perp coupler")
+        frame.add("2780", Color.BLACK, pos=(sx * 20, S.Y_RAIL_LOW + 20, -430), rot=AXLE_Z, comment="Bolster upper beam lock pin")
+        rot_a = AXLE22961_PX_HZ if sx > 0 else AXLE22961_NX_HZ
+        frame.add("22961", Color.BLACK, pos=(sx * 20, S.Y_FRONT_AXLE, -440), rot=rot_a, comment="Bolster lower axle-locked perp coupler")
+        frame.add("2780", Color.BLACK, pos=(sx * 20, S.Y_FRONT_AXLE, -430), rot=AXLE_Z, comment="Bolster lower beam lock pin")
+    frame.add("32523", Color.GREEN, pos=(0, S.Y_RAIL_LOW + 20, -420), rot=BEAM_X_HOLES_Z, comment="Green front bolster upper tie 3L")
+    frame.add("32523", Color.GREEN, pos=(0, S.Y_FRONT_AXLE, -420), rot=BEAM_X_HOLES_Z, comment="Green front axle pivot bolster 3L")
+    # Forward-facing Green front tow clevis at Z=-480 (socket at Z=-460) with snapped 43093 axle-pin + Red cap
+    frame.add("32013", Color.GREEN, pos=(0, S.Y_FRONT_AXLE, -480), rot=mat_mul(rot_y(180), rot_z(90)), comment="Green front tow clevis")
+    frame.add("43093", Color.BLUE, pos=(0, S.Y_FRONT_AXLE - 10, -480), rot=rot_z(-90), comment="Front tow snapped axle-pin")
+    frame.add("32123b", Color.RED, pos=(0, S.Y_FRONT_AXLE - 15, -480), rot=GEAR_Y, comment="Front tow pin red cap")
 
     # Open, Lightweight Rear Hitch Support Tower (slim 7L Green beams at X = ±40, Z = +80)
     for sx in (-1, 1):
@@ -276,21 +285,24 @@ def build_chassis_submodels(
     # =========================================================================
     front_axle = proj.submodel("front_axle_beam", "Slim Green Cast-Iron Pendular Front Axle Beam")
     subs["front_axle_beam"] = front_axle
-    # Main 9L Green girder (BEAM_X_HOLES_Z) at local Z = -20 (world Z = -420, directly behind Z=-440 3700 bolster!)
-    # Real 3L pendular pivot axle (4519: world Z=-460..-400) runs through 3713 (-400) -> 40490 (-420) -> 3700 bolster (-440) -> 32013 socket (-460), 20 LDU clear behind tow pin (-480)!
-    front_axle.add("40490", Color.GREEN, pos=(0, 0, -20), rot=BEAM_X_HOLES_Z, comment="Green front axle main 9L girder")
-    front_axle.add("4519", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, -30), rot=AXLE_Z, comment="Front axle pendular 3L pivot axle")
-    front_axle.add("3713", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 0), rot=GEAR_Z, comment="Pivot axle rear retainer bush")
+    # Main 9L Green girder (BEAM_X_HOLES_Z) at local Z = +20 (world Z = -380 -> 60 LDU clear behind Z=-440 L-beams & 40 LDU behind Z=-420 bolster!)
+    # Real 6L pendular pivot axle (3706: world Z=-470..-350) runs through:
+    #   32013 tow clevis (-460) -> 3713 (-440) -> 32523 bolster (-420) -> 3713 (-400) -> 40490 axle (-380) -> 3713 retainer (-360)!
+    front_axle.add("40490", Color.GREEN, pos=(0, 0, 20), rot=BEAM_X_HOLES_Z, comment="Green front axle main 9L girder")
+    front_axle.add("3706", Color.BLACK, pos=(0, 0, -10), rot=AXLE_Z, comment="Front axle pendular 6L pivot axle")
+    front_axle.add("3713", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, -40), rot=GEAR_Z, comment="Pivot axle front spacer bush")
+    front_axle.add("3713", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 0), rot=GEAR_Z, comment="Pivot axle center spacer bush")
+    front_axle.add("3713", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 40), rot=GEAR_Z, comment="Pivot axle rear retainer bush")
 
-    # Widened upper (slim 32017 5L thin at Y=-18 -> 5 LDU clear under drag-link 31794 & 2 LDU clear above 15100 collar!) & lower (32316 5L at Y=+20) kingpin clevis ears!
+    # Widened upper (slim 32017 5L thin at Y=-20 -> 2 LDU clear above wheel hub & 11 LDU clear under steering arm!) & lower (32316 5L at Y=+20) kingpin clevis ears!
     for sx in (-1, 1):
-        front_axle.add("32017", Color.DARK_BLUISH_GRAY, pos=(sx * 80, -18, 0), rot=rot_y(90), comment="DBG upper kingpin clevis ear 5L thin")
+        front_axle.add("32017", Color.DARK_BLUISH_GRAY, pos=(sx * 80, -20, 0), rot=rot_y(90), comment="DBG upper kingpin clevis ear 5L thin")
         front_axle.add("32316", Color.GREEN, pos=(sx * 80, 20, 0), rot=BEAM_X_HOLES_Y, comment="Green lower kingpin clevis ear 5L")
         front_axle.add("15100", Color.BLACK, pos=(sx * 40, 0, 0), rot=PIN15100_NY_HZ, comment="Upper clevis ear perp coupler")
-        front_axle.add("2780", Color.BLACK, pos=(sx * 40, 0, -10), rot=AXLE_Z, comment="Upper clevis ear lock pin")
+        front_axle.add("2780", Color.BLACK, pos=(sx * 40, 0, 10), rot=AXLE_Z, comment="Upper clevis ear lock pin")
         front_axle.add("15100", Color.BLACK, pos=(sx * 60, 0, 0), rot=PIN15100_PY_HZ, comment="Lower clevis ear perp coupler")
-        front_axle.add("2780", Color.BLACK, pos=(sx * 60, 0, -10), rot=AXLE_Z, comment="Lower clevis ear lock pin")
-        # 3L Black friction pin (6558) + 1L Black pin spacer (18654) lock upper clevis (-18) & lower clevis (+20) flush with ZERO drag-link clash!
+        front_axle.add("2780", Color.BLACK, pos=(sx * 60, 0, 10), rot=AXLE_Z, comment="Lower clevis ear lock pin")
+        # 3L Black friction pin (6558) + 1L Black pin spacer (18654) lock upper clevis (-20) & lower clevis (+20) flush with ZERO drag-link clash!
         front_axle.add("6558", Color.BLACK, pos=(sx * 100, 0, 0), rot=AXLE_Y, comment="Outer clevis 3L vertical lock pin")
         front_axle.add("18654", Color.BLACK, pos=(sx * 100, 0, 0), rot=IDENTITY, comment="Outer clevis 1L round spacer")
 
@@ -298,50 +310,48 @@ def build_chassis_submodels(
     for side, sx in (("left", -1), ("right", 1)):
         ksub = proj.submodel(f"front_knuckle_{side}", f"Steerable Front Knuckle, Option B Wheel & Mudguard ({side.title()})")
         subs[f"front_knuckle_{side}"] = ksub
-        # Vertical 7L LBG kingpin axle (44294: local Y = -100..+40) locked at top by axle-locked 60483 mudguard arm & at bottom by 32123b half-bush!
-        ksub.add("44294", Color.LIGHT_BLUISH_GRAY, pos=(0, -30, 0), rot=AXLE_Y, comment="Kingpin vertical 7L axle")
+        # Vertical 7L LBG kingpin axle (44294: local Y = -102..+38) locked at top by axle-locked 60483 mudguard arm & at bottom by 32123b half-bush!
+        ksub.add("44294", Color.LIGHT_BLUISH_GRAY, pos=(0, -32, 0), rot=AXLE_Y, comment="Kingpin vertical 7L axle")
         ksub.add("32123b", Color.LIGHT_BLUISH_GRAY, pos=(0, 35, 0), rot=GEAR_Y, comment="Kingpin lower retainer half-bush")
-        # 32039 at pos=(sx*20,0,0), rot=rot_y(90*sx)*rot_z(90):
-        #   - Thru-bush ((0,0,-20), X-axis) maps to (0,0,0) axis Y -> vertical kingpin passes straight through!
-        #   - Perpendicular socket ((0,0,0), Z-axis) sits at (sx*20,0,0) axis X -> outboard stub axle exits cleanly at X=sx*20!
-        ksub.add("32039", Color.DARK_BLUISH_GRAY, pos=(sx * 20, 0, 0), rot=mat_mul(rot_y(90 * sx), rot_z(90)), comment="Offset steering knuckle hub 32039")
-        # High-clearance rearward axle-locked Green tie-rod steering arm (6632 3L thin at local Y=-29, 3 LDU clear above upper clevis Y=-18!)
-        ksub.add("6632", Color.GREEN, pos=(0, -29, 0), rot=IDENTITY, comment="Axle-locked Green tie-rod steering arm 3L")
+        # Wheel hub at local Y=-4 -> exact world Y=-78.0 so R=78.3 front tires sit dead-level on Y=0.0!
+        ksub.add("32039", Color.DARK_BLUISH_GRAY, pos=(sx * 20, -4, 0), rot=mat_mul(rot_y(90 * sx), rot_z(90)), comment="Offset steering knuckle hub 32039")
+        # High-clearance rearward axle-locked Green tie-rod steering arm (6632 3L thin at local Y=-36 -> tie-rod sits 2 LDU clear above Z=-380 girder!)
+        ksub.add("6632", Color.GREEN, pos=(0, -36, 0), rot=IDENTITY, comment="Axle-locked Green tie-rod steering arm 3L")
 
-        # On LEFT knuckle ONLY (sx = -1): lateral INWARD 3L Green 6632 steering horn (X=-120..-80) at local Y=-54 (world -132)
-        # with vertical 2736 towball pointing DOWN to exact (-80, -114, -400) -> 6 LDU clear below 6632 AND 14 LDU above slim upper clevis!
+        # On LEFT knuckle ONLY (sx = -1): lateral INWARD 3L Green 6632 steering horn (X=-120..-80) at local Y=-58 (world -132)
+        # with vertical 2736 towball pointing DOWN to exact (-80, -114, -400) -> dead-level with Pitman towball!
         if sx < 0:
-            ksub.add("6632", Color.GREEN, pos=(0, -54, 0), rot=rot_y(90), comment="Left knuckle lateral inward steering horn 3L")
-            ksub.add("2736", Color.LIGHT_BLUISH_GRAY, pos=(40, -48, 0), rot=rot_z(-90), comment="Front steering horn vertical towball")
+            ksub.add("6632", Color.GREEN, pos=(0, -58, 0), rot=rot_y(90), comment="Left knuckle lateral inward steering horn 3L")
+            ksub.add("2736", Color.LIGHT_BLUISH_GRAY, pos=(40, -52, 0), rot=rot_z(-90), comment="Front steering horn vertical towball")
 
-        # Outboard 3L stub axle (4519: spans sx*10..sx*70 -> 10 LDU CLEAR of vertical kingpin!) + Option B front wheel at X=±170!
-        ksub.add("4519", Color.LIGHT_BLUISH_GRAY, pos=(sx * 40, 0, 0), rot=AXLE_X, comment="Front wheel outboard 3L stub axle")
+        # Outboard 3L stub axle (4519: spans sx*10..sx*70 -> 10 LDU CLEAR of vertical kingpin!) + Option B front wheel at X=±170, world Y=-78.0!
+        ksub.add("4519", Color.LIGHT_BLUISH_GRAY, pos=(sx * 40, -4, 0), rot=AXLE_X, comment="Front wheel outboard 3L stub axle")
         rim_rot = GEAR_X if sx > 0 else GEAR_NX
         w_off = sx * (S.X_FRONT_WHEEL - S.X_KINGPIN)  # sx * 50
-        ksub.add("86652", Color.RED, pos=(w_off, 0, 0), rot=rim_rot, comment="Bright Red 43.2x18 6-lug vintage front rim")
-        ksub.add("32019", Color.RUBBER_BLACK, pos=(w_off, 0, 0), rot=rim_rot, comment="Slim tall 62.4x20 vintage front rubber tire")
-        ksub.add("3713", Color.RED, pos=(w_off + sx * 22, 0, 0), rot=rim_rot, comment="Front red hub cap")
+        ksub.add("86652", Color.RED, pos=(w_off, -4, 0), rot=rim_rot, comment="Bright Red 43.2x18 6-lug vintage front rim")
+        ksub.add("32019", Color.RUBBER_BLACK, pos=(w_off, -4, 0), rot=rim_rot, comment="Slim tall 62.4x20 vintage front rubber tire")
+        ksub.add("3713", Color.RED, pos=(w_off + sx * 22, -4, 0), rot=rim_rot, comment="Front red hub cap")
 
         # PHYSICALLY AXLE-LOCKED Slim Curved Green Front Mini-Mudguard (60483 locks rigidly onto kingpin -> turns with wheel, ZERO free spin!)
-        ksub.add("60483", Color.GREEN, pos=(0, -90, 0), rot=rot_y(90 * sx), comment="Front mudguard axle-locked arm 2L")
-        ksub.add("4274", Color.LIGHT_BLUISH_GRAY, pos=(sx * 20, -100, 0), rot=rot_z(-90), comment="Mudguard mounting stud pin")
+        ksub.add("60483", Color.GREEN, pos=(0, -94, 0), rot=rot_y(90 * sx), comment="Front mudguard axle-locked arm 2L")
+        ksub.add("4274", Color.LIGHT_BLUISH_GRAY, pos=(sx * 20, -104, 0), rot=rot_z(-90), comment="Mudguard mounting stud pin")
         w_mud = sx * 50.0
-        # 3021 (2x3 at sx*40) bottom cell (sx*20, -100, 0) clicks DEAD-ON 4274 stud pin; 15068 crown clicks on outer 4 studs; 2540 hangs under rear studs!
-        ksub.add("3021", Color.GREEN, pos=(sx * 40, -108, 10), rot=IDENTITY, comment="Front mudguard top base 2x3")
-        ksub.add("15068", Color.GREEN, pos=(w_mud, -108, 10), rot=IDENTITY, comment="Slim curved Green front mudguard crown")
-        ksub.add("2540", Color.GREEN, pos=(w_mud, -100, 20), rot=rot_y(180), comment="Front mudguard rear hinge bar")
-        # 2540 bar centerline at (w_mud, -98.0, 40.0); twin 61252 clips at rot_x(-45) grip bar with 0.00 LDU error & seat 15068 rear lip flush!
+        # 3021 (2x3 at sx*40) bottom cell (sx*20, -104, 0) clicks DEAD-ON 4274 stud pin; 15068 crown clicks on outer 4 studs; 2540 hangs under rear studs!
+        ksub.add("3021", Color.GREEN, pos=(sx * 40, -112, 10), rot=IDENTITY, comment="Front mudguard top base 2x3")
+        ksub.add("15068", Color.GREEN, pos=(w_mud, -112, 10), rot=IDENTITY, comment="Slim curved Green front mudguard crown")
+        ksub.add("2540", Color.GREEN, pos=(w_mud, -104, 20), rot=rot_y(180), comment="Front mudguard rear hinge bar")
+        # 2540 bar centerline at (w_mud, -102.0, 40.0); twin 61252 clips at rot_x(-45) grip bar with 0.00 LDU error & seat 15068 rear lip flush!
         for xm in (40.0, 60.0):
-            ksub.add("61252", Color.GREEN, pos=(sx * xm, -85.272, 55.556), rot=rot_x(-45), comment="Front mudguard rear hinge clip")
-        ksub.add("15068", Color.GREEN, pos=(w_mud, -78.201, 62.627), rot=rot_x(-45), comment="Slim curved Green front mudguard rear lip")
+            ksub.add("61252", Color.GREEN, pos=(sx * xm, -89.272, 55.556), rot=rot_x(-45), comment="Front mudguard rear hinge clip")
+        ksub.add("15068", Color.GREEN, pos=(w_mud, -82.201, 62.627), rot=rot_x(-45), comment="Slim curved Green front mudguard rear lip")
 
-    # High-Clearance Single-Piece Rigid Rear Tie-Rod ("Spurstange", 13L DBG beam 41239 tucked at world Y=-92 behind front axle!)
+    # High-Clearance Single-Piece Rigid Rear Tie-Rod ("Spurstange", 13L DBG beam 41239 tucked cleanly above Z=-380 front axle!)
     tie_sub = proj.submodel("steering_tierod", "Rigid 13L High-Clearance Rear Steering Tie-Rod (Spurstange)")
     subs["steering_tierod"] = tie_sub
-    tie_sub.add("41239", Color.DARK_BLUISH_GRAY, pos=(0, -14, 0), rot=BEAM_X_HOLES_Y, comment="Rigid 13L steering tie-rod")
+    tie_sub.add("41239", Color.DARK_BLUISH_GRAY, pos=(0, -21, 0), rot=BEAM_X_HOLES_Y, comment="Rigid 13L steering tie-rod")
     for sx in (-1, 1):
-        # 3749 Tan frictionless axle-pin: pin half (+Y: -24..-4) snaps into 41239 tie-rod; axle half (-Y: -24..-44) grips 6632 steering arm!
-        tie_sub.add("3749", Color.TAN, pos=(sx * S.X_KINGPIN, -24, 0), rot=rot_z(-90), comment="Tie-rod kingpin frictionless axle-pin")
+        # 3749 Tan frictionless axle-pin: pin half (+Y: -31..-11) snaps into 41239 tie-rod; axle half (-Y: -31..-51) grips 6632 steering arm!
+        tie_sub.add("3749", Color.TAN, pos=(sx * S.X_KINGPIN, -31, 0), rot=rot_z(-90), comment="Tie-rod kingpin frictionless axle-pin")
 
     # EXPOSED LEFT-SIDE AXLE-LOCKED STEERING PITMAN ARM ("Lenkhebel") — pivots around X at (-62, -154, -140), 9 LDU clear of rails!
     pitman = proj.submodel("steering_pitman", "Axle-Locked Left-Side Steering Pitman Arm (Lenkhebel)")

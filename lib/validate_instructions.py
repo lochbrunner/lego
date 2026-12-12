@@ -115,6 +115,162 @@ def _count_components(
     return comps
 
 
+def _gen_so3_24() -> list[tuple[tuple[int, int, int], tuple[int, int, int], tuple[int, int, int]]]:
+    """All 24 proper 3D cube rotations (det = +1) for exact chirality / congruence checking."""
+    mats = []
+    axes = [(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)]
+    for r0 in axes:
+        for r1 in axes:
+            if r0[0] * r1[0] + r0[1] * r1[1] + r0[2] * r1[2] != 0:
+                continue
+            r2 = (
+                r0[1] * r1[2] - r0[2] * r1[1],
+                r0[2] * r1[0] - r0[0] * r1[2],
+                r0[0] * r1[1] - r0[1] * r1[0],
+            )
+            mats.append((r0, r1, r2))
+    return mats
+
+
+_SO3_24 = _gen_so3_24()
+
+
+def _cam_angle_deg(cam1: tuple[float, float], cam2: tuple[float, float]) -> float:
+    """Exact 3D angular separation (degrees) between two (az, el) camera directions."""
+    az1, el1 = math.radians(cam1[0]), math.radians(cam1[1])
+    az2, el2 = math.radians(cam2[0]), math.radians(cam2[1])
+    v1 = (math.cos(el1) * math.sin(az1), math.sin(el1), math.cos(el1) * math.cos(az1))
+    v2 = (math.cos(el2) * math.sin(az2), math.sin(el2), math.cos(el2) * math.cos(az2))
+    dot = max(-1.0, min(1.0, v1[0] * v2[0] + v1[1] * v2[1] + v1[2] * v2[2]))
+    return math.degrees(math.acos(dot))
+
+
+def _part_feature_offset_world(p: vc.PlacedPart) -> vc.Vec3:
+    """Intrinsic orientation-breaking feature vector (in world LDU) for asymmetric parts (pins/studs/holes/clips)."""
+    pts: list[vc.Vec3] = []
+    studs, holes = vc.get_part_ports(p.part)
+    for st in studs:
+        pts.append((st.pos[0] + 6.0 * st.up[0], st.pos[1] + 6.0 * st.up[1], st.pos[2] + 6.0 * st.up[2]))
+    for h in holes:
+        pts.append(((h.p0[0] + h.p1[0]) * 0.5, (h.p0[1] + h.p1[1]) * 0.5, (h.p0[2] + h.p1[2]) * 0.5))
+    for seg in vc.PIN_SEGMENTS.get(p.part, ()):
+        pts.append(seg[0])
+    if p.part in vc.AXLE_SEGMENTS:
+        a0, a1 = vc.AXLE_SEGMENTS[p.part]
+        pts.append(((a0[0] + a1[0]) * 0.5, (a0[1] + a1[1]) * 0.5, (a0[2] + a1[2]) * 0.5))
+    for cj in vc.CLIP_JAWS.get(p.part, ()):
+        pts.append(cj[0])
+    if not pts:
+        return (0.0, 0.0, 0.0)
+    n = float(len(pts))
+    lx = sum(v[0] for v in pts) / n
+    ly = sum(v[1] for v in pts) / n
+    lz = sum(v[2] for v in pts) / n
+    return vc.m_vec(p.rot, (lx, ly, lz))
+
+
+def _count_congruent_copies(
+    parts: list[vc.PlacedPart],
+    template_ids: set[int],
+    pool_ids: set[int],
+    *,
+    tol: float = 2.8,
+) -> tuple[int, bool]:
+    """Count how many disjoint rigid SO(3) (det=+1) congruent copies of `template_ids` exist inside `pool_ids`.
+
+    Also returns `has_mirror_match` (True if an improper reflection det=-1 matches when SO(3) fails),
+    distinguishing genuine identical `2×` Baugruppen from chirally mirrored Left/Right pairs!
+    """
+    if not template_ids or not pool_ids:
+        return 0, False
+    tpl = [parts[i] for i in sorted(template_ids)]
+    # Prefer an anchor with non-zero feature offset (breaks axial symmetry for exact q0.rot * anchor.rot^T candidate!)
+    feat_cache = {i: _part_feature_offset_world(parts[i]) for i in (template_ids | pool_ids)}
+    tpl_sorted = sorted(tpl, key=lambda tp: -(feat_cache[tp.idx][0]**2 + feat_cache[tp.idx][1]**2 + feat_cache[tp.idx][2]**2))
+    anchor = tpl_sorted[0]
+
+    def _try_match(
+        rots: list[tuple[tuple[float, float, float], tuple[float, float, float], tuple[float, float, float]]],
+        avail: set[int],
+        include_exact_rel: bool = True,
+    ) -> set[int] | None:
+        cand_rots: list[tuple[tuple[float, float, float], tuple[float, float, float], tuple[float, float, float]]] = list(rots)
+        if include_exact_rel:
+            seen_keys: set[tuple[int, ...]] = {
+                tuple(int(round(v * 100)) for row in R for v in row) for R in cand_rots
+            }
+            for tp in tpl_sorted:
+                t_rot_t = vc.m_T(tp.rot)
+                for qi in avail:
+                    qp = parts[qi]
+                    if qp.part != tp.part or qp.color != tp.color:
+                        continue
+                    r_exact = vc.m_mul(qp.rot, t_rot_t)
+                    key = tuple(int(round(v * 100)) for row in r_exact for v in row)
+                    if key not in seen_keys:
+                        seen_keys.add(key)
+                        cand_rots.insert(0, r_exact)
+        cands = [i for i in avail if parts[i].part == anchor.part and parts[i].color == anchor.color]
+        for q0_idx in cands:
+            q0 = parts[q0_idx]
+            for R in cand_rots:
+                matched: set[int] = set()
+                ok = True
+                for tp in tpl:
+                    dp = (tp.pos[0] - anchor.pos[0], tp.pos[1] - anchor.pos[1], tp.pos[2] - anchor.pos[2])
+                    rdp = (
+                        R[0][0] * dp[0] + R[0][1] * dp[1] + R[0][2] * dp[2],
+                        R[1][0] * dp[0] + R[1][1] * dp[1] + R[1][2] * dp[2],
+                        R[2][0] * dp[0] + R[2][1] * dp[1] + R[2][2] * dp[2],
+                    )
+                    tgt = (q0.pos[0] + rdp[0], q0.pos[1] + rdp[1], q0.pos[2] + rdp[2])
+                    tf = feat_cache[tp.idx]
+                    rtf = (
+                        R[0][0] * tf[0] + R[0][1] * tf[1] + R[0][2] * tf[2],
+                        R[1][0] * tf[0] + R[1][1] * tf[1] + R[1][2] * tf[2],
+                        R[2][0] * tf[0] + R[2][1] * tf[1] + R[2][2] * tf[2],
+                    )
+                    best_q: int | None = None
+                    best_d = tol
+                    for qi in avail:
+                        if qi in matched:
+                            continue
+                        qp = parts[qi]
+                        if qp.part != tp.part or qp.color != tp.color:
+                            continue
+                        d = math.dist(tgt, qp.pos)
+                        if d > best_d:
+                            continue
+                        qf = feat_cache[qi]
+                        if math.dist(rtf, qf) > tol + 1.5:
+                            continue
+                        best_d = d
+                        best_q = qi
+                    if best_q is None:
+                        ok = False
+                        break
+                    matched.add(best_q)
+                if ok and len(matched) == len(tpl):
+                    return matched
+        return None
+
+    avail = set(pool_ids)
+    copies = 0
+    while True:
+        m = _try_match(_SO3_24, avail, include_exact_rel=True)
+        if m is None:
+            break
+        copies += 1
+        avail -= m
+
+    has_mirror = False
+    if copies == 0 and avail:
+        # Test improper O(3) reflections (negate X of all 24 SO(3) rotations -> det = -1)
+        mirrors = [((-r0[0], -r0[1], -r0[2]), r1, r2) for r0, r1, r2 in _SO3_24]
+        has_mirror = _try_match(mirrors, avail, include_exact_rel=False) is not None
+    return copies, has_mirror
+
+
 def _part_world_aabb(p: vc.PlacedPart) -> tuple[float, float, float, float, float, float]:
     bb = ldraw_part_bbox(p.part)
     if bb is None:
@@ -649,9 +805,24 @@ def validate_instruction_books(
 
             subspecs = tuple(getattr(st, "substeps", ()) or ())
             ss_all_ids: set[int] = set()
+            ss_groups: list[tuple[set[int], int]] = []
             ss_cum_ids: set[int] = set()
+            cur_grp_qty = 1
             for ss_i, ss in enumerate(subspecs, start=1):
                 report.substeps_checked += 1
+                is_reset = bool(ss_i > 1 and getattr(ss, "reset_substeps", False))
+                if is_reset:
+                    ss_groups.append((set(ss_cum_ids), cur_grp_qty))
+                    ss_cum_ids = set()
+                    cur_grp_qty = 1
+                cur_grp_qty = max(cur_grp_qty, int(getattr(ss, "qty", 1) or 1))
+                if auto_de and getattr(ss, "label", "") and not getattr(ss, "label_de", ""):
+                    report.findings.append(
+                        InstructionFinding(
+                            "ERROR", "MISSING_DE_TEXT", bid, sid,
+                            f"Step {s_idx} ({sid}) sub{ss_i} has label '{ss.label}' without label_de!",
+                        )
+                    )
                 new_ss = _collect_ids(ss.slices, sid, f"step {s_idx} ({sid}) sub{ss_i}")
                 ss_cum_ids |= new_ss
                 ss_all_ids |= new_ss
@@ -664,11 +835,65 @@ def validate_instruction_books(
                             f"Step {s_idx} ({sid}) sub{ss_i}: {len(comps)} disconnected islands (floating: {sample})",
                         )
                     )
+            if subspecs:
+                ss_groups.append((set(ss_cum_ids), cur_grp_qty))
 
             main_new_ids = _collect_ids(st.slices, sid, f"step {s_idx} ({sid})")
             all_new = ss_all_ids | main_new_ids
             combines = tuple(getattr(st, "combines", ()) or ())
             subassembly = str(getattr(st, "subassembly", "") or "")
+
+            # Chirality & congruence audit for callout_qty > 1 and per-group qty > 1 (catches false "2×" on mirrored L/R pairs!)
+            callout_qty = int(getattr(st, "callout_qty", 1) or 1)
+            has_grp_qty = any(gq > 1 for _, gq in ss_groups)
+            if subspecs and has_grp_qty:
+                rem_pool = set(main_new_ids)
+                for g_i, (g_ids, gq) in enumerate(ss_groups, start=1):
+                    if gq > 1 and g_ids:
+                        found, is_mirror = _count_congruent_copies(parts, g_ids, rem_pool)
+                        if found < gq - 1:
+                            hint = " — pair is chirally MIRRORED (use separate Left/Right Baugruppen with reset_substeps=True!)" if is_mirror else ""
+                            report.findings.append(
+                                InstructionFinding(
+                                    "ERROR", "MIRRORED_CALLOUT_QTY2", bid, sid,
+                                    f"Step {s_idx} ({sid}) Baugruppe #{g_i} claims qty={gq}× but found only {found} rigid SO(3) congruent extra copy(ies) (need {gq - 1}){hint}",
+                                )
+                            )
+            elif subspecs and callout_qty > 1 and ss_all_ids:
+                found, is_mirror = _count_congruent_copies(parts, ss_all_ids, main_new_ids)
+                if found < callout_qty - 1:
+                    hint = " — Left & Right modules are chirally MIRRORED (remove callout_qty=2 and show both L & R Baugruppen with reset_substeps=True!)" if is_mirror else ""
+                    report.findings.append(
+                        InstructionFinding(
+                            "ERROR", "MIRRORED_CALLOUT_QTY2", bid, sid,
+                            f"Step {s_idx} ({sid}) claims callout_qty={callout_qty}× but found only {found} rigid SO(3) congruent extra copy(ies) (need {callout_qty - 1}){hint}",
+                        )
+                    )
+
+            # Secondary viewpoint diversity audit: catch detail_cam / alt_cam angles that duplicate the main camera without real zoom or X-Ray ghosting
+            main_cam = (float(st.cam_az), float(st.cam_el))
+            alt_cam = getattr(st, "alt_cam", None)
+            if alt_cam is not None:
+                ang = _cam_angle_deg(main_cam, (float(alt_cam[0]), float(alt_cam[1])))
+                alt_z = float(getattr(st, "alt_zoom", 1.0) or 1.0)
+                if ang < 24.0 and not getattr(st, "alt_focus_new", False) and not getattr(st, "alt_ghost_existing", False) and alt_z < 1.25:
+                    report.findings.append(
+                        InstructionFinding(
+                            "WARN", "REDUNDANT_SECONDARY_VIEW", bid, sid,
+                            f"Step {s_idx} ({sid}) alt_cam {alt_cam} is only {ang:.1f}° from main cam {main_cam} — rotate meaningfully or drop alt_cam!",
+                        )
+                    )
+            detail_cam = getattr(st, "detail_cam", None)
+            if detail_cam is not None:
+                ang = _cam_angle_deg(main_cam, (float(detail_cam[0]), float(detail_cam[1])))
+                det_z = float(getattr(st, "detail_zoom", 1.0) or 1.0)
+                if ang < 18.0 and not getattr(st, "detail_ghost_existing", False) and det_z < 1.25:
+                    report.findings.append(
+                        InstructionFinding(
+                            "WARN", "REDUNDANT_SECONDARY_VIEW", bid, sid,
+                            f"Step {s_idx} ({sid}) detail_cam {detail_cam} is only {ang:.1f}° from main cam {main_cam} (zoom={det_z:.2f}, no ghosting) — rotate meaningfully, enable detail_ghost_existing=True, or drop!",
+                        )
+                    )
 
             # Step granularity checks
             if len(all_new) == 1 and not combines:
@@ -687,7 +912,7 @@ def validate_instruction_books(
                     )
                 )
 
-            # Optional 2-stage trapped pre-assembly insertion check (on combines & inline Baugruppen)
+            # Optional 2-stage trapped pre-assembly insertion check (on combines & each inline Baugruppe group)
             if (check_insertion or strict_insertion) and not subassembly and main_vis:
                 sev = "ERROR" if strict_insertion else "WARN"
                 for cid in combines:
@@ -703,18 +928,19 @@ def validate_instruction_books(
                                     f"Step {s_idx} ({sid}) combines '{cid}' which cannot rigidly insert into prior build: {msg_ins}",
                                 )
                             )
-                if ss_all_ids:
-                    ok_ins, msg_ins = can_rigidly_insert_2stage(
-                        parts, rep.edges, ss_all_ids, main_vis,
-                        inspector_bin=inspector_bin, parts_dir=pdir,
-                    )
-                    if not ok_ins:
-                        report.findings.append(
-                            InstructionFinding(
-                                sev, "TRAPPED_PREASSEMBLY", bid, sid,
-                                f"Step {s_idx} ({sid}) inline Baugruppe substeps cannot rigidly insert into prior build: {msg_ins}",
-                            )
+                for g_i, (g_ids, _) in enumerate(ss_groups, start=1):
+                    if g_ids:
+                        ok_ins, msg_ins = can_rigidly_insert_2stage(
+                            parts, rep.edges, g_ids, main_vis,
+                            inspector_bin=inspector_bin, parts_dir=pdir,
                         )
+                        if not ok_ins:
+                            report.findings.append(
+                                InstructionFinding(
+                                    sev, "TRAPPED_PREASSEMBLY", bid, sid,
+                                    f"Step {s_idx} ({sid}) inline Baugruppe #{g_i} cannot rigidly insert into prior build: {msg_ins}",
+                                )
+                            )
 
             # Advance visibility & verify 1 connected component
             if subassembly:
