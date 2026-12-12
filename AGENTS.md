@@ -23,22 +23,26 @@ Guidance for designing, validating, documenting, and publishing programmatic LDr
 - **How to spot:** `lib/validate_connections.py` checks exact extracted LDraw studs, pin holes, axle holes, clips, and sockets (`PIN_EMPTY_SEGMENT`, `STUD_CLASH`, `CLIP_EMPTY`).
 
 ### 2.2 Rigid Mounts, Load-Bearing Trusses & Intentional Pivots (No Unintended Rotation)
-- **Failure mode:** Mounting a structural bracket, fender, frame section, or sub-assembly on a single frictionless pin (`3673`, `32556`, `4274`)—or hanging a heavy axle bolster / suspension mount on single-stud tension, 1-stud jumper plates, or thin cantilevered plates—causes the assembly to flop, swivel, or snap off under load.
+- **Failure mode:** Mounting a structural bracket, fender, frame section, or sub-assembly on a single frictionless pin (`3673`, `32556`, `4274`)—or hanging a heavy axle bolster, mower mount, rear fender, drawbar splice, or cowl/hood bridge on a single friction pin, a colinear 2-pin hinge line, narrow 1-stud jumper throats, or thin cantilevered plates—causes the assembly to flop, swivel, twist, or peel off under real operating or gravity loads.
 - **How to avoid:**
-  - Lock every rigid same-submodel joint with **at least 2 separated pins**, an **axle-hole (`+` cross)**, or **multi-stud clamping**.
-  - Support load-bearing axles, bolsters, and heavy chassis joints with **pure-Technic double-shear box trusses** (twin vertical L-beams/frames cross-braced with Technic beams and pinned in double shear with `>= 4` friction pins across both chassis rails) rather than relying on stud pull-out tension.
+  - Lock every rigid same-submodel load-bearing joint with **at least 2 non-colinear separated pins** (or double/triple-shear cheek plates across a 3L `6558` pin), an **axle-hole (`+` cross)** (`22961`, `32140`, `32184`), or **multi-stud wide-span clamping** (`>= 3` studs / `>= 40 LDU` peel span). Lightweight cosmetic trim (headlights, footplates, exhaust stacks, small gauges) does not need over-engineering.
+  - Support load-bearing axles, bolsters, mower hitches, and heavy chassis joints with **pure-Technic double-shear box trusses** (twin vertical L-beams/frames cross-braced with Technic beams and pinned in double/triple shear across both chassis rails) rather than relying on stud pull-out tension or single-pin cantilevers.
+  - Never leave a 1L pin segment (`20 LDU`) underfilled by a single half-thickness thin beam (`10 LDU`, e.g., `32017`) where vertical wiggle can occur—double-stack thin beams or fill the full `20 LDU` segment flush.
   - Reserve frictionless pins (`3673`, `32556`, `4274`) strictly for intentional **cross-submodel** kinematic hinges, cranks, rollers, and linkages. Use friction pins (`2780`, `6558`, `89678`) for rigid attachments.
   - Never insert two pins into the same pin-hole cavity (`DOUBLE_PIN_HOLE`).
-- **How to spot:** `tools/lego-check` (`lego-check shake <model.mpd> --rig <rig.json>`) runs a **6-DOF screw-twist structural tree-shaker** (connector-pin projection + pairwise 6×6 + triangle 12×12 + global Block-Jacobi PCGLS nullspace contraction) that exposes undeclared `Disconnected`, `LooseSlide`, `LooseFreeSpin`, `SwivelRisk`, and `WeakStudTension` clusters—even across non-clamping `GEAR_MESH` or piston-bore links. `lib/validate_connections.py` / `lego-check check` also flags same-submodel frictionless-pin bridges as hard `ERROR` (`FRICTIONLESS_PIN_FREE_SPIN`); run with `--strict-rigidity` to surface single-half-pin stud mounts (`SINGLE_HALF_PIN_STUD_MOUNT`) and large single-friction-pin swivel risks (`SINGLE_PIN_SWIVEL_RISK`).
+- **How to spot:**
+  - `tools/bin/lego-check shake <model.mpd> --rig <rig.json>` runs a **6-DOF screw-twist structural tree-shaker** that exposes undeclared `Disconnected`, `LooseSlide`, `LooseFreeSpin`, `SwivelRisk`, and `WeakStudTension` clusters—even across non-clamping `GEAR_MESH` or piston-bore links.
+  - `tools/bin/lego-check stability <model.mpd> --rig <rig.json>` runs **force-weighted structural stability analysis**, ignoring lightweight decorative parts while flagging `PIN_SEGMENT_UNDERFILLED`, `ZERO_FRICTION_SWIVEL`, `SINGLE_PIN_OVERLOAD` / `SINGLE_PIN_LOW_MARGIN` (torque vs LEGO friction-pin holding capacity), `COLINEAR_PIN_HINGE` (all chassis pins on one line with a cantilevered mass), and `STUD_THROAT_PEEL` (narrow stud throat carrying high peel moment).
+  - `lib/validate_connections.py` / `lego-check check` also flags same-submodel frictionless-pin bridges as hard `ERROR` (`FRICTIONLESS_PIN_FREE_SPIN`); run with `--strict-rigidity` to surface single-half-pin stud mounts (`SINGLE_HALF_PIN_STUD_MOUNT`) and large single-friction-pin swivel risks (`SINGLE_PIN_SWIVEL_RISK`).
 
 ### 2.3 Axial Retention & Enclosed Sliding Guides on Every Shaft, Wheel, Gear, Lever & Reciprocating Blade
-- **Failure mode:** A plain Technic axle seated through a round pin hole has zero axial friction—wheels, rotors, gears, and pivoting arms slide straight off the axle in real life. Likewise, a reciprocating blade, sliding rail, or oscillating bar resting loosely on a flat track will drop straight off when folded upright or tilted.
+- **Failure mode:** A plain Technic axle seated through a round pin hole has zero axial friction—wheels, rotors, gears, and pivoting arms slide straight off the axle in real life. Even with retainers on both ends, leaving a large axial gap (`>= 10 LDU`) between retainers and bearings lets geared shafts, steering pitman axles, columns, and wheelsets walk sideways out of gear mesh or rattle visibly. Likewise, a reciprocating blade, sliding rail, or oscillating bar resting loosely on a flat track will drop straight off when folded upright or tilted.
 - **How to avoid:**
   - Never leave a rotating wheel, gear, or arm on an open-ended axle outside its retainers.
-  - Use a snapped axle-pin (`3749` / `43093`), sandwich every rotating part between two axle-gripping retainers (`32123b` half-bush, `3713` bush, gear, or axle-locked beam) on **both** sides of the round bearing, or cap a 3L pin flush inside a `18654` round connector.
+  - Use a snapped axle-pin (`3749` / `43093`), sandwich every rotating shaft **flush** between two axle-gripping retainers (`32123b` half-bush, `3713` bush, gear, or axle-locked beam) tightly against its round bearing walls (`<= 5 LDU` axial play), or cap a 3L pin flush inside a `18654` round connector.
   - Enclose every reciprocating or sliding bar/blade inside a **multi-sided smooth track or keeper clasp** (e.g., tiled channel guides or flip-up bar-and-clip keepers) at `>= 2` spaced locations along its travel, maintaining positive smooth air clearance (`>= 2–4 LDU`) across the entire stroke **and** fold/tilt envelope so it glides freely without ever falling off.
   - Tag intentional sliding/telescoping hydraulic rams with `"telescoping"` or `"piston rod"` in the part comment so they are explicitly distinguished from accidental unretained axles.
-- **How to spot:** `lib/validate_connections.py` Section 7c (`AXLE_NO_RETENTION`, `AXLE_ONE_SIDED_SLIP`, `AXLE_UNRETAINED_END`) plus full-DOF sweep + visual inspection of gravity retention in folded/tilted poses.
+- **How to spot:** `lib/validate_connections.py` Section 7c (`AXLE_NO_RETENTION`, `AXLE_ONE_SIDED_SLIP`, `AXLE_UNRETAINED_END`), `tools/bin/lego-check stability` (`AXLE_EXCESSIVE_PLAY`), plus full-DOF sweep + visual inspection of gravity retention in folded/tilted poses.
 
 ### 2.4 Structural Continuity & Seam Bridging
 - **Failure mode:** Adjacent plates or beams placed edge-to-edge without an overlapping spanning plate/beam split cleanly apart under gravity, or upper/lower rails flex without vertical ties at both ends.
@@ -128,11 +132,12 @@ Guidance for designing, validating, documenting, and publishing programmatic LDr
 Run these checks progressively during development and **always** before committing or pushing:
 
 ```bash
-# 1. Fast inner-loop during modeling (rebuild + strict BOM + buildability + DRC + rest 3D clashes + 6-DOF tree-shake)
+# 1. Fast inner-loop during modeling (rebuild + strict BOM + buildability + DRC + rest 3D clashes + 6-DOF tree-shake + stability)
 python3 scripts/verify_all.py --fast
 
-# 2. Fast Rust 6-DOF structural tree-shaker & targeted kinematic DOF collision sweep (<0.5s per slider!)
+# 2. Fast Rust 6-DOF structural tree-shaker, force-weighted stability audit & targeted DOF collision sweep (<0.5s!)
 tools/bin/lego-check shake <model>.mpd --rig <rig.json> --verbose
+tools/bin/lego-check stability <model>.mpd --rig <rig.json> --verbose
 tools/bin/lego-check sweep <model>.mpd --rig <rig.json> --collide --dof <slider_id>
 tools/bin/lego-check check <model>.mpd --collide --strict-rigidity --verbose
 
@@ -153,10 +158,10 @@ python3 scripts/verify_all.py
 
 ### Mandatory Visual Self-Review Checklist
 Automated geometry checks catch structural and collision errors, but **never declare a model or manual finished without visually inspecting** rendered contact sheets (`/tmp/audit_sheet.png`) and sampled A4 manual pages (`/tmp/manual_qa/*.png`):
-1. **Assemblability:** Can a real builder assemble each step with fingers in the order shown, or must parts be assembled inside an open frame first?
+1. **Assemblability:** Can a real builder assemble each step with fingers in the order shown, or must parts be assembled inside an open frame first (e.g., mounting rear fenders before massive rear tires)?
 2. **Visibility & X-Ray Clarity:** Is every single newly added piece clearly visible (never buried beneath top tiles or blocked by chassis beams) in at least one view (main, `substep`, `alt_cam`, or X-Ray `detail_cam`)?
 3. **Secondary-View Value & Chirality:** Does every `detail_cam`/`alt_cam` show a genuinely different, zoomed, unobstructed view covering the new assembly and its joints, and are mirrored L/R Baugruppen shown separately rather than labeled `2×`?
-4. **Rigidity & Retention:** Does every load-bearing mount use double-shear Technic trusses (zero weak stud tension), and does every rotating or reciprocating element stay captured without slipping off or falling out when tilted/folded?
+4. **Rigidity, Axial Play & Retention:** Does every high-force load-bearing mount use double/triple-shear Technic trusses (zero single-pin swivel, zero colinear hinge peel, zero underfilled thin-beam pins), and does every rotating or reciprocating element stay flush-captured (`<= 5 LDU` axial play) without slipping off or falling out when tilted/folded?
 5. **Clarity & Arrow Hygiene:** Are axles, bars, beams, gears, and long plates immediately identifiable via length/size badges and large countable thumbnails, and is every insertion arrow unambiguous?
 6. **Framing & Layout:** Are backgrounds pure white, subjects well-framed without clipping, and A4 pages balanced with zero text/card overflow?
 7. **Mechanism Realism:** At extreme DOF poses (steering lock, lift, fold, tip, crank rotation), do linkages, U-joints, and clearances look clean and physically plausible?

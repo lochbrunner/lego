@@ -5,6 +5,7 @@ mod math;
 mod mesh;
 mod rig;
 mod shake;
+mod stability;
 
 use std::collections::HashSet;
 use std::env;
@@ -21,6 +22,7 @@ use ldraw::{MpdDoc, PlacedPart, PortDb};
 use mesh::{collide_parts, run_inspector_scene, MeshDb};
 use rig::{build_dof_sweep_poses, RigDef, RigScene};
 use shake::{extract_declared_mobile_submodels, run_tree_shake, ClusterStatus};
+use stability::run_stability_audit;
 
 fn default_ldraw_dir() -> PathBuf {
     if let Ok(v) = env::var("LDRAW_DIR") {
@@ -66,9 +68,10 @@ fn default_parts_dir() -> PathBuf {
 
 fn print_usage() {
     eprintln!(
-        "lego-check — Fast Rust 6-DOF LEGO structural tree-shaker, kinematic DOF sweeper & 3D mesh collider\n\n\
+        "lego-check — Fast Rust 6-DOF LEGO structural tree-shaker, force-weighted stability auditor, DOF sweeper & 3D collider\n\n\
          Usage:\n  \
            lego-check shake <model.mpd>... [--rig <rig.json>] [--ldraw-dir <dir>] [--ports <json>] [--strict] [--verbose] [--json]\n  \
+           lego-check stability <model.mpd>... [--rig <rig.json>] [--ldraw-dir <dir>] [--ports <json>] [--strict] [--verbose] [--json]\n  \
            lego-check check <model.mpd>... [--collide] [--parts-dir <dir>] [--inset <ldu>] [--ldraw-dir <dir>] [--ports <json>] [--strict-rigidity] [--verbose]\n  \
            lego-check sweep <model.mpd> --rig <rig.json> [--collide] [--shake] [--dof <id>]... [--parts-dir <dir>] [--inset <ldu>] [--ldraw-dir <dir>] [--ports <json>] [--strict-rigidity]\n  \
            lego-check shake-steps <model.mpd> --steps <steps.json> [--ldraw-dir <dir>] [--ports <json>]\n  \
@@ -1013,6 +1016,180 @@ fn cmd_inspect(args: &[String]) -> ExitCode {
     }
 }
 
+/// Force- & torque-weighted structural stability, pin-slop & axial-play audit:
+/// `lego-check stability <model.mpd>... [--rig <rig.json>] [--strict] [--verbose] [--json]`
+fn cmd_stability(args: &[String]) -> ExitCode {
+    let mut models: Vec<PathBuf> = Vec::new();
+    let mut rig_path: Option<PathBuf> = None;
+    let mut ldraw_dir = default_ldraw_dir();
+    let mut ports_path = default_ports_path();
+    let mut strict = false;
+    let mut verbose = false;
+    let mut json_out = false;
+
+    let mut i = 0;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--rig" if i + 1 < args.len() => {
+                rig_path = Some(PathBuf::from(&args[i + 1]));
+                i += 2;
+            }
+            "--ldraw-dir" if i + 1 < args.len() => {
+                ldraw_dir = PathBuf::from(&args[i + 1]);
+                i += 2;
+            }
+            "--ports" if i + 1 < args.len() => {
+                ports_path = PathBuf::from(&args[i + 1]);
+                i += 2;
+            }
+            "--strict" => {
+                strict = true;
+                i += 1;
+            }
+            "--verbose" | "-v" => {
+                verbose = true;
+                i += 1;
+            }
+            "--json" => {
+                json_out = true;
+                i += 1;
+            }
+            s if s.starts_with('-') => {
+                eprintln!("Unknown option: {}", s);
+                return ExitCode::from(2);
+            }
+            s => {
+                models.push(PathBuf::from(s));
+                i += 1;
+            }
+        }
+    }
+
+    if models.is_empty() {
+        print_usage();
+        return ExitCode::from(2);
+    }
+
+    let db = match PortDb::load(&ports_path, ldraw_dir) {
+        Ok(d) => d,
+        Err(e) => {
+            eprintln!("ERROR: {}", e);
+            return ExitCode::from(1);
+        }
+    };
+
+    let declared_mobile: Option<HashSet<String>> = match rig_path {
+        Some(ref rp) => match fs::read_to_string(rp).and_then(|s| {
+            parse_json(&s).map_err(|e| std::io::Error::new(std::io::ErrorKind::InvalidData, e))
+        }) {
+            Ok(jv) => Some(extract_declared_mobile_submodels(&jv)),
+            Err(e) => {
+                eprintln!("ERROR reading rig {}: {}", rp.display(), e);
+                return ExitCode::from(1);
+            }
+        },
+        None => None,
+    };
+
+    let mut total_errs = 0usize;
+    let mut total_warns = 0usize;
+    let mut json_entries: Vec<String> = Vec::new();
+
+    for mpath in &models {
+        let t0 = Instant::now();
+        let doc = match MpdDoc::parse_file(mpath) {
+            Ok(d) => d,
+            Err(e) => {
+                eprintln!("ERROR: {}", e);
+                return ExitCode::from(1);
+            }
+        };
+        let parts = doc.flatten();
+        let mname = mpath
+            .file_name()
+            .and_then(|s| s.to_str())
+            .unwrap_or("model.mpd");
+        let is_impl = mname.starts_with("impl_");
+        let audit = analyze_connections(&parts, &db, mname, is_impl, false);
+        let stab = run_stability_audit(&parts, &audit, &db, declared_mobile.as_ref());
+        let dt_ms = t0.elapsed().as_secs_f64() * 1000.0;
+
+        let errs = stab.errors();
+        let warns = stab.warnings();
+        total_errs += errs.len();
+        total_warns += warns.len();
+
+        if json_out {
+            let f_json: Vec<String> = stab
+                .findings
+                .iter()
+                .map(|f| {
+                    format!(
+                        "{{\"severity\":{},\"code\":{},\"sf\":{},\"message\":{}}}",
+                        json_escape(f.severity.as_str()),
+                        json_escape(f.code),
+                        f.safety_factor
+                            .map(|v| format!("{:.3}", v))
+                            .unwrap_or_else(|| "null".to_string()),
+                        json_escape(&f.message)
+                    )
+                })
+                .collect();
+            json_entries.push(format!(
+                "{{\"model\":{},\"parts\":{},\"mass_g\":{:.1},\"errors\":{},\"warnings\":{},\"ms\":{:.2},\"findings\":[{}]}}",
+                json_escape(mname),
+                stab.part_count,
+                stab.total_mass_g,
+                errs.len(),
+                warns.len(),
+                dt_ms,
+                f_json.join(",")
+            ));
+        } else {
+            let ok = errs.is_empty() && (!strict || warns.is_empty());
+            println!("{}", "=".repeat(80));
+            println!(
+                "STRUCTURAL STABILITY & SLOP AUDIT: {} ({} pcs, ~{:.0}g, {:.1} ms)  [{}]",
+                mname,
+                stab.part_count,
+                stab.total_mass_g,
+                dt_ms,
+                if ok { "PASS" } else { "FAIL" }
+            );
+            println!("{}", "=".repeat(80));
+            println!(
+                "  Findings: {} ERROR(s) | {} WARN(s)",
+                errs.len(),
+                warns.len()
+            );
+            for f in &stab.findings {
+                if f.severity == Severity::Info && !verbose {
+                    continue;
+                }
+                println!("  [{:<5}] {}: {}", f.severity.as_str(), f.code, f.message);
+            }
+        }
+    }
+
+    if json_out {
+        println!("[{}]", json_entries.join(","));
+    } else {
+        println!("{}", "=".repeat(80));
+        println!(
+            "STABILITY SUMMARY: {} ERROR(s), {} WARN(s) across {} model(s).",
+            total_errs,
+            total_warns,
+            models.len()
+        );
+    }
+
+    if total_errs > 0 || (strict && total_warns > 0) {
+        ExitCode::from(1)
+    } else {
+        ExitCode::SUCCESS
+    }
+}
+
 fn main() -> ExitCode {
     let args: Vec<String> = env::args().collect();
     if args.len() < 2 {
@@ -1021,6 +1198,7 @@ fn main() -> ExitCode {
     }
     match args[1].as_str() {
         "shake" => cmd_shake(&args[2..]),
+        "stability" => cmd_stability(&args[2..]),
         "check" => cmd_check(&args[2..]),
         "sweep" => cmd_sweep(&args[2..]),
         "shake-steps" => cmd_shake_steps(&args[2..]),
@@ -1292,5 +1470,174 @@ mod tests {
         };
         let a_side = analyze_connections(&[tb, arm_side], &db, "tb_side", true, false);
         assert!(a_side.findings.iter().any(|f| f.code == "TOWBALL_SOCKET_ORIENTATION"), "Sideways 31794 MUST fail!");
+    }
+
+    #[test]
+    fn test_stability_pin_segment_underfilled_thin_beam() {
+        let db = test_db();
+        // 32316 (1L thick) + 2780 (1L+1L pin along X) + 32017 (0.5L thin beam along X) -> 10/18 LDU filled -> MUST ERROR!
+        let rot_beam_x = Mat3([[0.0, 1.0, 0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]);
+        let p_thin = vec![
+            PlacedPart { idx: 0, submodel: "f".into(), part: "32316".into(), color: 2, pos: Vec3::new(0.0, 0.0, 0.0), rot: rot_beam_x, comment: "thick 1L".into() },
+            PlacedPart { idx: 1, submodel: "f".into(), part: "2780".into(), color: 0, pos: Vec3::new(10.0, 0.0, 0.0), rot: Mat3::IDENTITY, comment: "pin".into() },
+            PlacedPart { idx: 2, submodel: "f".into(), part: "32017".into(), color: 72, pos: Vec3::new(20.0, 0.0, 0.0), rot: rot_beam_x, comment: "thin 0.5L".into() },
+        ];
+        let a_thin = analyze_connections(&p_thin, &db, "thin_slop", false, false);
+        let s_thin = run_stability_audit(&p_thin, &a_thin, &db, None);
+        assert!(
+            s_thin.errors().iter().any(|f| f.code == "PIN_SEGMENT_UNDERFILLED"),
+            "0.5L thin beam floating on 1L pin must trigger PIN_SEGMENT_UNDERFILLED! got {:?}",
+            s_thin.findings
+        );
+
+        // Replacing 32017 with full 1L 32316 must clear PIN_SEGMENT_UNDERFILLED!
+        let mut p_full = p_thin;
+        p_full[2].part = "32316".into();
+        let a_full = analyze_connections(&p_full, &db, "full_1l", false, false);
+        let s_full = run_stability_audit(&p_full, &a_full, &db, None);
+        assert!(
+            s_full.findings.iter().all(|f| f.code != "PIN_SEGMENT_UNDERFILLED"),
+            "Full 1L beam on 1L pin must pass! got {:?}",
+            s_full.findings
+        );
+    }
+
+    #[test]
+    fn test_stability_axle_excessive_play() {
+        let db = test_db();
+        let rot_beam_x = Mat3([[0.0, 1.0, 0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]);
+        let rot_gear_x = Mat3([[0.0, 0.0, 1.0], [0.0, 1.0, 0.0], [-1.0, 0.0, 0.0]]);
+        // Bearing beam at X=0 (-10..+10) + 5L axle (-50..+50) + gear at X=+30 (+20..+40, 10 LDU gap!) + bush at X=-30 (-40..-20, 10 LDU gap!) = 20 LDU play!
+        let p_play = vec![
+            PlacedPart { idx: 0, submodel: "f".into(), part: "32316".into(), color: 2, pos: Vec3::new(0.0, 0.0, 0.0), rot: rot_beam_x, comment: "bearing".into() },
+            PlacedPart { idx: 1, submodel: "f".into(), part: "32523".into(), color: 2, pos: Vec3::new(0.0, 0.0, 40.0), rot: rot_beam_x, comment: "anchor".into() },
+            PlacedPart { idx: 2, submodel: "f".into(), part: "2780".into(), color: 0, pos: Vec3::new(0.0, 0.0, 20.0), rot: Mat3::IDENTITY, comment: "pin".into() },
+            PlacedPart { idx: 3, submodel: "s".into(), part: "32073".into(), color: 71, pos: Vec3::new(0.0, 0.0, 0.0), rot: Mat3::IDENTITY, comment: "5L shaft".into() },
+            PlacedPart { idx: 4, submodel: "s".into(), part: "94925".into(), color: 72, pos: Vec3::new(30.0, 0.0, 0.0), rot: rot_gear_x, comment: "gear".into() },
+            PlacedPart { idx: 5, submodel: "s".into(), part: "3713".into(), color: 71, pos: Vec3::new(-30.0, 0.0, 0.0), rot: rot_gear_x, comment: "bush".into() },
+        ];
+        let a_play = analyze_connections(&p_play, &db, "loose_play", false, false);
+        let s_play = run_stability_audit(&p_play, &a_play, &db, None);
+        assert!(
+            s_play.errors().iter().any(|f| f.code == "AXLE_EXCESSIVE_PLAY"),
+            "20 LDU shaft play must trigger AXLE_EXCESSIVE_PLAY! got {:?}",
+            s_play.findings
+        );
+
+        // Move gear to X=+20 (+10..+30) and bush to X=-20 (-30..-10) -> 0 LDU play -> MUST PASS!
+        let mut p_snug = p_play;
+        p_snug[4].pos.x = 20.0;
+        p_snug[5].pos.x = -20.0;
+        let a_snug = analyze_connections(&p_snug, &db, "snug_play", false, false);
+        let s_snug = run_stability_audit(&p_snug, &a_snug, &db, None);
+        assert!(
+            s_snug.findings.iter().all(|f| f.code != "AXLE_EXCESSIVE_PLAY"),
+            "0 LDU snug shaft must pass! got {:?}",
+            s_snug.findings
+        );
+    }
+
+    #[test]
+    fn test_stability_single_pin_overload_vs_light_deco() {
+        let db = test_db();
+        let rot_beam_x = Mat3([[0.0, 1.0, 0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]);
+        let rot_y90 = Mat3([[0.0, 0.0, 1.0], [0.0, 1.0, 0.0], [-1.0, 0.0, 0.0]]);
+        // Lightweight decorative bracket (3 small parts, short lever, ~2g) on 1 friction pin -> MUST NOT error!
+        let p_deco = vec![
+            PlacedPart { idx: 0, submodel: "f".into(), part: "32278".into(), color: 2, pos: Vec3::new(0.0, 0.0, 0.0), rot: rot_beam_x, comment: "rail".into() },
+            PlacedPart { idx: 1, submodel: "f".into(), part: "32523".into(), color: 2, pos: Vec3::new(20.0, 0.0, 0.0), rot: rot_beam_x, comment: "tie".into() },
+            PlacedPart { idx: 2, submodel: "f".into(), part: "2780".into(), color: 0, pos: Vec3::new(10.0, 0.0, -20.0), rot: Mat3::IDENTITY, comment: "t1".into() },
+            PlacedPart { idx: 3, submodel: "f".into(), part: "2780".into(), color: 0, pos: Vec3::new(10.0, 0.0, 20.0), rot: Mat3::IDENTITY, comment: "t2".into() },
+            PlacedPart { idx: 4, submodel: "f".into(), part: "2780".into(), color: 0, pos: Vec3::new(-10.0, 0.0, 0.0), rot: Mat3::IDENTITY, comment: "deco pin".into() },
+            PlacedPart { idx: 5, submodel: "f".into(), part: "3700".into(), color: 0, pos: Vec3::new(-20.0, -10.0, 0.0), rot: rot_y90, comment: "headlight base".into() },
+            PlacedPart { idx: 6, submodel: "f".into(), part: "3024".into(), color: 0, pos: Vec3::new(-20.0, -18.0, 10.0), rot: Mat3::IDENTITY, comment: "headlight spacer".into() },
+            PlacedPart { idx: 7, submodel: "f".into(), part: "6141".into(), color: 47, pos: Vec3::new(-20.0, -26.0, 10.0), rot: Mat3::IDENTITY, comment: "lamp".into() },
+        ];
+        let a_deco = analyze_connections(&p_deco, &db, "light_deco", false, false);
+        assert!(a_deco.errors().is_empty(), "Deco fixture must be connected: {:?}", a_deco.errors());
+        let s_deco = run_stability_audit(&p_deco, &a_deco, &db, None);
+        assert!(
+            s_deco.errors().is_empty() && s_deco.warnings().is_empty(),
+            "Lightweight deco on 1 friction pin should pass cleanly! got {:?}",
+            s_deco.findings
+        );
+
+        // Heavy long cantilevered mower boom (~180 LDU reach + actuated load) on 1 friction pin -> MUST ERROR!
+        let mut p_heavy = p_deco;
+        p_heavy[5].comment = "mower cutter root".into();
+        p_heavy[6] = PlacedPart { idx: 6, submodel: "f".into(), part: "4477".into(), color: 4, pos: Vec3::new(-20.0, -18.0, -80.0), rot: rot_y90, comment: "mower bar 1x10".into() };
+        p_heavy[7] = PlacedPart { idx: 7, submodel: "f".into(), part: "3032".into(), color: 4, pos: Vec3::new(-10.0, -26.0, -140.0), rot: Mat3::IDENTITY, comment: "mower outer weight".into() };
+        let a_heavy = analyze_connections(&p_heavy, &db, "heavy_cantilever", false, false);
+        assert!(a_heavy.errors().is_empty(), "Heavy fixture must be connected: {:?}", a_heavy.errors());
+        let s_heavy = run_stability_audit(&p_heavy, &a_heavy, &db, None);
+        assert!(
+            s_heavy.errors().iter().any(|f| f.code == "SINGLE_PIN_OVERLOAD"),
+            "Heavy actuated long cantilever on 1 pin must trigger SINGLE_PIN_OVERLOAD! got {:?}",
+            s_heavy.findings
+        );
+    }
+
+    #[test]
+    fn test_stability_stud_throat_peel_and_colinear_pin_hinge() {
+        let db = test_db();
+        // 1. Synthetic bad fixture: heavy cantilevered bonnet resting on ONLY 2 colinear pins + 2 hollow 15573 jumpers
+        let rot_y90 = Mat3([[0.0, 0.0, 1.0], [0.0, 1.0, 0.0], [-1.0, 0.0, 0.0]]);
+        let bad = vec![
+            // Rigid 5x7 Technic frame 64179 (outer side holes along X at X=±40, Z=-40, 0, +40)
+            PlacedPart { idx: 0, submodel: "f".into(), part: "64179".into(), color: 0, pos: Vec3::new(0.0, 0.0, 0.0), rot: Mat3::IDENTITY, comment: "frame".into() },
+            // Two colinear pins at Z=-40 into 6541 bricks at X=±60
+            PlacedPart { idx: 1, submodel: "f".into(), part: "2780".into(), color: 0, pos: Vec3::new(-50.0, 0.0, -40.0), rot: Mat3::IDENTITY, comment: "cowl pin L".into() },
+            PlacedPart { idx: 2, submodel: "f".into(), part: "2780".into(), color: 0, pos: Vec3::new(50.0, 0.0, -40.0), rot: Mat3::IDENTITY, comment: "cowl pin R".into() },
+            PlacedPart { idx: 3, submodel: "f".into(), part: "6541".into(), color: 2, pos: Vec3::new(-60.0, -10.0, -40.0), rot: rot_y90, comment: "cowl brick L".into() },
+            PlacedPart { idx: 4, submodel: "f".into(), part: "6541".into(), color: 2, pos: Vec3::new(60.0, -10.0, -40.0), rot: rot_y90, comment: "cowl brick R".into() },
+            // Narrow 2-jumper throat carrying long forward bonnet plates
+            PlacedPart { idx: 5, submodel: "f".into(), part: "15573".into(), color: 2, pos: Vec3::new(-50.0, -18.0, -40.0), rot: Mat3::IDENTITY, comment: "jumper L".into() },
+            PlacedPart { idx: 6, submodel: "f".into(), part: "15573".into(), color: 2, pos: Vec3::new(50.0, -18.0, -40.0), rot: Mat3::IDENTITY, comment: "jumper R".into() },
+            PlacedPart { idx: 7, submodel: "f".into(), part: "3795".into(), color: 2, pos: Vec3::new(0.0, -26.0, -50.0), rot: Mat3::IDENTITY, comment: "cowl deck 2x6".into() },
+            PlacedPart { idx: 8, submodel: "f".into(), part: "4477".into(), color: 2, pos: Vec3::new(-30.0, -34.0, -150.0), rot: rot_y90, comment: "bonnet long L 1x10".into() },
+            PlacedPart { idx: 9, submodel: "f".into(), part: "4477".into(), color: 2, pos: Vec3::new(30.0, -34.0, -150.0), rot: rot_y90, comment: "bonnet long R 1x10".into() },
+            PlacedPart { idx: 10, submodel: "f".into(), part: "3032".into(), color: 2, pos: Vec3::new(0.0, -42.0, -210.0), rot: Mat3::IDENTITY, comment: "bonnet heavy nose 4x6".into() },
+            PlacedPart { idx: 11, submodel: "f".into(), part: "3032".into(), color: 2, pos: Vec3::new(0.0, -50.0, -210.0), rot: Mat3::IDENTITY, comment: "bonnet heavy nose top 4x6".into() },
+            PlacedPart { idx: 12, submodel: "f".into(), part: "3032".into(), color: 2, pos: Vec3::new(0.0, -58.0, -210.0), rot: Mat3::IDENTITY, comment: "bonnet heavy nose cap 4x6".into() },
+            PlacedPart { idx: 13, submodel: "f".into(), part: "3032".into(), color: 2, pos: Vec3::new(0.0, -66.0, -210.0), rot: Mat3::IDENTITY, comment: "bonnet heavy hood 4x6".into() },
+            PlacedPart { idx: 14, submodel: "f".into(), part: "3032".into(), color: 2, pos: Vec3::new(0.0, -74.0, -210.0), rot: Mat3::IDENTITY, comment: "bonnet heavy grille 4x6".into() },
+            PlacedPart { idx: 15, submodel: "f".into(), part: "3032".into(), color: 2, pos: Vec3::new(0.0, -82.0, -210.0), rot: Mat3::IDENTITY, comment: "bonnet heavy shroud 4x6".into() },
+            PlacedPart { idx: 16, submodel: "f".into(), part: "3032".into(), color: 2, pos: Vec3::new(0.0, -90.0, -210.0), rot: Mat3::IDENTITY, comment: "bonnet heavy crown 4x6".into() },
+            PlacedPart { idx: 17, submodel: "f".into(), part: "3032".into(), color: 2, pos: Vec3::new(0.0, -98.0, -210.0), rot: Mat3::IDENTITY, comment: "bonnet heavy badge 4x6".into() },
+        ];
+        let a_bad = analyze_connections(&bad, &db, "bad_cowl", false, false);
+        assert!(a_bad.errors().is_empty(), "Synthetic cowl fixture must be connected: {:?}", a_bad.errors());
+        let s_bad = run_stability_audit(&bad, &a_bad, &db, None);
+        assert!(
+            s_bad.errors().iter().any(|f| f.code == "STUD_THROAT_PEEL"),
+            "Narrow 2-jumper heavy bonnet must trigger STUD_THROAT_PEEL! got {:?}",
+            s_bad.findings
+        );
+        assert!(
+            s_bad.errors().iter().any(|f| f.code == "COLINEAR_PIN_HINGE"),
+            "Heavy bonnet on 2 colinear pins must trigger COLINEAR_PIN_HINGE! got {:?}",
+            s_bad.findings
+        );
+
+        // 2. Regression check on the reinforced Fendt Dieselross tractor: 0 ERRORs & 0 deco false positives!
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap().parent().unwrap();
+        let mpd = root.join("fendt_dieselross/models/fendt_dieselross.mpd");
+        let rig_p = root.join("docs/fendt_dieselross/data/rig_tractor.json");
+        let doc = MpdDoc::parse_file(&mpd).expect("parse mpd");
+        let parts = doc.flatten();
+        let rj = parse_json(&fs::read_to_string(&rig_p).expect("rig")).expect("json");
+        let mobile = extract_declared_mobile_submodels(&rj);
+        let audit = analyze_connections(&parts, &db, "tractor", false, false);
+        let stab = run_stability_audit(&parts, &audit, &db, Some(&mobile));
+        assert!(
+            stab.errors().is_empty(),
+            "Reinforced Fendt Dieselross tractor must have 0 stability ERRORs! got {:?}",
+            stab.errors()
+        );
+        assert!(
+            stab.findings.iter().all(|f| !f.message.contains("Headlight") && !f.message.contains("Footplate")),
+            "Lightweight deco (Headlights/Footplates) must NOT be flagged by force-weighted stability! got {:?}",
+            stab.findings
+        );
     }
 }

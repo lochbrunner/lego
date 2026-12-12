@@ -369,6 +369,58 @@ def main() -> int:
         if not shake_ok:
             failures += 1
 
+        # 3d. Force-weighted structural stability, pin-fill & axial-play audit (9 models)
+        t0 = time.monotonic()
+        stab_err_total = 0
+        stab_warn_total = 0
+        stab_err_lines: list[str] = []
+        for name, (mpd, rig) in RIGGED_MODELS.items():
+            proc = subprocess.run(
+                [str(lego_check_bin), "stability", str(mpd), "--rig", str(rig), "--json"],
+                cwd=ROOT,
+                text=True,
+                capture_output=True,
+            )
+            try:
+                for r in json.loads(proc.stdout):
+                    stab_err_total += int(r.get("errors", 0))
+                    stab_warn_total += int(r.get("warnings", 0))
+                    for f in r.get("findings", []):
+                        if f.get("severity") == "ERROR":
+                            stab_err_lines.append(f"       [ERROR] {name}: {f['code']}: {f['message']}")
+            except Exception:
+                stab_err_total += 1
+        if standalone_mpds:
+            proc = subprocess.run(
+                [str(lego_check_bin), "stability", *standalone_mpds, "--json"],
+                cwd=ROOT,
+                text=True,
+                capture_output=True,
+            )
+            try:
+                for r in json.loads(proc.stdout):
+                    stab_err_total += int(r.get("errors", 0))
+                    stab_warn_total += int(r.get("warnings", 0))
+                    mname = Path(str(r.get("model", "standalone"))).stem
+                    for f in r.get("findings", []):
+                        if f.get("severity") == "ERROR":
+                            stab_err_lines.append(f"       [ERROR] {mname}: {f['code']}: {f['message']}")
+            except Exception:
+                stab_err_total += 1
+        dt_st = time.monotonic() - t0
+        stab_ok = stab_err_total == 0
+        tag = "PASS" if stab_ok else "FAIL"
+        note = f"3d. Force-weighted stability (9 models: {stab_err_total} err, {stab_warn_total} warn)"
+        print(f"[{tag}] {note:48s} ({dt_st:5.1f}s)")
+        seen_st: set[str] = set()
+        for ln in stab_err_lines:
+            sig = ln.split(": ", 1)[-1]
+            if sig not in seen_st:
+                seen_st.add(sig)
+                print(ln)
+        if not stab_ok:
+            failures += 1
+
     # 4. Instruction coverage/connectivity/renders + trapped-insertion self-test + docs/viewer/overflow audit
     ok, _, _ = _run_cmd(
         [sys.executable, "lib/validate_instructions.py", "--self-test"],

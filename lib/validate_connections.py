@@ -397,9 +397,14 @@ EXPLICIT_HOLES: dict[str, list[tuple[Vec3, Vec3, str]]] = {
         + [((x, 0, z - 10), (x, 0, z + 10), "pin") for x in (-20, 0, 20) for z in (-60, 60)]
     ),
     "3700":  [((0, 10, -10), (0, 10, 10), "pin")],
+    "32000": [((x, 10, -10), (x, 10, 10), "pin") for x in (-10, 10)],
     "6541":  [((0, 10, -10), (0, 10, 10), "pin")],
     "3701":  [((x, 10, -10), (x, 10, 10), "pin") for x in (-20, 0, 20)],
+    "3894":  [((x, 10, -10), (x, 10, 10), "pin") for x in (-40, -20, 0, 20, 40)],
+    "3702":  [((x, 10, -10), (x, 10, 10), "pin") for x in (-60, -40, -20, 0, 20, 40, 60)],
     "3895":  [((x, 10, -10), (x, 10, 10), "pin") for x in range(-100, 101, 20)],
+    # 2850b engine cylinder: solid side cheeks span Z=[-20,+20] (40 LDU) around the recessed X=±20, Y=26 lug pin holes
+    "2850b": [((-20, 26, -20), (-20, 26, 20), "pin"), ((20, 26, -20), (20, 26, 20), "pin")],
     "32526": (
         [((0, -10, z), (0, 10, z), "pin") for z in (0, 20, 40, 60, 80)]
         + [((x, -10, 80), (x, 10, 80), "pin") for x in (20, 40)]
@@ -593,8 +598,11 @@ def get_antistud_spec(pid: str) -> AntiStudSpec | None:
         "3937":  AntiStudSpec(24, [(-10, 0), (10, 0)], 20, 10),
         "4599b": AntiStudSpec(24, [(0, 0)], 10, 10, True),
         "3700":  AntiStudSpec(24, [(-10, 0), (10, 0)], 20, 10),
+        "32000": AntiStudSpec(24, [(-10, 0), (10, 0)], 20, 10),
         "6541":  AntiStudSpec(24, [(0, 0)], 10, 10),
         "3701":  AntiStudSpec(24, [(-30, 0), (-10, 0), (10, 0), (30, 0)], 40, 10),
+        "3894":  AntiStudSpec(24, [(-50 + 20 * i, 0) for i in range(6)], 60, 10),
+        "3702":  AntiStudSpec(24, [(-70 + 20 * i, 0) for i in range(8)], 80, 10),
         "3895":  AntiStudSpec(24, [(-110 + 20 * i, 0) for i in range(12)], 120, 10),
         # Curved & Cheese Slopes (y_bot = 0!)
         "11477": AntiStudSpec(0, [(0, -10), (0, 10)], 10, 20),
