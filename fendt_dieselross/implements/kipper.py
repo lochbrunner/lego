@@ -85,13 +85,24 @@ def build_kipper(
         rot_c = PIN15100_PX_HZ if sx > 0 else PIN15100_NX_HZ
         chassis.add("15100", Color.BLACK, pos=(sx * 40, Y_COUPLER, 200), rot=rot_c, comment="Ackerschiene tractor hitch coupler")
         chassis.add("2780", Color.BLACK, pos=(sx * 40, Y_COUPLER, 210), rot=AXLE_Z, comment="Ackerschiene coupler pin")
-    # Trailer front Red hitch ring at Z=+260 coupled solidly to Ackerschiene via snapped 3749 Tan frictionless axle-pin (ZERO pull-out!)
-    # coupled rigidly to 3L Green tongue (Z=+280..+320 -> 20 LDU clear ahead of Z=+340 crossbeam!) via left-side 3L Green splice (X=-20, Z=240..280)!
-    chassis.add("32013", Color.RED, pos=(0, Y_COUPLER, 260), rot=IDENTITY, comment="Trailer front Red hitch ring")
-    chassis.add("3749", Color.TAN, pos=(0, Y_COUPLER, 230), rot=rot_y(-90), comment="Ackerschiene snapped hitch axle-pin")
-    chassis.add("32523", Color.GREEN, pos=(0, Y_COUPLER, 300), rot=BEAM_Z_HOLES_X, comment="Drawbar center tongue 3L")
-    chassis.add("32523", Color.GREEN, pos=(-20, Y_COUPLER, 260), rot=BEAM_Z_HOLES_X, comment="Drawbar front splice strap 3L")
-    chassis.add("6558", Color.BLACK, pos=(0, Y_COUPLER, 260), rot=AXLE_X, comment="Drawbar splice-ring-jack 3L pin")
+    # Rock-solid double-pinned drawbar nose (ZERO single-pin fold!):
+    # - Red 3L vertical headstock (32523, Z=+240) couples to Ackerschiene via articulating 3673 tow pin at (0,-114,230)
+    # - Twin 15100 couplers (Y=-134 & -94, 40 LDU span!) lock into Green 2x4 L-beam (32140 at X=-20), center 3L tongue (X=0),
+    #   and right parking jack leg (X=+20) via dual triple-shear 6558 pins (Y=-114 & -94) + upper 2780 pin (Y=-134)!
+    PIN15100_NZ_HX = ((0.0, 1.0, 0.0), (0.0, 0.0, -1.0), (-1.0, 0.0, 0.0))  # pin -Z, hole X (det=+1)
+    # 32140 at X=-20: corner (-20,-114,260), foot (-20,-94,260), leg Z=260,280,300,320 (axle hole at Z=320!)
+    # local (0,0,60)->(-20,-114,260), (20,0,60)->(-20,-94,260), (0,0,0)->(-20,-114,320):
+    # ex->+Y (0,1,0), ez->-Z (0,0,-1), ey = ez x ex = (0,0,-1)x(0,1,0) = (1,0,0) (+X) -> det=+1!
+    L32140_DRAWBAR_LEFT = ((0.0, 1.0, 0.0), (1.0, 0.0, 0.0), (0.0, 0.0, -1.0))
+    chassis.add("32523", Color.RED, pos=(0, Y_COUPLER, 240), rot=BEAM_Y_HOLES_Z, comment="Trailer front Red hitch headstock 3L")
+    chassis.add("2780", Color.BLACK, pos=(0, Y_COUPLER, 230), rot=AXLE_Z, comment="Ackerschiene hitch tow pin")
+    chassis.add("15100", Color.BLACK, pos=(0, Y_COUPLER - 20, 260), rot=PIN15100_NZ_HX, comment="Drawbar headstock upper perp coupler")
+    chassis.add("15100", Color.BLACK, pos=(0, Y_COUPLER + 20, 260), rot=PIN15100_NZ_HX, comment="Drawbar headstock lower perp coupler")
+    chassis.add("32523", Color.GREEN, pos=(0, Y_COUPLER, 280), rot=BEAM_Z_HOLES_X, comment="Drawbar center tongue 3L")
+    chassis.add("32140", Color.GREEN, pos=(-20, Y_COUPLER, 320), rot=L32140_DRAWBAR_LEFT, comment="Drawbar left box-truss L-beam 2x4")
+    chassis.add("6558", Color.BLACK, pos=(0, Y_COUPLER, 260), rot=AXLE_X, comment="Drawbar mid triple-shear 3L pin")
+    chassis.add("2780", Color.BLACK, pos=(-10, Y_COUPLER + 20, 260), rot=AXLE_X, comment="Drawbar lower headstock lock pin")
+    chassis.add("2780", Color.BLACK, pos=(10, Y_COUPLER - 20, 260), rot=AXLE_X, comment="Drawbar upper headstock lock pin")
 
     # Twin longitudinal 15L Green chassis rails at X = ±40, Y = -114, spanning Z = +280 .. +560 (centered +420!)
     for sx in (-1, 1):
@@ -108,25 +119,24 @@ def build_kipper(
         chassis.add("32523", Color.GREEN, pos=(sx * 40, Y_TRAILER_AXLE, Z_TRAILER_AXLE), rot=BEAM_Z_HOLES_X, comment="Trailer axle inboard bearing tie 3L")
         chassis.add("2780", Color.BLACK, pos=(sx * 50, Y_TRAILER_AXLE, Z_TRAILER_AXLE + 20), rot=AXLE_X, comment="Axle brace lower lock pin")
 
-    # Triangulated Drawbar Spreader Tie (2x4 L-Beam 32140) 1 stud BELOW rails at Y = -94, locked to BOTH Z=280 & Z=300 cross-axles!
-    chassis.add("32140", Color.DARK_BLUISH_GRAY, pos=(-40, -94, 300), rot=rot_y(90), comment="Drawbar lower 2x4 L-beam spreader tie")
+    # Right-side Drawbar Spreader Tie (3L DBG beam) 1 stud BELOW rails at X=+20, Y=-94 (Z=280..320), clear of Z=260 jack!
+    chassis.add("32523", Color.DARK_BLUISH_GRAY, pos=(20, -94, 300), rot=IDENTITY, comment="Drawbar lower 3L spreader tie")
     for z_sp in (280, 300):
         # 6L Black cross-axle (3706: X=-60..+60) + twin 32123b outer retainer half-bushes (X=±55) -> ZERO slip-out!
         chassis.add("3706", Color.BLACK, pos=(0, Y_COUPLER, z_sp), rot=AXLE_X, comment="Drawbar-to-rails 6L lock cross-axle")
         for sx in (-1, 1):
             chassis.add("32123b", Color.LIGHT_BLUISH_GRAY, pos=(sx * 55, Y_COUPLER, z_sp), rot=GEAR_X, comment="Drawbar cross-axle retainer half-bush")
-    for sx in (-1, 1):
-        chassis.add("15100", Color.BLACK, pos=(sx * 20, Y_COUPLER, 300), rot=rot_z(90), comment="Drawbar spreader vertical pin coupler")
+    chassis.add("15100", Color.BLACK, pos=(20, Y_COUPLER, 300), rot=rot_z(90), comment="Drawbar spreader vertical pin coupler")
     chassis.add("15100", Color.BLACK, pos=(20, Y_COUPLER, 280), rot=rot_z(90), comment="Drawbar front spreader vertical pin coupler")
-    # Clean 3L Green crossbars between X=±40 rails: Z=+340 faces FORWARD (15100 at Z=320 -> 40 LDU clear ahead of 3941 ram barrel!)
-    _add_kipper_crossbar(chassis, Y_COUPLER, 340.0, z_pin_dir=-1, comment="Trailer front crossbeam 3L")
+    # Clean 3L Green crossbars between X=±40 rails (Z=+340 faces REAR -> Z=360, 20 LDU clear of Z=380 ram & Z=320 drawbar!)
+    _add_kipper_crossbar(chassis, Y_COUPLER, 340.0, z_pin_dir=1, comment="Trailer front crossbeam 3L")
     _add_kipper_crossbar(chassis, Y_COUPLER, 500.0, z_pin_dir=-1, comment="Trailer mid crossbeam 3L")
     _add_kipper_crossbar(chassis, Y_COUPLER, 540.0, z_pin_dir=-1, comment="Trailer rear crossbeam 3L")
 
-    # Compact retracted front parking jack leg (top hole shares 6558 3L pin at Z=+260; snapped 43093 crank cannot fall out!)
-    chassis.add("32523", Color.DARK_BLUISH_GRAY, pos=(20, -94, 260), rot=BEAM_Y_HOLES_X, comment="Retracted parking jack leg")
-    chassis.add("43093", Color.BLUE, pos=(30, -74, 260), rot=IDENTITY, comment="Jack crank snapped axle-pin")
-    chassis.add("3713", Color.RED, pos=(40, -74, 260), rot=GEAR_X, comment="Jack crank Red handle")
+    # Compact retracted front parking jack leg & drawbar right vertical brace (locked at Y=-134 & -114; crank snaps cleanly into Y=-94!)
+    chassis.add("32523", Color.DARK_BLUISH_GRAY, pos=(20, Y_COUPLER, 260), rot=BEAM_Y_HOLES_X, comment="Retracted parking jack leg & drawbar brace")
+    chassis.add("43093", Color.BLUE, pos=(30, Y_COUPLER + 20, 260), rot=IDENTITY, comment="Jack crank snapped axle-pin")
+    chassis.add("3713", Color.RED, pos=(40, Y_COUPLER + 20, 260), rot=GEAR_X, comment="Jack crank Red handle")
 
     # High-Clearance Hydraulic Cylinder Mount (6541 pinned directly into X=±40 Green main rails -> 3709 plate -> 3941 barrel!)
     for sx in (-1, 1):
@@ -168,6 +178,8 @@ def build_kipper(
     for sx in (-1, 1):
         rim_rot = GEAR_X if sx > 0 else GEAR_NX
         wheels.add("44294", Color.LIGHT_BLUISH_GRAY, pos=(sx * 79, 0, 0), rot=AXLE_X, comment="Trailer 7L half-axle")
+        # Flush 32123b half-bush fills exact 10 LDU gap between center joiner (±20) & inboard axle hanger (±30) -> 0 LDU side-to-side play!
+        wheels.add("32123b", Color.LIGHT_BLUISH_GRAY, pos=(sx * 25, 0, 0), rot=GEAR_X, comment="Trailer axle inboard retainer half-bush")
         wheels.add("56145", Color.RED, pos=(sx * X_TRAILER_WHEEL, 0, 0), rot=rim_rot, comment="Bright Red 30.4x20 trailer rim")
         wheels.add("70695", Color.RUBBER_BLACK, pos=(sx * X_TRAILER_WHEEL, 0, 0), rot=rim_rot, comment="56x26 trailer tractor tire")
         wheels.add("3713", Color.RED, pos=(sx * (X_TRAILER_WHEEL + 22), 0, 0), rot=rim_rot, comment="Trailer Red hub cap")
@@ -211,8 +223,10 @@ def build_kipper(
         bed.add("87087", Color.TAN, pos=(x, y_floor - 48, -270), rot=snot_rot, comment="Sideboard front iron strap SNOT brick")
         bed.add("3004", Color.TAN, pos=(x, y_floor - 48, -300), rot=rot_y(90), comment="Sideboard row 2 front 1x2")
 
-        bed.add("3008", Color.MEDIUM_NOUGAT, pos=(x, y_floor - 72, -80), rot=rot_y(90), comment="Wooden sideboard row 3 rear 1x8")
-        bed.add("3008", Color.MEDIUM_NOUGAT, pos=(x, y_floor - 72, -240), rot=rot_y(90), comment="Wooden sideboard row 3 front 1x8")
+        # Running-bond Row 3 bridges the Z=-160 front/rear floor seam by 4 full studs on BOTH sides (monolithic tipping box!)
+        bed.add("3010", Color.MEDIUM_NOUGAT, pos=(x, y_floor - 72, -40), rot=rot_y(90), comment="Wooden sideboard row 3 rear 1x4")
+        bed.add("3008", Color.MEDIUM_NOUGAT, pos=(x, y_floor - 72, -160), rot=rot_y(90), comment="Wooden sideboard row 3 mid-bridge 1x8")
+        bed.add("3010", Color.MEDIUM_NOUGAT, pos=(x, y_floor - 72, -280), rot=rot_y(90), comment="Wooden sideboard row 3 front 1x4")
         bed.add("6636", Color.REDDISH_BROWN, pos=(x, y_floor - 80, -80), rot=rot_y(90), comment="Sideboard top cap rear 1x6")
         bed.add("4162", Color.REDDISH_BROWN, pos=(x, y_floor - 80, -240), rot=rot_y(90), comment="Sideboard top cap front 1x8")
         # Real Black 2540 bar-plate snapped onto sideboard rear stud X=±110, projecting bar cleanly rearward at bed-local (X=±100, Y=y_floor-78, Z=+10)!

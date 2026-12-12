@@ -171,8 +171,9 @@ def build_kartoffelroder(
 
     pto = proj.submodel("impl_roder_pto", "Schleuderradroder PTO Gearbox Input Shaft & Upper 16T Gear")
     subs["impl_roder_pto"] = pto
-    # 7L LBG axle (44294: global Z=225..365) spans rear U-joint (228..246) + both bearings (280 & 340) + rear 32123b retainer (355)!
+    # 7L LBG axle (44294: global Z=225..365) spans rear U-joint (228..246) + front/rear flush 32123b retainers (265 & 355) sandwiching both bearings (280 & 340)!
     pto.add("44294", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, -15), rot=AXLE_Z, comment="PTO gearbox input 7L shaft (dual-bearing)")
+    pto.add("32123b", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, -45), rot=GEAR_Z, comment="PTO input shaft front retainer half-bush")
     pto.add("94925", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 0), rot=GEAR_Z, comment="Upper 16T PTO drive gear")
     pto.add("32123b", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 45), rot=GEAR_Z, comment="PTO input shaft rear retainer half-bush")
 
@@ -184,10 +185,11 @@ def build_kartoffelroder(
     # =========================================================================
     spinner = proj.submodel("impl_roder_spinner", "Schleuderradroder Rigid 6-Spoked Axle-Locked Spinner Wheel")
     subs["impl_roder_spinner"] = spinner
-    # 10L Black axle (3737: global Z=+256..+456) retained at front by 32123b (-135 = global 265) & rear by Red 3713 (+44)!
+    # 10L Black axle (3737: global Z=+256..+456) tightly sandwiched by flush 32123b half-bushes at front (265) & rear (355) of gearbox bearings!
     spinner.add("3737", Color.BLACK, pos=(0, 0, -44), rot=AXLE_Z, comment="Spinner hub 10L shaft (dual-bearing)")
     spinner.add("32123b", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, -135), rot=GEAR_Z, comment="Spinner shaft front retainer half-bush")
     spinner.add("94925", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, -90), rot=rot_z(11.25), comment="Lower 16T driven gear")
+    spinner.add("32123b", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, -45), rot=GEAR_Z, comment="Spinner shaft gearbox rear retainer half-bush")
     spinner.add("57585", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 0), rot=rot_x(90), comment="Spinner front 3-axle 120-deg hub")
     spinner.add("57585", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 24), rot=mat_mul(rot_z(180), rot_x(90)), comment="Spinner rear 3-axle 120-deg hub (60-deg phased)")
     spinner.add("3713", Color.RED, pos=(0, 0, 44), rot=GEAR_Z, comment="Red spinner hub rear retainer bush")

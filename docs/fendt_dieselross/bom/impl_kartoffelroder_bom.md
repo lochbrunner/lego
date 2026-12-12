@@ -1,6 +1,6 @@
 # BOM Report: impl_kartoffelroder
 
-- **Total pieces:** 131
+- **Total pieces:** 133
 - **Unique lots:** 29
 - **Errors (unavailable):** 0
 - **Warnings (rare/retired):** 0
@@ -14,6 +14,7 @@
 | OK | 6 | `6536` | Light Bluish Gray | 280 | 2026 | `6261375` | Technic Axle and Pin Connector Perpendicular | common |
 | OK | 5 | `32316` | Red | 145 | 2026 | `4142132` | Technic Beam 1 x 5 Thick | common |
 | OK | 5 | `87994` | Light Bluish Gray | 309 | 2026 | `6093527` | Bar 3L | common |
+| OK | 4 | `32123b` | Light Bluish Gray | 1187 | 2026 | `6271165` | Technic Bush 1/2 Smooth with Axle Hole Semi-Reduced | common |
 | OK | 4 | `32524` | Red | 113 | 2026 | `4495933` | Technic Beam 1 x 7 Thick | common |
 | OK | 4 | `40490` | Red | 99 | 2026 | `4645733` | Technic Beam 1 x 9 Thick | common |
 | OK | 3 | `32062` | Black | 1231 | 2026 | `4109810` | Technic Axle 2 Notched | common |
@@ -21,7 +22,6 @@
 | OK | 3 | `59443` | Dark Bluish Gray | 327 | 2026 | `6084613` | Technic Axle Connector Smooth [with x Hole + Orientation] | common |
 | OK | 3 | `59443` | Red | 283 | 2026 | `4513174` | Technic Axle Connector Smooth [with x Hole + Orientation] | common |
 | OK | 2 | `15068` | Light Bluish Gray | 409 | 2026 | `6102357` | Brick Curved 2 x 2 x 2/3 | common |
-| OK | 2 | `32123b` | Light Bluish Gray | 1187 | 2026 | `6271165` | Technic Bush 1/2 Smooth with Axle Hole Semi-Reduced | common |
 | OK | 2 | `32524` | Dark Bluish Gray | 231 | 2026 | `4495931` | Technic Beam 1 x 7 Thick | common |
 | OK | 2 | `57585` | Light Bluish Gray | 213 | 2026 | `4502595` | Technic Axle Connector Hub with 3 Axles at 120° | common |
 | OK | 2 | `61903` | Light Bluish Gray | 176 | 2026 | `6335279` | Technic Universal Joint 3L [Complete Assembly] | common |

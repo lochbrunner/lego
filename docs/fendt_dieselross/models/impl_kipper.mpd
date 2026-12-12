@@ -31,16 +31,24 @@
 1 0 40 -114 200 1 0 0 0 0 -1 0 1 0 15100.dat
 0 // Ackerschiene coupler pin
 1 0 40 -114 210 0 0 1 0 1 0 -1 0 0 2780.dat
-0 // Trailer front Red hitch ring
-1 4 0 -114 260 1 0 0 0 1 0 0 0 1 32013.dat
-0 // Ackerschiene snapped hitch axle-pin
-1 19 0 -114 230 0 0 -1 0 1 0 1 0 0 3749.dat
+0 // Trailer front Red hitch headstock 3L
+1 4 0 -114 240 1 0 0 0 0 -1 0 1 0 32523.dat
+0 // Ackerschiene hitch tow pin
+1 0 0 -114 230 0 0 1 0 1 0 -1 0 0 2780.dat
+0 // Drawbar headstock upper perp coupler
+1 0 0 -134 260 0 1 0 0 0 -1 -1 0 0 15100.dat
+0 // Drawbar headstock lower perp coupler
+1 0 0 -94 260 0 1 0 0 0 -1 -1 0 0 15100.dat
 0 // Drawbar center tongue 3L
-1 2 0 -114 300 0 -1 0 1 0 0 0 0 1 32523.dat
-0 // Drawbar front splice strap 3L
-1 2 -20 -114 260 0 -1 0 1 0 0 0 0 1 32523.dat
-0 // Drawbar splice-ring-jack 3L pin
+1 2 0 -114 280 0 -1 0 1 0 0 0 0 1 32523.dat
+0 // Drawbar left box-truss L-beam 2x4
+1 2 -20 -114 320 0 1 0 1 0 0 0 0 -1 32140.dat
+0 // Drawbar mid triple-shear 3L pin
 1 0 0 -114 260 1 0 0 0 1 0 0 0 1 6558.dat
+0 // Drawbar lower headstock lock pin
+1 0 -10 -94 260 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Drawbar upper headstock lock pin
+1 0 10 -134 260 1 0 0 0 1 0 0 0 1 2780.dat
 0 // Trailer Green main rail 15L
 1 2 -40 -114 420 0 -1 0 1 0 0 0 0 1 32278.dat
 0 // Rear tipping hinge ear 3L
@@ -77,8 +85,8 @@
 1 2 40 -74 440 0 -1 0 1 0 0 0 0 1 32523.dat
 0 // Axle brace lower lock pin
 1 0 50 -74 460 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Drawbar lower 2x4 L-beam spreader tie
-1 72 -40 -94 300 0 0 1 0 1 0 -1 0 0 32140.dat
+0 // Drawbar lower 3L spreader tie
+1 72 20 -94 300 1 0 0 0 1 0 0 0 1 32523.dat
 0 // Drawbar-to-rails 6L lock cross-axle
 1 0 0 -114 280 1 0 0 0 1 0 0 0 1 3706.dat
 0 // Drawbar cross-axle retainer half-bush
@@ -92,21 +100,19 @@
 0 // Drawbar cross-axle retainer half-bush
 1 71 55 -114 300 0 0 1 0 1 0 -1 0 0 32123b.dat
 0 // Drawbar spreader vertical pin coupler
-1 0 -20 -114 300 0 -1 0 1 0 0 0 0 1 15100.dat
-0 // Drawbar spreader vertical pin coupler
 1 0 20 -114 300 0 -1 0 1 0 0 0 0 1 15100.dat
 0 // Drawbar front spreader vertical pin coupler
 1 0 20 -114 280 0 -1 0 1 0 0 0 0 1 15100.dat
 0 // Trailer front crossbeam 3L
 1 2 0 -114 340 0 0 1 1 0 0 0 1 0 32523.dat
 0 // Trailer front crossbeam 3L perp connector
-1 0 -20 -114 320 -1 0 0 0 0 -1 0 -1 0 15100.dat
+1 0 -20 -114 360 -1 0 0 0 0 -1 0 -1 0 15100.dat
 0 // Trailer front crossbeam 3L lock pin
-1 0 -20 -114 330 0 0 1 0 1 0 -1 0 0 2780.dat
+1 0 -20 -114 350 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Trailer front crossbeam 3L perp connector
-1 0 20 -114 320 1 0 0 0 0 -1 0 1 0 15100.dat
+1 0 20 -114 360 1 0 0 0 0 -1 0 1 0 15100.dat
 0 // Trailer front crossbeam 3L lock pin
-1 0 20 -114 330 0 0 1 0 1 0 -1 0 0 2780.dat
+1 0 20 -114 350 0 0 1 0 1 0 -1 0 0 2780.dat
 0 // Trailer mid crossbeam 3L
 1 2 0 -114 500 0 0 1 1 0 0 0 1 0 32523.dat
 0 // Trailer mid crossbeam 3L perp connector
@@ -127,12 +133,12 @@
 1 0 20 -114 520 1 0 0 0 0 -1 0 1 0 15100.dat
 0 // Trailer rear crossbeam 3L lock pin
 1 0 20 -114 530 0 0 1 0 1 0 -1 0 0 2780.dat
-0 // Retracted parking jack leg
-1 72 20 -94 260 0 -1 0 0 0 -1 1 0 0 32523.dat
+0 // Retracted parking jack leg & drawbar brace
+1 72 20 -114 260 0 -1 0 0 0 -1 1 0 0 32523.dat
 0 // Jack crank snapped axle-pin
-1 1 30 -74 260 1 0 0 0 1 0 0 0 1 43093.dat
+1 1 30 -94 260 1 0 0 0 1 0 0 0 1 43093.dat
 0 // Jack crank Red handle
-1 4 40 -74 260 0 0 1 0 1 0 -1 0 0 3713.dat
+1 4 40 -94 260 0 0 1 0 1 0 -1 0 0 3713.dat
 0 // Hydraulic cylinder rail mount brick 1x1
 1 72 -20 -124 380 0 0 1 0 1 0 -1 0 0 6541.dat
 0 // Hydraulic cylinder rail lock pin
@@ -208,6 +214,8 @@
 1 72 0 0 0 0 0 1 0 1 0 -1 0 0 59443.dat
 0 // Trailer 7L half-axle
 1 71 -79 0 0 1 0 0 0 1 0 0 0 1 44294.dat
+0 // Trailer axle inboard retainer half-bush
+1 71 -25 0 0 0 0 1 0 1 0 -1 0 0 32123b.dat
 0 // Bright Red 30.4x20 trailer rim
 1 4 -118 0 0 0 0 -1 0 1 0 1 0 0 56145.dat
 0 // 56x26 trailer tractor tire
@@ -216,6 +224,8 @@
 1 4 -140 0 0 0 0 -1 0 1 0 1 0 0 3713.dat
 0 // Trailer 7L half-axle
 1 71 79 0 0 1 0 0 0 1 0 0 0 1 44294.dat
+0 // Trailer axle inboard retainer half-bush
+1 71 25 0 0 0 0 1 0 1 0 -1 0 0 32123b.dat
 0 // Bright Red 30.4x20 trailer rim
 1 4 118 0 0 0 0 1 0 1 0 -1 0 0 56145.dat
 0 // 56x26 trailer tractor tire
@@ -293,10 +303,12 @@
 1 19 -110 -74 -270 0 0 1 0 1 0 -1 0 0 87087.dat
 0 // Sideboard row 2 front 1x2
 1 19 -110 -74 -300 0 0 1 0 1 0 -1 0 0 3004.dat
-0 // Wooden sideboard row 3 rear 1x8
-1 84 -110 -98 -80 0 0 1 0 1 0 -1 0 0 3008.dat
-0 // Wooden sideboard row 3 front 1x8
-1 84 -110 -98 -240 0 0 1 0 1 0 -1 0 0 3008.dat
+0 // Wooden sideboard row 3 rear 1x4
+1 84 -110 -98 -40 0 0 1 0 1 0 -1 0 0 3010.dat
+0 // Wooden sideboard row 3 mid-bridge 1x8
+1 84 -110 -98 -160 0 0 1 0 1 0 -1 0 0 3008.dat
+0 // Wooden sideboard row 3 front 1x4
+1 84 -110 -98 -280 0 0 1 0 1 0 -1 0 0 3010.dat
 0 // Sideboard top cap rear 1x6
 1 70 -110 -106 -80 0 0 1 0 1 0 -1 0 0 6636.dat
 0 // Sideboard top cap front 1x8
@@ -329,10 +341,12 @@
 1 19 110 -74 -270 0 0 -1 0 1 0 1 0 0 87087.dat
 0 // Sideboard row 2 front 1x2
 1 19 110 -74 -300 0 0 1 0 1 0 -1 0 0 3004.dat
-0 // Wooden sideboard row 3 rear 1x8
-1 84 110 -98 -80 0 0 1 0 1 0 -1 0 0 3008.dat
-0 // Wooden sideboard row 3 front 1x8
-1 84 110 -98 -240 0 0 1 0 1 0 -1 0 0 3008.dat
+0 // Wooden sideboard row 3 rear 1x4
+1 84 110 -98 -40 0 0 1 0 1 0 -1 0 0 3010.dat
+0 // Wooden sideboard row 3 mid-bridge 1x8
+1 84 110 -98 -160 0 0 1 0 1 0 -1 0 0 3008.dat
+0 // Wooden sideboard row 3 front 1x4
+1 84 110 -98 -280 0 0 1 0 1 0 -1 0 0 3010.dat
 0 // Sideboard top cap rear 1x6
 1 70 110 -106 -80 0 0 1 0 1 0 -1 0 0 6636.dat
 0 // Sideboard top cap front 1x8

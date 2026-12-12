@@ -146,7 +146,7 @@ def build_chassis_submodels(
             frame.add("6558", Color.BLACK, pos=(sx * 60, S.Y_RAIL_LOW, zp), rot=AXLE_X, comment="Trumpet 3-layer 3L lock pin")
         frame.add("2780", Color.BLACK, pos=(sx * 50, S.Y_RAIL_HIGH, -40), rot=AXLE_X, comment="Trumpet L-beam to upper rail lock pin")
         for zp in (-20, 20):
-            frame.add("2780", Color.BLACK, pos=(sx * 50, S.Y_RAIL_HIGH, zp), rot=AXLE_X, comment="Trumpet cap lock pin")
+            frame.add("6558", Color.BLACK, pos=(sx * 60, S.Y_RAIL_HIGH, zp), rot=AXLE_X, comment="Trumpet cap & fender stay 3L lock pin")
 
     # Compact Open Driver Footrests at Z=-80 (footplate extends OUTWARD along X -> 10 LDU clear of BOTH Z=-120 cowl & Z=-60 seat!)
     for sx in (-1, 1):
@@ -232,6 +232,8 @@ def build_chassis_submodels(
     subs["driveshaft_engine"] = fwd_shaft
     fwd_shaft.add("3707", Color.BLACK, pos=(0, 0, -110), rot=AXLE_Z, comment="Engine driveshaft 8L")
     fwd_shaft.add("32269", Color.BLACK, pos=(0, 0, -36), rot=GEAR_Z, comment="Forward diff 20T bevel pinion")
+    # Flush 32123b half-bush at Z=-115 (-120..-110) seats directly against front face of Z=-100 bearing -> stops 60 LDU rearward slip!
+    fwd_shaft.add("32123b", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, -115), rot=GEAR_Z, comment="Driveshaft front bearing retainer half-bush")
     fwd_shaft.add("94925", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, S.Z_ENGINE_GEAR), rot=GEAR_Z, comment="Lower 16T engine drive gear")
 
     # =========================================================================
@@ -244,7 +246,7 @@ def build_chassis_submodels(
     eng_block.add("3020", Color.GREEN, pos=(0, S.Y_CYL_TOP - PLATE, -270), rot=rot_y(90), comment="Green valve cover 2x4")
     eng_block.add("2412b", Color.DARK_BLUISH_GRAY, pos=(-10, S.Y_CYL_TOP - 2 * PLATE, -270), rot=rot_y(90), comment="Valve cover cooling fins L")
     eng_block.add("2412b", Color.DARK_BLUISH_GRAY, pos=(10, S.Y_CYL_TOP - 2 * PLATE, -270), rot=rot_y(90), comment="Valve cover cooling fins R")
-    # Twin 6L engine-mount tie axles (Z=-320..-200) locking both 2850b cylinder lug holes (Y=-214) solidly between front & rear 6632 uprights!
+    # Twin 6L engine-mount tie axles (Z=-320..-200) locking both 2850b cylinders & 6632 cradle uprights flush (0 LDU axial play!)
     for sx in (-1, 1):
         eng_block.add("3706", Color.BLACK, pos=(sx * 20, S.Y_CRANK - 40, -260), rot=AXLE_Z, comment="Engine block 6L cradle tie axle")
         eng_block.add("3713", Color.LIGHT_BLUISH_GRAY, pos=(sx * 20, S.Y_CRANK - 40, -220), rot=GEAR_Z, comment="Engine tie axle rear spacer bush")
@@ -258,10 +260,12 @@ def build_chassis_submodels(
     eng_crank.add("2853a", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, S.Z_CYL_1), rot=mat_mul(rot_z(-90 + crank_deg), rot_y(180)), comment="Crank throw cyl 1 (rear)")
     eng_crank.add("2854", Color.TAN, pos=(0, 0, -270), rot=rot_z(-90 + crank_deg), comment="Crankshaft center 180° coupler")
     eng_crank.add("2853a", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, S.Z_CYL_2), rot=rot_z(-90 + crank_deg), comment="Crank throw cyl 2 (front)")
-    # Outer drive & fan shafts (threaded cleanly through fixed cradle bearings Z=-220 & Z=-340 after engine core is seated!):
+    # Outer drive & fan shafts (threaded cleanly through fixed cradle bearings Z=-195 & Z=-325 after engine core is seated!):
     eng_crank.add("3705", Color.BLACK, pos=(0, 0, -200), rot=AXLE_Z, comment="Crank rear shaft 4L (Z=-240..-160)")
     eng_crank.add("94925", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, S.Z_ENGINE_GEAR), rot=rot_z(11.25), comment="Upper 16T crank gear")
     eng_crank.add("3705", Color.BLACK, pos=(0, 0, -340), rot=AXLE_Z, comment="Fan drive shaft 4L (Z=-380..-300)")
+    # Flush 3713 1L spacer bush (Z=-350..-330) locks crankshaft flush against front Z=-325 bearing -> 0 LDU axial play!
+    eng_crank.add("3713", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, -340), rot=GEAR_Z, comment="Crank front bearing retainer bush")
     eng_crank.add("4185", Color.DARK_BLUISH_GRAY, pos=(0, 0, -359), rot=GEAR_Z, comment="Front flywheel pulley")
     # Compact 4-blade Black knob fan (32072, Z=-385..-365 -> 1 LDU clear of 4185 & 15 LDU clear behind Z=-400 grille!)
     eng_crank.add("32072", Color.BLACK, pos=(0, 0, -375), rot=GEAR_Z, comment="4-blade radiator cooling fan")
@@ -294,15 +298,17 @@ def build_chassis_submodels(
     front_axle.add("3713", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 0), rot=GEAR_Z, comment="Pivot axle center spacer bush")
     front_axle.add("3713", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 40), rot=GEAR_Z, comment="Pivot axle rear retainer bush")
 
-    # Widened upper (slim 32017 5L thin at Y=-20 -> 2 LDU clear above wheel hub & 11 LDU clear under steering arm!) & lower (32316 5L at Y=+20) kingpin clevis ears!
+    # Double-stacked 0.5L upper clevis ears (top 32017 at Y=-25 reaches kingpin X=±120; inboard lower 32017 at Y=-15 stops at X=±100 clear of 32039 hub!)
+    # -> Fills the ENTIRE 1L (20 LDU) vertical segment of BOTH 15100 & 6558 pins flush to the snap flanges with ZERO vertical slop!
     for sx in (-1, 1):
-        front_axle.add("32017", Color.DARK_BLUISH_GRAY, pos=(sx * 80, -20, 0), rot=rot_y(90), comment="DBG upper kingpin clevis ear 5L thin")
+        front_axle.add("32017", Color.DARK_BLUISH_GRAY, pos=(sx * 80, -25, 0), rot=rot_y(90), comment="DBG upper kingpin clevis ear 5L thin")
+        front_axle.add("32017", Color.DARK_BLUISH_GRAY, pos=(sx * 60, -15, 0), rot=rot_y(90), comment="DBG upper clevis flush lock spacer 5L thin")
         front_axle.add("32316", Color.GREEN, pos=(sx * 80, 20, 0), rot=BEAM_X_HOLES_Y, comment="Green lower kingpin clevis ear 5L")
         front_axle.add("15100", Color.BLACK, pos=(sx * 40, 0, 0), rot=PIN15100_NY_HZ, comment="Upper clevis ear perp coupler")
         front_axle.add("2780", Color.BLACK, pos=(sx * 40, 0, 10), rot=AXLE_Z, comment="Upper clevis ear lock pin")
         front_axle.add("15100", Color.BLACK, pos=(sx * 60, 0, 0), rot=PIN15100_PY_HZ, comment="Lower clevis ear perp coupler")
         front_axle.add("2780", Color.BLACK, pos=(sx * 60, 0, 10), rot=AXLE_Z, comment="Lower clevis ear lock pin")
-        # 3L Black friction pin (6558) + 1L Black pin spacer (18654) lock upper clevis (-20) & lower clevis (+20) flush with ZERO drag-link clash!
+        # 3L Black friction pin (6558) + 1L Black pin spacer (18654) lock upper clevis (-30..-10) & lower clevis (+10..+30) completely flush!
         front_axle.add("6558", Color.BLACK, pos=(sx * 100, 0, 0), rot=AXLE_Y, comment="Outer clevis 3L vertical lock pin")
         front_axle.add("18654", Color.BLACK, pos=(sx * 100, 0, 0), rot=IDENTITY, comment="Outer clevis 1L round spacer")
 
@@ -332,11 +338,11 @@ def build_chassis_submodels(
         ksub.add("32019", Color.RUBBER_BLACK, pos=(w_off, -4, 0), rot=rim_rot, comment="Slim tall 62.4x20 vintage front rubber tire")
         ksub.add("3713", Color.RED, pos=(w_off + sx * 22, -4, 0), rot=rim_rot, comment="Front red hub cap")
 
-        # PHYSICALLY AXLE-LOCKED Slim Curved Green Front Mini-Mudguard (60483 locks rigidly onto kingpin -> turns with wheel, ZERO free spin!)
+        # PHYSICALLY AXLE-LOCKED Slim Curved Green Front Mini-Mudguard (friction 89678 half-pin -> stays straight when steering, ZERO free spin!)
         ksub.add("60483", Color.GREEN, pos=(0, -94, 0), rot=rot_y(90 * sx), comment="Front mudguard axle-locked arm 2L")
-        ksub.add("4274", Color.LIGHT_BLUISH_GRAY, pos=(sx * 20, -104, 0), rot=rot_z(-90), comment="Mudguard mounting stud pin")
+        ksub.add("89678", Color.LIGHT_BLUISH_GRAY, pos=(sx * 20, -104, 0), rot=rot_z(-90), comment="Mudguard friction mounting stud pin")
         w_mud = sx * 50.0
-        # 3021 (2x3 at sx*40) bottom cell (sx*20, -104, 0) clicks DEAD-ON 4274 stud pin; 15068 crown clicks on outer 4 studs; 2540 hangs under rear studs!
+        # 3021 (2x3 at sx*40) bottom cell (sx*20, -104, 0) clicks DEAD-ON 89678 friction stud pin; 15068 crown clicks on outer 4 studs; 2540 hangs under rear studs!
         ksub.add("3021", Color.GREEN, pos=(sx * 40, -112, 10), rot=IDENTITY, comment="Front mudguard top base 2x3")
         ksub.add("15068", Color.GREEN, pos=(w_mud, -112, 10), rot=IDENTITY, comment="Slim curved Green front mudguard crown")
         ksub.add("2540", Color.GREEN, pos=(w_mud, -104, 20), rot=rot_y(180), comment="Front mudguard rear hinge bar")
@@ -353,12 +359,15 @@ def build_chassis_submodels(
         # 3749 Tan frictionless axle-pin: pin half (+Y: -31..-11) snaps into 41239 tie-rod; axle half (-Y: -31..-51) grips 6632 steering arm!
         tie_sub.add("3749", Color.TAN, pos=(sx * S.X_KINGPIN, -31, 0), rot=rot_z(-90), comment="Tie-rod kingpin frictionless axle-pin")
 
-    # EXPOSED LEFT-SIDE AXLE-LOCKED STEERING PITMAN ARM ("Lenkhebel") — pivots around X at (-62, -154, -140), 9 LDU clear of rails!
+    # EXPOSED LEFT-SIDE AXLE-LOCKED STEERING PITMAN ARM ("Lenkhebel") — flush 32123b collar locks 5L output axle against X=-50 rail (ZERO gear un-mesh!)
     pitman = proj.submodel("steering_pitman", "Axle-Locked Left-Side Steering Pitman Arm (Lenkhebel)")
     subs["steering_pitman"] = pitman
+    # Note: pitman submodel origin sits at X=-62 -> rail 32278 outer face is local X=+12, inner face X=+32;
+    # 32123b half-bush at local X=+7 (+2..+12) seats flush between rail (+12) & 6632 Pitman arm (-3..+2 shifted to -3)!
     pitman.add("32073", Color.LIGHT_BLUISH_GRAY, pos=(32, 0, 0), rot=AXLE_X, comment="Steering box output 5L axle")
     pitman.add("32270", Color.BLACK, pos=(46, 0, 0), rot=GEAR_X, comment="Steering box output 12T bevel")
-    pitman.add("6632", Color.GREEN, pos=(0, 0, 0), rot=mat_mul(rot_x(-90), rot_z(90)), comment="Axle-locked Green Pitman arm 3L")
+    pitman.add("32123b", Color.LIGHT_BLUISH_GRAY, pos=(7, 0, 0), rot=GEAR_X, comment="Steering output axle rail retainer half-bush")
+    pitman.add("6632", Color.GREEN, pos=(-3, 0, 0), rot=mat_mul(rot_x(-90), rot_z(90)), comment="Axle-locked Green Pitman arm 3L")
     pitman.add("2736", Color.LIGHT_BLUISH_GRAY, pos=(-5, 40, 0), rot=IDENTITY, comment="Pitman lower towball joint")
 
     # EXPOSED LEFT-SIDE GREEN TOWBALL STEERING DRAG-LINK ("Lenkstange", exact 260-LDU ball-to-ball span!)
@@ -409,13 +418,15 @@ def build_chassis_submodels(
     subs["steering_uj_spider"] = steer_uj_spider
     steer_uj_spider.add("62519", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 0), rot=GEAR_Y, comment="Steering U-joint 3L center spider")
 
-    # Slanted Tall Vintage Steering Column & 3-Spoke Steering Wheel (coaxial upper 62520 yoke + 8L axle passing through 87082 dashboard bearing!)
+    # Slanted Tall Vintage Steering Column & 3-Spoke Steering Wheel (twin flush 32123b collars sandwich 87082 dashboard bearing -> ~1 LDU play!)
     steer_col = proj.submodel("steering_column", "Tall Classic Steering Column & 3-Spoke Wheel")
     subs["steering_column"] = steer_col
     steer_col.add("62520", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, 0), rot=GEAR_Y, comment="Steering U-joint 3L upper yoke (column coaxial)")
     steer_col.add("3707", Color.BLACK, pos=(0, -94, 0), rot=AXLE_Y, comment="Tall steering column 8L axle")
-    steer_col.add("62462", Color.BLACK, pos=(0, -90, 0), rot=AXLE_Y, comment="Steering column tube lower")
-    steer_col.add("62462", Color.BLACK, pos=(0, -130, 0), rot=AXLE_Y, comment="Steering column tube upper")
+    steer_col.add("32123b", Color.LIGHT_BLUISH_GRAY, pos=(0, -44, 0), rot=GEAR_Y, comment="Steering column lower bearing collar half-bush")
+    steer_col.add("32123b", Color.LIGHT_BLUISH_GRAY, pos=(0, -75, 0), rot=GEAR_Y, comment="Steering column upper bearing collar half-bush")
+    steer_col.add("62462", Color.BLACK, pos=(0, -100, 0), rot=AXLE_Y, comment="Steering column tube sleeve")
+    steer_col.add("3713", Color.BLACK, pos=(0, -130, 0), rot=GEAR_Y, comment="Steering column upper sleeve bush")
     steer_col.add("2819", Color.BLACK, pos=(0, -176, 0), comment="Classic 3-spoke steering wheel")
 
     # =========================================================================
@@ -432,10 +443,11 @@ def build_chassis_submodels(
 
     rockshaft = proj.submodel("hitch_rockshaft", "3-Point Hitch Rockshaft & Lift Arms")
     subs["hitch_rockshaft"] = rockshaft
-    # 8L Black rockshaft (3707: X=-80..+80) positively drives AXLE-LOCKED Green 6632 upper lift arms + retained by outer 32123b half-bushes!
+    # 8L Black rockshaft (3707: X=-80..+80) tightly sandwiched by flush inner/outer 32123b half-bushes -> 0 LDU side-to-side play!
     rockshaft.add("3707", Color.BLACK, pos=(0, 0, 0), rot=AXLE_X, comment="Rockshaft 8L axle")
     rockshaft.add("3648b", Color.DARK_BLUISH_GRAY, pos=(0, 0, 0), rot=GEAR_X, comment="Rockshaft 24T driven gear")
     for sx in (-1, 1):
+        rockshaft.add("32123b", Color.LIGHT_BLUISH_GRAY, pos=(sx * 55, 0, 0), rot=GEAR_X, comment="Rockshaft tower spacer half-bush")
         rockshaft.add("6632", Color.GREEN, pos=(sx * 65, 0, 0), rot=rot_z(90), comment="Axle-locked Green upper rockshaft lift arm 3L")
         rockshaft.add("32123b", Color.LIGHT_BLUISH_GRAY, pos=(sx * 75, 0, 0), rot=GEAR_X, comment="Rockshaft outer retainer half-bush")
         # 3749 Tan frictionless axle-pin: axle half grips 6632 (X=sx*50..sx*70), pin half snaps into 32316 vertical lift rod (X=sx*70..sx*90)!

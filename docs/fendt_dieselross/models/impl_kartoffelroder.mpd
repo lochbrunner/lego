@@ -261,6 +261,8 @@
 0 !LDRAW_ORG Model
 0 // PTO gearbox input 7L shaft (dual-bearing)
 1 71 0 0 -15 0 0 1 0 1 0 -1 0 0 44294.dat
+0 // PTO input shaft front retainer half-bush
+1 71 0 0 -45 1 0 0 0 1 0 0 0 1 32123b.dat
 0 // Upper 16T PTO drive gear
 1 71 0 0 0 1 0 0 0 1 0 0 0 1 94925.dat
 0 // PTO input shaft rear retainer half-bush
@@ -278,6 +280,8 @@
 1 71 0 0 -135 1 0 0 0 1 0 0 0 1 32123b.dat
 0 // Lower 16T driven gear
 1 71 0 0 -90 0.9808 -0.1951 0 0.1951 0.9808 0 0 0 1 94925.dat
+0 // Spinner shaft gearbox rear retainer half-bush
+1 71 0 0 -45 1 0 0 0 1 0 0 0 1 32123b.dat
 0 // Spinner front 3-axle 120-deg hub
 1 71 0 0 0 1 0 0 0 0 -1 0 1 0 57585.dat
 0 // Spinner rear 3-axle 120-deg hub (60-deg phased)
