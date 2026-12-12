@@ -70,7 +70,7 @@ FENDT_SITE = ModelSiteConfig(
     gallery_items=(
         ("img/hero/fendt_v2_ref_front_left.png", "Fendt Dieselross F24 — Reference Front-Left 3/4 (Option B Slim Front Wheels)"),
         ("img/hero/fendt_v2_front_right_mower.png", "14-Stud Bright-Red Mähbalken in Grass-Cutting Position"),
-        ("img/hero/fendt_v2_action_hood_hitch.png", "Stepped Bonnet Open (+52°), 2-Cyl Engine, Folded Mower & Raised 3-Point Hitch"),
+        ("img/hero/fendt_v2_action_hood_hitch.png", "Fendt Dieselross F24 Coupled with the Einachs-Kipper Tipping Trailer"),
         ("img/hero/fendt_v2_rear_open.png", "Airy Open Rear End — Hinged Fenders, Tubular Handrails, PTO & Worm-Gear Hitch"),
         ("img/hero/impl_kreiselheuer_lifted.png", "Kreiselheuer — Lifted Parallel on 3-Point Hitch"),
         ("img/hero/impl_kartoffelroder_lifted.png", "Kartoffelroder (Schleuderradroder) — 6-Spoked Spinner & Fangkorb"),
@@ -402,20 +402,32 @@ def main() -> None:
     model_docs = docs_root / FENDT_SITE.slug
     write_fendt_webgpu_rigs(model_docs / "data")
 
+    from lib.validate_buildability import parse_mpd_flattened
+
+    def _pcs(mpd: Path) -> int:
+        placed = parse_mpd_flattened(mpd)
+        yokes = sum(1 for p in placed if p.part.lower() == "62520")
+        spiders = sum(1 for p in placed if p.part.lower() == "62519")
+        return len(placed) - 2 * min(spiders, yokes // 2)
+
+    def _entry(mid: str, title: str, desc: str, mpd_name: str, rig: str, cam: tuple[float, float]) -> WebGPUModelEntry:
+        mp = models_dir / mpd_name
+        return WebGPUModelEntry(mid, title, f"{_pcs(mp)} pcs · {desc}", mp, rig, cam)
+
     models_dir = MODEL_DIR / "models"
     export_webgpu_collection(
         slug=FENDT_SITE.slug,
         collection_title="Fendt Dieselross F24 Collection",
         models=(
-            WebGPUModelEntry("fendt_dieselross", "Fendt Dieselross F24 + Mähbalken", "665 pcs · Working Steering, Engine, PTO, Hitch & Clutched Mower", models_dir / "fendt_dieselross.mpd", "data/rig_tractor.json", (-38.0, 20.0)),
-            WebGPUModelEntry("fendt_with_kreiselheuer", "Fendt + Kreiselheuer (Hay Tedder)", "813 pcs · Coupled Articulating Zapfwelle Twin-Rotor Tedder", models_dir / "fendt_with_kreiselheuer.mpd", "data/rig_kreiselheuer.json", (218.0, 22.0)),
-            WebGPUModelEntry("fendt_with_kartoffelroder", "Fendt + Kartoffelroder (Potato Digger)", "796 pcs · Coupled Articulating Zapfwelle 6-Spoked Digger", models_dir / "fendt_with_kartoffelroder.mpd", "data/rig_kartoffelroder.json", (215.0, 22.0)),
-            WebGPUModelEntry("fendt_with_drehpflug", "Fendt + Zweischar-Volldrehpflug", "748 pcs · Coupled 180° Reversible Moldboard Plow", models_dir / "fendt_with_drehpflug.mpd", "data/rig_drehpflug.json", (218.0, 22.0)),
-            WebGPUModelEntry("fendt_with_kipper", "Fendt + Einachs-Kipper (Tipping Trailer)", "909 pcs · Coupled Hydraulic Tipping Wooden Trailer", models_dir / "fendt_with_kipper.mpd", "data/rig_kipper.json", (222.0, 24.0)),
-            WebGPUModelEntry("impl_kreiselheuer", "Standalone: Kreiselheuer", "148 pcs · Book 2 Implement", models_dir / "impl_kreiselheuer.mpd", "", (215.0, 24.0)),
-            WebGPUModelEntry("impl_kartoffelroder", "Standalone: Kartoffelroder", "131 pcs · Book 3 Implement", models_dir / "impl_kartoffelroder.mpd", "", (142.0, 24.0)),
-            WebGPUModelEntry("impl_drehpflug", "Standalone: Volldrehpflug", "83 pcs · Book 4 Implement", models_dir / "impl_drehpflug.mpd", "", (220.0, 24.0)),
-            WebGPUModelEntry("impl_kipper", "Standalone: Einachs-Kipper", "244 pcs · Book 5 Implement", models_dir / "impl_kipper.mpd", "", (220.0, 24.0)),
+            _entry("fendt_dieselross", "Fendt Dieselross F24 + Mähbalken", "Working Steering, Engine, PTO, Hitch & Clutched Mower", "fendt_dieselross.mpd", "data/rig_tractor.json", (-38.0, 20.0)),
+            _entry("fendt_with_kreiselheuer", "Fendt + Kreiselheuer (Hay Tedder)", "Coupled Articulating Zapfwelle Twin-Rotor Tedder", "fendt_with_kreiselheuer.mpd", "data/rig_kreiselheuer.json", (218.0, 22.0)),
+            _entry("fendt_with_kartoffelroder", "Fendt + Kartoffelroder (Potato Digger)", "Coupled Articulating Zapfwelle 6-Spoked Digger", "fendt_with_kartoffelroder.mpd", "data/rig_kartoffelroder.json", (215.0, 22.0)),
+            _entry("fendt_with_drehpflug", "Fendt + Zweischar-Volldrehpflug", "Coupled 180° Reversible Moldboard Plow", "fendt_with_drehpflug.mpd", "data/rig_drehpflug.json", (218.0, 22.0)),
+            _entry("fendt_with_kipper", "Fendt + Einachs-Kipper (Tipping Trailer)", "Coupled Hydraulic Tipping Wooden Trailer", "fendt_with_kipper.mpd", "data/rig_kipper.json", (222.0, 24.0)),
+            _entry("impl_kreiselheuer", "Standalone: Kreiselheuer", "Book 2 Implement", "impl_kreiselheuer.mpd", "", (215.0, 24.0)),
+            _entry("impl_kartoffelroder", "Standalone: Kartoffelroder", "Book 3 Implement", "impl_kartoffelroder.mpd", "", (142.0, 24.0)),
+            _entry("impl_drehpflug", "Standalone: Volldrehpflug", "Book 4 Implement", "impl_drehpflug.mpd", "", (220.0, 24.0)),
+            _entry("impl_kipper", "Standalone: Einachs-Kipper", "Book 5 Implement", "impl_kipper.mpd", "", (220.0, 24.0)),
         ),
         docs_root=docs_root,
         force_recompile_parts=args.force_parts,

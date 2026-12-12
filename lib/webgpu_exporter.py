@@ -521,15 +521,23 @@ def export_webgpu_collection(
         dest_mpd = mpd_dest_dir / entry.mpd_path.name
         shutil.copy2(entry.mpd_path, dest_mpd)
         placed = parse_mpd_flattened(entry.mpd_path)
+        n_yokes = 0
+        n_spiders = 0
         for p in placed:
-            unique_parts.add(p.part.lower())
+            pid = p.part.lower()
+            unique_parts.add(pid)
+            if pid == "62520":
+                n_yokes += 1
+            elif pid == "62519":
+                n_spiders += 1
+        real_pieces = len(placed) - 2 * min(n_spiders, n_yokes // 2)
         catalog_entries.append(
             {
                 "id": entry.id,
                 "slug": slug,
                 "title": entry.title,
                 "subtitle": entry.subtitle,
-                "pieces": len(placed),
+                "pieces": real_pieces,
                 "mpd": f"../{slug}/models/{entry.mpd_path.name}",
                 "rig": f"../{slug}/{entry.rig_rel}" if entry.rig_rel else "",
                 "default_cam": list(entry.default_cam),

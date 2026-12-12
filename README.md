@@ -36,7 +36,7 @@ Multi-model repository for designing realistic, functional LEGO Technic & System
   - `verify_all.py` — Unified local dev & CI verification suite (strict BOM, DRC, 6-DOF tree-shake report, 148-pose parallel Rust 3D mesh collision sweep, instruction/render & headless-Chrome docs audit, 9-panel visual audit contact sheet)
   - `render_on_g2.sh` — Turnkey GCP Spot `g2-standard-4` (1× NVIDIA L4) Blender Cycles OptiX render runner with 3-layer guaranteed immediate VM deletion
 - **Model Folders (one dedicated root folder per machine):**
-  - **`fendt_dieselross/`** — Classic 1950s Fendt Dieselross F24 + clutched *Mähbalken* & 4 interchangeable rear implements (1,234 pcs, 5 books, 84 steps, EN & DE)
+  - **`fendt_dieselross/`** — Classic 1950s Fendt Dieselross F24 + clutched *Mähbalken* & 4 interchangeable rear implements (1,312 pcs, 5 books, 85 steps, EN & DE)
     - `fendt/`, `implements/` — Tractor & implement Python LDraw generators
     - `models/` — Tracked LDraw `.mpd` source models
     - `bom/` — Tracked validated BOMs (individual + unified collection)
