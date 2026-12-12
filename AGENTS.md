@@ -52,9 +52,10 @@ Guidance for designing, validating, documenting, and publishing programmatic LDr
 - **Failure mode:** Tilting a sub-assembly at an arbitrary angle without a real pivot creates impossible LEGO geometry; bending a single U-joint beyond ~21° per side causes binding/visual breakup; negative-scale mirroring creates physically non-existent left-handed parts and inverted normals.
 - **How to avoid:**
   - Every non-90° rotated part MUST attach via a real pivot (`3937`/`3938` hinge, bar-in-clip, towball `2736`/`31794`, coaxial pin/axle, or U-joint).
+  - For **directional ball-and-socket joints** (e.g., `31794` towball socket + `2736` axle towball), always orient the socket's **open snap-in mouth** (`local +Y` on `31794`, perpendicular to its pin holes) toward the mating towball's stem exit vector (`<= 35°` articulation cone across full DOF travel)—never route a towball stem through a closed dome cap (`180°`) or solid side wall (`90°`). When linking two orthogonal pivots (e.g., a horizontal-axis lever to a vertical-axis steering horn), insert a rigid 90° Technic transition (e.g., twin `15100` couplers) so each socket aligns axially with its own pivot!
   - For universal joints (`61903` or articulated `62519` + `2× 62520`), keep single-side bend `<= 21°` by bisecting the angle symmetrically or using a **dual U-joint + telescoping cardan shaft** whenever shaft-to-shaft distance changes across a degree of freedom.
   - **Never** mirror a part with a negative-determinant rotation matrix (`det < 0`); always use the real left/right LEGO pair (e.g., `41747` / `41748`).
-- **How to spot:** `lib/validate_connections.py` checks `ILLEGAL_TILT`, `UJOINT_UNBISECTED`, `MIRRORED_TRANSFORM`, and `DUPLICATE_PART`.
+- **How to spot:** `lib/validate_connections.py` and `tools/lego-check` check `ILLEGAL_TILT`, `TOWBALL_SOCKET_ORIENTATION`, `UJOINT_UNBISECTED`, `MIRRORED_TRANSFORM`, and `DUPLICATE_PART`.
 
 ### 2.6 Full-DOF Kinematic Clearances & Ground Clearance
 - **Failure mode:** Models that look collision-free at rest frequently collide when steering, cranking, folding, lifting, or tipping—or droop too close to the ground (`Y = 0`) underneath axles/steering linkages.

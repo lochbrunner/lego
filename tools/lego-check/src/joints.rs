@@ -767,31 +767,50 @@ pub fn analyze_connections(
     }
 
     // -------------------------------------------------------------------------
-    // 6. TOWBALL 2736 <-> SOCKET 31794
+    // 6. TOWBALL 2736 <-> SOCKET 31794 (position + open +Y socket mouth cone!)
     // -------------------------------------------------------------------------
     let balls: Vec<&PlacedPart> = parts.iter().filter(|p| p.part == "2736").collect();
     let arms: Vec<&PlacedPart> = parts.iter().filter(|p| p.part == "31794").collect();
     for tb in &balls {
         let bpos = to_world(tb.pos, tb.rot, Vec3::new(-12.0, 0.0, 0.0));
+        let stem_dir = tb.rot.mul_vec(Vec3::new(1.0, 0.0, 0.0)).norm();
         let mut matched = false;
         for arm in &arms {
             let spos = to_world(arm.pos, arm.rot, Vec3::new(0.0, 0.0, -80.0));
             let d = bpos.dist(spos);
             if d <= 3.0 {
-                add_edge(
-                    tb.idx,
-                    arm.idx,
-                    "TOWBALL",
-                    true,
-                    format!("2736<->31794 err={:.2}", d),
-                    d,
-                );
-                constraints.push(StructuralConstraint {
-                    a: tb.idx,
-                    b: arm.idx,
-                    kind: ConstraintKind::Towball { pos: bpos },
-                    label: "TOWBALL",
-                });
+                // 31794 open snap-in mouth faces local +Y; -Y is a solid closed dome cap and +-X are solid side walls.
+                let mouth_dir = arm.rot.mul_vec(Vec3::new(0.0, 1.0, 0.0)).norm();
+                let cos_ang = stem_dir.dot(mouth_dir).clamp(-1.0, 1.0);
+                let ang_deg = cos_ang.acos().to_degrees();
+                if ang_deg <= 35.0 {
+                    add_edge(
+                        tb.idx,
+                        arm.idx,
+                        "TOWBALL",
+                        true,
+                        format!("2736<->31794 err={:.2} ang={:.1}deg", d, ang_deg),
+                        d,
+                    );
+                    constraints.push(StructuralConstraint {
+                        a: tb.idx,
+                        b: arm.idx,
+                        kind: ConstraintKind::Towball { pos: bpos },
+                        label: "TOWBALL",
+                    });
+                } else {
+                    findings.push(Finding {
+                        severity: Severity::Error,
+                        code: "TOWBALL_SOCKET_ORIENTATION",
+                        part_idx: Some(arm.idx),
+                        message: format!(
+                            "{} stem exits at {:.1}° from {} open +Y socket mouth (max 35° — socket is inverted or 90°-sideways!)",
+                            part_label(tb),
+                            ang_deg,
+                            part_label(arm),
+                        ),
+                    });
+                }
                 matched = true;
             }
         }

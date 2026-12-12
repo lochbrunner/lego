@@ -669,28 +669,40 @@
 0 Name: steering_draglink.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
-0 // Rear drag-link towball socket arm 5L
-1 71 0 0 -80 -1 0 0 0 1 0 0 0 -1 31794.dat
-0 // Front drag-link towball socket arm 5L
-1 71 0 0 -180 1 0 0 0 1 0 0 0 1 31794.dat
-0 // Exposed Green drag-link structural 9L beam
-1 2 20 0 -120 0 -1 0 1 0 0 0 0 1 40490.dat
-0 // Exposed Green drag-link outer 3L bridge
-1 2 0 0 -120 0 -1 0 1 0 0 0 0 1 32523.dat
-0 // Drag-link socket-to-beam lock pin
-1 0 10 0 -60 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Drag-link socket-to-beam lock pin
-1 0 10 0 -80 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Drag-link socket-to-beam lock pin
-1 0 10 0 -100 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Drag-link socket-to-beam lock pin
-1 0 10 0 -120 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Drag-link socket-to-beam lock pin
-1 0 10 0 -140 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Drag-link socket-to-beam lock pin
+0 // Rear drag-link towball socket arm 5L (mouth +X)
+1 71 0 0 -80 0 1 0 1 0 0 0 0 -1 31794.dat
+0 // Rear drag-link 90-deg perpendicular coupler
+1 0 0 20 -60 0 1 0 -1 0 0 0 0 1 15100.dat
+0 // Rear transition coupler lock pin
+1 0 10 20 -60 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Rear drag-link 90-deg perpendicular coupler
+1 0 0 20 -80 0 1 0 -1 0 0 0 0 1 15100.dat
+0 // Rear transition coupler lock pin
+1 0 10 20 -80 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Rear drag-link lower 7L transition beam
+1 2 20 20 -120 0 -1 0 1 0 0 0 0 1 32524.dat
+0 // Drag-link 2L vertical transition plate
+1 2 0 0 -140 0 1 0 0 0 1 1 0 0 60483.dat
+0 // Transition plate lower lock pin
+1 0 10 20 -140 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Transition plate upper axle-pin
+1 1 10 0 -140 -1 0 0 0 1 0 0 0 -1 43093.dat
+0 // Drag-link 2L vertical transition plate
+1 2 0 0 -160 0 1 0 0 0 1 1 0 0 60483.dat
+0 // Transition plate lower lock pin
+1 0 10 20 -160 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Transition plate upper axle-pin
+1 1 10 0 -160 -1 0 0 0 1 0 0 0 -1 43093.dat
+0 // Exposed Green drag-link upper 5L beam
+1 2 20 0 -180 0 -1 0 1 0 0 0 0 1 32316.dat
+0 // Front drag-link towball socket arm 5L (mouth UP)
+1 71 0 0 -180 -1 0 0 0 -1 0 0 0 1 31794.dat
+0 // Front drag-link socket-to-beam lock pin
 1 0 10 0 -180 1 0 0 0 1 0 0 0 1 2780.dat
-0 // Drag-link socket-to-beam lock pin
+0 // Front drag-link socket-to-beam lock pin
 1 0 10 0 -200 1 0 0 0 1 0 0 0 1 2780.dat
+0 // Front drag-link socket-to-beam lock pin
+1 0 10 0 -220 1 0 0 0 1 0 0 0 1 2780.dat
 0 NOFILE
 
 0 FILE steering_box_input.ldr

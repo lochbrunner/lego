@@ -1255,4 +1255,42 @@ mod tests {
         let clashes = collide_parts(&posed, &mdb, &audit.verified_pairs, 1.4, 8);
         assert!(clashes.is_empty(), "Unexpected clashes on combo_all_max: {:?}", clashes);
     }
+
+    #[test]
+    fn test_towball_socket_orientation_rejects_inverted_and_sideways() {
+        let db = test_db();
+        // Towball at (0,0,0) with stem exiting +Y (rot_z(+90): local +X -> (0,1,0), ball at (0,-12,0))
+        let rot_stem_py = Mat3([[0.0, -1.0, 0.0], [1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]);
+        let tb = PlacedPart {
+            idx: 0, submodel: "s".into(), part: "2736".into(), color: 71,
+            pos: Vec3::new(0.0, 0.0, 0.0), rot: rot_stem_py, comment: "ball".into(),
+        };
+        // 1. Valid: 31794 IDENTITY has open mouth +Y and ball center at (0,0,-80) -> place at (0,-12,+80)
+        let arm_ok = PlacedPart {
+            idx: 1, submodel: "s".into(), part: "31794".into(), color: 71,
+            pos: Vec3::new(0.0, -12.0, 80.0), rot: Mat3::IDENTITY, comment: "ok".into(),
+        };
+        let a_ok = analyze_connections(&[tb.clone(), arm_ok], &db, "tb_ok", true, false);
+        assert!(a_ok.findings.iter().all(|f| f.code != "TOWBALL_SOCKET_ORIENTATION"), "Valid open-mouth towball failed: {:?}", a_ok.findings);
+        assert!(a_ok.verified_pairs.contains(&(0, 1)), "Valid open-mouth towball must produce verified edge");
+
+        // 2. Inverted 180° (rot_z(180): open mouth faces -Y, solid cap faces +Y!) -> MUST ERROR!
+        let rot_inv = Mat3([[-1.0, 0.0, 0.0], [0.0, -1.0, 0.0], [0.0, 0.0, 1.0]]);
+        let arm_inv = PlacedPart {
+            idx: 1, submodel: "s".into(), part: "31794".into(), color: 71,
+            pos: Vec3::new(0.0, -12.0, 80.0), rot: rot_inv, comment: "inverted".into(),
+        };
+        let a_inv = analyze_connections(&[tb.clone(), arm_inv], &db, "tb_inv", true, false);
+        assert!(a_inv.findings.iter().any(|f| f.code == "TOWBALL_SOCKET_ORIENTATION"), "Inverted 31794 MUST fail!");
+        assert!(!a_inv.verified_pairs.contains(&(0, 1)), "Inverted 31794 must NOT be verified!");
+
+        // 3. Sideways 90° (rot_z(-90): open mouth faces +X, stem enters solid side wall!) -> MUST ERROR!
+        let rot_side = Mat3([[0.0, 1.0, 0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]);
+        let arm_side = PlacedPart {
+            idx: 1, submodel: "s".into(), part: "31794".into(), color: 71,
+            pos: Vec3::new(0.0, -12.0, 80.0), rot: rot_side, comment: "sideways".into(),
+        };
+        let a_side = analyze_connections(&[tb, arm_side], &db, "tb_side", true, false);
+        assert!(a_side.findings.iter().any(|f| f.code == "TOWBALL_SOCKET_ORIENTATION"), "Sideways 31794 MUST fail!");
+    }
 }

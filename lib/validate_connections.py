@@ -1046,18 +1046,32 @@ def verify_parts_connections(
             )
 
     # -------------------------------------------------------------------------
-    # 6. TOWBALL 2736 <-> SOCKET 31794
+    # 6. TOWBALL 2736 <-> SOCKET 31794 (position + open +Y socket mouth cone!)
     # -------------------------------------------------------------------------
     balls = [p for p in parts if p.part == "2736"]
     arms = [p for p in parts if p.part == "31794"]
     for tb in balls:
         bpos = to_world(tb.pos, tb.rot, (-12.0, 0.0, 0.0))
+        stem_dir = v_norm(m_vec(tb.rot, (1.0, 0.0, 0.0)))  # ball (-12,0,0) -> collar/axle (+17.5,0,0)
         matched = False
         for arm in arms:
             spos = to_world(arm.pos, arm.rot, (0.0, 0.0, -80.0))
             d = v_dist(bpos, spos)
             if d <= 3.0:
-                add_edge(tb.idx, arm.idx, "TOWBALL", f"2736<->31794 err={d:.2f}", d)
+                mouth_dir = v_norm(m_vec(arm.rot, (0.0, 1.0, 0.0)))  # 31794 open snap-in mouth (+Y); -Y is solid cap, +-X are side walls!
+                cos_ang = max(-1.0, min(1.0, v_dot(stem_dir, mouth_dir)))
+                ang_deg = math.degrees(math.acos(cos_ang))
+                if ang_deg <= 35.0:
+                    add_edge(tb.idx, arm.idx, "TOWBALL", f"2736<->31794 err={d:.2f} ang={ang_deg:.1f}deg", d)
+                else:
+                    report.findings.append(
+                        Finding(
+                            "ERROR",
+                            "TOWBALL_SOCKET_ORIENTATION",
+                            arm.idx,
+                            f"{_part_label(tb)} stem exits at {ang_deg:.1f}° from {_part_label(arm)} open +Y socket mouth (max 35° — socket is inverted or 90°-sideways!)",
+                        )
+                    )
                 matched = True
         if not matched:
             report.findings.append(

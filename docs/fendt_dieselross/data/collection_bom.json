@@ -1,9 +1,9 @@
 {
   "title": "Classic 1950s Fendt Dieselross F24 \u2014 Complete 5-Model LEGO Collection",
-  "total_pieces": 1265,
-  "total_spares": 106,
-  "total_order_pieces": 1371,
-  "spare_lots": 57,
+  "total_pieces": 1271,
+  "total_spares": 105,
+  "total_order_pieces": 1376,
+  "spare_lots": 56,
   "unique_lots": 233,
   "errors": 0,
   "warnings": 2,
@@ -11,7 +11,7 @@
     {
       "key": "tractor",
       "title": "Fendt Dieselross F24 + M\u00e4hbalken",
-      "pieces": 659,
+      "pieces": 665,
       "spares": 64,
       "unique_lots": 170,
       "errors": 0,
@@ -94,16 +94,16 @@
       "rb_color": 0,
       "bl_color": 11,
       "hex": "#05131D",
-      "qty": 84,
+      "qty": 86,
       "spare_qty": 9,
-      "order_qty": 93,
+      "order_qty": 95,
       "element_id": "6073231",
       "set_count": 331,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
-        "tractor": 23,
+        "tractor": 25,
         "kreiselheuer": 23,
         "kartoffelroder": 18,
         "drehpflug": 7,
@@ -148,16 +148,16 @@
       "rb_color": 2,
       "bl_color": 6,
       "hex": "#237841",
-      "qty": 32,
+      "qty": 31,
       "spare_qty": 2,
-      "order_qty": 34,
+      "order_qty": 33,
       "element_id": "6007973",
       "set_count": 30,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
-        "tractor": 19,
+        "tractor": 18,
         "kipper": 13
       },
       "models_spares": {
@@ -562,29 +562,6 @@
       }
     },
     {
-      "part": "40490",
-      "ldraw_part": "40490",
-      "name": "Technic Beam 1 x 9 Thick",
-      "color": "Green",
-      "rb_color": 2,
-      "bl_color": 6,
-      "hex": "#237841",
-      "qty": 10,
-      "spare_qty": 1,
-      "order_qty": 11,
-      "element_id": "6115618",
-      "set_count": 15,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 10
-      },
-      "models_spares": {
-        "tractor": 1
-      }
-    },
-    {
       "part": "54200",
       "ldraw_part": "54200",
       "name": "Brick Sloped 30\u00b0 1 x 1 x 2/3 (Cheese Slope)",
@@ -671,6 +648,75 @@
         "drehpflug": 1
       },
       "models_spares": {}
+    },
+    {
+      "part": "32316",
+      "ldraw_part": "32316",
+      "name": "Technic Beam 1 x 5 Thick",
+      "color": "Green",
+      "rb_color": 2,
+      "bl_color": 6,
+      "hex": "#237841",
+      "qty": 9,
+      "spare_qty": 0,
+      "order_qty": 9,
+      "element_id": "6410414",
+      "set_count": 7,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 9
+      },
+      "models_spares": {}
+    },
+    {
+      "part": "40490",
+      "ldraw_part": "40490",
+      "name": "Technic Beam 1 x 9 Thick",
+      "color": "Green",
+      "rb_color": 2,
+      "bl_color": 6,
+      "hex": "#237841",
+      "qty": 9,
+      "spare_qty": 0,
+      "order_qty": 9,
+      "element_id": "6115618",
+      "set_count": 15,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 9
+      },
+      "models_spares": {}
+    },
+    {
+      "part": "43093",
+      "ldraw_part": "43093",
+      "name": "Technic Axle Pin with Friction Ridges Lengthwise",
+      "color": "Blue",
+      "rb_color": 1,
+      "bl_color": 7,
+      "hex": "#0055BF",
+      "qty": 9,
+      "spare_qty": 2,
+      "order_qty": 11,
+      "element_id": "4309323",
+      "set_count": 2767,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 7,
+        "drehpflug": 1,
+        "kipper": 1
+      },
+      "models_spares": {
+        "tractor": 2,
+        "drehpflug": 1,
+        "kipper": 1
+      }
     },
     {
       "part": "15573",
@@ -844,27 +890,6 @@
       "models": {
         "tractor": 2,
         "kreiselheuer": 6
-      },
-      "models_spares": {}
-    },
-    {
-      "part": "32316",
-      "ldraw_part": "32316",
-      "name": "Technic Beam 1 x 5 Thick",
-      "color": "Green",
-      "rb_color": 2,
-      "bl_color": 6,
-      "hex": "#237841",
-      "qty": 8,
-      "spare_qty": 0,
-      "order_qty": 8,
-      "element_id": "6410414",
-      "set_count": 7,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 8
       },
       "models_spares": {}
     },
@@ -1111,33 +1136,6 @@
         "kipper": 1
       },
       "models_spares": {}
-    },
-    {
-      "part": "43093",
-      "ldraw_part": "43093",
-      "name": "Technic Axle Pin with Friction Ridges Lengthwise",
-      "color": "Blue",
-      "rb_color": 1,
-      "bl_color": 7,
-      "hex": "#0055BF",
-      "qty": 7,
-      "spare_qty": 2,
-      "order_qty": 9,
-      "element_id": "4309323",
-      "set_count": 2767,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 5,
-        "drehpflug": 1,
-        "kipper": 1
-      },
-      "models_spares": {
-        "tractor": 1,
-        "drehpflug": 1,
-        "kipper": 1
-      }
     },
     {
       "part": "44294",
@@ -1825,6 +1823,27 @@
       "models_spares": {}
     },
     {
+      "part": "32524",
+      "ldraw_part": "32524",
+      "name": "Technic Beam 1 x 7 Thick",
+      "color": "Green",
+      "rb_color": 2,
+      "bl_color": 6,
+      "hex": "#237841",
+      "qty": 4,
+      "spare_qty": 0,
+      "order_qty": 4,
+      "element_id": "6215041",
+      "set_count": 9,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 4
+      },
+      "models_spares": {}
+    },
+    {
       "part": "3673",
       "ldraw_part": "3673",
       "name": "Technic Pin without Friction Ridges Lengthwise",
@@ -1973,6 +1992,27 @@
       "models": {
         "kartoffelroder": 3,
         "kipper": 1
+      },
+      "models_spares": {}
+    },
+    {
+      "part": "60483",
+      "ldraw_part": "60483",
+      "name": "Technic Beam 1 x 2 Thick with Pin Hole and Axle Hole",
+      "color": "Green",
+      "rb_color": 2,
+      "bl_color": 6,
+      "hex": "#237841",
+      "qty": 4,
+      "spare_qty": 0,
+      "order_qty": 4,
+      "element_id": "6439559",
+      "set_count": 11,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 4
       },
       "models_spares": {}
     },
@@ -2233,27 +2273,6 @@
       "order_qty": 3,
       "element_id": "4211651",
       "set_count": 263,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 3
-      },
-      "models_spares": {}
-    },
-    {
-      "part": "32524",
-      "ldraw_part": "32524",
-      "name": "Technic Beam 1 x 7 Thick",
-      "color": "Green",
-      "rb_color": 2,
-      "bl_color": 6,
-      "hex": "#237841",
-      "qty": 3,
-      "spare_qty": 0,
-      "order_qty": 3,
-      "element_id": "6215041",
-      "set_count": 9,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
@@ -3574,27 +3593,6 @@
       "note": "common",
       "models": {
         "kartoffelroder": 2
-      },
-      "models_spares": {}
-    },
-    {
-      "part": "60483",
-      "ldraw_part": "60483",
-      "name": "Technic Beam 1 x 2 Thick with Pin Hole and Axle Hole",
-      "color": "Green",
-      "rb_color": 2,
-      "bl_color": 6,
-      "hex": "#237841",
-      "qty": 2,
-      "spare_qty": 0,
-      "order_qty": 2,
-      "element_id": "6439559",
-      "set_count": 11,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 2
       },
       "models_spares": {}
     },

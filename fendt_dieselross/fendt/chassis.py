@@ -362,15 +362,34 @@ def build_chassis_submodels(
     pitman.add("2736", Color.LIGHT_BLUISH_GRAY, pos=(-5, 40, 0), rot=IDENTITY, comment="Pitman lower towball joint")
 
     # EXPOSED LEFT-SIDE GREEN TOWBALL STEERING DRAG-LINK ("Lenkstange", exact 260-LDU ball-to-ball span!)
-    # 40490 9L beam sits on INBOARD (+X) side of 31794 sockets -> 35+ LDU clear of front tire AND 3.5+ LDU clear of chassis rail!
+    # BOTH 31794 sockets have their OPEN +Y mouth aligned at 0.0 deg to their mating 2736 towball:
+    #   - Rear 31794: open +Y mouth faces +X (inward to horizontal Pitman towball), vertical Y pin holes at Z=-20..-80
+    #   - Front 31794: open +Y mouth faces -Y (upward to vertical front steering horn towball), horizontal X pin holes at Z=-180..-240
+    # Joined rigidly by a compact rear 90-deg Technic transition (2x 15100 + 5L 32316 + 2x 2L 60483) into the main 9L Green 40490 at Y=-114!
     draglink = proj.submodel("steering_draglink", "Exposed Left-Side Green Towball Steering Drag-Link (Lenkstange)")
     subs["steering_draglink"] = draglink
-    draglink.add("31794", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, -80), rot=rot_y(180), comment="Rear drag-link towball socket arm 5L")
-    draglink.add("31794", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, -180), rot=IDENTITY, comment="Front drag-link towball socket arm 5L")
-    draglink.add("40490", Color.GREEN, pos=(20, 0, -120), rot=BEAM_Z_HOLES_X, comment="Exposed Green drag-link structural 9L beam")
-    draglink.add("32523", Color.GREEN, pos=(0, 0, -120), rot=BEAM_Z_HOLES_X, comment="Exposed Green drag-link outer 3L bridge")
-    for z_pin in (-60, -80, -100, -120, -140, -180, -200):
-        draglink.add("2780", Color.BLACK, pos=(10, 0, z_pin), rot=AXLE_X, comment="Drag-link socket-to-beam lock pin")
+    # Rear 31794 (open +Y mouth -> +X, vertical Y pin holes; det = +1)
+    ROT_31794_MOUTH_PX = ((0.0, 1.0, 0.0), (1.0, 0.0, 0.0), (0.0, 0.0, -1.0))
+    # 15100 with integral pin UP (-Y into rear 31794) and perpendicular pin-hole along X (det = +1)
+    PIN15100_NY_HX = ((0.0, 1.0, 0.0), (-1.0, 0.0, 0.0), (0.0, 0.0, 1.0))
+    # 60483 vertical 2L bridge: axle hole at (0,0,z) along X, pin hole at (0,+20,z) along X (det = +1)
+    BEAM60483_Y_HOLES_X = ((0.0, 1.0, 0.0), (0.0, 0.0, 1.0), (1.0, 0.0, 0.0))
+
+    # 0..5: Rear 31794 + 90-deg perpendicular lower 7L transition beam (Z=-60..-180, Y=+20 = world Y=-94 -> 31 LDU clear under Z=-260 rail splice!)
+    draglink.add("31794", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, -80), rot=ROT_31794_MOUTH_PX, comment="Rear drag-link towball socket arm 5L (mouth +X)")
+    for z_r in (-60, -80):
+        draglink.add("15100", Color.BLACK, pos=(0, 20, z_r), rot=PIN15100_NY_HX, comment="Rear drag-link 90-deg perpendicular coupler")
+        draglink.add("2780", Color.BLACK, pos=(10, 20, z_r), rot=AXLE_X, comment="Rear transition coupler lock pin")
+    draglink.add("32524", Color.GREEN, pos=(20, 20, -120), rot=BEAM_Z_HOLES_X, comment="Rear drag-link lower 7L transition beam")
+    # 6..15: Twin 2L vertical bridge plates (ahead of Z=-260 splice) + upper 5L Green beam (at Y=0 = world Y=-114, clear above Z=-360 tie-rod!) + Front 31794 (mouth UP!)
+    for z_b in (-140, -160):
+        draglink.add("60483", Color.GREEN, pos=(0, 0, z_b), rot=BEAM60483_Y_HOLES_X, comment="Drag-link 2L vertical transition plate")
+        draglink.add("2780", Color.BLACK, pos=(10, 20, z_b), rot=AXLE_X, comment="Transition plate lower lock pin")
+        draglink.add("43093", Color.BLUE, pos=(10, 0, z_b), rot=rot_y(180), comment="Transition plate upper axle-pin")
+    draglink.add("32316", Color.GREEN, pos=(20, 0, -180), rot=BEAM_Z_HOLES_X, comment="Exposed Green drag-link upper 5L beam")
+    draglink.add("31794", Color.LIGHT_BLUISH_GRAY, pos=(0, 0, -180), rot=rot_z(180), comment="Front drag-link towball socket arm 5L (mouth UP)")
+    for z_f in (-180, -200, -220):
+        draglink.add("2780", Color.BLACK, pos=(10, 0, z_f), rot=AXLE_X, comment="Front drag-link socket-to-beam lock pin")
 
     # Vertical Steering Box Input Bevel + Coaxial Lower U-Joint Yoke (pivoted at (0, -218, -140), supported by 3709 bearing at Y=-188!)
     steer_input = proj.submodel("steering_box_input", "Vertical Steering Gearbox Input Bevel & Lower U-Joint Yoke")

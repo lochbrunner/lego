@@ -422,20 +422,20 @@ BOOKS: tuple[BookSpec, ...] = (
             # --- 6. Exposed Left-Side Drag-Link Steering (Steering Column postponed until after Dashboard!) ---
             StepSpec(
                 "tractor_s20",
-                "Left Drag-Link (Lenkstange) & Steering Pitman Arm",
-                "Build the exposed green drag-link beam with its front and rear towball sockets (1–2), install the 5L Pitman axle + 12T bevel + green 3L arm into the steering box, and snap the drag-link onto both towballs.",
+                "Left Drag-Link (Lenkstange, 90° Towball Transition) & Pitman Arm",
+                "Build the exposed green drag-link with BOTH towball sockets aligned to their open snap-in mouths: pin the rear inward-open 31794 socket via two black 15100 perpendicular couplers to the lower 7L green bar (1), then add the twin 2L vertical green bridge plates, upper 5L green bar, and front upward-open 31794 socket (2). Install the Pitman arm + 12T bevel into the steering box and snap the drag-link cleanly onto both towballs!",
                 (("steering_pitman", None, None),),
                 -54.0, 22.0,
-                title_de="Lenkstange & Lenkhebel (Pitman-Arm)",
-                note_de="Außenliegende grüne Lenkstange mit Kugelpfannen vorab bauen (1–2), Lenkhebel mit 12Z-Kegelrad ins Lenkgetriebe einsetzen und die Lenkstange auf beide Kugelköpfe drücken.",
+                title_de="Lenkstange (90°-Kugelpfannen-Übergang) & Lenkhebel",
+                note_de="Außenliegende grüne Lenkstange mit exakt ausgerichteten offenen Kugelpfannen vorab bauen: hintere nach innen offene Kugelpfanne (31794) über zwei 15100-Winkelverbinder an den unteren grünen 7L-Träger pinnen (1), dann beide grünen 2L-Brücken, oberen 5L-Träger und vordere nach oben offene Kugelpfanne (31794) anbauen (2). Lenkhebel mit 12Z-Kegelrad einsetzen und Lenkstange sauber auf beide Kugelköpfe drücken!",
                 substeps=(
                     SubStepSpec(
-                        (("steering_draglink", 2, 3), ("steering_draglink", 0, 1), ("steering_draglink", 4, 9)),
+                        (("steering_draglink", 0, 6),),
                         -58.0, 22.0,
                         focus_zoom=0.78,
                     ),
                     SubStepSpec(
-                        (("steering_draglink", 1, 2), ("steering_draglink", 3, 4), ("steering_draglink", 9, 11)),
+                        (("steering_draglink", 6, 17),),
                         -58.0, 22.0,
                         arrow_dir=(1, 0, 0),
                         focus_zoom=0.80,
