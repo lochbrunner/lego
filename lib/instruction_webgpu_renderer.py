@@ -212,8 +212,9 @@ fn aces(x: vec3<f32>) -> vec3<f32> {
   let Lkey = normalize(frame.keyLightDir.xyz);
   let Lfill = normalize(vec3<f32>(-0.78, 0.55, 0.45));
   let Lrim = normalize(vec3<f32>(0.25, 0.78, -0.80));
+  let isGhost = dimFactor > 1.5;
   let sh = sampleShadow(in.shadowCoord, max(dot(N, Lkey), 0.0));
-  let keySh = mix(1.0, sh, frame.keyLightDir.w);
+  let keySh = select(mix(1.0, sh, frame.keyLightDir.w), 1.0, isGhost);
 
   var col = vec3<f32>(0.0);
   col += evalGGX(N, V, Lkey,  vec3<f32>(2.35, 2.33, 2.28), alb, rough, metal) * keySh;
@@ -230,13 +231,98 @@ fn aces(x: vec3<f32>) -> vec3<f32> {
   col += envSpec * fres * (1.0 - rough * 0.72) * 0.42;
 
   var srgb = pow(max(aces(col * frame.camPos.w), vec3<f32>(0.0)), vec3<f32>(1.0 / 2.2));
-  // Official-LEGO focus cue: subtly lighten & desaturate previously built bricks so new parts pop immediately
-  if (dimFactor > 0.01) {
+  if (isGhost) {
+    // Clean single-surface CAD ghost wash: bright airy pastel (lifted darks so black tires never look heavy) + crisp Fresnel rim
+    let luma = dot(srgb, vec3<f32>(0.299, 0.587, 0.114));
+    let softCol = mix(srgb, vec3<f32>(luma), 0.52);
+    let gammaLift = pow(max(softCol, vec3<f32>(0.0)), vec3<f32>(0.72));
+    let lift = mix(gammaLift, vec3<f32>(0.955, 0.962, 0.960), 0.64);
+    let ndv = clamp(abs(dot(N, V)), 0.0, 1.0);
+    let rim = pow(1.0 - ndv, 2.2);
+    srgb = mix(lift, vec3<f32>(0.62, 0.68, 0.66), rim * 0.24);
+  } else if (dimFactor > 0.01) {
+    // Official-LEGO focus cue: subtly lighten & desaturate previously built bricks so new parts pop immediately
     let luma = dot(srgb, vec3<f32>(0.299, 0.587, 0.114));
     let desat = mix(srgb, vec3<f32>(luma), 0.28 * dimFactor);
     srgb = mix(desat, vec3<f32>(0.95, 0.96, 0.95), 0.22 * dimFactor);
   }
   return vec4<f32>(srgb, in.baseColor.a);
+}`;
+
+const WGSL_DEPTH_CAM = `
+struct Frame { viewProj: mat4x4<f32>, lightViewProj: mat4x4<f32>, camPos: vec4<f32>, keyLightDir: vec4<f32>, params: vec4<f32> };
+@group(0) @binding(0) var<uniform> frame : Frame;
+struct VIn { @location(0) pos: vec3<f32>, @location(2) m0: vec4<f32>, @location(3) m1: vec4<f32>, @location(4) m2: vec4<f32>, @location(5) m3: vec4<f32> };
+@vertex fn vs_main(v: VIn) -> @builtin(position) vec4<f32> {
+  let m = mat4x4<f32>(v.m0, v.m1, v.m2, v.m3);
+  return frame.viewProj * (m * vec4<f32>(v.pos, 1.0));
+}`;
+
+const WGSL_XRAY_COMPOSITE = `
+@group(0) @binding(0) var ghostTex : texture_2d<f32>;
+@group(0) @binding(1) var newTex : texture_2d<f32>;
+@group(0) @binding(2) var ghostDepth : texture_depth_2d;
+@group(0) @binding(3) var newDepth : texture_depth_2d;
+@vertex fn vs_main(@builtin(vertex_index) vid: u32) -> @builtin(position) vec4<f32> {
+  let x = f32((vid << 1u) & 2u) * 2.0 - 1.0;
+  let y = f32(vid & 2u) * 2.0 - 1.0;
+  return vec4<f32>(x, y, 0.0, 1.0);
+}
+fn occAt(coord: vec2<i32>, lim: vec2<i32>) -> f32 {
+  let q = clamp(coord, vec2<i32>(0), lim);
+  let zG = textureLoad(ghostDepth, q, 0);
+  let zN = textureLoad(newDepth, q, 0);
+  let gA = textureLoad(ghostTex, q, 0).a;
+  let nA = textureLoad(newTex, q, 0).a;
+  return select(0.0, 1.0, (zG < zN - 0.00004) && (gA > 0.02) && (nA > 0.02));
+}
+fn ghostLuma(coord: vec2<i32>, lim: vec2<i32>, fallback: f32) -> f32 {
+  let q = clamp(coord, vec2<i32>(0), lim);
+  let g = textureLoad(ghostTex, q, 0);
+  if (g.a < 0.5) { return fallback; }
+  return dot(g.rgb / g.a, vec3<f32>(0.299, 0.587, 0.114));
+}
+@fragment fn fs_main(@builtin(position) p: vec4<f32>) -> @location(0) vec4<f32> {
+  let dims = vec2<i32>(textureDimensions(ghostTex, 0));
+  let lim = dims - vec2<i32>(1);
+  let c = clamp(vec2<i32>(i32(p.x), i32(p.y)), vec2<i32>(0), lim);
+  let g = textureLoad(ghostTex, c, 0);
+  let n = textureLoad(newTex, c, 0);
+  // Premultiplied clean single-surface CAD ghost over pure white #FFFFFF
+  let bg = g.rgb + vec3<f32>(1.0) * (1.0 - g.a);
+  // Premultiplied vivid new parts over CAD ghost background
+  let newOverBg = n.rgb + bg * (1.0 - n.a);
+
+  if (g.a > 0.02 && n.a > 0.02) {
+    // Scale-invariant 5-tap smooth occlusion mask (avoids 1px binary stair-step on 1x depth vs 4x MSAA)
+    let o0 = occAt(c, lim);
+    let oL = occAt(c + vec2<i32>(-1, 0), lim);
+    let oR = occAt(c + vec2<i32>( 1, 0), lim);
+    let oU = occAt(c + vec2<i32>( 0,-1), lim);
+    let oD = occAt(c + vec2<i32>( 0, 1), lim);
+    let occF = o0 * 0.56 + (oL + oR + oU + oD) * 0.11;
+    if (occF > 0.01) {
+      let gStraight = g.rgb / max(g.a, 0.001);
+      // 1. Subtle "behind-glass" treatment so occluded new parts clearly separate from unoccluded front parts
+      let nLuma = dot(newOverBg, vec3<f32>(0.299, 0.587, 0.114));
+      let nBehind = mix(newOverBg, vec3<f32>(nLuma), 0.15 * occF);
+      // 2. Crisp 32% single-surface frosted veil of the frontmost occluding ghost surface only
+      let veil = 0.32 * occF * g.a * n.a;
+      var col = mix(nBehind, gStraight, veil);
+      // 3. Preserve foreground occluder's outer silhouette & crossing CAD edge lines IN FRONT of hidden new parts!
+      let boundaryEdge = o0 * (1.0 - min(min(oL, oR), min(oU, oD)));
+      let cLuma = dot(gStraight, vec3<f32>(0.299, 0.587, 0.114));
+      let maxNbrLuma = max(
+        max(ghostLuma(c + vec2<i32>(-1, 0), lim, cLuma), ghostLuma(c + vec2<i32>(1, 0), lim, cLuma)),
+        max(ghostLuma(c + vec2<i32>(0, -1), lim, cLuma), ghostLuma(c + vec2<i32>(0, 1), lim, cLuma))
+      );
+      let creaseEdge = clamp((maxNbrLuma - cLuma) * 4.5, 0.0, 1.0);
+      let fgContour = max(boundaryEdge * 0.72, creaseEdge * 0.62);
+      col = mix(col, vec3<f32>(0.34, 0.41, 0.39), fgContour * occF * n.a * 0.68);
+      return vec4<f32>(col, 1.0);
+    }
+  }
+  return vec4<f32>(newOverBg, 1.0);
 }`;
 
 const WGSL_EDGE = `
@@ -306,6 +392,11 @@ class ManualRenderer {
     this.msaaTex = this.device.createTexture({ size: [w, h], sampleCount: 4, format: this.format, usage: GPUTextureUsage.RENDER_ATTACHMENT });
     this.depthTex = this.device.createTexture({ size: [w, h], sampleCount: 4, format: "depth24plus", usage: GPUTextureUsage.RENDER_ATTACHMENT });
     this.outTex = this.device.createTexture({ size: [w, h], format: this.format, usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.COPY_SRC });
+    // Dedicated offscreen layers for clean single-surface depth-resolved CAD X-Ray compositing (zero multi-layer glass soup!)
+    this.ghostOutTex = this.device.createTexture({ size: [w, h], format: this.format, usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.TEXTURE_BINDING });
+    this.newOutTex = this.device.createTexture({ size: [w, h], format: this.format, usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.TEXTURE_BINDING });
+    this.ghostDepth1x = this.device.createTexture({ size: [w, h], format: "depth32float", usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.TEXTURE_BINDING });
+    this.newDepth1x = this.device.createTexture({ size: [w, h], format: "depth32float", usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.TEXTURE_BINDING });
 
     const dev = this.device;
     const frameBGL = dev.createBindGroupLayout({ entries: [
@@ -316,12 +407,24 @@ class ManualRenderer {
     const shadowBGL = dev.createBindGroupLayout({ entries: [
       { binding: 0, visibility: GPUShaderStage.VERTEX, buffer: { type: "uniform" } },
     ]});
+    const compBGL = dev.createBindGroupLayout({ entries: [
+      { binding: 0, visibility: GPUShaderStage.FRAGMENT, texture: { sampleType: "float" } },
+      { binding: 1, visibility: GPUShaderStage.FRAGMENT, texture: { sampleType: "float" } },
+      { binding: 2, visibility: GPUShaderStage.FRAGMENT, texture: { sampleType: "depth" } },
+      { binding: 3, visibility: GPUShaderStage.FRAGMENT, texture: { sampleType: "depth" } },
+    ]});
     this.frameBG = dev.createBindGroup({ layout: frameBGL, entries: [
       { binding: 0, resource: { buffer: this.uniformBuf } },
       { binding: 1, resource: this.shadowView },
       { binding: 2, resource: this.shadowSamp },
     ]});
     this.shadowBG = dev.createBindGroup({ layout: shadowBGL, entries: [{ binding: 0, resource: { buffer: this.uniformBuf } }] });
+    this.compBG = dev.createBindGroup({ layout: compBGL, entries: [
+      { binding: 0, resource: this.ghostOutTex.createView() },
+      { binding: 1, resource: this.newOutTex.createView() },
+      { binding: 2, resource: this.ghostDepth1x.createView() },
+      { binding: 3, resource: this.newDepth1x.createView() },
+    ]});
 
     const instLayout = { arrayStride: 112, stepMode: "instance", attributes: [
       { shaderLocation: 2, offset: 0, format: "float32x4" },
@@ -337,25 +440,39 @@ class ManualRenderer {
       { shaderLocation: 1, offset: 12, format: "float32x3" },
     ]};
     const edgeLayout = { arrayStride: 12, stepMode: "vertex", attributes: [{ shaderLocation: 0, offset: 0, format: "float32x3" }] };
+    // Exact Porter-Duff premultiplied-alpha accumulation so transparent lenses & edges composite cleanly onto white OR X-Ray layers
     const blend = {
       color: { srcFactor: "src-alpha", dstFactor: "one-minus-src-alpha", operation: "add" },
-      alpha: { srcFactor: "zero", dstFactor: "one", operation: "add" },
+      alpha: { srcFactor: "one", dstFactor: "one-minus-src-alpha", operation: "add" },
     };
     const mainLayout = dev.createPipelineLayout({ bindGroupLayouts: [frameBGL] });
     const pbrMod = dev.createShaderModule({ code: WGSL_PBR });
     const edgeMod = dev.createShaderModule({ code: WGSL_EDGE });
+    const depthBuffers = [
+      { arrayStride: 24, stepMode: "vertex", attributes: [{ shaderLocation: 0, offset: 0, format: "float32x3" }] },
+      { arrayStride: 112, stepMode: "instance", attributes: [
+        { shaderLocation: 2, offset: 0, format: "float32x4" }, { shaderLocation: 3, offset: 16, format: "float32x4" },
+        { shaderLocation: 4, offset: 32, format: "float32x4" }, { shaderLocation: 5, offset: 48, format: "float32x4" },
+      ]},
+    ];
 
     this.shadowPipe = dev.createRenderPipeline({
       layout: dev.createPipelineLayout({ bindGroupLayouts: [shadowBGL] }),
-      vertex: { module: dev.createShaderModule({ code: WGSL_SHADOW }), entryPoint: "vs_main", buffers: [
-        { arrayStride: 24, stepMode: "vertex", attributes: [{ shaderLocation: 0, offset: 0, format: "float32x3" }] },
-        { arrayStride: 112, stepMode: "instance", attributes: [
-          { shaderLocation: 2, offset: 0, format: "float32x4" }, { shaderLocation: 3, offset: 16, format: "float32x4" },
-          { shaderLocation: 4, offset: 32, format: "float32x4" }, { shaderLocation: 5, offset: 48, format: "float32x4" },
-        ]},
-      ]},
+      vertex: { module: dev.createShaderModule({ code: WGSL_SHADOW }), entryPoint: "vs_main", buffers: depthBuffers },
       primitive: { topology: "triangle-list", cullMode: "none" },
       depthStencil: { format: "depth32float", depthWriteEnabled: true, depthCompare: "less" },
+    });
+    this.depthCamPipe = dev.createRenderPipeline({
+      layout: dev.createPipelineLayout({ bindGroupLayouts: [shadowBGL] }),
+      vertex: { module: dev.createShaderModule({ code: WGSL_DEPTH_CAM }), entryPoint: "vs_main", buffers: depthBuffers },
+      primitive: { topology: "triangle-list", cullMode: "none" },
+      depthStencil: { format: "depth32float", depthWriteEnabled: true, depthCompare: "less" },
+    });
+    this.xrayCompPipe = dev.createRenderPipeline({
+      layout: dev.createPipelineLayout({ bindGroupLayouts: [compBGL] }),
+      vertex: { module: dev.createShaderModule({ code: WGSL_XRAY_COMPOSITE }), entryPoint: "vs_main" },
+      fragment: { module: dev.createShaderModule({ code: WGSL_XRAY_COMPOSITE }), entryPoint: "fs_main", targets: [{ format: this.format }] },
+      primitive: { topology: "triangle-list" },
     });
     this.opaquePipe = dev.createRenderPipeline({
       layout: mainLayout,
@@ -617,7 +734,7 @@ class ManualRenderer {
     // Build instance buffers grouped by partId (separate opaque, X-Ray ghost context, and regular translucent parts)
     const opG = new Map(), ghostG = new Map(), trG = new Map();
     const highlightRed = hex2lin("#D93829");
-    const ghostEdgeCol = hex2lin("#748078");
+    const ghostEdgeCol = hex2lin("#586862");
     const dimMode = (hasPrev && !req.noDim) ? 1.0 : 0.0;
     const ghostExisting = Boolean(req.ghostExisting && hasPrev);
     for (const p of allVis) {
@@ -640,13 +757,13 @@ class ManualRenderer {
           cpu.set(matMap.get(part) || part.worldMat, b);
           const rgb = hex2lin(cinfo.hex);
           cpu[b+16] = rgb[0]; cpu[b+17] = rgb[1]; cpu[b+18] = rgb[2];
-          cpu[b+19] = isGhost ? 0.15 : (cinfo.alpha ?? 1.0);
+          cpu[b+19] = isGhost ? 1.0 : (cinfo.alpha ?? 1.0); // Ghost renders OPAQUE single-surface into ghostOutTex (zero glass soup!)
           const isHighlight = isNew && dimMode > 0.5;
           const ergb = isGhost ? ghostEdgeCol : (isHighlight ? highlightRed : hex2lin(cinfo.edge || "#2a2e2b"));
           cpu[b+20] = ergb[0]; cpu[b+21] = ergb[1]; cpu[b+22] = ergb[2]; cpu[b+23] = cinfo.roughness ?? 0.18;
           cpu[b+24] = cinfo.metallic ?? 0.02;
-          cpu[b+25] = isNew ? 0.0 : dimMode; // dimFactor
-          cpu[b+26] = isGhost ? 0.16 : (isHighlight ? 0.88 : (isNew ? 0.48 : 0.28)); // edge alpha
+          cpu[b+25] = isGhost ? 2.0 : (isNew ? 0.0 : dimMode); // dimFactor: 2.0 = clean CAD ghost wash
+          cpu[b+26] = isGhost ? 0.38 : (isHighlight ? 0.88 : (isNew ? 0.48 : 0.28)); // edge alpha
           cpu[b+27] = 0;
         }
         const buf = this.device.createBuffer({ size: Math.max(256, cpu.byteLength), usage: GPUBufferUsage.VERTEX | GPUBufferUsage.COPY_DST });
@@ -660,6 +777,22 @@ class ManualRenderer {
     const ghostBatches = buildBatches(ghostG);
     const trBatches = buildBatches(trG);
 
+    const drawTris = (pass, batches) => {
+      for (const b of batches) {
+        if (!b.gpuPart.indexCount) continue;
+        pass.setVertexBuffer(0, b.gpuPart.vbuf); pass.setVertexBuffer(1, b.buf);
+        pass.setIndexBuffer(b.gpuPart.ibuf, b.gpuPart.indexFormat);
+        pass.drawIndexed(b.gpuPart.indexCount, b.count);
+      }
+    };
+    const drawEdges = (pass, batches) => {
+      for (const b of batches) {
+        if (!b.gpuPart.ebuf || !b.gpuPart.edgeVerts) continue;
+        pass.setVertexBuffer(0, b.gpuPart.ebuf); pass.setVertexBuffer(1, b.buf);
+        pass.draw(b.gpuPart.edgeVerts, b.count);
+      }
+    };
+
     const enc = this.device.createCommandEncoder();
     // Pass 1: Shadow map (opaque parts only — ghosted context parts never darken recessed interior new parts!)
     const sp = enc.beginRenderPass({
@@ -668,67 +801,98 @@ class ManualRenderer {
     });
     sp.setPipeline(this.shadowPipe);
     sp.setBindGroup(0, this.shadowBG);
-    for (const b of opBatches) {
-      if (!b.gpuPart.indexCount) continue;
-      sp.setVertexBuffer(0, b.gpuPart.vbuf); sp.setVertexBuffer(1, b.buf);
-      sp.setIndexBuffer(b.gpuPart.ibuf, b.gpuPart.indexFormat);
-      sp.drawIndexed(b.gpuPart.indexCount, b.count);
-    }
+    drawTris(sp, opBatches);
     sp.end();
 
-    // Pass 2: Main 4x MSAA Pure White (#FFFFFF) Render Pass
-    const rp = enc.beginRenderPass({
-      colorAttachments: [{
-        view: this.msaaTex.createView(),
-        resolveTarget: this.outTex.createView(),
-        clearValue: { r: 1.0, g: 1.0, b: 1.0, a: 1.0 },
-        loadOp: "clear", storeOp: "discard",
-      }],
-      depthStencilAttachment: { view: this.depthTex.createView(), depthClearValue: 1.0, depthLoadOp: "clear", depthStoreOp: "discard" },
-    });
-    rp.setPipeline(this.opaquePipe);
-    rp.setBindGroup(0, this.frameBG);
-    for (const b of opBatches) {
-      if (!b.gpuPart.indexCount) continue;
-      rp.setVertexBuffer(0, b.gpuPart.vbuf); rp.setVertexBuffer(1, b.buf);
-      rp.setIndexBuffer(b.gpuPart.ibuf, b.gpuPart.indexFormat);
-      rp.drawIndexed(b.gpuPart.indexCount, b.count);
-    }
-    rp.setPipeline(this.edgePipe);
-    rp.setBindGroup(0, this.frameBG);
-    for (const b of opBatches) {
-      if (!b.gpuPart.ebuf || !b.gpuPart.edgeVerts) continue;
-      rp.setVertexBuffer(0, b.gpuPart.ebuf); rp.setVertexBuffer(1, b.buf);
-      rp.draw(b.gpuPart.edgeVerts, b.count);
-    }
     if (ghostBatches.length) {
-      rp.setPipeline(this.transPipe);
-      rp.setBindGroup(0, this.frameBG);
-      for (const b of ghostBatches) {
-        if (!b.gpuPart.indexCount) continue;
-        rp.setVertexBuffer(0, b.gpuPart.vbuf); rp.setVertexBuffer(1, b.buf);
-        rp.setIndexBuffer(b.gpuPart.ibuf, b.gpuPart.indexFormat);
-        rp.drawIndexed(b.gpuPart.indexCount, b.count);
+      // X-RAY MODE: Clean 2-Layer Single-Surface Depth-Resolved CAD Ghost Composite (ZERO overdraw glass soup!)
+      // 2a. Depth-only 1x pass for existing ghosted model
+      const gdp = enc.beginRenderPass({
+        colorAttachments: [],
+        depthStencilAttachment: { view: this.ghostDepth1x.createView(), depthClearValue: 1.0, depthLoadOp: "clear", depthStoreOp: "store" },
+      });
+      gdp.setPipeline(this.depthCamPipe); gdp.setBindGroup(0, this.shadowBG);
+      drawTris(gdp, ghostBatches);
+      gdp.end();
+
+      // 2b. Depth-only 1x pass for new parts (opaque + translucent)
+      const ndp = enc.beginRenderPass({
+        colorAttachments: [],
+        depthStencilAttachment: { view: this.newDepth1x.createView(), depthClearValue: 1.0, depthLoadOp: "clear", depthStoreOp: "store" },
+      });
+      ndp.setPipeline(this.depthCamPipe); ndp.setBindGroup(0, this.shadowBG);
+      drawTris(ndp, opBatches);
+      drawTris(ndp, trBatches);
+      ndp.end();
+
+      // 2c. 4x MSAA single-surface clean CAD ghost layer -> ghostOutTex (only frontmost shell + visible exterior edges!)
+      const gp = enc.beginRenderPass({
+        colorAttachments: [{
+          view: this.msaaTex.createView(),
+          resolveTarget: this.ghostOutTex.createView(),
+          clearValue: { r: 0.0, g: 0.0, b: 0.0, a: 0.0 },
+          loadOp: "clear", storeOp: "discard",
+        }],
+        depthStencilAttachment: { view: this.depthTex.createView(), depthClearValue: 1.0, depthLoadOp: "clear", depthStoreOp: "discard" },
+      });
+      gp.setPipeline(this.opaquePipe); gp.setBindGroup(0, this.frameBG);
+      drawTris(gp, ghostBatches);
+      gp.setPipeline(this.edgePipe); gp.setBindGroup(0, this.frameBG);
+      drawEdges(gp, ghostBatches);
+      gp.end();
+
+      // 2d. 4x MSAA vivid new parts layer -> newOutTex
+      const np = enc.beginRenderPass({
+        colorAttachments: [{
+          view: this.msaaTex.createView(),
+          resolveTarget: this.newOutTex.createView(),
+          clearValue: { r: 0.0, g: 0.0, b: 0.0, a: 0.0 },
+          loadOp: "clear", storeOp: "discard",
+        }],
+        depthStencilAttachment: { view: this.depthTex.createView(), depthClearValue: 1.0, depthLoadOp: "clear", depthStoreOp: "discard" },
+      });
+      np.setPipeline(this.opaquePipe); np.setBindGroup(0, this.frameBG);
+      drawTris(np, opBatches);
+      np.setPipeline(this.edgePipe); np.setBindGroup(0, this.frameBG);
+      drawEdges(np, opBatches);
+      if (trBatches.length) {
+        np.setPipeline(this.transPipe); np.setBindGroup(0, this.frameBG);
+        drawTris(np, trBatches);
       }
-      rp.setPipeline(this.edgePipe);
-      rp.setBindGroup(0, this.frameBG);
-      for (const b of ghostBatches) {
-        if (!b.gpuPart.ebuf || !b.gpuPart.edgeVerts) continue;
-        rp.setVertexBuffer(0, b.gpuPart.ebuf); rp.setVertexBuffer(1, b.buf);
-        rp.draw(b.gpuPart.edgeVerts, b.count);
+      np.end();
+
+      // 2e. Full-screen CAD X-Ray composite onto pure #FFFFFF -> outTex
+      const cp = enc.beginRenderPass({
+        colorAttachments: [{
+          view: this.outTex.createView(),
+          clearValue: { r: 1.0, g: 1.0, b: 1.0, a: 1.0 },
+          loadOp: "clear", storeOp: "store",
+        }],
+      });
+      cp.setPipeline(this.xrayCompPipe); cp.setBindGroup(0, this.compBG);
+      cp.draw(3);
+      cp.end();
+    } else {
+      // STANDARD MODE: Single-pass 4x MSAA Pure White (#FFFFFF) Render Pass
+      const rp = enc.beginRenderPass({
+        colorAttachments: [{
+          view: this.msaaTex.createView(),
+          resolveTarget: this.outTex.createView(),
+          clearValue: { r: 1.0, g: 1.0, b: 1.0, a: 1.0 },
+          loadOp: "clear", storeOp: "discard",
+        }],
+        depthStencilAttachment: { view: this.depthTex.createView(), depthClearValue: 1.0, depthLoadOp: "clear", depthStoreOp: "discard" },
+      });
+      rp.setPipeline(this.opaquePipe); rp.setBindGroup(0, this.frameBG);
+      drawTris(rp, opBatches);
+      rp.setPipeline(this.edgePipe); rp.setBindGroup(0, this.frameBG);
+      drawEdges(rp, opBatches);
+      if (trBatches.length) {
+        rp.setPipeline(this.transPipe); rp.setBindGroup(0, this.frameBG);
+        drawTris(rp, trBatches);
       }
+      rp.end();
     }
-    if (trBatches.length) {
-      rp.setPipeline(this.transPipe);
-      rp.setBindGroup(0, this.frameBG);
-      for (const b of trBatches) {
-        if (!b.gpuPart.indexCount) continue;
-        rp.setVertexBuffer(0, b.gpuPart.vbuf); rp.setVertexBuffer(1, b.buf);
-        rp.setIndexBuffer(b.gpuPart.ibuf, b.gpuPart.indexFormat);
-        rp.drawIndexed(b.gpuPart.indexCount, b.count);
-      }
-    }
-    rp.end();
 
     const bpr = (this.w * 4 + 255) & ~255;
     const readBuf = this.device.createBuffer({ size: bpr * this.h, usage: GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ });
