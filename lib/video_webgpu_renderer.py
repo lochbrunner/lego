@@ -1514,7 +1514,7 @@ def _render_shot_batch(
     if lvp.exists():
         env["VK_ICD_FILENAMES"] = str(lvp)
 
-    with tempfile.TemporaryDirectory() as td:
+    with tempfile.TemporaryDirectory(prefix="lego_vid_chrome_", ignore_cleanup_errors=True) as td:
         proc = subprocess.Popen(
             [
                 chrome,

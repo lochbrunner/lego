@@ -324,7 +324,7 @@ def _audit_pages_chrome(
         cdp_port = s.getsockname()[1]
 
     no_proxy_opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-    with tempfile.TemporaryDirectory(prefix="lego_audit_chrome_") as tmp_profile:
+    with tempfile.TemporaryDirectory(prefix="lego_audit_chrome_", ignore_cleanup_errors=True) as tmp_profile:
         err_log_path = Path(tmp_profile) / "chrome_stderr.log"
         err_f = err_log_path.open("w+", encoding="utf-8")
         proc = subprocess.Popen(
