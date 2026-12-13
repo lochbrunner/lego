@@ -1,21 +1,21 @@
 {
   "title": "Classic 1950s Fendt Dieselross F24 \u2014 Complete 5-Model LEGO Collection",
-  "total_pieces": 1312,
-  "total_spares": 109,
-  "total_order_pieces": 1421,
-  "spare_lots": 57,
-  "unique_lots": 230,
+  "total_pieces": 1324,
+  "total_spares": 107,
+  "total_order_pieces": 1431,
+  "spare_lots": 56,
+  "unique_lots": 231,
   "errors": 0,
-  "warnings": 2,
+  "warnings": 3,
   "models": [
     {
       "key": "tractor",
       "title": "Fendt Dieselross F24 + M\u00e4hbalken",
-      "pieces": 697,
-      "spares": 67,
-      "unique_lots": 169,
+      "pieces": 705,
+      "spares": 65,
+      "unique_lots": 170,
       "errors": 0,
-      "warnings": 2
+      "warnings": 3
     },
     {
       "key": "kreiselheuer",
@@ -47,7 +47,7 @@
     {
       "key": "kipper",
       "title": "Einachs-Kipper (Tipping Wooden Trailer)",
-      "pieces": 251,
+      "pieces": 255,
       "spares": 22,
       "unique_lots": 51,
       "errors": 0,
@@ -601,24 +601,24 @@
       }
     },
     {
-      "part": "3010",
-      "ldraw_part": "3010",
-      "name": "Brick 1 x 4",
-      "color": "Medium Nougat",
-      "rb_color": 84,
-      "bl_color": 150,
-      "hex": "#AA7D55",
+      "part": "3023",
+      "ldraw_part": "3023",
+      "name": "Plate 1 x 2",
+      "color": "Black",
+      "rb_color": 0,
+      "bl_color": 11,
+      "hex": "#05131D",
       "qty": 9,
       "spare_qty": 0,
       "order_qty": 9,
-      "element_id": "6223183",
-      "set_count": 87,
+      "element_id": "302326",
+      "set_count": 3290,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
-        "tractor": 1,
-        "kipper": 8
+        "tractor": 5,
+        "kipper": 4
       },
       "models_spares": {}
     },
@@ -746,6 +746,27 @@
       }
     },
     {
+      "part": "11090",
+      "ldraw_part": "11090",
+      "name": "Bar Holder with Clip",
+      "color": "Green",
+      "rb_color": 2,
+      "bl_color": 6,
+      "hex": "#237841",
+      "qty": 8,
+      "spare_qty": 0,
+      "order_qty": 8,
+      "element_id": "6636594",
+      "set_count": 1,
+      "max_year": 2026,
+      "status": "WARN",
+      "note": "rare (1 sets)",
+      "models": {
+        "tractor": 8
+      },
+      "models_spares": {}
+    },
+    {
       "part": "15573",
       "ldraw_part": "15573",
       "name": "Plate Special 1 x 2 with 1 Stud with Groove and Inside Stud Holder (Jumper)",
@@ -765,29 +786,6 @@
         "kipper": 8
       },
       "models_spares": {}
-    },
-    {
-      "part": "15712",
-      "ldraw_part": "15712",
-      "name": "Tile Special 1 x 1 with Clip with Rounded Edges",
-      "color": "Green",
-      "rb_color": 2,
-      "bl_color": 6,
-      "hex": "#237841",
-      "qty": 8,
-      "spare_qty": 2,
-      "order_qty": 10,
-      "element_id": "6494113",
-      "set_count": 31,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 8
-      },
-      "models_spares": {
-        "tractor": 2
-      }
     },
     {
       "part": "2412b",
@@ -832,6 +830,27 @@
       "models_spares": {}
     },
     {
+      "part": "3010",
+      "ldraw_part": "3010",
+      "name": "Brick 1 x 4",
+      "color": "Tan",
+      "rb_color": 19,
+      "bl_color": 2,
+      "hex": "#E4CD9E",
+      "qty": 8,
+      "spare_qty": 0,
+      "order_qty": 8,
+      "element_id": "4113916",
+      "set_count": 542,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "kipper": 8
+      },
+      "models_spares": {}
+    },
+    {
       "part": "3032",
       "ldraw_part": "3032",
       "name": "Plate 4 x 6",
@@ -851,29 +870,6 @@
         "kipper": 8
       },
       "models_spares": {}
-    },
-    {
-      "part": "3062b",
-      "ldraw_part": "3062b",
-      "name": "Brick Round 1 x 1 Open Stud",
-      "color": "Green",
-      "rb_color": 2,
-      "bl_color": 6,
-      "hex": "#237841",
-      "qty": 8,
-      "spare_qty": 2,
-      "order_qty": 10,
-      "element_id": "306228",
-      "set_count": 233,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "tractor": 8
-      },
-      "models_spares": {
-        "tractor": 2
-      }
     },
     {
       "part": "32270",
@@ -1057,6 +1053,50 @@
       }
     },
     {
+      "part": "85861",
+      "ldraw_part": "85861",
+      "name": "Plate Round 1 x 1 with Open Stud",
+      "color": "Green",
+      "rb_color": 2,
+      "bl_color": 6,
+      "hex": "#237841",
+      "qty": 8,
+      "spare_qty": 2,
+      "order_qty": 10,
+      "element_id": "6338221",
+      "set_count": 119,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 8
+      },
+      "models_spares": {
+        "tractor": 2
+      }
+    },
+    {
+      "part": "87994",
+      "ldraw_part": "87994",
+      "name": "Bar 3L",
+      "color": "Dark Green",
+      "rb_color": 288,
+      "bl_color": 80,
+      "hex": "#184632",
+      "qty": 8,
+      "spare_qty": 0,
+      "order_qty": 8,
+      "element_id": "6525789",
+      "set_count": 11,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "tractor": 8
+      },
+      "models_spares": {}
+    },
+    {
       "part": "87994",
       "ldraw_part": "87994",
       "name": "Bar 3L",
@@ -1078,24 +1118,24 @@
       "models_spares": {}
     },
     {
-      "part": "3023",
-      "ldraw_part": "3023",
-      "name": "Plate 1 x 2",
-      "color": "Black",
-      "rb_color": 0,
-      "bl_color": 11,
-      "hex": "#05131D",
+      "part": "3010",
+      "ldraw_part": "3010",
+      "name": "Brick 1 x 4",
+      "color": "Medium Nougat",
+      "rb_color": 84,
+      "bl_color": 150,
+      "hex": "#AA7D55",
       "qty": 7,
       "spare_qty": 0,
       "order_qty": 7,
-      "element_id": "302326",
-      "set_count": 3290,
+      "element_id": "6223183",
+      "set_count": 87,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
-        "tractor": 5,
-        "kipper": 2
+        "tractor": 1,
+        "kipper": 6
       },
       "models_spares": {}
     },
@@ -1275,18 +1315,18 @@
       "models_spares": {}
     },
     {
-      "part": "3010",
-      "ldraw_part": "3010",
-      "name": "Brick 1 x 4",
-      "color": "Tan",
-      "rb_color": 19,
-      "bl_color": 2,
-      "hex": "#E4CD9E",
+      "part": "3009",
+      "ldraw_part": "3009",
+      "name": "Brick 1 x 6",
+      "color": "Medium Nougat",
+      "rb_color": 84,
+      "bl_color": 150,
+      "hex": "#AA7D55",
       "qty": 6,
       "spare_qty": 0,
       "order_qty": 6,
-      "element_id": "4113916",
-      "set_count": 542,
+      "element_id": "6099341",
+      "set_count": 84,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
@@ -1690,27 +1730,6 @@
       "order_qty": 4,
       "element_id": "4109995",
       "set_count": 758,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "kipper": 4
-      },
-      "models_spares": {}
-    },
-    {
-      "part": "3009",
-      "ldraw_part": "3009",
-      "name": "Brick 1 x 6",
-      "color": "Medium Nougat",
-      "rb_color": 84,
-      "bl_color": 150,
-      "hex": "#AA7D55",
-      "qty": 4,
-      "spare_qty": 0,
-      "order_qty": 4,
-      "element_id": "6099341",
-      "set_count": 84,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
@@ -2178,6 +2197,27 @@
       "models_spares": {}
     },
     {
+      "part": "6636",
+      "ldraw_part": "6636",
+      "name": "Tile 1 x 6 with Groove",
+      "color": "Reddish Brown",
+      "rb_color": 70,
+      "bl_color": 88,
+      "hex": "#582A12",
+      "qty": 4,
+      "spare_qty": 0,
+      "order_qty": 4,
+      "element_id": "4211204",
+      "set_count": 359,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "kipper": 4
+      },
+      "models_spares": {}
+    },
+    {
       "part": "94925",
       "ldraw_part": "94925",
       "name": "Technic Gear 16 Tooth Reinforced [New Style]",
@@ -2392,27 +2432,6 @@
       "models_spares": {}
     },
     {
-      "part": "4162",
-      "ldraw_part": "4162",
-      "name": "Tile 1 x 8 with Groove",
-      "color": "Reddish Brown",
-      "rb_color": 70,
-      "bl_color": 88,
-      "hex": "#582A12",
-      "qty": 3,
-      "spare_qty": 0,
-      "order_qty": 3,
-      "element_id": "4585337",
-      "set_count": 204,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "kipper": 3
-      },
-      "models_spares": {}
-    },
-    {
       "part": "4185",
       "ldraw_part": "4185",
       "name": "Technic Wedge Belt Wheel [aka Pulley]",
@@ -2496,27 +2515,6 @@
       "note": "common",
       "models": {
         "tractor": 3
-      },
-      "models_spares": {}
-    },
-    {
-      "part": "6636",
-      "ldraw_part": "6636",
-      "name": "Tile 1 x 6 with Groove",
-      "color": "Reddish Brown",
-      "rb_color": 70,
-      "bl_color": 88,
-      "hex": "#582A12",
-      "qty": 3,
-      "spare_qty": 0,
-      "order_qty": 3,
-      "element_id": "4211204",
-      "set_count": 359,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "kipper": 3
       },
       "models_spares": {}
     },
@@ -2605,6 +2603,29 @@
       "models_spares": {}
     },
     {
+      "part": "15712",
+      "ldraw_part": "15712",
+      "name": "Tile Special 1 x 1 with Clip with Rounded Edges",
+      "color": "Black",
+      "rb_color": 0,
+      "bl_color": 11,
+      "hex": "#05131D",
+      "qty": 2,
+      "spare_qty": 1,
+      "order_qty": 3,
+      "element_id": "6335388",
+      "set_count": 1216,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "kipper": 2
+      },
+      "models_spares": {
+        "kipper": 1
+      }
+    },
+    {
       "part": "18575",
       "ldraw_part": "32269",
       "name": "Technic Gear 20 Tooth Double Bevel with Axle Hole Type 1 [+ Opening]",
@@ -2691,18 +2712,18 @@
       "models_spares": {}
     },
     {
-      "part": "2540",
-      "ldraw_part": "2540",
-      "name": "Plate Special 1 x 2 Side Handle [Free Ends]",
-      "color": "Black",
-      "rb_color": 0,
-      "bl_color": 11,
-      "hex": "#05131D",
+      "part": "2431",
+      "ldraw_part": "2431",
+      "name": "Tile 1 x 4 with Groove",
+      "color": "Reddish Brown",
+      "rb_color": 70,
+      "bl_color": 88,
+      "hex": "#582A12",
       "qty": 2,
       "spare_qty": 0,
       "order_qty": 2,
-      "element_id": "4140588",
-      "set_count": 809,
+      "element_id": "4211194",
+      "set_count": 483,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
@@ -2857,27 +2878,6 @@
       "note": "common",
       "models": {
         "tractor": 2
-      },
-      "models_spares": {}
-    },
-    {
-      "part": "3009",
-      "ldraw_part": "3009",
-      "name": "Brick 1 x 6",
-      "color": "Tan",
-      "rb_color": 19,
-      "bl_color": 2,
-      "hex": "#E4CD9E",
-      "qty": 2,
-      "spare_qty": 0,
-      "order_qty": 2,
-      "element_id": "4112982",
-      "set_count": 366,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "kipper": 2
       },
       "models_spares": {}
     },
@@ -3431,6 +3431,27 @@
       "models_spares": {}
     },
     {
+      "part": "4162",
+      "ldraw_part": "4162",
+      "name": "Tile 1 x 8 with Groove",
+      "color": "Reddish Brown",
+      "rb_color": 70,
+      "bl_color": 88,
+      "hex": "#582A12",
+      "qty": 2,
+      "spare_qty": 0,
+      "order_qty": 2,
+      "element_id": "4585337",
+      "set_count": 204,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "kipper": 2
+      },
+      "models_spares": {}
+    },
+    {
       "part": "41747",
       "ldraw_part": "41747",
       "name": "Brick Wedged, Curved 6 x 2 Right, Inner Ridges",
@@ -3557,27 +3578,25 @@
       "models_spares": {}
     },
     {
-      "part": "61252",
-      "ldraw_part": "61252",
-      "name": "Plate Special 1 x 1 with Clip Horizontal [Thick Open O Clip]",
+      "part": "60478",
+      "ldraw_part": "60478",
+      "name": "Plate Special 1 x 2 with Handle on End [Closed Ends]",
       "color": "Black",
       "rb_color": 0,
       "bl_color": 11,
       "hex": "#05131D",
       "qty": 2,
-      "spare_qty": 1,
-      "order_qty": 3,
-      "element_id": "6308000",
-      "set_count": 796,
+      "spare_qty": 0,
+      "order_qty": 2,
+      "element_id": "4515368",
+      "set_count": 582,
       "max_year": 2026,
       "status": "OK",
       "note": "common",
       "models": {
         "kipper": 2
       },
-      "models_spares": {
-        "kipper": 1
-      }
+      "models_spares": {}
     },
     {
       "part": "6141",
@@ -3885,27 +3904,6 @@
       "part": "2431",
       "ldraw_part": "2431",
       "name": "Tile 1 x 4 with Groove",
-      "color": "Reddish Brown",
-      "rb_color": 70,
-      "bl_color": 88,
-      "hex": "#582A12",
-      "qty": 1,
-      "spare_qty": 0,
-      "order_qty": 1,
-      "element_id": "4211194",
-      "set_count": 483,
-      "max_year": 2026,
-      "status": "OK",
-      "note": "common",
-      "models": {
-        "kipper": 1
-      },
-      "models_spares": {}
-    },
-    {
-      "part": "2431",
-      "ldraw_part": "2431",
-      "name": "Tile 1 x 4 with Groove",
       "color": "Yellow",
       "rb_color": 14,
       "bl_color": 3,
@@ -4004,6 +4002,27 @@
       "note": "common",
       "models": {
         "tractor": 1
+      },
+      "models_spares": {}
+    },
+    {
+      "part": "3009",
+      "ldraw_part": "3009",
+      "name": "Brick 1 x 6",
+      "color": "Tan",
+      "rb_color": 19,
+      "bl_color": 2,
+      "hex": "#E4CD9E",
+      "qty": 1,
+      "spare_qty": 0,
+      "order_qty": 1,
+      "element_id": "4112982",
+      "set_count": 366,
+      "max_year": 2026,
+      "status": "OK",
+      "note": "common",
+      "models": {
+        "kipper": 1
       },
       "models_spares": {}
     },

@@ -1,9 +1,9 @@
 # BOM Report: fendt_with_kipper
 
-- **Total pieces:** 948
-- **Unique lots:** 197
+- **Total pieces:** 960
+- **Unique lots:** 198
 - **Errors (unavailable):** 0
-- **Warnings (rare/retired):** 2
+- **Warnings (rare/retired):** 3
 
 | Status | Qty | Part | Color | Sets | Last Yr | Element ID | Name | Note |
 |---|---:|---|---|---:|---:|---|---|---|
@@ -25,21 +25,23 @@
 | OK | 11 | `40490` | Green | 15 | 2026 | `6115618` | Technic Beam 1 x 9 Thick | common |
 | OK | 10 | `3024` | Green | 341 | 2026 | `302428` | Plate 1 x 1 | common |
 | OK | 10 | `32316` | Green | 7 | 2026 | `6410414` | Technic Beam 1 x 5 Thick | common |
-| OK | 9 | `3010` | Medium Nougat | 87 | 2026 | `6223183` | Brick 1 x 4 | common |
+| OK | 9 | `3023` | Black | 3290 | 2026 | `302326` | Plate 1 x 2 | common |
 | OK | 9 | `3032` | Green | 177 | 2026 | `4116671` | Plate 4 x 6 | common |
 | OK | 9 | `54200` | Light Bluish Gray | 872 | 2026 | `4521921` | Brick Sloped 30° 1 x 1 x 2/3 (Cheese Slope) | common |
+| WARN | 8 | `11090` | Green | 1 | 2026 | `6636594` | Bar Holder with Clip | rare (1 sets) |
 | OK | 8 | `15573` | Dark Bluish Gray | 954 | 2026 | `6092572` | Plate Special 1 x 2 with 1 Stud with Groove and Inside Stud Holder (Jumper) | common |
-| OK | 8 | `15712` | Green | 31 | 2026 | `6494113` | Tile Special 1 x 1 with Clip with Rounded Edges | common |
 | OK | 8 | `2412b` | White | 641 | 2026 | `6601902` | Tile Special 1 x 2 Grille with Bottom Groove | common |
 | OK | 8 | `3004` | Green | 495 | 2026 | `4107736` | Brick 1 x 2 | common |
+| OK | 8 | `3010` | Tan | 542 | 2026 | `4113916` | Brick 1 x 4 | common |
 | OK | 8 | `3032` | Reddish Brown | 278 | 2026 | `4271874` | Plate 4 x 6 | common |
-| OK | 8 | `3062b` | Green | 233 | 2026 | `306228` | Brick Round 1 x 1 Open Stud | common |
 | OK | 8 | `32523` | Dark Bluish Gray | 259 | 2026 | `32523199` | Technic Beam 1 x 3 Thick | common |
 | OK | 8 | `3623` | Black | 1529 | 2026 | `362326` | Plate 1 x 3 | common |
 | OK | 8 | `3713` | Red | 704 | 2026 | `6271820` | Technic Bush | common |
 | OK | 8 | `43093` | Blue | 2767 | 2026 | `4309323` | Technic Axle Pin with Friction Ridges Lengthwise | common |
 | OK | 8 | `6541` | Green | 56 | 2026 | `4542190` | Technic Brick 1 x 1 with Pin Hole | common |
-| OK | 7 | `3023` | Black | 3290 | 2026 | `302326` | Plate 1 x 2 | common |
+| OK | 8 | `85861` | Green | 119 | 2026 | `6338221` | Plate Round 1 x 1 with Open Stud | common |
+| OK | 8 | `87994` | Dark Green | 11 | 2026 | `6525789` | Bar 3L | common |
+| OK | 7 | `3010` | Medium Nougat | 87 | 2026 | `6223183` | Brick 1 x 4 | common |
 | OK | 7 | `3069b` | Green | 292 | 2026 | `306928` | Tile 1 x 2 with Groove | common |
 | OK | 7 | `3707` | Black | 953 | 2026 | `370726` | Technic Axle 8 | common |
 | OK | 7 | `3737` | Black | 799 | 2026 | `373726` | Technic Axle 10 | common |
@@ -47,7 +49,7 @@
 | OK | 6 | `2540` | Green | 49 | 2026 | `4542391` | Plate Special 1 x 2 Side Handle [Free Ends] | common |
 | OK | 6 | `3005` | Green | 340 | 2026 | `300528` | Brick 1 x 1 | common |
 | OK | 6 | `3008` | Medium Nougat | 31 | 2026 | `6396749` | Brick 1 x 8 | common |
-| OK | 6 | `3010` | Tan | 542 | 2026 | `4113916` | Brick 1 x 4 | common |
+| OK | 6 | `3009` | Medium Nougat | 84 | 2026 | `6099341` | Brick 1 x 6 | common |
 | OK | 6 | `3706` | Black | 1459 | 2026 | `370626` | Technic Axle 6 | common |
 | OK | 6 | `3713` | Light Bluish Gray | 1013 | 2026 | `6275844` | Technic Bush | common |
 | OK | 6 | `6141` | Trans-Orange | 642 | 2026 | `6514059` | Plate Round 1 x 1 with Solid Stud | common |
@@ -60,7 +62,6 @@
 | OK | 4 | `22961` | Black | 116 | 2026 | `6253260` | Technic Pin Connector Hub with 1 Axle | common |
 | OK | 4 | `2412b` | Dark Bluish Gray | 968 | 2026 | `4210631` | Tile Special 1 x 2 Grille with Bottom Groove | common |
 | OK | 4 | `3004` | Tan | 758 | 2026 | `4109995` | Brick 1 x 2 | common |
-| OK | 4 | `3009` | Medium Nougat | 84 | 2026 | `6099341` | Brick 1 x 6 | common |
 | OK | 4 | `3010` | Green | 312 | 2026 | `4112838` | Brick 1 x 4 | common |
 | OK | 4 | `3023` | Red | 2152 | 2026 | `302321` | Plate 1 x 2 | common |
 | OK | 4 | `3024` | Yellow | 673 | 2026 | `302424` | Plate 1 x 1 | common |
@@ -76,6 +77,7 @@
 | OK | 4 | `60483` | Green | 11 | 2026 | `6439559` | Technic Beam 1 x 2 Thick with Pin Hole and Axle Hole | common |
 | OK | 4 | `6141` | Trans-Red | 1863 | 2026 | `6514051` | Plate Round 1 x 1 with Solid Stud | common |
 | OK | 4 | `63864` | Green | 77 | 2026 | `6023083` | Tile 1 x 3 | common |
+| OK | 4 | `6636` | Reddish Brown | 359 | 2026 | `4211204` | Tile 1 x 6 with Groove | common |
 | OK | 3 | `2540` | Red | 227 | 2026 | `4140585` | Plate Special 1 x 2 Side Handle [Free Ends] | common |
 | OK | 3 | `3003` | Black | 1452 | 2026 | `4103587` | Brick 2 x 2 | common |
 | OK | 3 | `3022` | Black | 2610 | 2026 | `302226` | Plate 2 x 2 | common |
@@ -85,18 +87,17 @@
 | OK | 3 | `32524` | Dark Bluish Gray | 231 | 2026 | `4495931` | Technic Beam 1 x 7 Thick | common |
 | OK | 3 | `32524` | Green | 9 | 2026 | `6215041` | Technic Beam 1 x 7 Thick | common |
 | OK | 3 | `3710` | Yellow | 989 | 2026 | `371024` | Plate 1 x 4 | common |
-| OK | 3 | `4162` | Reddish Brown | 204 | 2026 | `4585337` | Tile 1 x 8 with Groove | common |
 | OK | 3 | `61252` | Red | 213 | 2026 | `6335377` | Plate Special 1 x 1 with Clip Horizontal [Thick Open O Clip] | common |
 | OK | 3 | `6589` | Tan | 499 | 2026 | `4565452` | Technic Gear 12 Tooth Bevel | common |
-| OK | 3 | `6636` | Reddish Brown | 359 | 2026 | `4211204` | Tile 1 x 6 with Groove | common |
 | OK | 2 | `11477` | Green | 217 | 2026 | `6047426` | Brick Curved 2 x 1 No Studs [1/2 Bow] | common |
 | OK | 2 | `11477` | Medium Nougat | 60 | 2026 | `6356566` | Brick Curved 2 x 1 No Studs [1/2 Bow] | common |
 | OK | 2 | `15038` | Red | 5 | 2018 | `6276853` | Wheel 56 x 34 Technic Racing Medium with 6 Pin Holes | common |
+| OK | 2 | `15712` | Black | 1216 | 2026 | `6335388` | Tile Special 1 x 1 with Clip with Rounded Edges | common |
 | OK | 2 | `18575` | Black | 188 | 2026 | `6346535` | Technic Gear 20 Tooth Double Bevel with Axle Hole Type 1 [+ Opening] | mapped→18575 |
 | OK | 2 | `18654` | Black | 285 | 2026 | `6121485` | Technic Pin Connector Round 1L [Beam] | common |
 | OK | 2 | `18674` | Light Bluish Gray | 271 | 2026 | `6183782` | Plate Special Round 2 x 2 with Center Stud (Jumper Plate) | common |
 | OK | 2 | `23798` | Black | 8 | 2023 | `6141782` | Tyre 107 x 44 Tractor | common |
-| OK | 2 | `2540` | Black | 809 | 2026 | `4140588` | Plate Special 1 x 2 Side Handle [Free Ends] | common |
+| OK | 2 | `2431` | Reddish Brown | 483 | 2026 | `4211194` | Tile 1 x 4 with Groove | common |
 | OK | 2 | `2736` | Light Bluish Gray | 625 | 2026 | `6443149` | Technic Axle Towball | common |
 | OK | 2 | `2850b` | Light Bluish Gray | 97 | 2025 | `6514436` | Technic Engine Cylinder without Side Slots, with Bottom Slots | common |
 | OK | 2 | `2851` | Yellow | 125 | 2026 | `4112203` | Technic Engine Piston Round | common |
@@ -104,7 +105,6 @@
 | OK | 2 | `2853` | Light Bluish Gray | 100 | 2026 | `6640384` | Technic Engine Crankshaft | mapped→2853 |
 | OK | 2 | `3005` | Tan | 563 | 2026 | `4113915` | Brick 1 x 1 | common |
 | OK | 2 | `3009` | Green | 129 | 2026 | `4111844` | Brick 1 x 6 | common |
-| OK | 2 | `3009` | Tan | 366 | 2026 | `4112982` | Brick 1 x 6 | common |
 | OK | 2 | `3021` | Green | 419 | 2026 | `302128` | Plate 2 x 3 | common |
 | OK | 2 | `3021` | Medium Nougat | 95 | 2026 | `6334099` | Plate 2 x 3 | common |
 | OK | 2 | `3023` | Yellow | 1554 | 2026 | `302324` | Plate 1 x 2 | common |
@@ -128,12 +128,13 @@
 | OK | 2 | `3895` | Dark Bluish Gray | 138 | 2026 | `4210963` | Technic Brick 1 x 12 [11 Pin Holes] | common |
 | OK | 2 | `3937` | Green | 24 | 2026 | `6170765` | Hinge Brick 1 x 2 Base | common |
 | OK | 2 | `3938` | Black | 446 | 2026 | `393826` | Hinge Brick 1 x 2 Top Plate Thin | common |
+| OK | 2 | `4162` | Reddish Brown | 204 | 2026 | `4585337` | Tile 1 x 8 with Groove | common |
 | OK | 2 | `4185` | Dark Bluish Gray | 68 | 2026 | `6321744` | Technic Wedge Belt Wheel [aka Pulley] | common |
 | OK | 2 | `4274` | Light Bluish Gray | 1415 | 2026 | `4274194` | Technic Pin 1/2 without Friction Ridges | mapped→4274 (alt) |
 | OK | 2 | `4519` | Light Bluish Gray | 1652 | 2026 | `4211815` | Technic Axle 3 | common |
 | OK | 2 | `4740` | Trans-Clear | 197 | 2026 | `6514246` | Dish 2 x 2 Inverted [Radar] | common |
 | OK | 2 | `56145` | Red | 14 | 2026 | `6414466` | Wheel 30.4 x 20 without Pinholes, with Reinforced Rim | common |
-| OK | 2 | `61252` | Black | 796 | 2026 | `6308000` | Plate Special 1 x 1 with Clip Horizontal [Thick Open O Clip] | common |
+| OK | 2 | `60478` | Black | 582 | 2026 | `4515368` | Plate Special 1 x 2 with Handle on End [Closed Ends] | common |
 | OK | 2 | `6141` | Trans-Clear | 1193 | 2026 | `6514052` | Plate Round 1 x 1 with Solid Stud | common |
 | OK | 2 | `6541` | Dark Bluish Gray | 333 | 2026 | `4210639` | Technic Brick 1 x 1 with Pin Hole | common |
 | OK | 2 | `70695` | Black | 19 | 2026 | `6325260` | Tyre 56 x 26 Tractor | common |
@@ -148,12 +149,12 @@
 | OK | 1 | `18948` | White | 81 | 2026 | `6276052` | Technic Driving Ring Connector | common |
 | OK | 1 | `24201` | Red | 107 | 2026 | `6186398` | Brick Curved Inverted 2 x 1 | common |
 | OK | 1 | `2431` | Black | 1421 | 2026 | `243126` | Tile 1 x 4 with Groove | common |
-| OK | 1 | `2431` | Reddish Brown | 483 | 2026 | `4211194` | Tile 1 x 4 with Groove | common |
 | OK | 1 | `2431` | Yellow | 448 | 2026 | `243124` | Tile 1 x 4 with Groove | common |
 | OK | 1 | `27938` | Dark Bluish Gray | 29 | 2026 | `6170153` | Technic Worm Gear Short | common |
 | OK | 1 | `2819` | Black | 72 | 2026 | `4580509` | Technic Steering Wheel Small (3 Studs Diameter) | common |
 | OK | 1 | `2854` | Tan | 75 | 2026 | `6355727` | Technic Engine Crankshaft Center | common |
 | OK | 1 | `3004` | Black | 2019 | 2026 | `300426` | Brick 1 x 2 | common |
+| OK | 1 | `3009` | Tan | 366 | 2026 | `4112982` | Brick 1 x 6 | common |
 | OK | 1 | `3020` | Black | 2636 | 2026 | `302026` | Plate 2 x 4 | common |
 | OK | 1 | `3020` | Green | 576 | 2026 | `302028` | Plate 2 x 4 | common |
 | OK | 1 | `3021` | Red | 1148 | 2026 | `302121` | Plate 2 x 3 | common |

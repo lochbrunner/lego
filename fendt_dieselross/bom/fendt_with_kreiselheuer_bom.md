@@ -1,9 +1,9 @@
 # BOM Report: fendt_with_kreiselheuer
 
-- **Total pieces:** 845
-- **Unique lots:** 183
+- **Total pieces:** 853
+- **Unique lots:** 184
 - **Errors (unavailable):** 0
-- **Warnings (rare/retired):** 2
+- **Warnings (rare/retired):** 3
 
 | Status | Qty | Part | Color | Sets | Last Yr | Element ID | Name | Note |
 |---|---:|---|---|---:|---:|---|---|---|
@@ -26,15 +26,16 @@
 | OK | 9 | `3032` | Green | 177 | 2026 | `4116671` | Plate 4 x 6 | common |
 | OK | 9 | `32523` | Red | 174 | 2026 | `4153718` | Technic Beam 1 x 3 Thick | common |
 | OK | 9 | `54200` | Light Bluish Gray | 872 | 2026 | `4521921` | Brick Sloped 30° 1 x 1 x 2/3 (Cheese Slope) | common |
-| OK | 8 | `15712` | Green | 31 | 2026 | `6494113` | Tile Special 1 x 1 with Clip with Rounded Edges | common |
+| WARN | 8 | `11090` | Green | 1 | 2026 | `6636594` | Bar Holder with Clip | rare (1 sets) |
 | OK | 8 | `2412b` | White | 641 | 2026 | `6601902` | Tile Special 1 x 2 Grille with Bottom Groove | common |
 | OK | 8 | `3004` | Green | 495 | 2026 | `4107736` | Brick 1 x 2 | common |
-| OK | 8 | `3062b` | Green | 233 | 2026 | `306228` | Brick Round 1 x 1 Open Stud | common |
 | OK | 8 | `32270` | Black | 725 | 2026 | `4177431` | Technic Gear 12 Tooth Double Bevel | common |
 | OK | 8 | `32316` | Dark Bluish Gray | 219 | 2026 | `32316199` | Technic Beam 1 x 5 Thick | common |
 | OK | 8 | `48729b` | Light Bluish Gray | 296 | 2025 | `6278156` | Bar 1L with Clip [Cut Edges and One Side Hole] [Gap in Clip] | common |
 | OK | 8 | `61252` | Yellow | 156 | 2026 | `6347294` | Plate Special 1 x 1 with Clip Horizontal [Thick Open O Clip] | common |
 | OK | 8 | `6541` | Green | 56 | 2026 | `4542190` | Technic Brick 1 x 1 with Pin Hole | common |
+| OK | 8 | `85861` | Green | 119 | 2026 | `6338221` | Plate Round 1 x 1 with Open Stud | common |
+| OK | 8 | `87994` | Dark Green | 11 | 2026 | `6525789` | Bar 3L | common |
 | OK | 8 | `87994` | Red | 49 | 2026 | `6275080` | Bar 3L | common |
 | OK | 7 | `3069b` | Green | 292 | 2026 | `306928` | Tile 1 x 2 with Groove | common |
 | OK | 7 | `43093` | Blue | 2767 | 2026 | `4309323` | Technic Axle Pin with Friction Ridges Lengthwise | common |

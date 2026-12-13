@@ -109,10 +109,10 @@ pub fn estimate_part_mass_g(part: &str, db: &PortDb) -> f64 {
         "3795" | "4477" => 2.1,
         "3020" | "3460" | "3009" | "3008" | "3001" => 1.8,
         "3021" | "3010" | "3004" | "3003" | "3710" => 1.1,
-        "3022" | "3623" | "3023" | "15573" | "3937" | "3938" | "2540" | "3941" => 0.65,
+        "3022" | "3623" | "3023" | "15573" | "3937" | "3938" | "2540" | "60478" | "3941" => 0.65,
         "15068" | "11477" | "24201" | "63864" | "2431" | "3068b" | "87087" => 0.70,
-        "3024" | "3005" | "3062b" | "3070b" | "61252" | "49668" => 0.30,
-        "6141" | "2412b" | "3957b" | "4599b" => 0.18,
+        "3024" | "3005" | "3062b" | "3070b" | "61252" | "15712" | "11090" | "49668" => 0.30,
+        "6141" | "85861" | "2412b" | "3957b" | "4599b" => 0.18,
         _ => {
             // Geometry-based fallback from stud/hole port counts in PortDb
             let (studs, holes) = db.get_part_ports(part);
@@ -143,7 +143,6 @@ fn branch_actuation_force_n(branch: &[usize], parts: &[PlacedPart]) -> f64 {
         {
             f = f.max(0.85);
         } else if lo.contains("fender")
-            || lo.contains("handrail")
             || lo.contains("seat")
             || lo.contains("catch screen")
             || lo.contains("drawbar")

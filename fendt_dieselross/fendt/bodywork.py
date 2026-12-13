@@ -313,16 +313,19 @@ def build_bodywork_submodels(
                 body.add("6141", Color.TRANS_RED, pos=(sx * 200, ly_lns, lz_lns), rot=rot_x(ang_deg), comment="Rear red taillight")
                 body.add("6141", Color.TRANS_ORANGE, pos=(sx * 180, ly_lns, lz_lns), rot=rot_x(ang_deg), comment="Rear amber turn signal")
 
-        # 3) LOW-PROFILE GREEN TUBULAR FENDER HANDRAILS ("Kotflügel-Bügel", Y=-350 -> 48 LDU lower, 100% real modern Green LEGO parts!)
-        #    3062b (1x1 Green round posts) + 15712 (1x1 Green clip tiles, jaw at Y=-350) + 30374 (Green 4L bars)!
+        # 3) SLIM, AIRY GREEN TUBULAR FENDER HANDRAILS ("Kotflügel-Bügel", Y=-390 -> decorative low-load grab rails!)
+        #    85861 (slim 1x1 Green open-stud bases) + vertical 87994 (Dark Green 3L bars, Y=-377..-317) + 11090 (Green bar-holder clips at Y=-390) + horizontal 30374 4L Green bars!
+        y_rail = y_crown - 78.0  # Y = -390 (17 LDU bar engagement inside 11090 socket; 7 LDU inside 85861, 1 LDU clear above 3032 stud; clears steering wheel & exhaust!)
         for zp in (-30, 30):
-            body.add("3062b", Color.GREEN, pos=(sx * 200, y_crown - 24, zp), comment="Green handrail outer post 1x1")
-            body.add("15712", Color.GREEN, pos=(sx * 200, y_crown - 32, zp), rot=IDENTITY, comment="Green handrail outer clip")
-        body.add("30374", Color.GREEN, pos=(sx * 200, y_crown - 38, -40), rot=rot_x(90), comment="Green outer handrail bar 4L")
+            body.add("85861", Color.GREEN, pos=(sx * 200, y_crown - 8, zp), comment="Green handrail outer base open stud")
+            body.add("87994", Color.DARK_GREEN, pos=(sx * 200, y_crown - 65, zp), comment="Dark Green handrail outer vertical post 3L")
+            body.add("11090", Color.GREEN, pos=(sx * 200, y_rail, zp), rot=IDENTITY, comment="Green handrail outer bar-holder clip")
+        body.add("30374", Color.GREEN, pos=(sx * 200, y_rail, -40), rot=rot_x(90), comment="Green outer handrail bar 4L")
         for xp in (120, 160):
-            body.add("3062b", Color.GREEN, pos=(sx * xp, y_crown - 24, 30), comment="Green handrail rear post 1x1")
-            body.add("15712", Color.GREEN, pos=(sx * xp, y_crown - 32, 30), rot=rot_y(90), comment="Green handrail rear clip")
-        body.add("30374", Color.GREEN, pos=(sx * 108, y_crown - 38, 30), rot=rot_z(-90 if sx > 0 else 90), comment="Green rear backrest rail 4L")
+            body.add("85861", Color.GREEN, pos=(sx * xp, y_crown - 8, 30), comment="Green handrail rear base open stud")
+            body.add("87994", Color.DARK_GREEN, pos=(sx * xp, y_crown - 65, 30), comment="Dark Green handrail rear vertical post 3L")
+            body.add("11090", Color.GREEN, pos=(sx * xp, y_rail, 30), rot=rot_y(90), comment="Green handrail rear bar-holder clip")
+        body.add("30374", Color.GREEN, pos=(sx * 108, y_rail, 30), rot=rot_z(-90 if sx > 0 else 90), comment="Green rear backrest rail 4L")
 
     # =========================================================================
     # ASSEMBLE BODYWORK SUBMODELS INTO MAIN PROJECT

@@ -13,7 +13,7 @@
 0 // Einachs-Kipper wooden tipping bed & cargo
 1 16 0 -154 560 1 0 0 0 1 0 0 0 1 impl_kipper_bed.ldr
 0 // Einachs-Kipper swinging rear tailgate
-1 16 0 -258 570 1 0 0 0 1 0 0 0 1 impl_kipper_tailgate.ldr
+1 16 0 -266 570 1 0 0 0 1 0 0 0 1 impl_kipper_tailgate.ldr
 0 NOFILE
 
 0 FILE impl_kipper_chassis.ldr
@@ -310,11 +310,13 @@
 0 // Wooden sideboard row 3 front 1x4
 1 84 -110 -98 -280 0 0 1 0 1 0 -1 0 0 3010.dat
 0 // Sideboard top cap rear 1x6
-1 70 -110 -106 -80 0 0 1 0 1 0 -1 0 0 6636.dat
+1 70 -110 -106 -100 0 0 1 0 1 0 -1 0 0 6636.dat
 0 // Sideboard top cap front 1x8
 1 70 -110 -106 -240 0 0 1 0 1 0 -1 0 0 4162.dat
-0 // Swinging tailgate hinge bar plate
-1 0 -100 -106 -10 -1 0 0 0 1 0 0 0 -1 2540.dat
+0 // Tailgate hinge riser plate 1x2
+1 0 -110 -106 -20 0 0 1 0 1 0 -1 0 0 3023.dat
+0 // Swinging tailgate end-handle hinge plate
+1 0 -110 -114 -20 0 0 -1 0 1 0 1 0 0 60478.dat
 0 // Iron sideboard vertical stake strap 1x3
 1 0 -128 -64 -50 0 1 0 -1 0 0 0 0 1 3623.dat
 0 // Iron sideboard vertical stake strap 1x3
@@ -348,11 +350,13 @@
 0 // Wooden sideboard row 3 front 1x4
 1 84 110 -98 -280 0 0 1 0 1 0 -1 0 0 3010.dat
 0 // Sideboard top cap rear 1x6
-1 70 110 -106 -80 0 0 1 0 1 0 -1 0 0 6636.dat
+1 70 110 -106 -100 0 0 1 0 1 0 -1 0 0 6636.dat
 0 // Sideboard top cap front 1x8
 1 70 110 -106 -240 0 0 1 0 1 0 -1 0 0 4162.dat
-0 // Swinging tailgate hinge bar plate
-1 0 100 -106 -10 -1 0 0 0 1 0 0 0 -1 2540.dat
+0 // Tailgate hinge riser plate 1x2
+1 0 110 -106 -20 0 0 1 0 1 0 -1 0 0 3023.dat
+0 // Swinging tailgate end-handle hinge plate
+1 0 110 -114 -20 0 0 -1 0 1 0 1 0 0 60478.dat
 0 // Iron sideboard vertical stake strap 1x3
 1 0 128 -64 -50 0 -1 0 1 0 0 0 0 1 3623.dat
 0 // Iron sideboard vertical stake strap 1x3
@@ -522,24 +526,28 @@
 0 Name: impl_kipper_tailgate.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
-0 // Tailgate hinge clip
-1 0 -90 -2 20 1 0 0 0 1 0 0 0 1 61252.dat
-0 // Tailgate hinge clip
-1 0 90 -2 20 1 0 0 0 1 0 0 0 1 61252.dat
-0 // Tailgate top cap 1x8
-1 70 0 -2 20 1 0 0 0 1 0 0 0 1 4162.dat
+0 // Tailgate top hinge clip
+1 0 -110 6 0 0 0 1 0 1 0 -1 0 0 15712.dat
+0 // Tailgate top hinge clip
+1 0 110 6 0 0 0 1 0 1 0 -1 0 0 15712.dat
+0 // Tailgate top cap left 1x6
+1 70 -40 6 0 1 0 0 0 1 0 0 0 1 6636.dat
+0 // Tailgate top cap right 1x4
+1 70 60 6 0 1 0 0 0 1 0 0 0 1 2431.dat
 0 // Tailgate row 3 left 1x6
-1 84 -40 6 20 1 0 0 0 1 0 0 0 1 3009.dat
-0 // Tailgate row 3 right 1x4
-1 84 60 6 20 1 0 0 0 1 0 0 0 1 3010.dat
+1 84 -60 14 0 1 0 0 0 1 0 0 0 1 3009.dat
+0 // Tailgate row 3 right 1x6
+1 84 60 14 0 1 0 0 0 1 0 0 0 1 3009.dat
 0 // Tailgate row 2 left 1x4
-1 19 -60 30 20 1 0 0 0 1 0 0 0 1 3010.dat
-0 // Tailgate row 2 right 1x6
-1 19 40 30 20 1 0 0 0 1 0 0 0 1 3009.dat
+1 19 -80 38 0 1 0 0 0 1 0 0 0 1 3010.dat
+0 // Tailgate row 2 center 1x4
+1 19 0 38 0 1 0 0 0 1 0 0 0 1 3010.dat
+0 // Tailgate row 2 right 1x4
+1 19 80 38 0 1 0 0 0 1 0 0 0 1 3010.dat
 0 // Tailgate row 1 left 1x6
-1 84 -40 54 20 1 0 0 0 1 0 0 0 1 3009.dat
-0 // Tailgate row 1 right 1x4
-1 84 60 54 20 1 0 0 0 1 0 0 0 1 3010.dat
+1 84 -60 62 0 1 0 0 0 1 0 0 0 1 3009.dat
+0 // Tailgate row 1 right 1x6
+1 84 60 62 0 1 0 0 0 1 0 0 0 1 3009.dat
 0 NOFILE
 
 0 FILE impl_kipper_ram.ldr

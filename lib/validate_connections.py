@@ -497,6 +497,7 @@ BAR_SEGMENTS: dict[str, list[tuple[Vec3, Vec3, bool]]] = {
     "87994":  [((0, 0, 0), (0, 60, 0), True)],
     "30374":  [((0, 0, 0), (0, 80, 0), True)],
     "2540":   [((-20, 2, -20), (20, 2, -20), False)],   # Handle bar on plate
+    "60478":  [((30, 2, -4), (30, 2, 4), False)],       # End handle bar on 1x2 plate
     "48729b": [((0, 6, 0), (0, 31, 0), False)],         # Bar shaft of clip-with-bar
 }
 
@@ -571,6 +572,7 @@ def get_antistud_spec(pid: str) -> AntiStudSpec | None:
         "4032":  AntiStudSpec(8, [(-10, -10), (10, -10), (-10, 10), (10, 10), (0, 0)], 20, 20),
         "4740":  AntiStudSpec(8, [(0, 0)], 20, 20),  # ONLY center stud!
         "2540":  AntiStudSpec(8, [(-10, 0), (10, 0)], 20, 10),
+        "60478": AntiStudSpec(8, [(-10, 0), (10, 0)], 20, 10),
         "61252": AntiStudSpec(8, [(0, 0)], 10, 10),
         "49668": AntiStudSpec(8, [(0, 0)], 10, 10),
         "3957b": AntiStudSpec(8, [(0, 0)], 10, 10, True),

@@ -92,7 +92,7 @@
 0 // Einachs-Kipper wooden tipping bed & cargo
 1 16 0 -154 560 1 0 0 0 1 0 0 0 1 impl_kipper_bed.ldr
 0 // Einachs-Kipper swinging rear tailgate
-1 16 0 -258 570 1 0 0 0 1 0 0 0 1 impl_kipper_tailgate.ldr
+1 16 0 -266 570 1 0 0 0 1 0 0 0 1 impl_kipper_tailgate.ldr
 0 NOFILE
 
 0 FILE chassis_frame.ldr
@@ -1627,26 +1627,34 @@
 1 36 -200 -278.8195 130.862 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 6141.dat
 0 // Rear amber turn signal
 1 57 -180 -278.8195 130.862 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 6141.dat
-0 // Green handrail outer post 1x1
-1 2 -200 -336 -30 1 0 0 0 1 0 0 0 1 3062b.dat
-0 // Green handrail outer clip
-1 2 -200 -344 -30 1 0 0 0 1 0 0 0 1 15712.dat
-0 // Green handrail outer post 1x1
-1 2 -200 -336 30 1 0 0 0 1 0 0 0 1 3062b.dat
-0 // Green handrail outer clip
-1 2 -200 -344 30 1 0 0 0 1 0 0 0 1 15712.dat
+0 // Green handrail outer base open stud
+1 2 -200 -320 -30 1 0 0 0 1 0 0 0 1 85861.dat
+0 // Dark Green handrail outer vertical post 3L
+1 288 -200 -377 -30 1 0 0 0 1 0 0 0 1 87994.dat
+0 // Green handrail outer bar-holder clip
+1 2 -200 -390 -30 1 0 0 0 1 0 0 0 1 11090.dat
+0 // Green handrail outer base open stud
+1 2 -200 -320 30 1 0 0 0 1 0 0 0 1 85861.dat
+0 // Dark Green handrail outer vertical post 3L
+1 288 -200 -377 30 1 0 0 0 1 0 0 0 1 87994.dat
+0 // Green handrail outer bar-holder clip
+1 2 -200 -390 30 1 0 0 0 1 0 0 0 1 11090.dat
 0 // Green outer handrail bar 4L
-1 2 -200 -350 -40 1 0 0 0 0 -1 0 1 0 30374.dat
-0 // Green handrail rear post 1x1
-1 2 -120 -336 30 1 0 0 0 1 0 0 0 1 3062b.dat
-0 // Green handrail rear clip
-1 2 -120 -344 30 0 0 1 0 1 0 -1 0 0 15712.dat
-0 // Green handrail rear post 1x1
-1 2 -160 -336 30 1 0 0 0 1 0 0 0 1 3062b.dat
-0 // Green handrail rear clip
-1 2 -160 -344 30 0 0 1 0 1 0 -1 0 0 15712.dat
+1 2 -200 -390 -40 1 0 0 0 0 -1 0 1 0 30374.dat
+0 // Green handrail rear base open stud
+1 2 -120 -320 30 1 0 0 0 1 0 0 0 1 85861.dat
+0 // Dark Green handrail rear vertical post 3L
+1 288 -120 -377 30 1 0 0 0 1 0 0 0 1 87994.dat
+0 // Green handrail rear bar-holder clip
+1 2 -120 -390 30 0 0 1 0 1 0 -1 0 0 11090.dat
+0 // Green handrail rear base open stud
+1 2 -160 -320 30 1 0 0 0 1 0 0 0 1 85861.dat
+0 // Dark Green handrail rear vertical post 3L
+1 288 -160 -377 30 1 0 0 0 1 0 0 0 1 87994.dat
+0 // Green handrail rear bar-holder clip
+1 2 -160 -390 30 0 0 1 0 1 0 -1 0 0 11090.dat
 0 // Green rear backrest rail 4L
-1 2 -108 -350 30 0 -1 0 1 0 0 0 0 1 30374.dat
+1 2 -108 -390 30 0 -1 0 1 0 0 0 0 1 30374.dat
 0 // Twin Green fender support stay 9L
 1 2 80 -234 -20 0 -1 0 0 0 -1 1 0 0 40490.dat
 0 // Fender crown stay lock pin
@@ -1723,26 +1731,34 @@
 1 36 200 -278.8195 130.862 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 6141.dat
 0 // Rear amber turn signal
 1 57 180 -278.8195 130.862 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 6141.dat
-0 // Green handrail outer post 1x1
-1 2 200 -336 -30 1 0 0 0 1 0 0 0 1 3062b.dat
-0 // Green handrail outer clip
-1 2 200 -344 -30 1 0 0 0 1 0 0 0 1 15712.dat
-0 // Green handrail outer post 1x1
-1 2 200 -336 30 1 0 0 0 1 0 0 0 1 3062b.dat
-0 // Green handrail outer clip
-1 2 200 -344 30 1 0 0 0 1 0 0 0 1 15712.dat
+0 // Green handrail outer base open stud
+1 2 200 -320 -30 1 0 0 0 1 0 0 0 1 85861.dat
+0 // Dark Green handrail outer vertical post 3L
+1 288 200 -377 -30 1 0 0 0 1 0 0 0 1 87994.dat
+0 // Green handrail outer bar-holder clip
+1 2 200 -390 -30 1 0 0 0 1 0 0 0 1 11090.dat
+0 // Green handrail outer base open stud
+1 2 200 -320 30 1 0 0 0 1 0 0 0 1 85861.dat
+0 // Dark Green handrail outer vertical post 3L
+1 288 200 -377 30 1 0 0 0 1 0 0 0 1 87994.dat
+0 // Green handrail outer bar-holder clip
+1 2 200 -390 30 1 0 0 0 1 0 0 0 1 11090.dat
 0 // Green outer handrail bar 4L
-1 2 200 -350 -40 1 0 0 0 0 -1 0 1 0 30374.dat
-0 // Green handrail rear post 1x1
-1 2 120 -336 30 1 0 0 0 1 0 0 0 1 3062b.dat
-0 // Green handrail rear clip
-1 2 120 -344 30 0 0 1 0 1 0 -1 0 0 15712.dat
-0 // Green handrail rear post 1x1
-1 2 160 -336 30 1 0 0 0 1 0 0 0 1 3062b.dat
-0 // Green handrail rear clip
-1 2 160 -344 30 0 0 1 0 1 0 -1 0 0 15712.dat
+1 2 200 -390 -40 1 0 0 0 0 -1 0 1 0 30374.dat
+0 // Green handrail rear base open stud
+1 2 120 -320 30 1 0 0 0 1 0 0 0 1 85861.dat
+0 // Dark Green handrail rear vertical post 3L
+1 288 120 -377 30 1 0 0 0 1 0 0 0 1 87994.dat
+0 // Green handrail rear bar-holder clip
+1 2 120 -390 30 0 0 1 0 1 0 -1 0 0 11090.dat
+0 // Green handrail rear base open stud
+1 2 160 -320 30 1 0 0 0 1 0 0 0 1 85861.dat
+0 // Dark Green handrail rear vertical post 3L
+1 288 160 -377 30 1 0 0 0 1 0 0 0 1 87994.dat
+0 // Green handrail rear bar-holder clip
+1 2 160 -390 30 0 0 1 0 1 0 -1 0 0 11090.dat
 0 // Green rear backrest rail 4L
-1 2 108 -350 30 0 1 0 -1 0 0 0 0 1 30374.dat
+1 2 108 -390 30 0 1 0 -1 0 0 0 0 1 30374.dat
 0 NOFILE
 
 0 FILE impl_kipper_chassis.ldr
@@ -2039,11 +2055,13 @@
 0 // Wooden sideboard row 3 front 1x4
 1 84 -110 -98 -280 0 0 1 0 1 0 -1 0 0 3010.dat
 0 // Sideboard top cap rear 1x6
-1 70 -110 -106 -80 0 0 1 0 1 0 -1 0 0 6636.dat
+1 70 -110 -106 -100 0 0 1 0 1 0 -1 0 0 6636.dat
 0 // Sideboard top cap front 1x8
 1 70 -110 -106 -240 0 0 1 0 1 0 -1 0 0 4162.dat
-0 // Swinging tailgate hinge bar plate
-1 0 -100 -106 -10 -1 0 0 0 1 0 0 0 -1 2540.dat
+0 // Tailgate hinge riser plate 1x2
+1 0 -110 -106 -20 0 0 1 0 1 0 -1 0 0 3023.dat
+0 // Swinging tailgate end-handle hinge plate
+1 0 -110 -114 -20 0 0 -1 0 1 0 1 0 0 60478.dat
 0 // Iron sideboard vertical stake strap 1x3
 1 0 -128 -64 -50 0 1 0 -1 0 0 0 0 1 3623.dat
 0 // Iron sideboard vertical stake strap 1x3
@@ -2077,11 +2095,13 @@
 0 // Wooden sideboard row 3 front 1x4
 1 84 110 -98 -280 0 0 1 0 1 0 -1 0 0 3010.dat
 0 // Sideboard top cap rear 1x6
-1 70 110 -106 -80 0 0 1 0 1 0 -1 0 0 6636.dat
+1 70 110 -106 -100 0 0 1 0 1 0 -1 0 0 6636.dat
 0 // Sideboard top cap front 1x8
 1 70 110 -106 -240 0 0 1 0 1 0 -1 0 0 4162.dat
-0 // Swinging tailgate hinge bar plate
-1 0 100 -106 -10 -1 0 0 0 1 0 0 0 -1 2540.dat
+0 // Tailgate hinge riser plate 1x2
+1 0 110 -106 -20 0 0 1 0 1 0 -1 0 0 3023.dat
+0 // Swinging tailgate end-handle hinge plate
+1 0 110 -114 -20 0 0 -1 0 1 0 1 0 0 60478.dat
 0 // Iron sideboard vertical stake strap 1x3
 1 0 128 -64 -50 0 -1 0 1 0 0 0 0 1 3623.dat
 0 // Iron sideboard vertical stake strap 1x3
@@ -2251,24 +2271,28 @@
 0 Name: impl_kipper_tailgate.ldr
 0 Author: Antigravity LEGO CAD
 0 !LDRAW_ORG Model
-0 // Tailgate hinge clip
-1 0 -90 -2 20 1 0 0 0 1 0 0 0 1 61252.dat
-0 // Tailgate hinge clip
-1 0 90 -2 20 1 0 0 0 1 0 0 0 1 61252.dat
-0 // Tailgate top cap 1x8
-1 70 0 -2 20 1 0 0 0 1 0 0 0 1 4162.dat
+0 // Tailgate top hinge clip
+1 0 -110 6 0 0 0 1 0 1 0 -1 0 0 15712.dat
+0 // Tailgate top hinge clip
+1 0 110 6 0 0 0 1 0 1 0 -1 0 0 15712.dat
+0 // Tailgate top cap left 1x6
+1 70 -40 6 0 1 0 0 0 1 0 0 0 1 6636.dat
+0 // Tailgate top cap right 1x4
+1 70 60 6 0 1 0 0 0 1 0 0 0 1 2431.dat
 0 // Tailgate row 3 left 1x6
-1 84 -40 6 20 1 0 0 0 1 0 0 0 1 3009.dat
-0 // Tailgate row 3 right 1x4
-1 84 60 6 20 1 0 0 0 1 0 0 0 1 3010.dat
+1 84 -60 14 0 1 0 0 0 1 0 0 0 1 3009.dat
+0 // Tailgate row 3 right 1x6
+1 84 60 14 0 1 0 0 0 1 0 0 0 1 3009.dat
 0 // Tailgate row 2 left 1x4
-1 19 -60 30 20 1 0 0 0 1 0 0 0 1 3010.dat
-0 // Tailgate row 2 right 1x6
-1 19 40 30 20 1 0 0 0 1 0 0 0 1 3009.dat
+1 19 -80 38 0 1 0 0 0 1 0 0 0 1 3010.dat
+0 // Tailgate row 2 center 1x4
+1 19 0 38 0 1 0 0 0 1 0 0 0 1 3010.dat
+0 // Tailgate row 2 right 1x4
+1 19 80 38 0 1 0 0 0 1 0 0 0 1 3010.dat
 0 // Tailgate row 1 left 1x6
-1 84 -40 54 20 1 0 0 0 1 0 0 0 1 3009.dat
-0 // Tailgate row 1 right 1x4
-1 84 60 54 20 1 0 0 0 1 0 0 0 1 3010.dat
+1 84 -60 62 0 1 0 0 0 1 0 0 0 1 3009.dat
+0 // Tailgate row 1 right 1x6
+1 84 60 62 0 1 0 0 0 1 0 0 0 1 3009.dat
 0 NOFILE
 
 0 FILE impl_kipper_ram.ldr

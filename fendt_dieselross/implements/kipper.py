@@ -9,7 +9,7 @@ Hardened for 100% real-world LEGO buildability:
 - Zero beam overlaps: X=±40 Green main rails flank 3L Green crossbeams (X[-29..+29]) pinned via 15100,
   and the stepped drawbar spreader bar sits cleanly 1 stud below (Y=-94) pinning the center tongue solidly!
 - All 6 Black vertical iron sideboard straps click onto REAL Tan 87087 side-stud bricks!
-- Swinging rear wooden tailgate hangs on REAL Black 2540 bar-plates + 61252 clips!
+- Swinging rear wooden tailgate hangs flush (0.0 LDU gap!) on REAL Black 60478 end-handle plates + 15712 top clips!
 - Every firewood log is threaded onto a 10L Black axle (3737) so logs stay solid when dumped!
 """
 
@@ -227,10 +227,12 @@ def build_kipper(
         bed.add("3010", Color.MEDIUM_NOUGAT, pos=(x, y_floor - 72, -40), rot=rot_y(90), comment="Wooden sideboard row 3 rear 1x4")
         bed.add("3008", Color.MEDIUM_NOUGAT, pos=(x, y_floor - 72, -160), rot=rot_y(90), comment="Wooden sideboard row 3 mid-bridge 1x8")
         bed.add("3010", Color.MEDIUM_NOUGAT, pos=(x, y_floor - 72, -280), rot=rot_y(90), comment="Wooden sideboard row 3 front 1x4")
-        bed.add("6636", Color.REDDISH_BROWN, pos=(x, y_floor - 80, -80), rot=rot_y(90), comment="Sideboard top cap rear 1x6")
+        # Seamless top rail: 4162 (-320..-160) + 6636 (-160..-40) + 3023 Black hinge base (-40..0) + 60478 end-handle bar at Z=+10!
+        bed.add("6636", Color.REDDISH_BROWN, pos=(x, y_floor - 80, -100), rot=rot_y(90), comment="Sideboard top cap rear 1x6")
         bed.add("4162", Color.REDDISH_BROWN, pos=(x, y_floor - 80, -240), rot=rot_y(90), comment="Sideboard top cap front 1x8")
-        # Real Black 2540 bar-plate snapped onto sideboard rear stud X=±110, projecting bar cleanly rearward at bed-local (X=±100, Y=y_floor-78, Z=+10)!
-        bed.add("2540", Color.BLACK, pos=(sx * 100, y_floor - 80, -10), rot=rot_y(180), comment="Swinging tailgate hinge bar plate")
+        bed.add("3023", Color.BLACK, pos=(x, y_floor - 80, -20), rot=rot_y(90), comment="Tailgate hinge riser plate 1x2")
+        # Double-stud locked 60478 projects closed-cheek bar rearward at exact bed-local (X=sx*110, Y=y_floor-86, Z=+10)!
+        bed.add("60478", Color.BLACK, pos=(x, y_floor - 88, -20), rot=rot_y(-90), comment="Swinging tailgate end-handle hinge plate")
 
         strap_rot = rot_z(90) if sx > 0 else rot_z(-90)
         for z_strap in (-50, -150, -270):
@@ -259,20 +261,23 @@ def build_kipper(
             bed.add("3941", col, pos=(lx, ly, lz), rot=rot_x(90), comment="Rustic firewood log cargo")
 
     # =========================================================================
-    # 4. SWINGING REAR WOODEN TAILGATE (Origin DEAD-ON 2540 bar centerline -> 0.0 LDU clip lock at 0..42 deg tip!)
+    # 4. FLUSH 12-STUD SWINGING REAR WOODEN TAILGATE (Origin DEAD-ON 60478 bar -> 0.0 LDU bed gap & 0..42 deg swing!)
     # =========================================================================
     gate = proj.submodel("impl_kipper_tailgate", "Swinging Rear Wooden Tailgate")
     subs["impl_kipper_tailgate"] = gate
-    # 61252 clip jaw at local (0, +2, -20) sits DEAD-ON gate-local (sx*90, 0, 0) = exact 2540 bar centerline!
+    # 15712 clip jaw at local (0, -6, 0) with rot_y(90) sits DEAD-ON gate-local (sx*110, 0, 0) = exact 60478 bar centerline!
+    # Tailgate wall spans X=-120..+120, Z_bed=0..+20 -> 0.0 LDU flush seal against sideboards & bed floor!
     for sx in (-1, 1):
-        gate.add("61252", Color.BLACK, pos=(sx * 90, -2, 20), rot=IDENTITY, comment="Tailgate hinge clip")
-    gate.add("4162", Color.REDDISH_BROWN, pos=(0, -2, 20), comment="Tailgate top cap 1x8")
-    gate.add("3009", Color.MEDIUM_NOUGAT, pos=(-40, 6, 20), comment="Tailgate row 3 left 1x6")
-    gate.add("3010", Color.MEDIUM_NOUGAT, pos=(60, 6, 20), comment="Tailgate row 3 right 1x4")
-    gate.add("3010", Color.TAN, pos=(-60, 30, 20), comment="Tailgate row 2 left 1x4")
-    gate.add("3009", Color.TAN, pos=(40, 30, 20), comment="Tailgate row 2 right 1x6")
-    gate.add("3009", Color.MEDIUM_NOUGAT, pos=(-40, 54, 20), comment="Tailgate row 1 left 1x6")
-    gate.add("3010", Color.MEDIUM_NOUGAT, pos=(60, 54, 20), comment="Tailgate row 1 right 1x4")
+        gate.add("15712", Color.BLACK, pos=(sx * 110, 6, 0), rot=rot_y(90), comment="Tailgate top hinge clip")
+    gate.add("6636", Color.REDDISH_BROWN, pos=(-40, 6, 0), comment="Tailgate top cap left 1x6")
+    gate.add("2431", Color.REDDISH_BROWN, pos=(60, 6, 0), comment="Tailgate top cap right 1x4")
+    gate.add("3009", Color.MEDIUM_NOUGAT, pos=(-60, 14, 0), comment="Tailgate row 3 left 1x6")
+    gate.add("3009", Color.MEDIUM_NOUGAT, pos=(60, 14, 0), comment="Tailgate row 3 right 1x6")
+    gate.add("3010", Color.TAN, pos=(-80, 38, 0), comment="Tailgate row 2 left 1x4")
+    gate.add("3010", Color.TAN, pos=(0, 38, 0), comment="Tailgate row 2 center 1x4")
+    gate.add("3010", Color.TAN, pos=(80, 38, 0), comment="Tailgate row 2 right 1x4")
+    gate.add("3009", Color.MEDIUM_NOUGAT, pos=(-60, 62, 0), comment="Tailgate row 1 left 1x6")
+    gate.add("3009", Color.MEDIUM_NOUGAT, pos=(60, 62, 0), comment="Tailgate row 1 right 1x6")
 
     # =========================================================================
     # 5. TELESCOPING HYDRAULIC TIPPING RAM (High ground clearance: Y=-169..-69 -> 69 LDU above ground!)
@@ -296,7 +301,7 @@ def build_kipper(
         )
         proj.main.add_submodel(
             gate,
-            pos=(0, Y_TIP_HINGE + y_floor - 78, Z_TIP_HINGE + 10 + z_offset),
+            pos=(0, Y_TIP_HINGE + y_floor - 86, Z_TIP_HINGE + 10 + z_offset),
             rot=rot_x(-tip_deg),
             comment="Einachs-Kipper swinging rear tailgate",
         )

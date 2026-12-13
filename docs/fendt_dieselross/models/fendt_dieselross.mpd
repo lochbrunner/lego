@@ -1616,26 +1616,34 @@
 1 36 -200 -278.8195 130.862 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 6141.dat
 0 // Rear amber turn signal
 1 57 -180 -278.8195 130.862 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 6141.dat
-0 // Green handrail outer post 1x1
-1 2 -200 -336 -30 1 0 0 0 1 0 0 0 1 3062b.dat
-0 // Green handrail outer clip
-1 2 -200 -344 -30 1 0 0 0 1 0 0 0 1 15712.dat
-0 // Green handrail outer post 1x1
-1 2 -200 -336 30 1 0 0 0 1 0 0 0 1 3062b.dat
-0 // Green handrail outer clip
-1 2 -200 -344 30 1 0 0 0 1 0 0 0 1 15712.dat
+0 // Green handrail outer base open stud
+1 2 -200 -320 -30 1 0 0 0 1 0 0 0 1 85861.dat
+0 // Dark Green handrail outer vertical post 3L
+1 288 -200 -377 -30 1 0 0 0 1 0 0 0 1 87994.dat
+0 // Green handrail outer bar-holder clip
+1 2 -200 -390 -30 1 0 0 0 1 0 0 0 1 11090.dat
+0 // Green handrail outer base open stud
+1 2 -200 -320 30 1 0 0 0 1 0 0 0 1 85861.dat
+0 // Dark Green handrail outer vertical post 3L
+1 288 -200 -377 30 1 0 0 0 1 0 0 0 1 87994.dat
+0 // Green handrail outer bar-holder clip
+1 2 -200 -390 30 1 0 0 0 1 0 0 0 1 11090.dat
 0 // Green outer handrail bar 4L
-1 2 -200 -350 -40 1 0 0 0 0 -1 0 1 0 30374.dat
-0 // Green handrail rear post 1x1
-1 2 -120 -336 30 1 0 0 0 1 0 0 0 1 3062b.dat
-0 // Green handrail rear clip
-1 2 -120 -344 30 0 0 1 0 1 0 -1 0 0 15712.dat
-0 // Green handrail rear post 1x1
-1 2 -160 -336 30 1 0 0 0 1 0 0 0 1 3062b.dat
-0 // Green handrail rear clip
-1 2 -160 -344 30 0 0 1 0 1 0 -1 0 0 15712.dat
+1 2 -200 -390 -40 1 0 0 0 0 -1 0 1 0 30374.dat
+0 // Green handrail rear base open stud
+1 2 -120 -320 30 1 0 0 0 1 0 0 0 1 85861.dat
+0 // Dark Green handrail rear vertical post 3L
+1 288 -120 -377 30 1 0 0 0 1 0 0 0 1 87994.dat
+0 // Green handrail rear bar-holder clip
+1 2 -120 -390 30 0 0 1 0 1 0 -1 0 0 11090.dat
+0 // Green handrail rear base open stud
+1 2 -160 -320 30 1 0 0 0 1 0 0 0 1 85861.dat
+0 // Dark Green handrail rear vertical post 3L
+1 288 -160 -377 30 1 0 0 0 1 0 0 0 1 87994.dat
+0 // Green handrail rear bar-holder clip
+1 2 -160 -390 30 0 0 1 0 1 0 -1 0 0 11090.dat
 0 // Green rear backrest rail 4L
-1 2 -108 -350 30 0 -1 0 1 0 0 0 0 1 30374.dat
+1 2 -108 -390 30 0 -1 0 1 0 0 0 0 1 30374.dat
 0 // Twin Green fender support stay 9L
 1 2 80 -234 -20 0 -1 0 0 0 -1 1 0 0 40490.dat
 0 // Fender crown stay lock pin
@@ -1712,24 +1720,32 @@
 1 36 200 -278.8195 130.862 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 6141.dat
 0 // Rear amber turn signal
 1 57 180 -278.8195 130.862 1 0 0 0 0.829 0.5592 0 -0.5592 0.829 6141.dat
-0 // Green handrail outer post 1x1
-1 2 200 -336 -30 1 0 0 0 1 0 0 0 1 3062b.dat
-0 // Green handrail outer clip
-1 2 200 -344 -30 1 0 0 0 1 0 0 0 1 15712.dat
-0 // Green handrail outer post 1x1
-1 2 200 -336 30 1 0 0 0 1 0 0 0 1 3062b.dat
-0 // Green handrail outer clip
-1 2 200 -344 30 1 0 0 0 1 0 0 0 1 15712.dat
+0 // Green handrail outer base open stud
+1 2 200 -320 -30 1 0 0 0 1 0 0 0 1 85861.dat
+0 // Dark Green handrail outer vertical post 3L
+1 288 200 -377 -30 1 0 0 0 1 0 0 0 1 87994.dat
+0 // Green handrail outer bar-holder clip
+1 2 200 -390 -30 1 0 0 0 1 0 0 0 1 11090.dat
+0 // Green handrail outer base open stud
+1 2 200 -320 30 1 0 0 0 1 0 0 0 1 85861.dat
+0 // Dark Green handrail outer vertical post 3L
+1 288 200 -377 30 1 0 0 0 1 0 0 0 1 87994.dat
+0 // Green handrail outer bar-holder clip
+1 2 200 -390 30 1 0 0 0 1 0 0 0 1 11090.dat
 0 // Green outer handrail bar 4L
-1 2 200 -350 -40 1 0 0 0 0 -1 0 1 0 30374.dat
-0 // Green handrail rear post 1x1
-1 2 120 -336 30 1 0 0 0 1 0 0 0 1 3062b.dat
-0 // Green handrail rear clip
-1 2 120 -344 30 0 0 1 0 1 0 -1 0 0 15712.dat
-0 // Green handrail rear post 1x1
-1 2 160 -336 30 1 0 0 0 1 0 0 0 1 3062b.dat
-0 // Green handrail rear clip
-1 2 160 -344 30 0 0 1 0 1 0 -1 0 0 15712.dat
+1 2 200 -390 -40 1 0 0 0 0 -1 0 1 0 30374.dat
+0 // Green handrail rear base open stud
+1 2 120 -320 30 1 0 0 0 1 0 0 0 1 85861.dat
+0 // Dark Green handrail rear vertical post 3L
+1 288 120 -377 30 1 0 0 0 1 0 0 0 1 87994.dat
+0 // Green handrail rear bar-holder clip
+1 2 120 -390 30 0 0 1 0 1 0 -1 0 0 11090.dat
+0 // Green handrail rear base open stud
+1 2 160 -320 30 1 0 0 0 1 0 0 0 1 85861.dat
+0 // Dark Green handrail rear vertical post 3L
+1 288 160 -377 30 1 0 0 0 1 0 0 0 1 87994.dat
+0 // Green handrail rear bar-holder clip
+1 2 160 -390 30 0 0 1 0 1 0 -1 0 0 11090.dat
 0 // Green rear backrest rail 4L
-1 2 108 -350 30 0 1 0 -1 0 0 0 0 1 30374.dat
+1 2 108 -390 30 0 1 0 -1 0 0 0 0 1 30374.dat
 0 NOFILE
