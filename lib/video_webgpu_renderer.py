@@ -1385,14 +1385,14 @@ def _render_shot_batch(
     def get_ffmpeg(shot_id: str) -> subprocess.Popen[bytes]:
         if shot_id not in ffmpeg_procs:
             final_mp4 = out_dir / f"{shot_id}.mp4"
-            tmp_mp4 = out_dir / f"{shot_id}.tmp.mp4"
+            tmp_mp4 = out_dir / f"{shot_id}.{os.getpid()}.tmp.mp4"
             proc = subprocess.Popen(
                 [
                     "ffmpeg", "-y", "-loglevel", "error",
                     "-f", "rawvideo", "-pix_fmt", "rgba",
                     "-s", f"{width}x{height}", "-r", str(fps), "-i", "-",
                     "-c:v", "libx264", "-preset", "medium", "-crf", "15",
-                    "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+                    "-pix_fmt", "yuv420p",
                     str(tmp_mp4),
                 ],
                 stdin=subprocess.PIPE,
