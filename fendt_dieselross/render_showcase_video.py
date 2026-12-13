@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import array
+import json
 import math
 import subprocess
 import sys
@@ -35,6 +36,15 @@ from typing import Callable
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "lib"))
+
+
+def _collection_total_pieces(fallback: int = 1324) -> int:
+    bom_json = ROOT / "docs" / "fendt_dieselross" / "data" / "collection_bom.json"
+    try:
+        return int(json.loads(bom_json.read_text(encoding="utf-8"))["total_pieces"])
+    except Exception:
+        return fallback
+
 
 from video_webgpu_renderer import (  # noqa: E402
     FrameState,
@@ -242,7 +252,7 @@ def build_act1_reveal(fps: int) -> ShotSpec:
                 kind="title",
                 kicker="LEGO® TECHNIC · SCALE 1:11",
                 title="Fendt Dieselross F24",
-                subtitle="1,312 Pieces · Five Working 1950s Farm Utilities",
+                subtitle=f"{_collection_total_pieces():,} Pieces · Five Working 1950s Farm Utilities",
                 accent_hex="#1B7A3E",
                 start_s=3.9,
                 end_s=7.4,
@@ -875,7 +885,7 @@ def build_act7_kipper_finale(fps: int) -> ShotSpec:
                 kind="end_card",
                 kicker="LEGO® TECHNIC MOC COLLECTION",
                 title="Fendt Dieselross F24",
-                subtitle="1,312 Pieces · 5 Illustrated Build Manuals · Interactive 3D Viewer",
+                subtitle=f"{_collection_total_pieces():,} Pieces · 5 Illustrated Build Manuals · Interactive 3D Viewer",
                 footer="lochbrunner.github.io/lego",
                 accent_hex="#1B7A3E",
                 start_s=7.9,
