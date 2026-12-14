@@ -123,6 +123,32 @@ class ValidatedLot:
     alt_colors: list[str]
 
 
+# Rebrickable part_num -> BrickLink canonical primary Item No (for Wanted List XML <ITEMID>
+# and BrickLink catalog links). BrickLink rejects or mis-matches Rebrickable-only / Alternate
+# IDs (e.g. 32123b -> 4265c, 61903 -> 62520c01, 6141 -> 4073) during XML upload.
+REBRICKABLE_TO_BRICKLINK: dict[str, str] = {
+    "32123b": "4265c",     # Technic Bush 1/2 Smooth
+    "32123a": "4265c",     # Technic Bush 1/2 Smooth (alt mold)
+    "61903": "62520c01",   # Technic, Universal Joint 3L (complete assembly)
+    "6141": "4073",        # Plate, Round 1 x 1
+    "18575": "32269",      # Technic, Gear 20 Tooth Double Bevel
+    "59443": "6538c",      # Technic, Axle Connector 2L Smooth with x Hole + Orientation
+    "3062b": "3062",       # Brick, Round 1 x 1
+    "3068b": "3068",       # Tile 2 x 2
+    "3069b": "3069",       # Tile 1 x 2
+    "3070b": "3070",       # Tile 1 x 1
+    "3648b": "3648",       # Technic, Gear 24 Tooth with 1 Axle Hole
+    "4032a": "4032",       # Plate, Round 2 x 2 with Axle Hole
+    "4032b": "4032",       # Plate, Round 2 x 2 with Axle Hole
+    "3709b": "3709",       # Technic, Plate 2 x 4 with 3 Holes
+}
+
+
+def rebrickable_to_bricklink_part(part_id: str) -> str:
+    """Return the canonical BrickLink primary Item No for a Rebrickable part ID."""
+    return REBRICKABLE_TO_BRICKLINK.get(part_id.lower(), part_id)
+
+
 # Official-LEGO-style small-part spare categories (model-agnostic):
 # Pins, bushes, 1L collars, tiny 1x1 plates/tiles/clips/slopes/teeth & 2L axles are
 # easily dropped or miscounted and cost pennies; bulky/expensive parts get 0 spares.
@@ -444,16 +470,21 @@ def export_outputs(
             w.writerow([lot.rebrickable_part, lot.rb_color, lot.qty])
     paths["rebrickable_csv"] = rb_csv
 
-    # 2. BrickLink Wanted List XML
+    # 2. BrickLink Wanted List XML (canonical BrickLink primary Item No + deduplicated by (ITEMID, COLOR))
     bl_xml = out_dir / f"{stem}_bricklink.xml"
-    inv = ET.Element("INVENTORY")
+    bl_merged: dict[tuple[str, int | None], int] = {}
     for lot in lots:
+        bl_id = rebrickable_to_bricklink_part(lot.rebrickable_part)
+        bl_key = (bl_id, lot.bl_color)
+        bl_merged[bl_key] = bl_merged.get(bl_key, 0) + lot.qty
+    inv = ET.Element("INVENTORY")
+    for (bl_id, bl_color), qty in bl_merged.items():
         item = ET.SubElement(inv, "ITEM")
         ET.SubElement(item, "ITEMTYPE").text = "P"
-        ET.SubElement(item, "ITEMID").text = lot.rebrickable_part
-        if lot.bl_color is not None:
-            ET.SubElement(item, "COLOR").text = str(lot.bl_color)
-        ET.SubElement(item, "MINQTY").text = str(lot.qty)
+        ET.SubElement(item, "ITEMID").text = bl_id
+        if bl_color is not None:
+            ET.SubElement(item, "COLOR").text = str(bl_color)
+        ET.SubElement(item, "MINQTY").text = str(qty)
     ET.indent(inv, space="  ")
     ET.ElementTree(inv).write(bl_xml, encoding="utf-8", xml_declaration=True)
     paths["bricklink_xml"] = bl_xml

@@ -442,7 +442,7 @@ def export_parts_catalog(docs_root: Path) -> None:
     for every (ldraw_part, ldraw_color) pair across all published WebGPU models into docs/viewer/parts_catalog.json."""
     import sqlite3
     from collections import Counter
-    from lib.bom_validator import parse_ldraw_bom, validate_bom
+    from lib.bom_validator import parse_ldraw_bom, rebrickable_to_bricklink_part, validate_bom
 
     db_path = ROOT / "data" / "rebrickable" / "catalog.sqlite"
     viewer_dir = docs_root / "viewer"
@@ -465,8 +465,10 @@ def export_parts_catalog(docs_root: Path) -> None:
             conn.close()
         for lot in lots:
             key = f"{lot.ldraw_part}:{lot.ldraw_color}"
+            bl_part = rebrickable_to_bricklink_part(lot.rebrickable_part)
             entry: dict[str, object] = {
                 "part": lot.rebrickable_part,
+                "bl_part": bl_part,
                 "ldraw": lot.ldraw_part,
                 "name": lot.part_name,
                 "color": lot.color_label,
@@ -480,6 +482,7 @@ def export_parts_catalog(docs_root: Path) -> None:
             if lot.ldraw_part not in by_part:
                 by_part[lot.ldraw_part] = {
                     "part": lot.rebrickable_part,
+                    "bl_part": bl_part,
                     "name": lot.part_name,
                 }
         # Mirror complete 61903 U-joint catalog metadata onto articulated subparts (62520 yokes & 62519 spider)

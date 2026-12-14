@@ -404,9 +404,10 @@ function loadPartCatalogImage(meta, partId, colorHex) {
       src: "Rebrickable",
     });
   }
-  if (meta.part && meta.bl_color !== undefined && meta.bl_color !== null) {
+  const blPartImg = meta.bl_part || meta.part;
+  if (blPartImg && meta.bl_color !== undefined && meta.bl_color !== null) {
     candidates.push({
-      url: `https://img.bricklink.com/ItemImage/PN/${encodeURIComponent(meta.bl_color)}/${encodeURIComponent(meta.part)}.png`,
+      url: `https://img.bricklink.com/ItemImage/PN/${encodeURIComponent(meta.bl_color)}/${encodeURIComponent(blPartImg)}.png`,
       src: "BrickLink",
     });
   }
@@ -531,7 +532,7 @@ function selectPart(leafPart) {
   partHighlightAllBtn.disabled = sameCount <= 1;
 
   partRbLink.href = `https://rebrickable.com/parts/${encodeURIComponent(meta.part)}/`;
-  partBlLink.href = `https://www.bricklink.com/v2/catalog/catalogitem.page?P=${encodeURIComponent(meta.part)}`;
+  partBlLink.href = `https://www.bricklink.com/v2/catalog/catalogitem.page?P=${encodeURIComponent(meta.bl_part || meta.part)}`;
 
   loadPartCatalogImage(meta, leafPart.partId, cinfo.hex);
   if (isMobileViewport() && !inspectorPanel.classList.contains("collapsed")) {

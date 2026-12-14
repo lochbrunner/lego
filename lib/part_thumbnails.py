@@ -116,7 +116,9 @@ def _download_one(
         base_p = part[:-1]
         candidates.append((f"https://cdn.rebrickable.com/media/parts/ldraw/{rb_col}/{base_p}.png", "rb-ldraw-base"))
     if bl_col is not None:
-        candidates.append((f"https://img.bricklink.com/ItemImage/PN/{bl_col}/{urllib.parse.quote(part)}.png", "bricklink"))
+        from lib.bom_validator import rebrickable_to_bricklink_part
+        bl_part = rebrickable_to_bricklink_part(part)
+        candidates.append((f"https://img.bricklink.com/ItemImage/PN/{bl_col}/{urllib.parse.quote(bl_part)}.png", "bricklink"))
 
     for url, src in candidates:
         raw = _fetch_bytes(url)
