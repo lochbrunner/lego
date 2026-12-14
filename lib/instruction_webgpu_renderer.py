@@ -14,6 +14,7 @@ Renders every StepSpec in `fendt_dieselross/render_instructions.py` via our nati
 from __future__ import annotations
 
 import base64
+import io
 import json
 import math
 import os
@@ -286,6 +287,8 @@ fn ghostLuma(coord: vec2<i32>, lim: vec2<i32>, fallback: f32) -> f32 {
   let dims = vec2<i32>(textureDimensions(ghostTex, 0));
   let lim = dims - vec2<i32>(1);
   let c = clamp(vec2<i32>(i32(p.x), i32(p.y)), vec2<i32>(0), lim);
+  let sOcc = max(1, dims.x / 1040);
+  let sLine = max(1, (dims.x + 520) / 1040);
   let g = textureLoad(ghostTex, c, 0);
   let n = textureLoad(newTex, c, 0);
   // Premultiplied clean single-surface CAD ghost over pure white #FFFFFF
@@ -294,12 +297,12 @@ fn ghostLuma(coord: vec2<i32>, lim: vec2<i32>, fallback: f32) -> f32 {
   let newOverBg = n.rgb + bg * (1.0 - n.a);
 
   if (g.a > 0.02 && n.a > 0.02) {
-    // Scale-invariant 5-tap smooth occlusion mask (avoids 1px binary stair-step on 1x depth vs 4x MSAA)
+    // Resolution-invariant 5-tap smooth occlusion mask (avoids 1px binary stair-step on 1x depth vs 4x MSAA)
     let o0 = occAt(c, lim);
-    let oL = occAt(c + vec2<i32>(-1, 0), lim);
-    let oR = occAt(c + vec2<i32>( 1, 0), lim);
-    let oU = occAt(c + vec2<i32>( 0,-1), lim);
-    let oD = occAt(c + vec2<i32>( 0, 1), lim);
+    let oL = occAt(c + vec2<i32>(-sOcc, 0), lim);
+    let oR = occAt(c + vec2<i32>( sOcc, 0), lim);
+    let oU = occAt(c + vec2<i32>( 0,-sOcc), lim);
+    let oD = occAt(c + vec2<i32>( 0, sOcc), lim);
     let occF = o0 * 0.56 + (oL + oR + oU + oD) * 0.11;
     if (occF > 0.01) {
       let gStraight = g.rgb / max(g.a, 0.001);
@@ -310,11 +313,15 @@ fn ghostLuma(coord: vec2<i32>, lim: vec2<i32>, fallback: f32) -> f32 {
       let veil = 0.32 * occF * g.a * n.a;
       var col = mix(nBehind, gStraight, veil);
       // 3. Preserve foreground occluder's outer silhouette & crossing CAD edge lines IN FRONT of hidden new parts!
-      let boundaryEdge = o0 * (1.0 - min(min(oL, oR), min(oU, oD)));
+      let bL = occAt(c + vec2<i32>(-sLine, 0), lim);
+      let bR = occAt(c + vec2<i32>( sLine, 0), lim);
+      let bU = occAt(c + vec2<i32>( 0,-sLine), lim);
+      let bD = occAt(c + vec2<i32>( 0, sLine), lim);
+      let boundaryEdge = o0 * (1.0 - min(min(bL, bR), min(bU, bD)));
       let cLuma = dot(gStraight, vec3<f32>(0.299, 0.587, 0.114));
       let maxNbrLuma = max(
-        max(ghostLuma(c + vec2<i32>(-1, 0), lim, cLuma), ghostLuma(c + vec2<i32>(1, 0), lim, cLuma)),
-        max(ghostLuma(c + vec2<i32>(0, -1), lim, cLuma), ghostLuma(c + vec2<i32>(0, 1), lim, cLuma))
+        max(ghostLuma(c + vec2<i32>(-sLine, 0), lim, cLuma), ghostLuma(c + vec2<i32>(sLine, 0), lim, cLuma)),
+        max(ghostLuma(c + vec2<i32>(0, -sLine), lim, cLuma), ghostLuma(c + vec2<i32>(0, sLine), lim, cLuma))
       );
       let creaseEdge = clamp((maxNbrLuma - cLuma) * 4.5, 0.0, 1.0);
       let fgContour = max(boundaryEdge * 0.72, creaseEdge * 0.62);
@@ -328,24 +335,101 @@ fn ghostLuma(coord: vec2<i32>, lim: vec2<i32>, fallback: f32) -> f32 {
 const WGSL_EDGE = `
 struct Frame { viewProj: mat4x4<f32>, lightViewProj: mat4x4<f32>, camPos: vec4<f32>, keyLightDir: vec4<f32>, params: vec4<f32> };
 @group(0) @binding(0) var<uniform> frame : Frame;
-struct VIn {
-  @location(0) pos: vec3<f32>,
-  @location(2) m0: vec4<f32>, @location(3) m1: vec4<f32>, @location(4) m2: vec4<f32>, @location(5) m3: vec4<f32>,
-  @location(7) edgeRough: vec4<f32>, @location(8) matProps: vec4<f32>,
+@group(1) @binding(0) var<storage, read> edges : array<f32>;
+@group(1) @binding(1) var<storage, read> insts : array<f32>;
+
+struct VOut {
+  @builtin(position) clipPos: vec4<f32>,
+  @location(0) col: vec3<f32>,
+  @location(1) alpha: f32,
+  @location(2) across: f32,
+  @location(3) widthPx: f32,
 };
-struct VOut { @builtin(position) clipPos: vec4<f32>, @location(0) col: vec3<f32>, @location(1) alpha: f32 };
-@vertex fn vs_main(v: VIn) -> VOut {
-  let wp = mat4x4<f32>(v.m0, v.m1, v.m2, v.m3) * vec4<f32>(v.pos, 1.0);
-  let vVec = frame.camPos.xyz - wp.xyz;
-  let toCam = vVec / max(length(vVec), 1e-5);
+
+@vertex fn vs_main(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VOut {
   var out: VOut;
-  out.clipPos = frame.viewProj * vec4<f32>(wp.xyz + toCam * 0.0014, 1.0);
-  out.col = v.edgeRough.rgb;
-  out.alpha = v.matProps.z; // 0.82 for crisp red highlight on new parts, 0.36 for calm context edges
+  let edgeCount = arrayLength(&edges) / 6u;
+  if (edgeCount == 0u) {
+    out.clipPos = vec4<f32>(2.0, 2.0, 2.0, 1.0);
+    out.col = vec3<f32>(0.0);
+    out.alpha = 0.0;
+    out.across = 0.0;
+    out.widthPx = 1.0;
+    return out;
+  }
+  let edgeIdx = iid % edgeCount;
+  let instIdx = iid / edgeCount;
+  let eb = edgeIdx * 6u;
+  let ib = instIdx * 28u;
+
+  let m = mat4x4<f32>(
+    vec4<f32>(insts[ib + 0u],  insts[ib + 1u],  insts[ib + 2u],  insts[ib + 3u]),
+    vec4<f32>(insts[ib + 4u],  insts[ib + 5u],  insts[ib + 6u],  insts[ib + 7u]),
+    vec4<f32>(insts[ib + 8u],  insts[ib + 9u],  insts[ib + 10u], insts[ib + 11u]),
+    vec4<f32>(insts[ib + 12u], insts[ib + 13u], insts[ib + 14u], insts[ib + 15u]),
+  );
+  let pa = vec3<f32>(edges[eb + 0u], edges[eb + 1u], edges[eb + 2u]);
+  let pb = vec3<f32>(edges[eb + 3u], edges[eb + 4u], edges[eb + 5u]);
+
+  let wa = (m * vec4<f32>(pa, 1.0)).xyz;
+  let wb = (m * vec4<f32>(pb, 1.0)).xyz;
+  let va = frame.camPos.xyz - wa;
+  let vb = frame.camPos.xyz - wb;
+  let toCamA = va / max(length(va), 1e-5);
+  let toCamB = vb / max(length(vb), 1e-5);
+
+  let ca = frame.viewProj * vec4<f32>(wa + toCamA * 0.0014, 1.0);
+  let cb = frame.viewProj * vec4<f32>(wb + toCamB * 0.0014, 1.0);
+
+  out.col = vec3<f32>(insts[ib + 20u], insts[ib + 21u], insts[ib + 22u]);
+  out.alpha = insts[ib + 26u];
+  let widthPx = max(1.0, insts[ib + 27u]);
+  out.widthPx = widthPx;
+
+  if (ca.w <= 1e-4 || cb.w <= 1e-4) {
+    out.clipPos = vec4<f32>(2.0, 2.0, 2.0, 1.0);
+    out.alpha = 0.0;
+    out.across = 0.0;
+    return out;
+  }
+
+  let vp = frame.params.xy;
+  let sa = (ca.xy / ca.w) * 0.5 * vp;
+  let sb = (cb.xy / cb.w) * 0.5 * vp;
+  let d = sb - sa;
+  let segLen = length(d);
+  if (segLen < 0.05) {
+    out.clipPos = vec4<f32>(2.0, 2.0, 2.0, 1.0);
+    out.alpha = 0.0;
+    out.across = 0.0;
+    return out;
+  }
+  let dir = d / segLen;
+  let perp = vec2<f32>(-dir.y, dir.x);
+
+  var isEndB = false;
+  var side = -1.0;
+  if (vid == 1u) { isEndB = false; side =  1.0; }
+  else if (vid == 2u) { isEndB = true;  side =  1.0; }
+  else if (vid == 3u) { isEndB = false; side = -1.0; }
+  else if (vid == 4u) { isEndB = true;  side =  1.0; }
+  else if (vid == 5u) { isEndB = true;  side = -1.0; }
+
+  let halfW = widthPx * 0.5 + 0.35;
+  let capSign = select(-1.0, 1.0, isEndB);
+  let offPx = perp * (side * halfW) + dir * (capSign * halfW * 0.32);
+  let offNdc = offPx * (2.0 / vp);
+  let baseClip = select(ca, cb, isEndB);
+  out.clipPos = vec4<f32>(baseClip.xy + offNdc * baseClip.w, baseClip.z, baseClip.w);
+  out.across = side * (halfW / max(widthPx * 0.5, 0.5));
   return out;
 }
+
 @fragment fn fs_main(in: VOut) -> @location(0) vec4<f32> {
-  return vec4<f32>(pow(max(in.col, vec3<f32>(0.0)), vec3<f32>(1.0 / 2.2)), in.alpha);
+  let edgeAA = 1.0 - smoothstep(max(0.0, 1.0 - 0.9 / max(in.widthPx, 1.0)), 1.0 + 0.7 / max(in.widthPx, 1.0), abs(in.across));
+  let a = in.alpha * edgeAA;
+  if (a < 0.005) { discard; }
+  return vec4<f32>(pow(max(in.col, vec3<f32>(0.0)), vec3<f32>(1.0 / 2.2)), a);
 }`;
 
 function hex2lin(hex) {
@@ -378,8 +462,35 @@ function mat4Mul(a, b) {
 }
 
 class ManualRenderer {
-  async init(w, h) {
+  _ensureTargetSize(w, h) {
+    if (this.w === w && this.h === h && this.outTex) return;
+    for (const tex of [this.msaaTex, this.depthTex, this.outTex, this.ghostOutTex, this.newOutTex, this.ghostDepth1x, this.newDepth1x]) {
+      if (tex) tex.destroy();
+    }
     this.w = w; this.h = h;
+    this.canvas.width = w; this.canvas.height = h;
+    const dev = this.device;
+    this.msaaTex = dev.createTexture({ size: [w, h], sampleCount: 4, format: this.format, usage: GPUTextureUsage.RENDER_ATTACHMENT });
+    this.depthTex = dev.createTexture({ size: [w, h], sampleCount: 4, format: "depth24plus", usage: GPUTextureUsage.RENDER_ATTACHMENT });
+    this.outTex = dev.createTexture({ size: [w, h], format: this.format, usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.COPY_SRC });
+    // Dedicated offscreen layers for clean single-surface depth-resolved CAD X-Ray compositing (zero multi-layer glass soup!)
+    this.ghostOutTex = dev.createTexture({ size: [w, h], format: this.format, usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.TEXTURE_BINDING });
+    this.newOutTex = dev.createTexture({ size: [w, h], format: this.format, usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.TEXTURE_BINDING });
+    this.ghostDepth1x = dev.createTexture({ size: [w, h], format: "depth32float", usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.TEXTURE_BINDING });
+    this.newDepth1x = dev.createTexture({ size: [w, h], format: "depth32float", usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.TEXTURE_BINDING });
+    this.compBG = dev.createBindGroup({ layout: this.compBGL, entries: [
+      { binding: 0, resource: this.ghostOutTex.createView() },
+      { binding: 1, resource: this.newOutTex.createView() },
+      { binding: 2, resource: this.ghostDepth1x.createView() },
+      { binding: 3, resource: this.newDepth1x.createView() },
+    ]});
+  }
+
+  async init(w, h) {
+    this.baseW = w; this.baseH = h;
+    this.w = 0; this.h = 0;
+    this.canvas = document.getElementById("c");
+    this.ctx2d = this.canvas.getContext("2d");
     const adapter = await navigator.gpu.requestAdapter({ powerPreference: "high-performance" })
       || await navigator.gpu.requestAdapter({ forceFallbackAdapter: true });
     this.device = await adapter.requestDevice();
@@ -388,15 +499,6 @@ class ManualRenderer {
     this.shadowTex = this.device.createTexture({ size: [2048, 2048], format: "depth32float", usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.TEXTURE_BINDING });
     this.shadowView = this.shadowTex.createView();
     this.shadowSamp = this.device.createSampler({ compare: "less", magFilter: "linear", minFilter: "linear" });
-
-    this.msaaTex = this.device.createTexture({ size: [w, h], sampleCount: 4, format: this.format, usage: GPUTextureUsage.RENDER_ATTACHMENT });
-    this.depthTex = this.device.createTexture({ size: [w, h], sampleCount: 4, format: "depth24plus", usage: GPUTextureUsage.RENDER_ATTACHMENT });
-    this.outTex = this.device.createTexture({ size: [w, h], format: this.format, usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.COPY_SRC });
-    // Dedicated offscreen layers for clean single-surface depth-resolved CAD X-Ray compositing (zero multi-layer glass soup!)
-    this.ghostOutTex = this.device.createTexture({ size: [w, h], format: this.format, usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.TEXTURE_BINDING });
-    this.newOutTex = this.device.createTexture({ size: [w, h], format: this.format, usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.TEXTURE_BINDING });
-    this.ghostDepth1x = this.device.createTexture({ size: [w, h], format: "depth32float", usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.TEXTURE_BINDING });
-    this.newDepth1x = this.device.createTexture({ size: [w, h], format: "depth32float", usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.TEXTURE_BINDING });
 
     const dev = this.device;
     const frameBGL = dev.createBindGroupLayout({ entries: [
@@ -407,24 +509,24 @@ class ManualRenderer {
     const shadowBGL = dev.createBindGroupLayout({ entries: [
       { binding: 0, visibility: GPUShaderStage.VERTEX, buffer: { type: "uniform" } },
     ]});
+    this.edgeDataBGL = dev.createBindGroupLayout({ entries: [
+      { binding: 0, visibility: GPUShaderStage.VERTEX, buffer: { type: "read-only-storage" } },
+      { binding: 1, visibility: GPUShaderStage.VERTEX, buffer: { type: "read-only-storage" } },
+    ]});
     const compBGL = dev.createBindGroupLayout({ entries: [
       { binding: 0, visibility: GPUShaderStage.FRAGMENT, texture: { sampleType: "float" } },
       { binding: 1, visibility: GPUShaderStage.FRAGMENT, texture: { sampleType: "float" } },
       { binding: 2, visibility: GPUShaderStage.FRAGMENT, texture: { sampleType: "depth" } },
       { binding: 3, visibility: GPUShaderStage.FRAGMENT, texture: { sampleType: "depth" } },
     ]});
+    this.compBGL = compBGL;
     this.frameBG = dev.createBindGroup({ layout: frameBGL, entries: [
       { binding: 0, resource: { buffer: this.uniformBuf } },
       { binding: 1, resource: this.shadowView },
       { binding: 2, resource: this.shadowSamp },
     ]});
     this.shadowBG = dev.createBindGroup({ layout: shadowBGL, entries: [{ binding: 0, resource: { buffer: this.uniformBuf } }] });
-    this.compBG = dev.createBindGroup({ layout: compBGL, entries: [
-      { binding: 0, resource: this.ghostOutTex.createView() },
-      { binding: 1, resource: this.newOutTex.createView() },
-      { binding: 2, resource: this.ghostDepth1x.createView() },
-      { binding: 3, resource: this.newDepth1x.createView() },
-    ]});
+    this._ensureTargetSize(w, h);
 
     const instLayout = { arrayStride: 112, stepMode: "instance", attributes: [
       { shaderLocation: 2, offset: 0, format: "float32x4" },
@@ -439,13 +541,13 @@ class ManualRenderer {
       { shaderLocation: 0, offset: 0, format: "float32x3" },
       { shaderLocation: 1, offset: 12, format: "float32x3" },
     ]};
-    const edgeLayout = { arrayStride: 12, stepMode: "vertex", attributes: [{ shaderLocation: 0, offset: 0, format: "float32x3" }] };
     // Exact Porter-Duff premultiplied-alpha accumulation so transparent lenses & edges composite cleanly onto white OR X-Ray layers
     const blend = {
       color: { srcFactor: "src-alpha", dstFactor: "one-minus-src-alpha", operation: "add" },
       alpha: { srcFactor: "one", dstFactor: "one-minus-src-alpha", operation: "add" },
     };
     const mainLayout = dev.createPipelineLayout({ bindGroupLayouts: [frameBGL] });
+    const edgeLayout = dev.createPipelineLayout({ bindGroupLayouts: [shadowBGL, this.edgeDataBGL] });
     const pbrMod = dev.createShaderModule({ code: WGSL_PBR });
     const edgeMod = dev.createShaderModule({ code: WGSL_EDGE });
     const depthBuffers = [
@@ -491,17 +593,10 @@ class ManualRenderer {
       multisample: { count: 4 },
     });
     this.edgePipe = dev.createRenderPipeline({
-      layout: mainLayout,
-      vertex: { module: edgeMod, entryPoint: "vs_main", buffers: [
-        edgeLayout,
-        { arrayStride: 112, stepMode: "instance", attributes: [
-          { shaderLocation: 2, offset: 0, format: "float32x4" }, { shaderLocation: 3, offset: 16, format: "float32x4" },
-          { shaderLocation: 4, offset: 32, format: "float32x4" }, { shaderLocation: 5, offset: 48, format: "float32x4" },
-          { shaderLocation: 7, offset: 80, format: "float32x4" }, { shaderLocation: 8, offset: 96, format: "float32x4" },
-        ]},
-      ]},
+      layout: edgeLayout,
+      vertex: { module: edgeMod, entryPoint: "vs_main" },
       fragment: { module: edgeMod, entryPoint: "fs_main", targets: [{ format: this.format, blend }] },
-      primitive: { topology: "line-list" },
+      primitive: { topology: "triangle-list", cullMode: "none" },
       depthStencil: { format: "depth24plus", depthWriteEnabled: false, depthCompare: "less-equal" },
       multisample: { count: 4 },
     });
@@ -534,10 +629,10 @@ class ManualRenderer {
       }
       let ebuf = null;
       if (dec.edges.byteLength > 0) {
-        ebuf = dev.createBuffer({ size: dec.edges.byteLength, usage: GPUBufferUsage.VERTEX | GPUBufferUsage.COPY_DST });
+        ebuf = dev.createBuffer({ size: dec.edges.byteLength, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST });
         dev.queue.writeBuffer(ebuf, 0, dec.edges);
       }
-      this.gpuParts.set(pid, { vbuf, ibuf, ebuf, indexCount: dec.indexCount, indexFormat: dec.indexFormat, edgeVerts: dec.edgeCount * 2 });
+      this.gpuParts.set(pid, { vbuf, ibuf, ebuf, indexCount: dec.indexCount, indexFormat: dec.indexFormat, edgeCount: dec.edgeCount });
     }));
     updateSceneTransforms(scene, null, {}, 0, this.partCache);
     // Group leafParts by submodel name (matching Python parse_mpd_flattened order!)
@@ -573,6 +668,7 @@ class ManualRenderer {
   }
 
   async renderStep(req) {
+    this._ensureTargetSize(req.width || this.baseW, req.height || this.baseH);
     const { bySub } = await this.ensureModel(req.mpdUrl);
     const collect = (slices) => {
       const arr = [];
@@ -723,12 +819,13 @@ class ManualRenderer {
     const lightEye = [visBox.center[0]+lx*sr*3, visBox.center[1]+ly*sr*3, visBox.center[2]+lz*sr*3];
     const lightVP = mat4Mul(mat4Ortho(-sr, sr, -sr, sr, 0.05, sr * 7), mat4LookAt(lightEye, visBox.center, [0, 1, 0]));
 
+    const uiScale = this.w / 1040.0;
     const u = new Float32Array(44);
     u.set(viewProj, 0);
     u.set(lightVP, 16);
     u.set([eye[0], eye[1], eye[2], req.exposure || 1.12], 32);
     u.set([lx, ly, lz, req.ghostExisting ? 0.22 : 0.36], 36); // softer shadow in X-Ray ghost mode
-    u.set([1, 1, 0, visBox.radius], 40);
+    u.set([this.w, this.h, uiScale, visBox.radius], 40);
     this.device.queue.writeBuffer(this.uniformBuf, 0, u);
 
     // Build instance buffers grouped by partId (separate opaque, X-Ray ghost context, and regular translucent parts)
@@ -764,12 +861,24 @@ class ManualRenderer {
           cpu[b+24] = cinfo.metallic ?? 0.02;
           cpu[b+25] = isGhost ? 2.0 : (isNew ? 0.0 : dimMode); // dimFactor: 2.0 = clean CAD ghost wash
           cpu[b+26] = isGhost ? 0.38 : (isHighlight ? 0.88 : (isNew ? 0.48 : 0.28)); // edge alpha
-          cpu[b+27] = 0;
+          // Resolution-scaled screen-space edge width in pixels so high-DPI print renders keep bold, crisp LEGO seams
+          cpu[b+27] = (isHighlight ? 1.38 : (isGhost ? 1.05 : (isNew ? 1.12 : 1.02))) * uiScale;
         }
-        const buf = this.device.createBuffer({ size: Math.max(256, cpu.byteLength), usage: GPUBufferUsage.VERTEX | GPUBufferUsage.COPY_DST });
+        const buf = this.device.createBuffer({ size: Math.max(256, cpu.byteLength), usage: GPUBufferUsage.VERTEX | GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST });
         this.device.queue.writeBuffer(buf, 0, cpu);
         bufsToDestroy.push(buf);
-        list.push({ gpuPart: this.gpuParts.get(pid), buf, count: items.length });
+        const gpuPart = this.gpuParts.get(pid);
+        let edgeBG = null;
+        if (gpuPart.ebuf && gpuPart.edgeCount > 0) {
+          edgeBG = this.device.createBindGroup({
+            layout: this.edgeDataBGL,
+            entries: [
+              { binding: 0, resource: { buffer: gpuPart.ebuf } },
+              { binding: 1, resource: { buffer: buf } },
+            ],
+          });
+        }
+        list.push({ gpuPart, buf, edgeBG, count: items.length });
       }
       return list;
     };
@@ -787,9 +896,9 @@ class ManualRenderer {
     };
     const drawEdges = (pass, batches) => {
       for (const b of batches) {
-        if (!b.gpuPart.ebuf || !b.gpuPart.edgeVerts) continue;
-        pass.setVertexBuffer(0, b.gpuPart.ebuf); pass.setVertexBuffer(1, b.buf);
-        pass.draw(b.gpuPart.edgeVerts, b.count);
+        if (!b.edgeBG || !b.gpuPart.edgeCount) continue;
+        pass.setBindGroup(1, b.edgeBG);
+        pass.draw(6, b.gpuPart.edgeCount * b.count);
       }
     };
 
@@ -837,7 +946,7 @@ class ManualRenderer {
       });
       gp.setPipeline(this.opaquePipe); gp.setBindGroup(0, this.frameBG);
       drawTris(gp, ghostBatches);
-      gp.setPipeline(this.edgePipe); gp.setBindGroup(0, this.frameBG);
+      gp.setPipeline(this.edgePipe); gp.setBindGroup(0, this.shadowBG);
       drawEdges(gp, ghostBatches);
       gp.end();
 
@@ -853,7 +962,7 @@ class ManualRenderer {
       });
       np.setPipeline(this.opaquePipe); np.setBindGroup(0, this.frameBG);
       drawTris(np, opBatches);
-      np.setPipeline(this.edgePipe); np.setBindGroup(0, this.frameBG);
+      np.setPipeline(this.edgePipe); np.setBindGroup(0, this.shadowBG);
       drawEdges(np, opBatches);
       if (trBatches.length) {
         np.setPipeline(this.transPipe); np.setBindGroup(0, this.frameBG);
@@ -885,7 +994,7 @@ class ManualRenderer {
       });
       rp.setPipeline(this.opaquePipe); rp.setBindGroup(0, this.frameBG);
       drawTris(rp, opBatches);
-      rp.setPipeline(this.edgePipe); rp.setBindGroup(0, this.frameBG);
+      rp.setPipeline(this.edgePipe); rp.setBindGroup(0, this.shadowBG);
       drawEdges(rp, opBatches);
       if (trBatches.length) {
         rp.setPipeline(this.transPipe); rp.setBindGroup(0, this.frameBG);
@@ -900,7 +1009,7 @@ class ManualRenderer {
     this.device.queue.submit([enc.finish()]);
     await readBuf.mapAsync(GPUMapMode.READ);
     const raw = new Uint8Array(readBuf.getMappedRange());
-    const rgba = new Uint8Array(this.w * this.h * 4);
+    const rgba = new Uint8ClampedArray(this.w * this.h * 4);
     for (let y = 0; y < this.h; y++) {
       rgba.set(raw.subarray(y * bpr, y * bpr + this.w * 4), y * this.w * 4);
     }
@@ -938,6 +1047,8 @@ class ManualRenderer {
       );
       const clusters = isSymmetricSplit ? [leftP, rightP] : [detailParts];
       const refRadius = detailMode ? detailBox.radius : visBox.radius;
+      const minArrowPx = 22 * uiScale;
+      const arrowMargin = 28 * uiScale;
 
       for (const cl of clusters) {
         const cb = flip ? bboxOfMapped(cl) : this._bboxOf(cl);
@@ -957,17 +1068,18 @@ class ManualRenderer {
         const head = [cx - dx * (surfOff + gap), cy - dy * (surfOff + gap), cz - dz * (surfOff + gap)];
         const tail = [head[0] - dx * arrowLen, head[1] - dy * arrowLen, head[2] - dz * arrowLen];
         const p0 = proj2d(tail), p1 = proj2d(head);
-        if (p0 && p1 && Math.hypot(p1[0]-p0[0], p1[1]-p0[1]) > 22) {
-          const clampX = (v) => Math.max(28, Math.min(this.w - 28, v));
-          const clampY = (v) => Math.max(28, Math.min(this.h - 28, v));
+        if (p0 && p1 && Math.hypot(p1[0]-p0[0], p1[1]-p0[1]) > minArrowPx) {
+          const clampX = (v) => Math.max(arrowMargin, Math.min(this.w - arrowMargin, v));
+          const clampY = (v) => Math.max(arrowMargin, Math.min(this.h - arrowMargin, v));
           arrows.push({ x0: clampX(p0[0]), y0: clampY(p0[1]), x1: clampX(p1[0]), y1: clampY(p1[1]) });
         }
       }
     }
 
-    let bin = "";
-    for (let i = 0; i < rgba.length; i += 8192) bin += String.fromCharCode(...rgba.subarray(i, i + 8192));
-    return { b64: btoa(bin), arrows, visRadius: visBox.radius };
+    // Fast lossless PNG compression inside Chrome C++ avoids multi-megabyte raw RGBA transfers over CDP
+    this.ctx2d.putImageData(new ImageData(rgba, this.w, this.h), 0, 0);
+    const dataUrl = this.canvas.toDataURL("image/png");
+    return { pngB64: dataUrl.slice(dataUrl.indexOf(",") + 1), arrows, visRadius: visBox.radius };
   }
 }
 
@@ -976,6 +1088,13 @@ window.__ready = true;
 </script>
 </body></html>
 """
+
+
+def _decode_frame(res: dict[str, Any], width: int, height: int) -> Image.Image:
+    """Decode rendered frame (fast PNG data or raw RGBA fallback) into an RGB PIL image."""
+    if "pngB64" in res:
+        return Image.open(io.BytesIO(base64.b64decode(res["pngB64"]))).convert("RGB")
+    return Image.frombytes("RGBA", (width, height), base64.b64decode(res["b64"])).convert("RGB")
 
 
 def _tight_crop_white(im: Image.Image, pad_frac: float = 0.045, min_aspect: float = 0.72, max_aspect: float = 2.15) -> Image.Image:
@@ -987,8 +1106,8 @@ def _tight_crop_white(im: Image.Image, pad_frac: float = 0.045, min_aspect: floa
         return im
     x0, y0, x1, y1 = bbox
     bw, bh = max(1, x1 - x0), max(1, y1 - y0)
-    pad = max(16, int(max(bw, bh) * pad_frac))
-    cx, cy = (x0 + x1) * 0.5, (y0 + y1) * 0.5
+    min_pad = max(16, int(round(16.0 * im.width / 1040.0)))
+    pad = max(min_pad, int(max(bw, bh) * pad_frac))
     tw, th = bw + 2 * pad, bh + 2 * pad
     # Gently clamp extreme aspect ratios so tiny tall/skinny sub-assemblies still look balanced
     if tw / th > max_aspect:
@@ -1002,52 +1121,68 @@ def _tight_crop_white(im: Image.Image, pad_frac: float = 0.045, min_aspect: floa
 
 
 def _draw_dotted_arrows(im: Image.Image, arrows: list[dict[str, float]]) -> None:
-    """Draw crisp official-LEGO-style crimson dotted helper lines with clean filled arrowheads."""
+    """Draw crisp resolution-scaled official-LEGO-style crimson dotted helper lines with clean filled arrowheads."""
     if not arrows:
         return
     draw = ImageDraw.Draw(im, "RGBA")
+    w, h = im.size
+    scale = max(1.0, w / 1040.0)
+    pad = 26.0 * scale
+    min_dist = 24.0 * scale
+    head_len = 16.0 * scale
+    head_half_w = 7.5 * scale
+    dash = 9.0 * scale
+    gap = 7.0 * scale
+    halo_w = max(5, int(round(7.0 * scale)))
+    line_w = max(2, int(round(3.0 * scale)))
+    halo_r = halo_w * 0.5
+    line_r = line_w * 0.5
+
+    def _cap(cx: float, cy: float, r: float, fill: tuple[int, int, int, int]) -> None:
+        if r >= 1.5:
+            draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=fill)
+
     for a in arrows:
         x0, y0, x1, y1 = float(a["x0"]), float(a["y0"]), float(a["x1"]), float(a["y1"])
         # Clamp start inside image margins so arrows are never clipped
-        pad = 26.0
-        w, h = im.size
         x0 = max(pad, min(w - pad, x0))
         y0 = max(pad, min(h - pad, y0))
         x1 = max(pad, min(w - pad, x1))
         y1 = max(pad, min(h - pad, y1))
         dx, dy = x1 - x0, y1 - y0
         dist = math.hypot(dx, dy)
-        if dist < 24.0:
+        if dist < min_dist:
             continue
         ux, uy = dx / dist, dy / dist
         px, py = -uy, ux
 
         # Shorten line slightly before arrowhead base
-        head_len = 16.0
-        head_half_w = 7.5
-        line_end_x = x1 - ux * (head_len * 0.85)
-        line_end_y = y1 - uy * (head_len * 0.85)
         line_dist = max(0.0, dist - head_len * 0.85)
 
-        # Draw dashed segments with subtle white halo for readability on dark & light bricks
-        dash = 9.0
-        gap = 7.0
+        # Draw dashed segments with subtle white halo & rounded caps for print-grade clarity
         t = 0.0
         while t < line_dist:
             t_end = min(line_dist, t + dash)
             sx0, sy0 = x0 + ux * t, y0 + uy * t
             sx1, sy1 = x0 + ux * t_end, y0 + uy * t_end
-            draw.line([(sx0, sy0), (sx1, sy1)], fill=(255, 255, 255, 220), width=7)
-            draw.line([(sx0, sy0), (sx1, sy1)], fill=(217, 56, 41, 245), width=3)
+            draw.line([(sx0, sy0), (sx1, sy1)], fill=(255, 255, 255, 220), width=halo_w)
+            _cap(sx0, sy0, halo_r, (255, 255, 255, 220))
+            _cap(sx1, sy1, halo_r, (255, 255, 255, 220))
+            draw.line([(sx0, sy0), (sx1, sy1)], fill=(217, 56, 41, 245), width=line_w)
+            _cap(sx0, sy0, line_r, (217, 56, 41, 245))
+            _cap(sx1, sy1, line_r, (217, 56, 41, 245))
             t += dash + gap
 
         # Clean filled arrowhead with white halo
         bx = x1 - ux * head_len
         by = y1 - uy * head_len
+        h_tip = 2.5 * scale
+        h_back = 2.0 * scale
+        h_side = 2.5 * scale
         poly_halo = [
-            (x1 + ux * 2.5, y1 + uy * 2.5),
-            (bx - ux * 2.0 + px * (head_half_w + 2.5), by - uy * 2.0 + py * (head_half_w + 2.5)),
-            (bx - ux * 2.0 - px * (head_half_w + 2.5), by - uy * 2.0 - py * (head_half_w + 2.5)),
+            (x1 + ux * h_tip, y1 + uy * h_tip),
+            (bx - ux * h_back + px * (head_half_w + h_side), by - uy * h_back + py * (head_half_w + h_side)),
+            (bx - ux * h_back - px * (head_half_w + h_side), by - uy * h_back - py * (head_half_w + h_side)),
         ]
         poly = [
             (x1, y1),
@@ -1136,8 +1271,8 @@ def render_all_instructions_webgpu(
     model_slug: str,
     project_title: str,
     project_title_de: str = "",
-    width: int = 1040,
-    height: int = 780,
+    width: int = 2600,
+    height: int = 1950,
     render_heroes: bool = True,
     limit_steps: int | None = None,
     only_details: bool = False,
@@ -1422,8 +1557,12 @@ def render_all_instructions_webgpu(
                     valid_step_files.add(ss_png.name)
                     ss_rel = f"img/steps/{ss_png.name}"
                     if book_enabled and (not only_details) and (limit_steps is None or rendered_total < limit_steps):
+                        sub_w = max(1040, int(round(width * 0.6)))
+                        sub_h = max(780, int(round(height * 0.6)))
                         ss_req = {
                             "mpdUrl": mpd_url,
+                            "width": sub_w,
+                            "height": sub_h,
                             "prevSlices": [[a, b, c] for a, b, c in ss_prev_slices],
                             "newSlices": [[a, b, c] for a, b, c in ss.slices],
                             "camAz": float(ss.cam_az),
@@ -1435,13 +1574,14 @@ def render_all_instructions_webgpu(
                             "noArrows": not bool(ss_prev_slices),
                         }
                         ss_res = cdp.eval_async(f"window.__renderer.renderStep({json.dumps(ss_req)})")
-                        ss_im = Image.frombytes("RGBA", (width, height), base64.b64decode(ss_res["b64"])).convert("RGB")
+                        ss_im = _decode_frame(ss_res, sub_w, sub_h)
                         _draw_dotted_arrows(ss_im, ss_res.get("arrows", []))
                         vr = float(ss_res.get("visRadius", 0.5))
                         ss_pad = 0.14 if vr < 0.08 else (0.09 if vr < 0.14 else 0.06)
                         ss_im = _tight_crop_white(ss_im, pad_frac=ss_pad, min_aspect=0.85, max_aspect=1.85)
-                        ss_im.thumbnail((560, 420), Image.Resampling.LANCZOS)
-                        ss_im.save(ss_png, format="PNG", optimize=True)
+                        res_scale = max(1.0, width / 1040.0)
+                        ss_im.thumbnail((int(round(560 * res_scale)), int(round(420 * res_scale))), Image.Resampling.LANCZOS)
+                        ss_im.save(ss_png, format="PNG", compress_level=6)
                     ss_prev_slices.extend(ss.slices)
                     ss_lbl = str(getattr(ss, "label", "") or "")
                     ss_lbl_de = str(getattr(ss, "label_de", "") or ss_lbl)
@@ -1461,6 +1601,7 @@ def render_all_instructions_webgpu(
 
                 if book_enabled and (limit_steps is None or rendered_total < limit_steps):
                     pad_f = 0.04
+                    res_scale = max(1.0, width / 1040.0)
                     if not only_details:
                         req = {
                             "mpdUrl": mpd_url,
@@ -1475,19 +1616,22 @@ def render_all_instructions_webgpu(
                             "noArrows": False,
                         }
                         res = cdp.eval_async(f"window.__renderer.renderStep({json.dumps(req)})")
-                        raw = base64.b64decode(res["b64"])
-                        im = Image.frombytes("RGBA", (width, height), raw).convert("RGB")
+                        im = _decode_frame(res, width, height)
                         _draw_dotted_arrows(im, res.get("arrows", []))
                         vr = float(res.get("visRadius", 0.14))
                         # Avoid over-zooming tiny isolated builds; keep large builds tightly cropped to fill page space!
                         pad_f = 0.16 if (not prev_s and vr < 0.06) else (0.10 if (not prev_s and vr < 0.11) else 0.04)
                         im = _tight_crop_white(im, pad_frac=pad_f)
-                        im.save(out_png, format="PNG", optimize=True)
+                        im.save(out_png, format="PNG", compress_level=6)
 
                         if inset_rel:
+                            sub_w = max(1040, int(round(width * 0.6)))
+                            sub_h = max(780, int(round(height * 0.6)))
                             ic = getattr(step, "inset_cam", None) or (step.cam_az, step.cam_el)
                             ireq = {
                                 "mpdUrl": mpd_url,
+                                "width": sub_w,
+                                "height": sub_h,
                                 "prevSlices": [],
                                 "newSlices": [[a, b, c] for a, b, c in new_s],
                                 "camAz": float(ic[0]),
@@ -1499,10 +1643,10 @@ def render_all_instructions_webgpu(
                                 "noArrows": True,
                             }
                             ires = cdp.eval_async(f"window.__renderer.renderStep({json.dumps(ireq)})")
-                            iim = Image.frombytes("RGBA", (width, height), base64.b64decode(ires["b64"])).convert("RGB")
+                            iim = _decode_frame(ires, sub_w, sub_h)
                             iim = _tight_crop_white(iim, pad_frac=0.08, min_aspect=0.85, max_aspect=1.8)
-                            iim.thumbnail((520, 420), Image.Resampling.LANCZOS)
-                            iim.save(steps_img_dir / f"{step.step_id}_inset.png", format="PNG", optimize=True)
+                            iim.thumbnail((int(round(520 * res_scale)), int(round(420 * res_scale))), Image.Resampling.LANCZOS)
+                            iim.save(steps_img_dir / f"{step.step_id}_inset.png", format="PNG", compress_level=6)
 
                         if alt_rel and alt_cam is not None:
                             alt_focus = bool(getattr(step, "alt_focus_new", False))
@@ -1524,10 +1668,10 @@ def render_all_instructions_webgpu(
                                 "noArrows": False,
                             }
                             ares = cdp.eval_async(f"window.__renderer.renderStep({json.dumps(areq)})")
-                            aim = Image.frombytes("RGBA", (width, height), base64.b64decode(ares["b64"])).convert("RGB")
+                            aim = _decode_frame(ares, width, height)
                             _draw_dotted_arrows(aim, ares.get("arrows", []))
                             aim = _tight_crop_white(aim, pad_frac=0.03 if alt_focus else pad_f)
-                            aim.save(steps_img_dir / f"{step.step_id}_alt.png", format="PNG", optimize=True)
+                            aim.save(steps_img_dir / f"{step.step_id}_alt.png", format="PNG", compress_level=6)
 
                     if detail_rel and detail_cam is not None:
                         dreq = {
@@ -1545,10 +1689,10 @@ def render_all_instructions_webgpu(
                             "noArrows": False,
                         }
                         dres = cdp.eval_async(f"window.__renderer.renderStep({json.dumps(dreq)})")
-                        dim = Image.frombytes("RGBA", (width, height), base64.b64decode(dres["b64"])).convert("RGB")
+                        dim = _decode_frame(dres, width, height)
                         _draw_dotted_arrows(dim, dres.get("arrows", []))
                         dim = _tight_crop_white(dim, pad_frac=0.03)
-                        dim.save(steps_img_dir / f"{step.step_id}_detail.png", format="PNG", optimize=True)
+                        dim.save(steps_img_dir / f"{step.step_id}_detail.png", format="PNG", compress_level=6)
 
                     rendered_total += 1
                     flags = []
@@ -1625,6 +1769,8 @@ def render_all_instructions_webgpu(
         # Optional: refresh hero renders on pure #FFFFFF white so cover/gallery match updated models & pure white background!
         if render_heroes and limit_steps is None:
             print("\n=== RENDERING PURE-WHITE HERO SHOWCASE IMAGES ===")
+            hero_w = max(width, int(round(width * 1.2)))
+            hero_h = max(height, int(round(height * 1.2)))
             hero_specs = [
                 ("fendt_v2_ref_front_left.png", "fendt_dieselross.mpd", -40.0, 20.0),
                 ("fendt_v2_front_right_mower.png", "fendt_dieselross.mpd", 42.0, 22.0),
@@ -1649,6 +1795,8 @@ def render_all_instructions_webgpu(
                 sub_names = list(dict.fromkeys(p.submodel for p in parsed_h))
                 req = {
                     "mpdUrl": f"/{model_slug}/models/{mpd_name}",
+                    "width": hero_w,
+                    "height": hero_h,
                     "prevSlices": [],
                     "newSlices": [[sn, None, None] for sn in sub_names],
                     "camAz": az,
@@ -1660,12 +1808,12 @@ def render_all_instructions_webgpu(
                     "noArrows": True,
                 }
                 res = cdp.eval_async(f"window.__renderer.renderStep({json.dumps(req)})")
-                im = Image.frombytes("RGBA", (width, height), base64.b64decode(res["b64"])).convert("RGB")
+                im = _decode_frame(res, hero_w, hero_h)
                 im = _tight_crop_white(im, pad_frac=0.045, min_aspect=1.15, max_aspect=1.65)
-                im.save(hero_img_dir / fname, format="PNG", optimize=True)
+                im.save(hero_img_dir / fname, format="PNG", compress_level=6)
                 local_renders = ROOT / model_slug / "renders"
                 if local_renders.is_dir():
-                    im.save(local_renders / fname, format="PNG", optimize=True)
+                    im.save(local_renders / fname, format="PNG", compress_level=6)
                 print(f"  Hero -> {fname}")
 
         conn.close()

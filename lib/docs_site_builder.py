@@ -16,10 +16,13 @@ Shared across every LEGO model project in this repository:
 
 from __future__ import annotations
 
+import concurrent.futures
 import html
 import json
+import re
 import shutil
 import subprocess
+import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -2737,19 +2740,70 @@ def rebuild_hub_index(docs_root: Path) -> None:
     (docs_root / "index_de.html").write_text(_build_hub_html(entries, lang="de"), encoding="utf-8")
 
 
-def _compile_pdf(print_html: Path, pdf_out: Path) -> None:
-    cmd = [
-        "google-chrome",
-        "--headless",
-        "--disable-gpu",
-        "--no-sandbox",
-        "--no-pdf-header-footer",
-        f"--print-to-pdf={pdf_out.resolve()}",
-        print_html.resolve().as_uri(),
-    ]
+def _compile_pdf(print_html: Path, pdf_out: Path, *, max_mb: float = 85.0) -> None:
+    def _run_chrome(src_html: Path, dst_pdf: Path) -> float:
+        cmd = [
+            "google-chrome",
+            "--headless",
+            "--disable-gpu",
+            "--no-sandbox",
+            "--no-pdf-header-footer",
+            f"--print-to-pdf={dst_pdf.resolve()}",
+            src_html.resolve().as_uri(),
+        ]
+        subprocess.run(cmd, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        return dst_pdf.stat().st_size / (1024 * 1024)
+
     print(f"Generating print-ready PDF via headless Google Chrome -> {pdf_out} ...")
-    subprocess.run(cmd, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    print(f"Generated PDF manual: {pdf_out} ({pdf_out.stat().st_size / (1024 * 1024):.2f} MB)")
+    mb = _run_chrome(print_html, pdf_out)
+    if mb <= max_mb:
+        print(f"Generated PDF manual: {pdf_out} ({mb:.2f} MB, lossless PNG)")
+        return
+
+    # Lossless high-DPI PNGs exceeded GitHub's safe single-file threshold -> recompile at FULL pixel resolution
+    # using 4:4:4 chroma print-grade JPEG (/DCTDecode verbatim passthrough in Chrome Skia PDF, zero downscaling).
+    from PIL import Image
+
+    print(
+        f"  Lossless PDF is {mb:.2f} MB (> {max_mb:.0f} MB GitHub limit); "
+        "re-encoding step/hero streams at full resolution with 4:4:4 print-grade JPEG..."
+    )
+    html_text = print_html.read_text(encoding="utf-8")
+    model_docs = print_html.parent
+    png_refs = sorted(set(re.findall(r'src="(img/(?:steps|hero)/[^"]+\.png)"', html_text)))
+
+    for quality in (94, 91, 88):
+        with tempfile.TemporaryDirectory(prefix="lego_pdf_hires_") as td_str:
+            td = Path(td_str)
+            (td / "img" / "steps").mkdir(parents=True, exist_ok=True)
+            (td / "img" / "hero").mkdir(parents=True, exist_ok=True)
+            parts_src = model_docs / "img" / "parts"
+            if parts_src.exists():
+                (td / "img" / "parts").symlink_to(parts_src.resolve())
+
+            def _convert_one(rel_png: str) -> None:
+                src = model_docs / rel_png
+                dst = td / (rel_png[:-4] + ".jpg")
+                if src.exists():
+                    with Image.open(src) as im:
+                        im.convert("RGB").save(dst, format="JPEG", quality=quality, subsampling=0, optimize=True)
+
+            with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+                list(pool.map(_convert_one, png_refs))
+
+            patched_html = re.sub(
+                r'src="(img/(?:steps|hero)/[^"]+)\.png"',
+                r'src="\1.jpg"',
+                html_text,
+            )
+            tmp_html = td / print_html.name
+            tmp_html.write_text(patched_html, encoding="utf-8")
+            mb = _run_chrome(tmp_html, pdf_out)
+            if mb <= max_mb:
+                print(f"Generated PDF manual: {pdf_out} ({mb:.2f} MB, full-res 4:4:4 JPEG Q{quality})")
+                return
+
+    print(f"Generated PDF manual: {pdf_out} ({mb:.2f} MB, full-res 4:4:4 JPEG Q88)")
 
 
 def build_model_site(

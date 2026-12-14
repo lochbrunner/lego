@@ -1926,6 +1926,8 @@ if __name__ == "__main__":
     ap.add_argument("--only-steps", default="", help="Comma-separated step IDs to re-render (still updates full instructions.json)")
     ap.add_argument("--only-heroes", default="", help="Comma-separated hero filenames to re-render")
     ap.add_argument("--no-heroes", action="store_true", help="Skip hero showcase renders")
+    ap.add_argument("--width", type=int, default=2600, help="WebGPU render canvas width in pixels (default: 2600)")
+    ap.add_argument("--height", type=int, default=1950, help="WebGPU render canvas height in pixels (default: 1950)")
     args = ap.parse_args()
 
     render_all_instructions_webgpu(
@@ -1934,6 +1936,8 @@ if __name__ == "__main__":
         model_slug="fendt_dieselross",
         project_title="Classic 1950s Fendt Dieselross F24 — LEGO Technic & System Collection",
         project_title_de="Klassischer 1950er Fendt Dieselross F24 — LEGO Technic & System Kollektion",
+        width=args.width,
+        height=args.height,
         render_heroes=not args.no_heroes,
         only_books={s.strip() for s in args.only_books.split(",") if s.strip()} or None,
         only_steps={s.strip() for s in args.only_steps.split(",") if s.strip()} or None,
