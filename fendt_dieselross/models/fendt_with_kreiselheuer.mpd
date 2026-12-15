@@ -598,17 +598,17 @@
 0 // Mudguard friction mounting stud pin
 1 71 -20 -104 0 0 1 0 -1 0 0 0 0 1 89678.dat
 0 // Front mudguard top base 2x3
-1 2 -40 -112 10 1 0 0 0 1 0 0 0 1 3021.dat
+1 2 -40 -112 -10 1 0 0 0 1 0 0 0 1 3021.dat
 0 // Slim curved Green front mudguard crown
-1 2 -50 -112 10 1 0 0 0 1 0 0 0 1 15068.dat
+1 2 -50 -104 -30 1 0 0 0 1 0 0 0 1 15068.dat
 0 // Front mudguard rear hinge bar
-1 2 -50 -104 20 -1 0 0 0 1 0 0 0 -1 2540.dat
+1 2 -50 -120 0 -1 0 0 0 1 0 0 0 -1 2540.dat
 0 // Front mudguard rear hinge clip
-1 2 -40 -89.272 55.556 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 61252.dat
+1 2 -40 -106.104 36.201 1 0 0 0 0.7431 0.6691 0 -0.6691 0.7431 61252.dat
 0 // Front mudguard rear hinge clip
-1 2 -60 -89.272 55.556 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 61252.dat
+1 2 -60 -106.104 36.201 1 0 0 0 0.7431 0.6691 0 -0.6691 0.7431 61252.dat
 0 // Slim curved Green front mudguard rear lip
-1 2 -50 -82.201 62.627 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 15068.dat
+1 2 -50 -93.467 38.28 -1 0 0 0 0.7431 -0.6691 0 -0.6691 -0.7431 15068.dat
 0 NOFILE
 
 0 FILE front_knuckle_right.ldr
@@ -637,17 +637,17 @@
 0 // Mudguard friction mounting stud pin
 1 71 20 -104 0 0 1 0 -1 0 0 0 0 1 89678.dat
 0 // Front mudguard top base 2x3
-1 2 40 -112 10 1 0 0 0 1 0 0 0 1 3021.dat
+1 2 40 -112 -10 1 0 0 0 1 0 0 0 1 3021.dat
 0 // Slim curved Green front mudguard crown
-1 2 50 -112 10 1 0 0 0 1 0 0 0 1 15068.dat
+1 2 50 -104 -30 1 0 0 0 1 0 0 0 1 15068.dat
 0 // Front mudguard rear hinge bar
-1 2 50 -104 20 -1 0 0 0 1 0 0 0 -1 2540.dat
+1 2 50 -120 0 -1 0 0 0 1 0 0 0 -1 2540.dat
 0 // Front mudguard rear hinge clip
-1 2 40 -89.272 55.556 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 61252.dat
+1 2 40 -106.104 36.201 1 0 0 0 0.7431 0.6691 0 -0.6691 0.7431 61252.dat
 0 // Front mudguard rear hinge clip
-1 2 60 -89.272 55.556 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 61252.dat
+1 2 60 -106.104 36.201 1 0 0 0 0.7431 0.6691 0 -0.6691 0.7431 61252.dat
 0 // Slim curved Green front mudguard rear lip
-1 2 50 -82.201 62.627 1 0 0 0 0.7071 0.7071 0 -0.7071 0.7071 15068.dat
+1 2 50 -93.467 38.28 -1 0 0 0 0.7431 -0.6691 0 -0.6691 -0.7431 15068.dat
 0 NOFILE
 
 0 FILE steering_tierod.ldr

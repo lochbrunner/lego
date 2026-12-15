@@ -310,6 +310,32 @@ pub fn analyze_connections(
                         parts[ws.part_idx].part, ls.x, ls.z
                     ));
                 }
+            } else if ld.y < -0.96 && !spec.stepped_xyz.is_empty() {
+                for &(sx_c, sy_c, sz_c) in &spec.stepped_xyz {
+                    if (ls.y - sy_c).abs() < 2.2 {
+                        let err = (ls.x - sx_c).hypot(ls.z - sz_c);
+                        if err <= 1.6 {
+                            add_edge(
+                                ws.part_idx,
+                                p.idx,
+                                "STUD",
+                                true,
+                                format!("stud->{}@({:.0},{:.0},{:.0})", p.part, ls.x, ls.y, ls.z),
+                                err,
+                            );
+                            constraints.push(StructuralConstraint {
+                                a: ws.part_idx,
+                                b: p.idx,
+                                kind: ConstraintKind::Stud {
+                                    pos: ws.pos,
+                                    normal: ws.up,
+                                },
+                                label: "STUD",
+                            });
+                            break;
+                        }
+                    }
+                }
             }
         }
         if !clashes.is_empty() {

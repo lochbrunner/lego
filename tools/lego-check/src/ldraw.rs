@@ -76,6 +76,7 @@ pub struct GearSpec {
 pub struct AntiStudSpec {
     pub y_bot: f64,
     pub valid_xz: Vec<(f64, f64)>,
+    pub stepped_xyz: Vec<(f64, f64, f64)>,
     pub hx: f64,
     pub hz: f64,
     pub is_round_1x1: bool,
@@ -449,6 +450,18 @@ impl PortDb {
                         }
                     }
                 }
+                let mut stepped_xyz = Vec::new();
+                for pt in v.get("stepped_xyz").and_then(|x| x.as_arr()).unwrap_or(&[]) {
+                    if let Some(pa) = pt.as_arr() {
+                        if pa.len() >= 3 {
+                            stepped_xyz.push((
+                                pa[0].as_f64().unwrap_or(0.0),
+                                pa[1].as_f64().unwrap_or(0.0),
+                                pa[2].as_f64().unwrap_or(0.0),
+                            ));
+                        }
+                    }
+                }
                 let parse_pair = |key: &str| -> Option<(f64, f64)> {
                     let a = v.get(key)?.as_arr()?;
                     if a.len() >= 2 {
@@ -462,6 +475,7 @@ impl PortDb {
                     AntiStudSpec {
                         y_bot: v.get("y_bot").and_then(|x| x.as_f64()).unwrap_or(8.0),
                         valid_xz,
+                        stepped_xyz,
                         hx: v.get("hx").and_then(|x| x.as_f64()).unwrap_or(10.0),
                         hz: v.get("hz").and_then(|x| x.as_f64()).unwrap_or(10.0),
                         is_round_1x1: v

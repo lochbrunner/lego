@@ -342,14 +342,23 @@ def build_chassis_submodels(
         ksub.add("60483", Color.GREEN, pos=(0, -94, 0), rot=rot_y(90 * sx), comment="Front mudguard axle-locked arm 2L")
         ksub.add("89678", Color.LIGHT_BLUISH_GRAY, pos=(sx * 20, -104, 0), rot=rot_z(-90), comment="Mudguard friction mounting stud pin")
         w_mud = sx * 50.0
-        # 3021 (2x3 at sx*40) bottom cell (sx*20, -104, 0) clicks DEAD-ON 89678 friction stud pin; 15068 crown clicks on outer 4 studs; 2540 hangs under rear studs!
-        ksub.add("3021", Color.GREEN, pos=(sx * 40, -112, 10), rot=IDENTITY, comment="Front mudguard top base 2x3")
-        ksub.add("15068", Color.GREEN, pos=(w_mud, -112, 10), rot=IDENTITY, comment="Slim curved Green front mudguard crown")
-        ksub.add("2540", Color.GREEN, pos=(w_mud, -104, 20), rot=rot_y(180), comment="Front mudguard rear hinge bar")
-        # 2540 bar centerline at (w_mud, -102.0, 40.0); twin 61252 clips at rot_x(-45) grip bar with 0.00 LDU error & seat 15068 rear lip flush!
+        # 3021 (2x3) shifted 1 stud forward to Z=-10 (Z=-30..+10); rear inner cell (sx*20, -104, 0) snaps onto 89678 friction stud pin!
+        # Front 15068 shifted forward & 1 plate down to Z=-30, Y=-104: its stepped tall half (Y=-112) grips 3021 front outer studs flush,
+        # while its curved nose drops flush to Y=-104 and sweeps 2 full studs (40 LDU) further forward over the tire to Z=-50!
+        # 2540 sits ON TOP of 3021 rear outer studs at Y=-120, Z=0 (dead flush with 15068 crest — 2 plates thinner, zero extra parts!),
+        # placing bar centerline at (w_mud, -118.0, 20.0); twin 61252 clips at rot_x(-42) grip bar & seat flipped rear 15068 flush around tire arc!
+        ksub.add("3021", Color.GREEN, pos=(sx * 40, -112, -10), rot=IDENTITY, comment="Front mudguard top base 2x3")
+        ksub.add("15068", Color.GREEN, pos=(w_mud, -104, -30), rot=IDENTITY, comment="Slim curved Green front mudguard crown")
+        ksub.add("2540", Color.GREEN, pos=(w_mud, -120, 0), rot=rot_y(180), comment="Front mudguard rear hinge bar")
         for xm in (40.0, 60.0):
-            ksub.add("61252", Color.GREEN, pos=(sx * xm, -89.272, 55.556), rot=rot_x(-45), comment="Front mudguard rear hinge clip")
-        ksub.add("15068", Color.GREEN, pos=(w_mud, -82.201, 62.627), rot=rot_x(-45), comment="Slim curved Green front mudguard rear lip")
+            ksub.add("61252", Color.GREEN, pos=(sx * xm, -106.104, 36.201), rot=rot_x(-42), comment="Front mudguard rear hinge clip")
+        ksub.add(
+            "15068",
+            Color.GREEN,
+            pos=(w_mud, -93.467, 38.280),
+            rot=mat_mul(rot_x(-42), rot_y(180)),
+            comment="Slim curved Green front mudguard rear lip",
+        )
 
     # High-Clearance Single-Piece Rigid Rear Tie-Rod ("Spurstange", 13L DBG beam 41239 tucked cleanly above Z=-380 front axle!)
     tie_sub = proj.submodel("steering_tierod", "Rigid 13L High-Clearance Rear Steering Tie-Rod (Spurstange)")

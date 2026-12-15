@@ -194,6 +194,7 @@ class AntiStudSpec:
     is_round_1x1: bool = False
     x_bounds: tuple[float, float] | None = None
     z_bounds: tuple[float, float] | None = None
+    stepped_xyz: list[tuple[float, float, float]] = field(default_factory=list)
 
 
 @dataclass
@@ -606,9 +607,9 @@ def get_antistud_spec(pid: str) -> AntiStudSpec | None:
         "3894":  AntiStudSpec(24, [(-50 + 20 * i, 0) for i in range(6)], 60, 10),
         "3702":  AntiStudSpec(24, [(-70 + 20 * i, 0) for i in range(8)], 80, 10),
         "3895":  AntiStudSpec(24, [(-110 + 20 * i, 0) for i in range(12)], 120, 10),
-        # Curved & Cheese Slopes (y_bot = 0!)
-        "11477": AntiStudSpec(0, [(0, -10), (0, 10)], 10, 20),
-        "15068": AntiStudSpec(0, [(-10, -10), (10, -10), (-10, 10), (10, 10), (0, 0)], 20, 20),
+        # Curved & Cheese Slopes (y_bot = 0; 11477 & 15068 have 1-plate stepped y=-8 tall-end anti-stud wells!)
+        "11477": AntiStudSpec(0, [(0, -10), (0, 10)], 10, 20, stepped_xyz=[(0, -8, 10)]),
+        "15068": AntiStudSpec(0, [(-10, -10), (10, -10), (-10, 10), (10, 10), (0, 0)], 20, 20, stepped_xyz=[(-10, -8, 10), (10, -8, 10)]),
         "54200": AntiStudSpec(0, [(0, 0)], 10, 10),
         "85984": AntiStudSpec(0, [(-10, 0), (10, 0)], 20, 10),
         "24201": AntiStudSpec(0, [(0, -10), (0, 10)], 10, 20),
@@ -822,7 +823,7 @@ def verify_parts_connections(
                 continue
             ls = to_local(p.pos, p.rot, spos)
             ld = m_vec(m_T(p.rot), sup)
-            # Stud pointing UP (-Y in p's frame) into p's underside at y_bot
+            # Stud pointing UP (-Y in p's frame) into p's underside at y_bot (or stepped_xyz cavity)
             if ld[1] < -0.96 and abs(ls[1] - spec.y_bot) < 2.2:
                 if spec.is_round_1x1:
                     in_foot = math.hypot(ls[0], ls[2]) < 13.8
@@ -840,6 +841,13 @@ def verify_parts_connections(
                     add_edge(si, p.idx, "STUD", f"stud->{p.part}@({ls[0]:.0f},{ls[2]:.0f})", best_err)
                 else:
                     clashes.append(f"{parts[si].part}@local({ls[0]:.1f},{ls[2]:.1f})")
+            elif ld[1] < -0.96 and spec.stepped_xyz:
+                for sx_c, sy_c, sz_c in spec.stepped_xyz:
+                    if abs(ls[1] - sy_c) < 2.2:
+                        err = math.hypot(ls[0] - sx_c, ls[2] - sz_c)
+                        if err <= 1.6:
+                            add_edge(si, p.idx, "STUD", f"stud->{p.part}@({ls[0]:.0f},{ls[1]:.0f},{ls[2]:.0f})", err)
+                            break
         if clashes:
             report.findings.append(
                 Finding("ERROR", "STUD_CLASH", p.idx, f"{_part_label(p)} bottom hit by off-grid/blocked studs: {', '.join(clashes)}")

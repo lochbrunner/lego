@@ -2755,24 +2755,30 @@ def _compile_pdf(print_html: Path, pdf_out: Path, *, max_mb: float = 85.0) -> No
         return dst_pdf.stat().st_size / (1024 * 1024)
 
     print(f"Generating print-ready PDF via headless Google Chrome -> {pdf_out} ...")
-    mb = _run_chrome(print_html, pdf_out)
-    if mb <= max_mb:
-        print(f"Generated PDF manual: {pdf_out} ({mb:.2f} MB, lossless PNG)")
-        return
-
-    # Lossless high-DPI PNGs exceeded GitHub's safe single-file threshold -> recompile at FULL pixel resolution
-    # using 4:4:4 chroma print-grade JPEG (/DCTDecode verbatim passthrough in Chrome Skia PDF, zero downscaling).
-    from PIL import Image
-
-    print(
-        f"  Lossless PDF is {mb:.2f} MB (> {max_mb:.0f} MB GitHub limit); "
-        "re-encoding step/hero streams at full resolution with 4:4:4 print-grade JPEG..."
-    )
     html_text = print_html.read_text(encoding="utf-8")
     model_docs = print_html.parent
     png_refs = sorted(set(re.findall(r'src="(img/(?:steps|hero)/[^"]+\.png)"', html_text)))
+    est_png_mb = sum((model_docs / r).stat().st_size for r in png_refs if (model_docs / r).exists()) / (1024 * 1024)
 
-    for quality in (94, 91, 88):
+    if est_png_mb <= max_mb * 0.96:
+        mb = _run_chrome(print_html, pdf_out)
+        if mb <= max_mb:
+            print(f"Generated PDF manual: {pdf_out} ({mb:.2f} MB, lossless PNG)")
+            return
+        print(
+            f"  Lossless PDF is {mb:.2f} MB (> {max_mb:.0f} MB GitHub limit); "
+            "re-encoding step/hero streams at full resolution with 4:4:4 print-grade JPEG..."
+        )
+    else:
+        print(
+            f"  Step/hero PNGs total {est_png_mb:.1f} MB (> {max_mb:.0f} MB GitHub limit); "
+            "encoding step/hero streams at full resolution with 4:4:4 print-grade JPEG..."
+        )
+
+    # Full pixel resolution (zero downscaling) using 4:4:4 chroma print-grade JPEG (/DCTDecode verbatim passthrough).
+    from PIL import Image
+
+    for quality in (92, 90, 88):
         with tempfile.TemporaryDirectory(prefix="lego_pdf_hires_") as td_str:
             td = Path(td_str)
             (td / "img" / "steps").mkdir(parents=True, exist_ok=True)

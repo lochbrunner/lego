@@ -394,7 +394,7 @@ import {
   mat4RotY,
 } from "/viewer/ldraw_parser.js";
 
-const SHADOW_SIZE = 1024;
+const SHADOW_SIZE = 2048;
 const INSTANCE_FLOATS = 28;
 const INSTANCE_BYTES = INSTANCE_FLOATS * 4;
 
@@ -667,8 +667,8 @@ struct VOut {
     return vec4<f32>(0.0);
   }
   let z = clamp(sc.z - 0.0016, 0.0, 1.0);
-  let t = 1.45 / 1024.0;
-  // 3x3 Gaussian-weighted PCF on hardware-bilinear 1024 shadow map (silky soft studio penumbra!)
+  let t = 2.2 / 2048.0;
+  // 3x3 Gaussian-weighted PCF on hardware-bilinear 2048 shadow map (silky soft studio penumbra!)
   let c00 = textureSampleCompareLevel(shadowMap, shadowSampler, clamp(sc.xy + vec2<f32>(-t, -t), vec2<f32>(0.0), vec2<f32>(1.0)), z);
   let c10 = textureSampleCompareLevel(shadowMap, shadowSampler, clamp(sc.xy + vec2<f32>(0.0, -t), vec2<f32>(0.0), vec2<f32>(1.0)), z);
   let c20 = textureSampleCompareLevel(shadowMap, shadowSampler, clamp(sc.xy + vec2<f32>( t, -t), vec2<f32>(0.0), vec2<f32>(1.0)), z);
@@ -1706,9 +1706,11 @@ def render_showcase_video(
         cmd.extend(["-filter_complex", ";".join(fc_parts), "-map", "[vfinal]"])
         if audio_idx is not None:
             cmd.extend(["-map", "[afinal]", "-c:a", "aac", "-b:a", "192k", "-ar", "48000"])
+        h264_level = "5.1" if (width > 1920 or height > 1080) else "4.1"
         cmd.extend([
-            "-c:v", "libx264", "-profile:v", "high", "-level", "4.1",
-            "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p",
+            "-c:v", "libx264", "-profile:v", "high", "-level", h264_level,
+            "-preset", "slow", "-crf", "16", "-pix_fmt", "yuv420p",
+            "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
             "-movflags", "+faststart",
             str(out_mp4),
         ])
