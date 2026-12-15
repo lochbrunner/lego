@@ -1121,6 +1121,8 @@ def main() -> None:
     )
     ap.add_argument("--no-cache", action="store_true", help="Disable per-shot cache and render fresh")
     ap.add_argument("--cache-only", action="store_true", help="Render selected shots into --cache-dir and skip final stitch")
+    ap.add_argument("--chunk-frames", type=int, default=0, help="Split uncached shots longer than N frames into resumable cached chunks (0=off)")
+    ap.add_argument("--max-chunks", type=int, default=0, help="Render at most N uncached chunks per invocation (0=all)")
     ap.add_argument(
         "--out",
         type=Path,
@@ -1182,6 +1184,8 @@ def main() -> None:
             render_scale=args.render_scale,
             cache_dir=None if args.no_cache else args.cache_dir,
             cache_only=args.cache_only,
+            chunk_frames=args.chunk_frames,
+            max_chunks=args.max_chunks,
             audio_wav=audio_wav,
         )
 

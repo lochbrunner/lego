@@ -26,7 +26,7 @@ import subprocess
 import tempfile
 import threading
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
@@ -1568,6 +1568,8 @@ def render_showcase_video(
     render_scale: float = 1.0,
     cache_dir: Path | None = None,
     cache_only: bool = False,
+    chunk_frames: int = 0,
+    max_chunks: int = 0,
     audio_wav: Path | None = None,
     preview_stills_dir: Path | None = None,
 ) -> Path:
@@ -1612,21 +1614,54 @@ def render_showcase_video(
         work_dir = Path(own_tmp.name)
 
     try:
-        # Check cache for already-completed shots
+        # Check cache for already-completed shots (and optionally split long shots into resumable chunks)
         shot_paths: dict[str, Path] = {}
         todo_shots: list[ShotSpec] = []
+        split_groups: dict[str, list[Path]] = {}
         for s in shots:
             cached = work_dir / f"{s.shot_id}.mp4"
             if cache_dir is not None and cached.exists() and cached.stat().st_size > 10_000:
                 print(f"  [cache] Reusing finished shot '{s.shot_id}' ({cached.stat().st_size // 1024} KB)", flush=True)
                 shot_paths[s.shot_id] = cached
+                continue
+            if cache_dir is not None and chunk_frames > 0 and len(s.frames) > chunk_frames:
+                n_chunks = math.ceil(len(s.frames) / chunk_frames)
+                chunk_paths: list[Path] = []
+                for ci in range(n_chunks):
+                    f0 = (len(s.frames) * ci) // n_chunks
+                    f1 = (len(s.frames) * (ci + 1)) // n_chunks
+                    cid = f"{s.shot_id}__c{ci:02d}"
+                    cpath = work_dir / f"{cid}.mp4"
+                    chunk_paths.append(cpath)
+                    if cpath.exists() and cpath.stat().st_size > 10_000:
+                        print(f"  [cache] Reusing chunk '{cid}' ({cpath.stat().st_size // 1024} KB)", flush=True)
+                    else:
+                        off_s = f0 / float(fps)
+                        shifted_ovs = [
+                            replace(ov, start_s=ov.start_s - off_s, end_s=ov.end_s - off_s)
+                            for ov in s.overlays
+                        ]
+                        todo_shots.append(
+                            ShotSpec(
+                                shot_id=cid,
+                                model_id=s.model_id,
+                                duration_s=(f1 - f0) / float(fps),
+                                frames=s.frames[f0:f1],
+                                overlays=shifted_ovs,
+                                xfade_s=0.0,
+                            )
+                        )
+                split_groups[s.shot_id] = chunk_paths
             else:
                 todo_shots.append(s)
+
+        if max_chunks > 0 and len(todo_shots) > max_chunks:
+            todo_shots = todo_shots[:max_chunks]
 
         if todo_shots:
             todo_frames = sum(len(s.frames) for s in todo_shots)
             print(
-                f"Rendering {len(todo_shots)}/{len(shots)} shots ({todo_frames} frames @ {fps} fps, final ~{total_dur:.1f}s) "
+                f"Rendering {len(todo_shots)} batch item(s) ({todo_frames} frames @ {fps} fps, final ~{total_dur:.1f}s) "
                 f"3D={rw}x{rh} -> out={width}x{height} (msaa={msaa}{'+FXAA' if msaa == 1 else ''}, workers={workers})...",
                 flush=True,
             )
@@ -1661,8 +1696,34 @@ def render_showcase_video(
                 for fut in concurrent.futures.as_completed(futs):
                     shot_paths.update(fut.result())
 
-        if cache_only:
-            print(f"Cached {len(shots)} shot(s) in {time.monotonic() - t0:.1f}s -> {work_dir}", flush=True)
+        # Losslessly assemble any split shot whose chunks are all present
+        for orig_id, cpaths in split_groups.items():
+            if all(p.exists() and p.stat().st_size > 10_000 for p in cpaths):
+                list_file = work_dir / f"{orig_id}.concat.txt"
+                list_file.write_text(
+                    "".join(f"file '{p.resolve()}'\n" for p in cpaths),
+                    encoding="utf-8",
+                )
+                final_shot = work_dir / f"{orig_id}.mp4"
+                tmp_shot = work_dir / f"{orig_id}.{os.getpid()}.concat.tmp.mp4"
+                subprocess.run(
+                    [
+                        "ffmpeg", "-y", "-loglevel", "error",
+                        "-f", "concat", "-safe", "0", "-i", str(list_file),
+                        "-c", "copy", str(tmp_shot),
+                    ],
+                    check=True,
+                )
+                tmp_shot.replace(final_shot)
+                list_file.unlink(missing_ok=True)
+                for p in cpaths:
+                    p.unlink(missing_ok=True)
+                shot_paths[orig_id] = final_shot
+                print(f"  [concat] Assembled complete shot '{orig_id}' ({final_shot.stat().st_size // 1024} KB)", flush=True)
+
+        if cache_only or any(s.shot_id not in shot_paths for s in shots):
+            done_n = sum(1 for s in shots if s.shot_id in shot_paths)
+            print(f"Cached {done_n}/{len(shots)} complete shot(s) in {time.monotonic() - t0:.1f}s -> {work_dir}", flush=True)
             return work_dir
 
         # Stitch shots in story order with silky xfade cross-dissolves + optional stereo AAC audio
